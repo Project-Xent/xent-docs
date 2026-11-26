@@ -67,14 +67,17 @@ Every ``XtkEventFn`` receives ``XtkEvent const *event``:
      - Typical Events
    * - ``XTK_EVENT_PAYLOAD_NONE``
      - *(none)*
-     - ``Button`` invoke, ``PullToRefresh`` trigger
+     - ``Button`` invoke, ``PullToRefresh`` trigger, ``NavigationView``
+       back requested (``XTK_EVENT_BACK_REQUESTED``)
    * - ``XTK_EVENT_PAYLOAD_BOOL``
      - ``u.b``
-     - ``CheckBox`` / ``ToggleSwitch`` toggle, drag hover
+     - ``CheckBox`` / ``ToggleSwitch`` toggle, ``SplitView`` light-dismiss
+       ``OPEN`` (``xtk_splitview_onopen``), drag hover
    * - ``XTK_EVENT_PAYLOAD_I32``
      - ``u.i32``
-     - ``ComboBox`` / ``ListView`` / ``TabView`` / ``NavigationView`` select,
-       ``ContentDialog`` close result
+     - ``ComboBox`` / ``ListView`` / ``TabView`` / ``NavigationView`` select
+       (``-2`` for built-in Settings), single-select ``TreeView`` select
+       (1-based row; ``0`` = none), ``ContentDialog`` close result
    * - ``XTK_EVENT_PAYLOAD_F32``
      - ``u.f32``
      - ``Slider`` change, ``ColumnHeader`` resize
@@ -90,7 +93,8 @@ Every ``XtkEventFn`` receives ``XtkEvent const *event``:
      - ``AutoSuggestBox`` query/choose (**copy** ``text`` **during callback**)
    * - ``XTK_EVENT_PAYLOAD_INDEX_BOOL``
      - ``u.index_bool.{index, value}``
-     - ``TreeView`` expand, ``CalendarView`` date toggle
+     - ``TreeView`` expand (0-based row) and multi-select toggle (1-based row),
+       ``CalendarView`` date toggle
    * - ``XTK_EVENT_PAYLOAD_RANGE``
      - ``u.range.{start, end}``
      - Range ``Slider`` change

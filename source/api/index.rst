@@ -14,8 +14,9 @@ threading rules, and error behavior.
   are declared in ``<xtk/xtk.h>``; generated imperative control wrappers are
   declared in ``<xtk/xtk_controls.h>``.
 - :doc:`fluxent` — Native Windows application entry points (``flux_run``,
-  ``FluxApp``), ``XtkHost`` attachment, windowing, menus, popups, file dialogs,
-  clipboard, and drag-and-drop (``<fluxent/...>``).
+  ``FluxApp``), ``XtkHost`` attachment, windowing, accelerators, menus, popups,
+  file dialogs, clipboard, drag-and-drop, taskbar, notification-area icons,
+  toast notifications, and UI Automation notifications (``<fluxent/...>``).
 
 .. toctree::
    :maxdepth: 1

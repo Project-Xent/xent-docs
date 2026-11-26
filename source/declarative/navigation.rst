@@ -10,7 +10,48 @@ Multi-Page App Shell with ``NavigationView``
 
 ``xtk_nav`` (register ``&flux_ctrl_nav``) provides a full WinUI
 ``NavigationView`` with collapsible sidebar pane, headers, separators, footer
-items, and optional custom window title bar integration:
+items, and optional custom window title bar integration.
+
+Set ``XtkNavDesc.pane_mode`` to ``XTK_NAV_PANE_TOP`` for a horizontal
+navigation bar. The default, ``XTK_NAV_PANE_AUTO``, adapts the left pane
+to the available width. Use ``XTK_NAV_PANE_LEFT``,
+``XTK_NAV_PANE_LEFT_COMPACT``, or ``XTK_NAV_PANE_LEFT_MINIMAL`` to
+choose a fixed left-pane display mode.
+
+The NavigationView includes a built-in Settings item, distinct from any
+footer item labeled Settings. It is shown unless ``hide_settings`` is true.
+``XTK_PROP_SETTINGS_VISIBLE`` is the imperative form and defaults to visible.
+Selecting the built-in item sets ``.sel`` and the ``.select`` payload to
+``XTK_NAV_SETTINGS`` (``-2``). ``-1`` still means no selection, and
+non-negative values are still the caller's item indices. Hiding Settings
+while it is selected keeps ``-2`` and moves focus to the page content.
+
+``pane_title`` is the pane title. It is shown with the header when a left
+pane's labels are visible, and hidden on Top and on a closed compact pane.
+
+``xtk_nav_slot(ui, slot, child)`` places its child in
+``XTK_NAV_SLOT_HEADER``, ``XTK_NAV_SLOT_CUSTOM``, ``XTK_NAV_SLOT_FOOTER``,
+``XTK_NAV_SLOT_SEARCH``, ``XTK_NAV_SLOT_PAGE_HEADER``, or
+``XTK_NAV_SLOT_CONTENT_OVERLAY``. ``XTK_NAV_SLOT_CONTENT`` is the page body, as
+is any direct child that is not a slot. An AutoSuggestBox parented directly to
+the NavigationView uses the search slot. For a templated page header, use
+``xtk_nav_header_template(ui, header, render)``; set ``.hide_header = true`` to
+hide the page header outside Minimal mode. An empty slot does not change the
+layout. Bindings expose the same control as ``navslot`` with ``slot`` set to a
+``NavSlot`` value, and the NavigationView fields ``settings_visible`` and
+``pane_title``. ``settings_visible`` follows the property: false hides the
+item.
+
+Additional ``NavigationView`` options in ``XtkNavDesc``:
+
+- **Footer group headers**: Use ``.kind = XTK_NAV_FOOTER_HEADER`` in
+  ``XtkNavItemDesc`` to place a section header among the footer items.
+- **Window title bar height**: ``.window_title_bar`` accepts
+  ``XTK_NAV_TITLE_BAR_NONE``, ``XTK_NAV_TITLE_BAR_COMPACT`` (same numeric value
+  as ``true``), or ``XTK_NAV_TITLE_BAR_TALL``.
+- **Back navigation**: Control the back button with ``.back_button``
+  (``XTK_NAV_BACK_AUTO``, ``XTK_NAV_BACK_VISIBLE``, or
+  ``XTK_NAV_BACK_COLLAPSED``), ``.back_enabled``, and ``.back_requested``.
 
 .. code-block:: c
 
@@ -18,22 +59,23 @@ items, and optional custom window title bar integration:
        PAGE_HOME = 0,
        PAGE_PROJECTS,
        PAGE_SEP_1,
-       PAGE_SETTINGS,
+       PAGE_HELP,
        PAGE_COUNT
    };
 
    static XtkNavItemDesc const kNavItems[PAGE_COUNT] = {
-       [PAGE_HOME]     = {.kind = XTK_NAV_ITEM,      .icon = "Home",     .label = "Home"},
-       [PAGE_PROJECTS] = {.kind = XTK_NAV_ITEM,      .icon = "Folder",   .label = "Projects"},
+       [PAGE_HOME]     = {.kind = XTK_NAV_ITEM,      .icon = "Home",   .label = "Home"},
+       [PAGE_PROJECTS] = {.kind = XTK_NAV_ITEM,      .icon = "Folder", .label = "Projects"},
        [PAGE_SEP_1]    = {.kind = XTK_NAV_SEPARATOR},
-       [PAGE_SETTINGS] = {.kind = XTK_NAV_FOOTER,    .icon = "Settings", .label = "Settings"},
+       [PAGE_HELP]     = {.kind = XTK_NAV_FOOTER,    .icon = "Help",   .label = "Help"},
    };
 
    static XtkEl *active_page(XtkUi *ui, Model const *m) {
        switch (m->page) {
-       case PAGE_PROJECTS : return view_projects(ui, m);
-       case PAGE_SETTINGS : return view_settings(ui, m);
-       default            : return view_home(ui, m);
+       case PAGE_PROJECTS    : return view_projects(ui, m);
+       case PAGE_HELP        : return view_help(ui, m);
+       case XTK_NAV_SETTINGS : return view_settings(ui, m);
+       default               : return view_home(ui, m);
        }
    }
 
@@ -60,7 +102,8 @@ items, and optional custom window title bar integration:
                    .items            = kNavItems,
                    .nitem            = PAGE_COUNT,
                    .sel              = m->page,
-                   .window_title_bar = true,
+                   .pane_mode        = XTK_NAV_PANE_AUTO,
+                   .window_title_bar = XTK_NAV_TITLE_BAR_COMPACT,
                    .app_title        = "My Xent App",
                    .select           = xtk_msg(MSG_NAV_SELECT),
                },
@@ -83,16 +126,23 @@ When you want a custom collapsible side drawer or custom window chrome without a
 - ``xtk_splitview(ui, desc, pane_el, content_el)`` (``&flux_ctrl_splitview``) —
   Supports ``XTK_SPLITVIEW_INLINE``, ``COMPACT_INLINE``, ``OVERLAY``, and
   ``COMPACT_OVERLAY`` modes on either ``XTK_SPLITVIEW_LEFT`` or ``RIGHT``.
+  Overlay and compact-overlay panes light-dismiss on a pointer press outside
+  the pane or ``Escape`` from within the SplitView; bind ``.change`` to keep
+  ``Model`` in sync via ``msg.b``.
 - ``xtk_titlebar(ui, "App Title", desc)`` (``&flux_ctrl_titlebar``) — Setting
-  ``.integrate_window = true`` removes the standard Win32 title bar, draws
-  themed caption buttons (Minimize / Maximize / Close) with Snap Layouts support,
-  marks the bar draggable, and posts ``.on_back`` and ``.on_pane_toggle``
-  messages.
+  ``.integrate_window = true`` extends the client frame into the title bar
+  while keeping native DWM minimize/maximize/restore animations, Snap Layouts,
+  and system menu shortcuts (``Alt+Space`` and right-click), draws themed
+  caption buttons, marks the bar draggable, and posts ``.on_back`` and
+  ``.on_pane_toggle`` messages. Use
+  ``xtk_titlebar_slots(ui, title, desc, left_header, content, right_header)``
+  to place custom controls in the left header, center content, and right header
+  regions.
 
 Document ``TabView``, ``SelectorBar``, & ``Expander``
 -----------------------------------------------------
 
-- **Closable & addable tabs** (``xtk_tabs``, ``&flux_ctrl_tab``): Keep your open
+- **Closable & addable tabs** (``xtk_tabs``, ``&flux_ctrl_tabs``): Keep your open
   document list and active index in ``Model``. Build a stack or arena array of
   ``XtkTabDesc`` headers and render the active tab's body as the child:
 
@@ -116,14 +166,19 @@ Document ``TabView``, ``SelectorBar``, & ``Expander``
          xtk_kids(m->tab_count > 0 ? view_document(ui, &m->tabs[m->active_tab]) : NULL)
      )
 
-- **Pivot & path bars**: ``xtk_selector`` (lightweight horizontal view switcher),
-  ``xtk_breadcrumb`` (clickable path hierarchy posting segment index in
-  ``msg.i``), ``xtk_expander`` (collapsible disclosure card controlled by
-  ``.expanded`` and ``.toggle``), and ``xtk_flip`` / ``xtk_pips`` /
-  ``xtk_pager`` for paged media carousels.
+- **Pivot, path, & pager bars**: ``xtk_selector`` (lightweight horizontal view
+  switcher), ``xtk_breadcrumb`` (clickable path hierarchy with overflow flyout,
+  posting original item index in ``msg.i``), ``xtk_expander`` (collapsible
+  disclosure card controlled by ``.expanded`` and ``.toggle``), and
+  ``xtk_flip`` / ``xtk_pips`` / ``xtk_pager`` for paged views. ``xtk_pager``
+  supports ``XTK_PAGER_DISPLAY_AUTO``, ``XTK_PAGER_DISPLAY_COMBO_BOX``,
+  ``XTK_PAGER_DISPLAY_NUMBER_BOX``, and ``XTK_PAGER_DISPLAY_BUTTON_PANEL``
+  (with ``.hide_ends = true`` to omit the first and last page buttons beside an
+  ellipsis), and navigation button visibility ``XTK_PAGER_BUTTON_VISIBLE``,
+  ``XTK_PAGER_BUTTON_HIDDEN_ON_EDGE``, or ``XTK_PAGER_BUTTON_HIDDEN``.
 
-``MenuBar`` and ``CommandBar`` (0.3.3)
---------------------------------------
+``MenuBar`` and ``CommandBar``
+------------------------------
 
 - **Desktop MenuBar** (``xtk_menubar``, ``&flux_ctrl_menubar``): Takes an array
   of ``XtkMenuDesc`` top-level menus (``File``, ``Edit``, ``View``), each
@@ -173,18 +228,25 @@ toggle ``.open``:
    xtk_dialog(
        ui, "Delete project?",
        (XtkDialogDesc) {
-           .open      = m->confirm_open,
-           .primary   = "Delete",
-           .secondary = "Archive instead",
-           .close     = "Cancel",
-           .w         = 420.0f,
-           .contenth  = 64.0f,
-           .result    = xtk_msg(MSG_CONFIRM_RESULT),
+           .open           = m->confirm_open,
+           .primary        = "Delete",
+           .secondary      = "Archive instead",
+           .close          = "Cancel",
+           .default_button = XTK_DIALOG_BUTTON_PRIMARY,
+           .w              = 420.0f,
+           .contenth       = 64.0f,
+           .result         = xtk_msg(MSG_CONFIRM_RESULT),
        },
        xtk_kids(
            xtk_text(ui, "Removing this project deletes local build caches permanently.", (XtkTextDesc) {.size = 14})
        )
    )
+
+By default ``ContentDialog`` has no accent default button
+(``XTK_DIALOG_BUTTON_NONE``). Set ``.default_button`` to
+``XTK_DIALOG_BUTTON_PRIMARY``, ``XTK_DIALOG_BUTTON_SECONDARY``, or
+``XTK_DIALOG_BUTTON_CLOSE`` to highlight that button and invoke it when
+``Enter`` is unhandled by focused content.
 
 - **TeachingTip** (``xtk_teachtip``, ``&flux_ctrl_teachtip``): Non-modal callout
   with ``.subtitle``, ``.action_text``, ``.on_action``, ``.light_dismiss = true``,

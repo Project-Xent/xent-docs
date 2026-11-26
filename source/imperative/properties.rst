@@ -26,7 +26,11 @@ pattern:
 
 Shared layout fields—``w``, ``h``, ``grow``, ``shrink``, ``self``
 (``XentFlexAlign``), ``ml``, ``mt``, ``mr``, ``mb`` (margins), and ``tip``
-(tooltip string)—appear directly on every control's ``Xtk<Ctrl>Props`` struct.
+(tooltip string)—plus UI Automation metadata fields (``aname``, ``aid``,
+``ahelp``, ``adesc``, ``akey`` for Alt access keys, ``aaccel``, ``alandmark``,
+``alive``, ``aheading``, ``aview``, and peer-relationship IDs such as
+``alabel`` / ``adescribed``) appear directly on every control's
+``Xtk<Ctrl>Props`` struct.
 
 Working with ``.set`` Masks and Strings
 ---------------------------------------
@@ -126,6 +130,49 @@ Key ``XtkContainerProps`` layout flags:
 - ``.fill``: Stretches the container along its parent's main/cross space.
 - ``.fith`` / ``.fitw``: Sizes the container tightly to its children's measured
   height or width inside scrollable regions.
+- ``.flow`` (``XTK_CONTAINER_FLOW_MASK`` / ``xtk_container_setflow``): Sets
+  right-to-left or left-to-right flow direction (``XENT_DIRECTION_INHERIT``,
+  ``XENT_DIRECTION_LTR``, or ``XENT_DIRECTION_RTL``).
+
+Right-to-Left (RTL) Flow Direction & ``NavigationView`` Slots
+-------------------------------------------------------------
+
+Any node accepts ``XTK_PROP_FLOW_DIRECTION`` via ``xtk_txn_set`` (and
+containers also expose ``xtk_container_setflow``). Setting it on the scene root
+mirrors the entire window, including the overlay layer and title bar regions:
+
+.. code-block:: c
+
+   xtk_txn_set(
+       &txn, xtk_ref_existing(xtk_scene_root(&scene)),
+       XTK_PROP_FLOW_DIRECTION,
+       (XtkValue) {.kind = XTK_VALUE_ENUM, .u.u32 = (uint32_t) XENT_DIRECTION_RTL},
+       (XtkChangeStamp) {0}
+   );
+
+For ``NavigationView``, ``XtkNavProps`` exposes ``.display``
+(``XtkNavPaneMode``: ``AUTO``, ``LEFT``, ``TOP``, ``LEFT_COMPACT``,
+``LEFT_MINIMAL``), ``.settings_visible`` (defaults to ``true``; selecting the
+built-in Settings item reports ``XTK_NAV_SETTINGS`` = ``-2``), ``.pane_title``,
+``.always_show_header``, ``.back_button`` (``XtkNavBackButton``), and
+``.back_enabled``, alongside ``xtk_nav_onbackrequested``. Place children into
+named pane or page slots with ``xtk_navslot_create`` (register
+``&flux_ctrl_navslot``):
+
+.. code-block:: c
+
+   XtkNodeRef search_slot = xtk_ref_local(xtk_navslot_create(
+       &txn, nav_ref,
+       &(XtkNavSlotProps) {.set = XTK_NAVSLOT_SLOT_MASK, .slot = XTK_NAV_SLOT_SEARCH}
+   ));
+   xtk_suggest_create(&txn, search_slot, &(XtkSuggestProps) {
+       .set = XTK_SUGGEST_PLACEHOLDER_MASK, .placeholder = "Search…",
+   });
+
+Valid ``XtkNavSlot`` values are ``XTK_NAV_SLOT_CONTENT``, ``HEADER``,
+``CUSTOM``, ``FOOTER``, ``SEARCH``, ``PAGE_HEADER``, and ``CONTENT_OVERLAY``.
+``XtkNavKind`` also includes ``XTK_NAV_FOOTER_HEADER`` for group headers among
+footer items.
 
 Generic Property Access & Composite Setters
 -------------------------------------------
@@ -145,7 +192,9 @@ control-agnostic helpers:
 
   - ``xtk_txn_setitems(&txn, target, strings, count)`` (and live
     ``xtk_ctrl_setitems``) — Populates ``ComboBox``, ``AutoSuggestBox``,
-    ``BreadcrumbBar``, or ``LoopingSelector`` item lists.
+    ``BreadcrumbBar``, or ``LoopingSelector`` item lists, and supplies item
+    names for UI Automation lookup on virtualized ``ListView`` / ``ListBox`` /
+    ``GridView`` controls.
   - ``xtk_txn_setselitems(&txn, target, selector_items, count)`` — Populates
     ``SelectorBar`` items with icons and labels.
   - ``xtk_txn_settabs(&txn, target, tab_descs, count)`` — Populates ``TabView``

@@ -3,7 +3,7 @@ Quick Start
 
 This guide walks through installing the C23 toolchain on Windows, adding the
 official project templates, choosing between the **declarative** and
-**imperative** tracks, and building and running your first **Xent 0.3.3**
+**imperative** tracks, and building and running your first **Xent 0.4.0**
 application.
 
 Step 1: Install the Toolchain
@@ -136,8 +136,8 @@ installation (the parent folder containing ``bin``, such as ``C:\llvm-mingw``):
 *(On ARM64 Windows, pass* ``-a arm64`` *.)*
 
 Install the dependencies declared in ``xmake.lua``—``xmake require`` downloads
-and builds ``fluxent 0.3.3`` together with ``xent-kit 0.3.3``, ``xent-core
-0.3.3``, and ``cwinrt 0.3.1``:
+and builds ``fluxent 0.4.0`` together with ``xent-kit 0.4.0``, ``xent-core
+0.4.0``, and ``cwinrt 0.4.0``:
 
 .. code-block:: powershell
 

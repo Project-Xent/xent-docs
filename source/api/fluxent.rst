@@ -22,3 +22,9 @@ Fluxent
 .. c:autodoc:: fluxent/include/fluxent/flux_menu.h
 
 .. c:autodoc:: fluxent/include/fluxent/flux_input.h
+
+.. c:autodoc:: fluxent/include/fluxent/flux_taskbar.h
+
+.. c:autodoc:: fluxent/include/fluxent/flux_tray.h
+
+.. c:autodoc:: fluxent/include/fluxent/flux_toast.h

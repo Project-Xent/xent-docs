@@ -19,14 +19,16 @@ it on demand via ``xtk_dialog_setopen``:
    XtkLocalId dlg = xtk_dialog_create(
        &txn, parent,
        &(XtkDialogProps) {
-           .set      = XTK_DIALOG_W_MASK | XTK_DIALOG_CONTENTH_MASK | XTK_DIALOG_TEXT_MASK
-                     | XTK_DIALOG_PRIMARY_MASK | XTK_DIALOG_CLOSE_MASK | XTK_DIALOG_OPEN_MASK,
-           .w        = 400.0f,
-           .contenth = 56.0f,
-           .text     = "Discard unsaved changes?",
-           .primary  = "Discard",
-           .close    = "Cancel",
-           .open     = false,
+           .set            = XTK_DIALOG_W_MASK | XTK_DIALOG_CONTENTH_MASK | XTK_DIALOG_TEXT_MASK
+                           | XTK_DIALOG_PRIMARY_MASK | XTK_DIALOG_CLOSE_MASK
+                           | XTK_DIALOG_DEFAULT_BUTTON_MASK | XTK_DIALOG_OPEN_MASK,
+           .w              = 400.0f,
+           .contenth       = 56.0f,
+           .text           = "Discard unsaved changes?",
+           .primary        = "Discard",
+           .close          = "Cancel",
+           .default_button = XTK_DIALOG_BUTTON_PRIMARY,
+           .open           = false,
        }
    );
    xtk_text_create(
@@ -52,6 +54,12 @@ it on demand via ``xtk_dialog_setopen``:
        }
        return XTK_EVENT_HANDLED;
    }
+
+``ContentDialog`` starts without an accent default button
+(``XTK_DIALOG_BUTTON_NONE``); set ``.default_button`` to highlight a button and
+invoke it on ``Enter``. The dialog's control node stays in place under its
+parent (collapsed while closed) rather than detaching, so inserting or moving
+siblings relative to it always succeeds.
 
 Native File & Folder Dialogs
 ----------------------------
@@ -134,20 +142,58 @@ Clipboard Data (``FluxData``)
    flux_clipboard_set(data);
    flux_data_destroy(data);
 
-Window Chrome, Themes, & Background Threads
--------------------------------------------
+Window Chrome, Themes, Focus, & Accelerators
+--------------------------------------------
 
-- **Themes & Backdrops**: Access ``FluxTheme *`` with ``flux_app_theme(app)``
-  (``flux_theme_setmode`` for Light/Dark/System; ``flux_theme_colors`` to read
-  active Fluent palette brushes) and ``FluxWindow *`` with
-  ``flux_app_window(app)`` (``flux_window_setbackdrop``, ``flux_window_settitle``,
-  ``flux_window_size``, ``flux_window_dpi``, ``flux_window_close``).
-- **Custom title bar**: Either instantiate ``xtk_titlebar_create`` with
+- **Themes & Windows contrast themes**: Access ``FluxTheme *`` with
+  ``flux_app_theme(app)`` (``flux_theme_setmode`` for Light/Dark/System;
+  ``flux_theme_colors`` to read active Fluent palette brushes, including the
+  resolved Windows high-contrast palette in ``FluxThemeColors.contrast``). When
+  a Windows contrast theme is active, window and popup surfaces disable Mica
+  and Acrylic automatically.
+- **Window properties & custom title bar**: Access ``FluxWindow *`` with
+  ``flux_app_window(app)`` (``flux_window_setbackdrop``,
+  ``flux_window_settitle``, ``flux_window_size``, ``flux_window_dpi``,
+  ``flux_window_close``). Either instantiate ``xtk_titlebar_create`` with
   ``XTK_TITLEBAR_INTEGRATE_MASK`` (``.integrate = true``), or call
   ``flux_window_extendtitlebar`` and ``flux_window_settitlebar`` directly to
-  define custom caption drag and interactive passthrough rectangles.
+  define custom caption drag and interactive passthrough rectangles while
+  retaining native DWM animations, Snap Layouts, and system menu handling.
+- **Programmatic focus**: Call ``flux_app_setfocus(app, ctrl)`` on the window
+  thread to move keyboard focus after the next layout pass (so newly created
+  controls can take focus immediately; containers delegate to their first
+  focusable descendant in tab order), and ``flux_app_focus(app)`` to query the
+  focused ``XtkCtrl`` (replacing the removed ``flux_host_setfocus`` /
+  ``flux_host_focus``).
+- **Win32 accelerators & Alt access keys**: Install a window accelerator table
+  with ``flux_window_setaccelerators(win, entries, count, on_accel, ctx)``. For
+  Alt KeyTips, set ``akey`` (``XTK_PROP_A11Y_ACCESS_KEY``) on controls or
+  ``FluxMenuItemDef.access_key`` on native popup menus.
+- **UI Automation events & notifications**: Raise automation events with
+  ``flux_app_raiseevent(app, ctrl, FLUX_AUTOMATION_...)`` and screen-reader
+  announcements with ``flux_app_raisenotification(app, ctrl, kind, processing, text, activity)``.
 - **Cross-thread UI dispatch**: Worker threads marshal results onto the window
   thread via ``flux_app_invoke(app, apply_worker_result, result_ctx)``. Note
   that ``flux_app_invoke`` borrows ``result_ctx`` until ``apply_worker_result``
   executes on the UI thread, where you can safely open an ``XtkTxn`` or call
   ``xtk_<ctrl>_set*`` and then free ``result_ctx``.
+
+Taskbar, Notification Area (Tray), & Toast Notifications
+--------------------------------------------------------
+
+Include ``<fluxent/fluxent.h>`` (or ``<fluxent/flux_taskbar.h>``,
+``<fluxent/flux_tray.h>``, and ``<fluxent/flux_toast.h>`` directly) to
+integrate with the Windows shell:
+
+- **Taskbar**: ``flux_taskbar_set_progress(win, state, completed, total)`` sets
+  progress state (``FLUX_TASKBAR_PROGRESS_NONE``, ``INDETERMINATE``,
+  ``NORMAL``, ``PAUSED``, ``ERROR``); ``flux_taskbar_set_overlay(win, hicon, description)``
+  sets or clears an overlay icon; ``flux_taskbar_set_buttons(win, buttons, count, cb, ctx)``
+  registers up to ``FLUX_TASKBAR_MAX_BUTTONS`` (7) thumbnail toolbar buttons.
+- **Notification-area (tray) icons**: ``flux_tray_create(win, &desc, &tray)``
+  creates a system tray icon with tooltip, activation callback, and optional
+  native ``HMENU`` context menu; update it with ``flux_tray_update`` and remove
+  it with ``flux_tray_destroy``.
+- **Desktop toast notifications**: ``flux_toast_show(app_id, xml)`` submits
+  Windows toast XML using the AppUserModelID registered by your application's
+  installer.

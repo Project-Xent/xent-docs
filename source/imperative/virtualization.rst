@@ -149,7 +149,7 @@ transaction:
                   | XTK_LIST_MODE_MASK | XTK_LIST_SEL_MASK,
            .grow  = 1.0f,
            .nitem = 100000,
-           .itemh = 40.0f, // Set 0.0f in 0.3.3 for measured variable-height rows
+           .itemh = 40.0f, // Set 0.0f for measured variable-height rows
            .mode  = XTK_LIST_SELECT_SINGLE,
            .sel   = -1,
        }
@@ -157,8 +157,13 @@ transaction:
    xtk_txn_on(&txn, xtk_ref_local(list), XTK_EVENT_REALIZE, XTK_EVENT_PHASE_MASK_TARGET, on_list_realize, &app->vlist);
    xtk_list_onselect(&txn, xtk_ref_local(list), on_row_selected, app);
 
-Grouped Lists & Sticky Headers (0.3.3)
---------------------------------------
+To let UI Automation clients search or announce off-screen items before they
+are realized, attach the full array of item names with
+``xtk_txn_setitems(&txn, xtk_ref_local(list), item_names, nitem)`` (or update
+it later via ``xtk_ctrl_setitems``).
+
+Grouped Lists & Sticky Headers
+------------------------------
 
 To group a ``ListView`` or ``GridView`` into sections with inline sticky headers:
 

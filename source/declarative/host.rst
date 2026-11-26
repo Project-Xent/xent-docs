@@ -1,10 +1,11 @@
-6. File Dialogs, Drag-and-Drop, Theme, & Worker Threads
-=======================================================
+6. Shell Integration, Focus, Theme, & Worker Threads
+====================================================
 
 Desktop applications frequently interact with the OS shell—opening native file
 pickers, accepting dropped files from Explorer, reading the clipboard, switching
-themes, and running long tasks off the UI thread. Here is how all four integrate
-cleanly into the declarative MVU loop.
+themes, registering keyboard accelerators, updating taskbar progress or tray
+icons, posting toast notifications, and running long tasks off the UI thread.
+Here is how they integrate cleanly into the declarative MVU loop.
 
 Capturing ``FluxApp *`` via ``on_start`` and ``on_stop``
 --------------------------------------------------------
@@ -153,8 +154,11 @@ Switching Theme, Backdrop, & Window State
 With ``m->app`` stored from ``on_start``, ``update()`` can adjust live window
 chrome in response to settings controls:
 
-- **Theme mode**: ``flux_theme_setmode(flux_app_theme(m->app), FLUX_THEME_DARK);``
-  (accepts ``FLUX_THEME_SYSTEM``, ``FLUX_THEME_LIGHT``, or ``FLUX_THEME_DARK``).
+- **Theme mode & Windows contrast themes**:
+  ``flux_theme_setmode(flux_app_theme(m->app), FLUX_THEME_DARK);`` accepts
+  ``FLUX_THEME_SYSTEM``, ``FLUX_THEME_LIGHT``, or ``FLUX_THEME_DARK``. When a
+  Windows high-contrast theme is enabled, Fluxent automatically switches to the
+  system contrast palette and disables Mica/Acrylic translucency.
 - **Window backdrop**:
   ``flux_window_setbackdrop(flux_app_window(m->app), FLUX_BACKDROP_MICA_ALT);``
   (accepts ``FLUX_BACKDROP_NONE``, ``MICA``, ``MICA_ALT``, or ``ACRYLIC``).
@@ -162,6 +166,78 @@ chrome in response to settings controls:
   ``flux_window_settitle(flux_app_window(m->app), L"Unsaved *");`` and
   ``flux_window_close(flux_app_window(m->app));`` (for example after confirming
   an exit ``ContentDialog``).
+
+Keyboard Accelerators, Focus, & Automation Notifications
+--------------------------------------------------------
+
+- **Win32 accelerator table**: Register global window shortcuts in ``on_start``
+  with ``flux_window_setaccelerators`` and forward commands into ``update()``
+  through ``flux_app_post``:
+
+  .. code-block:: c
+
+     static void on_accel(void *ctx, uint16_t cmd) {
+         Model *m = ctx;
+         flux_app_post(m->app, xtk_msg(cmd));
+     }
+
+     // Inside app_start():
+     ACCEL const keys[] = {
+         {FVIRTKEY | FCONTROL, 'S', MSG_SAVE},
+         {FVIRTKEY | FCONTROL, 'P', MSG_PRINT},
+     };
+     flux_window_setaccelerators(flux_app_window(app), keys, 2, on_accel, m);
+
+- **Alt access keys (KeyTips)**: Attach ``.access_key`` through
+  ``xtk_automation`` (see :doc:`layout`); pressing ``Alt`` displays KeyTips on
+  visible controls, menus, and ``CommandBar`` overflow items.
+- **Programmatic focus**: Call ``flux_app_setfocus(m->app, ctrl)`` on the
+  window thread to move keyboard focus after the next layout pass (containers
+  delegate to their first focusable descendant in tab order), and
+  ``flux_app_focus(m->app)`` to read the currently focused ``XtkCtrl``.
+- **UI Automation events & notifications**: Announce live updates to screen
+  readers via ``flux_app_raiseevent(m->app, ctrl, FLUX_AUTOMATION_LIVE_REGION_CHANGED)``
+  or ``flux_app_raisenotification(m->app, ctrl, FLUX_NOTIFICATION_ACTION_COMPLETED, FLUX_NOTIFICATION_MOST_RECENT, "Saved", "save")``.
+
+Taskbar Progress, Tray Icons, & Toast Notifications
+---------------------------------------------------
+
+``<fluxent/fluxent.h>`` includes ``<fluxent/flux_taskbar.h>``,
+``<fluxent/flux_tray.h>``, and ``<fluxent/flux_toast.h>`` for native Windows
+shell integration:
+
+.. code-block:: c
+
+   // Taskbar progress, overlay badge, and thumbnail toolbar buttons (up to 7):
+   FluxWindow *win = flux_app_window(m->app);
+   flux_taskbar_set_progress(win, FLUX_TASKBAR_PROGRESS_NORMAL, m->done, m->total);
+   flux_taskbar_set_overlay(win, warning_hicon, L"Paused"); // NULL icon clears overlay
+
+   FluxTaskbarButton const buttons[] = {
+       {.icon = play_hicon,  .tooltip = L"Resume"},
+       {.icon = pause_hicon, .tooltip = L"Pause"},
+   };
+   flux_taskbar_set_buttons(win, buttons, 2, on_thumb_button, m);
+
+   // Notification-area (system tray) icon with native HMENU:
+   FluxTrayDesc tray = {
+       .icon     = app_hicon,
+       .tooltip  = L"My Xent App",
+       .menu     = m->tray_menu,
+       .activate = on_tray_activate,
+       .command  = on_tray_command,
+       .ctx      = m,
+   };
+   flux_tray_create(win, &tray, &m->tray); // Clean up with flux_tray_destroy(m->tray)
+
+   // Desktop toast notification (supply the AppUserModelID registered by your installer):
+   flux_toast_show(
+       L"MyCompany.MyApp",
+       L"<toast><visual><binding template=\"ToastGeneric\">"
+       L"<text>Build finished</text></binding></visual></toast>"
+   );
+
+See ``fluxent/examples/shell_demo/main.c`` for a complete working example.
 
 Background Worker Threads
 -------------------------

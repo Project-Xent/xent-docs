@@ -47,9 +47,12 @@ Fixed vs. Variable-Height Rows
 
 - **Uniform fixed height**: Set ``.itemh = 40.0f`` (or your desired pixel row
   height) for ``O(1)`` exact scroll-thumb math.
-- **Measured variable height (0.3.3 default)**: Leave ``.itemh = 0`` when rows
+- **Measured variable height (default)**: Leave ``.itemh = 0`` when rows
   contain multi-line wrapped notes or varying content. Fluxent measures realized
   rows dynamically and estimates off-screen extent from a rolling average.
+- **Automation names for unrealized items**: Populate ``.names`` (``char const
+  *const *``) and ``.nname`` on ``XtkListDesc`` so UI Automation clients can
+  find or query off-screen items by name before their row controls are realized.
 
 Selection Modes & Rubber-Band Marquee Selection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -62,8 +65,8 @@ Configure ``.sel_mode`` with:
 - ``XTK_LIST_SELECT_MULTIPLE`` — Clicking toggles checkboxes on individual rows.
 - ``XTK_LIST_SELECT_EXTENDED`` — Desktop explorer selection supporting
   ``Ctrl+Click``, ``Shift+Click`` ranges, and ``Ctrl+A``. Set
-  ``.rect_select = true`` in **0.3.3** to enable pointer drag rubber-band
-  (marquee) box selection.
+  ``.rect_select = true`` to enable pointer drag rubber-band (marquee) box
+  selection.
 
 Grid Layouts & ``ItemsView``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -73,8 +76,8 @@ For multi-column tile grids, use ``xtk_gridview`` with ``.itemw`` and ``.itemh``
 the available width), or ``xtk_itemsview`` (``&flux_ctrl_itemsview``) with
 ``XTK_ITEMS_LAYOUT_UNIFORM_GRID`` / ``XTK_ITEMS_LAYOUT_FLOW``.
 
-Grouped Lists with Sticky Headers (0.3.3)
------------------------------------------
+Grouped Lists with Sticky Headers
+---------------------------------
 
 Both ``xtk_list`` and ``xtk_gridview`` support sectioned data with WinUI-style
 inline sticky group headers. Pass an ``int32_t`` array of per-group item counts
@@ -108,8 +111,8 @@ Notice that ``item(ui, env, index)`` still receives the logical item index
 need to map a flat realized row slot (headers and items interleaved) back to
 ``{group, item}``, call ``xtk_list_row(groups, ngroup, flat_row)``.
 
-Details Table View with ``ColumnHeader`` (0.3.3)
-------------------------------------------------
+Details Table View with ``ColumnHeader``
+----------------------------------------
 
 Attach ``xtk_colheader`` (register ``&flux_ctrl_colheader`` and
 ``&flux_ctrl_colitem``) to ``XtkListDesc.header`` to build a file-explorer
@@ -180,8 +183,15 @@ chevrons:
        NAN, 280.0f
    )
 
-``.select``, ``.expand``, and ``.invoke`` report the **flat visible row index**
-in ``msg.i``; ``.expand`` also reports the new expanded boolean in ``msg.b``.
+With ``XTK_TREE_SELECT_SINGLE``, ``.sel`` is the **1-based flat visible row**
+of the selected node, and ``0`` (the default) selects nothing. ``.select``
+reports the same 1-based row in ``msg.i``, so ``m->tree_sel = msg.i`` keeps the
+model in sync. With ``XTK_TREE_SELECT_MULTIPLE``, ``.sel`` is ignored: each
+node's ``.checked`` holds its selection, and ``.select`` reports the toggled
+1-based row in ``msg.i`` with its new state in ``msg.b``.
+
+``.expand`` and ``.invoke`` report the **0-based flat visible row index** in
+``msg.i``; ``.expand`` also reports the new expanded boolean in ``msg.b``.
 
 Reconciler Keys & Memoized Regions
 ----------------------------------

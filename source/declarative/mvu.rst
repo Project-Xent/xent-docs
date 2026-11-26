@@ -174,7 +174,7 @@ changes, derived UI properties stay consistent automatically.
 Registering Control Modules
 ---------------------------
 
-In **Fluxent 0.3.3**, controls link on demand through ``<fluxent/flux_controls.h>``:
+In **Fluxent 0.4.0**, controls link on demand through ``<fluxent/flux_controls.h>``:
 
 - **Production builds**: Call ``flux_controls_use(&flux_ctrl_<name>)`` for each
   control module your views instantiate (for example ``&flux_ctrl_container``

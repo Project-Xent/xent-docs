@@ -2,8 +2,9 @@ Architecture & Core Concepts
 ============================
 
 This page explains how ``xent-core``, ``xent-kit``, and ``fluxent`` divide
-responsibilities in **Xent 0.3.3**, along with the core runtime guarantees for
-retained controls, binary size, and background threads.
+responsibilities in **Xent 0.4.0**, along with the core runtime guarantees for
+retained controls, binary size, right-to-left mirroring, accessibility, and
+background threads.
 
 Three-Layer Package Responsibilities
 ------------------------------------
@@ -16,8 +17,11 @@ rendering into three distinct layers:
    - Maintains the generation-checked ``XentNodeId`` tree so stale handles are
      detected reliably even after node slots are reused.
    - Computes ``ABSOLUTE``, ``FLEX``, ``SWIFTSTACK``, and ``GRID`` layout,
-     intrinsic content sizing, dirty propagation, focus order, accessibility
-     semantics roles, and immutable ``XentDisplayList`` command buffers.
+     collapsed subtrees (``xent_setcollapsed``), standalone desired-size
+     measurement (``xent_layout_desired_size``), right-to-left layout and
+     display-list mirroring (``xent_setdir``, ``xent_dl_mirror``), intrinsic
+     content sizing, dirty propagation, focus order, accessibility semantics
+     roles, and immutable ``XentDisplayList`` command buffers.
    - Written in portable C23 for use by platform hosts, headless layout tools,
      and shared layout types (``XentFlexAlign``, ``XentInsets``) re-exported
      through ``xent-kit``.
@@ -36,13 +40,16 @@ rendering into three distinct layers:
 3. ``fluxent`` — **Native Windows Host**
 
    - Implements ``XtkHost`` on Windows 10 1903+ over Win32, Direct2D,
-     DirectWrite (text shaping, grapheme editing, IME), DirectComposition and
-     DirectManipulation (smooth scrolling and Mica/Acrylic backdrops), Windows
-     Imaging Component (async image decoding), UI Automation (screen readers),
-     and ``cwinrt`` (pure-C WinRT projections).
+     DirectWrite (text shaping, grapheme editing, RTL reading direction, IME),
+     DirectComposition and DirectManipulation (smooth scrolling and Mica/Acrylic
+     backdrops), Windows contrast themes, Windows Imaging Component (async image
+     decoding), UI Automation (patterns, text ranges, virtualized items, live
+     events and notifications), and ``cwinrt`` (pure-C WinRT projections).
    - Provides ``flux_run`` for declarative applications alongside
      ``flux_app_*`` and ``flux_host_*`` for imperative applications and desktop
-     shell integration (file dialogs, menus, popups, drag-and-drop, clipboard).
+     shell integration (file dialogs, menus, popups, drag-and-drop, clipboard,
+     accelerators and Alt access keys, taskbar progress/overlays/buttons,
+     notification-area icons, and toast notifications).
 
 Retained Control Architecture
 -----------------------------
@@ -64,7 +71,7 @@ modes:
 Modular Control Registration & Binary Size
 ------------------------------------------
 
-In **Fluxent 0.3.3**, every control is packaged as an independent
+In **Fluxent 0.4.0**, every control is packaged as an independent
 ``FluxControlModule`` declared in ``<fluxent/flux_controls.h>`` (such as
 ``flux_ctrl_container``, ``flux_ctrl_text``, ``flux_ctrl_button``,
 ``flux_ctrl_textbox``, and ``flux_ctrl_list``), allowing linker dead-stripping
@@ -83,6 +90,30 @@ to include only the controls your application registers:
    Register every control module your application instantiates before the first
    batch commits; creating an unregistered control returns
    ``XTK_BATCH_ERR_BACKEND``.
+
+Right-to-Left Layout, Contrast Themes, & Accessibility
+------------------------------------------------------
+
+- **Right-to-left (RTL) mirroring**: Setting ``XTK_PROP_FLOW_DIRECTION`` to
+  ``XENT_DIRECTION_RTL`` mirrors a subtree just like WinUI's ``FlowDirection``:
+  layout runs in LTR and mirrors children inside their parent's border box
+  (so ``margin_l`` / ``padding_l`` act as the logical start edge), display
+  lists mirror with ``xent_dl_mirror``, pointer input and Left/Right arrow keys
+  swap automatically, DirectWrite switches to RTL reading direction, horizontal
+  scroll viewports start at the right, and popups/menus/tooltips inherit their
+  owner's direction. Setting flow direction on the host root also mirrors the
+  window overlay layer and title bar regions.
+- **Windows contrast themes**: When a Windows high-contrast theme is active,
+  Fluxent resolves the system palette into ``FluxThemeColors.contrast``, renders
+  window and popup surfaces without Mica or Acrylic, and drives control states,
+  borders, focus visuals, and text selection from the system contrast colors.
+- **UI Automation & programmatic focus**: Controls expose native UI Automation
+  control types, patterns (including text ranges, grid/table navigation, and
+  virtualized item lookup), and popup ownership under their anchor control.
+  Applications can attach extra metadata with ``xtk_automation`` (or generated
+  ``a*`` control properties), raise custom events and notifications with
+  ``flux_app_raiseevent`` / ``flux_app_raisenotification``, and move keyboard
+  focus programmatically with ``flux_app_setfocus`` / ``flux_app_focus``.
 
 Thread Safety & Background Work
 -------------------------------

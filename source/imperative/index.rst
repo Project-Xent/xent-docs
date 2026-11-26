@@ -19,18 +19,20 @@ Read the six chapters in sequence to go from basic window startup to
    subtrees atomically with ``XtkTxn``, ``XtkNodeRef``, ``XtkBatchResult``, and
    ``XtkBatchDiag``.
 3. :doc:`properties` — Master ``<xtk/xtk_controls.h>`` ``.set`` bitmasks,
-   string length conventions, reusable Flex layout helpers, generic property
-   queries, and composite data setters.
+   string length conventions, reusable Flex layout helpers, RTL flow direction,
+   accessibility properties, ``NavigationView`` slots, generic property queries,
+   and composite data setters.
 4. :doc:`events` — Subscribe to capture/target/bubble event phases, decode
    ``XtkEventPayload`` variants, coalesce per-frame UI syncs with
    ``flux_app_onframe``, and coordinate controlled inputs with
    ``XtkChangeStamp``.
 5. :doc:`virtualization` — Drive 100,000-row ``ListView`` and ``GridView``
-   controls imperatively via ``XTK_EVENT_REALIZE``, slot recycling, and sticky
-   group headers.
+   controls imperatively via ``XTK_EVENT_REALIZE``, slot recycling, sticky
+   group headers, and item names for UI Automation.
 6. :doc:`shell` — Control modal ``ContentDialog`` instances, open native file
-   dialogs, handle ``FluxData`` clipboard and drag-and-drop payloads, customize
-   window chrome, and marshal worker-thread callbacks.
+   dialogs, handle ``FluxData`` clipboard and drag-and-drop payloads, manage
+   programmatic focus, accelerators, taskbar/tray/toast shell integration, UI
+   Automation notifications, and marshal worker-thread callbacks.
 
 .. toctree::
    :maxdepth: 2

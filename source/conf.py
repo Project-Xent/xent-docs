@@ -25,8 +25,8 @@ def _compiler():
 project = "Xent"
 author = "Project Xent"
 copyright = "2026, Project Xent"
-release = "0.3.3"
-version = "0.3.3"
+release = "0.4.0"
+version = "0.4.0"
 
 extensions = ["hawkmoth"]
 primary_domain = "c"

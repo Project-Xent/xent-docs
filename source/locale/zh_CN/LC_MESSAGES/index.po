@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Xent 0.3.3\n"
+"Project-Id-Version: Xent 0.4.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 01:31+0800\n"
+"POT-Creation-Date: 2026-11-26 15:05+0800\n"
 "PO-Revision-Date: 2026-11-18 01:35+0800\n"
 "Last-Translator: Project Xent\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: ../../source/index.rst:44
+#: ../../source/index.rst:47
 msgid "Manual"
 msgstr "使用手册"
 
@@ -27,14 +27,13 @@ msgstr "Project Xent"
 
 #: ../../source/index.rst:4
 msgid ""
-"Project Xent is a native cross-platform UI stack written in C23 "
-"(current release **0.3.3**). Application code runs against a platform-"
-"neutral control protocol while a native host provides OS windowing, text "
-"shaping, input handling, and accessibility."
+"Project Xent is a native cross-platform UI stack written in C23 (current "
+"release **0.4.0**). Application code runs against a platform-neutral "
+"control protocol while a native host provides OS windowing, text shaping,"
+" input handling, and accessibility."
 msgstr ""
-"Project Xent 是使用 C23 编写的原生跨平台 UI 技术栈（当前版本 **0.3.3** ）。"
-"应用代码面向平台无关的控件协议编写，由底层原生宿主提供操作系统窗口、文本排版、"
-"输入处理与无障碍支持。"
+"Project Xent 是使用 C23 编写的原生跨平台 UI 技术栈（当前版本 **0.4.0** "
+"）。应用代码面向平台无关的控件协议编写，由底层原生宿主提供操作系统窗口、文本排版、输入处理与无障碍支持。"
 
 #: ../../source/index.rst:10
 msgid "Stack Overview"
@@ -46,8 +45,8 @@ msgid ""
 "directly with ``xent-kit`` and the target platform host (``fluxent`` on "
 "Windows):"
 msgstr ""
-"Project Xent 由三个 C23 包组成。开发应用程序时，代码直接调用 ``xent-kit`` "
-"与目标平台宿主（Windows 上为 ``fluxent`` ）："
+"Project Xent 由三个 C23 包组成。开发应用程序时，代码直接调用 ``xent-kit`` 与目标平台宿主（Windows 上为 "
+"``fluxent`` ）："
 
 #: ../../source/index.rst:19
 msgid "Package"
@@ -72,53 +71,55 @@ msgstr "作为底层依赖自动拉取"
 #: ../../source/index.rst:24
 msgid ""
 "Platform-neutral layout engine (Flex, Grid, SwiftStack, Absolute), "
-"generation-checked node tree, intrinsic and text measurement caches, "
-"semantics, and immutable display lists."
+"generation-checked node tree, collapsed subtrees, RTL mirroring, "
+"intrinsic and text measurement caches, semantics, and immutable display "
+"lists."
 msgstr ""
 "平台无关的布局引擎（Flex、Grid、SwiftStack、Absolute）、带代次校验的节点树、"
-"固有尺寸与文本测量缓存、语义树以及不可变显示列表。"
+"折叠子树、RTL 镜像、固有尺寸与文本测量缓存、语义树以及不可变显示列表。"
 
-#: ../../source/index.rst:27
+#: ../../source/index.rst:28
 msgid "``xent-kit``"
 msgstr "``xent-kit``"
 
-#: ../../source/index.rst:28
+#: ../../source/index.rst:29
 msgid "``<xtk/xtk.h>`` or ``<xtk/xtk_controls.h>``"
 msgstr "``<xtk/xtk.h>`` 或 ``<xtk/xtk_controls.h>``"
 
-#: ../../source/index.rst:29
+#: ../../source/index.rst:30
 msgid ""
 "Standard control catalog, atomic ``XtkBatch`` transaction protocol, "
 "imperative ``XtkScene`` API, and the declarative ``xtk_*`` runtime."
-msgstr ""
-"标准控件目录、原子化 ``XtkBatch`` 事务协议、命令式 ``XtkScene`` 接口，"
-"以及声明式 ``xtk_*`` 运行时。"
+msgstr "标准控件目录、原子化 ``XtkBatch`` 事务协议、命令式 ``XtkScene`` 接口，以及声明式 ``xtk_*`` 运行时。"
 
-#: ../../source/index.rst:31
+#: ../../source/index.rst:32
 msgid "``fluxent``"
 msgstr "``fluxent``"
 
-#: ../../source/index.rst:32
+#: ../../source/index.rst:33
 msgid "``<fluxent/fluxent.h>``"
 msgstr "``<fluxent/fluxent.h>``"
 
-#: ../../source/index.rst:33
+#: ../../source/index.rst:34
 msgid ""
 "Native Windows 10 1903+ host built on Win32, Direct2D, DirectWrite, "
 "DirectComposition, UI Automation, and ``cwinrt``. Manages windows, Fluent"
-" control rendering, Mica/Acrylic backdrops, IME, input, and the "
-"application event loop (``flux_run`` / ``flux_app_run``)."
+" control rendering, Mica/Acrylic backdrops, Windows contrast themes, RTL "
+"UI, IME, keyboard accelerators and KeyTips, taskbar/tray/toast shell "
+"integration, and the application event loop (``flux_run`` / "
+"``flux_app_run``)."
 msgstr ""
-"基于 Win32、Direct2D、DirectWrite、DirectComposition、UI Automation 与 ``cwinrt`` "
-"构建的 Windows 10 1903+ 原生宿主，负责窗口管理、Fluent 控件渲染、Mica/Acrylic 背景材质、"
-"输入法（IME）、输入分发以及应用主循环（ ``flux_run`` / ``flux_app_run`` ）。"
+"基于 Win32、Direct2D、DirectWrite、DirectComposition、UI Automation 与 "
+"``cwinrt`` 构建的 Windows 10 1903+ 原生宿主，负责窗口管理、Fluent 控件渲染、Mica/Acrylic "
+"背景材质、Windows 高对比度主题、RTL 界面、输入法（IME）、快捷键与 KeyTips、任务栏/托盘/Toast "
+"外壳集成以及应用主循环（ ``flux_run`` / ``flux_app_run`` ）。"
 
-#: ../../source/index.rst:40
+#: ../../source/index.rst:43
 msgid ""
-"Official **0.3.3** language bindings share the same control catalog and "
+"Official **0.4.0** language bindings share the same control catalog and "
 "host: ``oxent`` (Rust), ``zxent`` (Zig), ``xenthon`` (Python 3.12+), and "
 "``hsxent`` (Haskell). This manual covers the C23 stack."
 msgstr ""
-"官方 **0.3.3** 多语言绑定共享同一套控件目录与原生宿主： ``oxent`` （Rust）、"
-" ``zxent`` （Zig）、 ``xenthon`` （Python 3.12+）与 ``hsxent`` （Haskell）。"
-"本手册介绍 C23 原生技术栈的用法。"
+"官方 **0.4.0** 多语言绑定共享同一套控件目录与原生宿主： ``oxent`` （Rust）、 ``zxent`` （Zig）、 "
+"``xenthon`` （Python 3.12+）与 ``hsxent`` （Haskell）。本手册介绍 C23 原生技术栈的用法。"
+

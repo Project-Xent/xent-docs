@@ -88,6 +88,37 @@ constraints attached:
   spacing around an element.
 - ``xtk_tooltip(ui, el, "Save Ctrl+S")`` — Attaches a themed tooltip shown on
   pointer hover and keyboard focus (register ``&flux_ctrl_tooltip``).
+- ``xtk_automation(ui, el, &(XtkAutomation) { ... })`` — Attaches UI Automation
+  metadata and Alt access keys (see below).
+
+Accessibility Metadata & Alt Access Keys (``xtk_automation``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Wrap any element in ``xtk_automation(ui, el, &meta)`` to supply screen-reader
+metadata, ARIA-style peer relationships, or Alt KeyTips:
+
+.. code-block:: c
+
+   xtk_automation(
+       ui,
+       xtk_button(ui, "Save", (XtkButtonDesc) {.icon = "Save", .click = xtk_msg(MSG_SAVE)}),
+       &(XtkAutomation) {
+           .id          = "save_btn",
+           .help        = "Write changes to disk",
+           .access_key  = "S",
+           .accelerator = "Ctrl+S",
+       }
+   )
+
+``XtkAutomation`` covers names and IDs (``.name``, ``.id``, ``.help``,
+``.description``), landmarks and headings (``.landmark`` with ``XtkLandmark``,
+``.landmark_name``, ``.heading`` with ``XtkHeadingLevel``), live regions
+(``.live`` with ``XTK_LIVE_POLITE`` / ``XTK_LIVE_ASSERTIVE``), accessibility
+tree view (``.view`` with ``XtkAccessView``), form/item hints (``.required``,
+``.invalid``, ``.position``, ``.size``, ``.level``), peer relationships by
+automation ID (``.labeled_by``, ``.described_by``, ``.flows_to``,
+``.flows_from``, ``.controls``), and keyboard hints (``.access_key`` for
+Alt-key KeyTips, ``.accelerator``).
 
 Scrollable Viewports & Controlled Scrolling
 -------------------------------------------
@@ -144,7 +175,7 @@ Typography & Inherited Text Styles
 
 ``xtk_text(ui, content, desc)`` renders DirectWrite-shaped Unicode text:
 
-- **Font inheritance (0.3.3)**: Leaving ``.size = 0`` or
+- **Font inheritance**: Leaving ``.size = 0`` or
   ``.weight = XTK_FONT_INHERIT`` inherits font size and weight from the nearest
   ancestor (defaulting to ``14.0f`` and ``XTK_FONT_REGULAR`` at the root). Set
   explicit values such as ``.size = 28, .weight = XTK_FONT_SEMI_BOLD`` for
@@ -190,5 +221,8 @@ GIF, APNG, and vector SVG off the UI thread on the background thread pool:
   ``XTK_IMAGE_FILL`` to keep border corners unscaled while stretching edges and
   the center.
 - **Avatars**: ``xtk_avatar`` (register ``&flux_ctrl_avatar``) renders a
-  circular ``PersonPicture`` from ``.image``, ``.initials``, or
-  ``.display_name`` with optional status badges.
+  circular ``PersonPicture`` (default size **96 DIP**; set ``.size`` explicitly
+  for smaller or larger avatars) from ``.image``, ``.initials``, or
+  ``.display_name``, with optional numeric (``.badge_number``), glyph
+  (``.badge_glyph``), or circular image (``.badge_image``) badges and custom
+  accessibility badge text (``.badge_text``).

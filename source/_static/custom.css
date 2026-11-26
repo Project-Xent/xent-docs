@@ -1,10 +1,10 @@
-.light { --code-bg: #f1f3f5; }
-.sepia { --code-bg: #ece1cf; }
-.dark { --code-bg: #232527; }
+.light { --code-bg: #f1f3f5; --sig-kw: #0033b3; --sig-num: #1750eb; --sig-str: #067d17; }
+.sepia { --code-bg: #ece1cf; --sig-kw: #24489c; --sig-num: #7a3e9d; --sig-str: #4f7a28; }
+.dark { --code-bg: #232527; --sig-kw: #8ab4f8; --sig-num: #d2a8ff; --sig-str: #7ee787; }
 
 .body { hyphens: manual; }
 
-code, pre {
+code, pre, .sig {
   font-family: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
 }
 
@@ -23,3 +23,12 @@ pre {
 .localtoc > ul > li > a { display: none; }
 .localtoc > ul > li > ul { margin: 0; }
 .localtoc ul ul ul { margin-left: 18px; font-size: 0.9em; }
+
+.sig { font-size: 0.8em; line-height: 1.5; }
+.sig-name { font-weight: bold; font-size: 1.1em; }
+.sig-paren { font-size: larger; }
+.sig-param.n { font-style: italic; }
+.sig.c .k, .sig.c .kt { color: var(--sig-kw); }
+.sig.c .m { color: var(--sig-num); }
+.sig.c .s, .sig.c .sc { color: var(--sig-str); }
+.sig dd, .sig dl { margin-top: 0; margin-bottom: 0; }
