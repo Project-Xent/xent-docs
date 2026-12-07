@@ -1,6 +1,8 @@
 /* Gentle eye-care palettes on top of Alabaster's classic serif typography */
 
-body.light {
+:root,
+html.light {
+  color-scheme: light;
   --bg: #faf9f5;
   --sidebar-bg: #f3f1eb;
   --fg: #2b2e33;
@@ -36,7 +38,8 @@ body.light {
   --pyg-err: #a4262c;
 }
 
-body.dark {
+html.dark {
+  color-scheme: dark;
   --bg: #1b1c1e;
   --sidebar-bg: #151618;
   --fg: #d9d7d0;
@@ -72,7 +75,8 @@ body.dark {
   --pyg-err: #f07178;
 }
 
-html, body {
+html,
+body {
   background-color: var(--bg);
   color: var(--fg);
   font-size: 16.5px;
@@ -83,10 +87,11 @@ div.document {
   width: 1120px;
   max-width: 100%;
   margin: 0 auto;
+  background-color: var(--bg);
 }
 
 div.documentwrapper {
-  background: var(--bg);
+  background-color: var(--bg);
 }
 
 div.bodywrapper {
@@ -186,15 +191,16 @@ div.sphinxsidebarwrapper {
   padding: 24px 18px 32px 20px;
 }
 
-.sidebar-brand h1.logo {
+div.sphinxsidebarwrapper .sidebar-brand h1.logo {
   margin: 0 0 6px 0;
   font-size: 1.6rem;
   display: flex;
   align-items: baseline;
   gap: 8px;
+  text-align: left;
 }
 
-.sidebar-brand h1.logo a {
+div.sphinxsidebarwrapper .sidebar-brand h1.logo a {
   color: var(--fg-strong);
   border-bottom: none;
 }
@@ -202,6 +208,7 @@ div.sphinxsidebarwrapper {
 .version-pill {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 0.72rem;
+  font-weight: normal;
   padding: 1px 7px;
   border-radius: 10px;
   background: var(--btn-bg);
@@ -209,14 +216,15 @@ div.sphinxsidebarwrapper {
   border: 1px solid var(--border);
 }
 
-div.sphinxsidebar p.blurb {
+div.sphinxsidebarwrapper p.blurb {
   color: var(--muted);
   font-size: 0.88rem;
   margin: 4px 0 14px 0;
   line-height: 1.45;
 }
 
-div.sphinxsidebar h3 {
+div.sphinxsidebar h3,
+div.sphinxsidebar h4 {
   color: var(--muted);
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -279,10 +287,16 @@ div.sphinxsidebar #searchbox {
   margin: 12px 0 16px 0;
 }
 
+div.sphinxsidebar .searchformwrapper,
 div.sphinxsidebar .searchwrapper,
 div.sphinxsidebar form.search {
   display: flex;
   gap: 4px;
+  width: 100%;
+}
+
+div.sphinxsidebar form.search > div {
+  display: flex;
 }
 
 div.sphinxsidebar input[type="text"] {
@@ -369,7 +383,7 @@ div.footer {
   width: 1120px;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 12px 44px 28px 296px;
+  padding: 12px 44px 48px 296px;
   text-align: left;
   color: var(--muted);
   font-size: 0.82rem;
@@ -380,11 +394,15 @@ div.footer a {
 }
 
 /* Code & Pygments */
-code, tt, pre, .sig {
+code,
+tt,
+pre,
+.sig {
   font-family: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
 }
 
-tt, code {
+tt,
+code {
   background-color: var(--inline-code-bg);
   color: var(--inline-code-fg);
   font-size: 0.84em;
@@ -392,17 +410,21 @@ tt, code {
   border-radius: 3px;
 }
 
-a:hover tt, a:hover code {
+a:hover tt,
+a:hover code {
   background-color: var(--inline-code-bg);
   color: var(--link-hover);
 }
 
-tt.xref, code.xref, a tt {
+tt.xref,
+code.xref,
+a tt {
   background-color: var(--inline-code-bg);
   border-bottom: none;
 }
 
-code.literal, span.pre {
+code.literal,
+span.pre {
   white-space: nowrap;
 }
 
@@ -416,8 +438,8 @@ div.highlight {
 
 div.highlight pre,
 pre.literal-block {
-  background: var(--code-bg);
-  color: var(--fg);
+  background: var(--code-bg) !important;
+  color: var(--fg) !important;
   margin: 0;
   padding: 13px 16px;
   font-size: 0.84rem;
@@ -456,20 +478,21 @@ div.highlight:hover .copy-btn,
   color: var(--fg-strong);
 }
 
-/* Pygments overrides for both themes */
-.highlight .hll { background-color: var(--target-bg); }
-.highlight .c, .highlight .ch, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .sd { color: var(--pyg-cmt); font-style: italic; }
-.highlight .cp, .highlight .cpf { color: var(--pyg-preproc); font-style: normal; }
-.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .ow, .highlight .nt { color: var(--pyg-kw); font-weight: 600; }
-.highlight .kt, .highlight .nb, .highlight .bp, .highlight .nc { color: var(--pyg-type); font-weight: 600; }
-.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss { color: var(--pyg-str); }
-.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo { color: var(--pyg-num); }
-.highlight .o, .highlight .p { color: var(--pyg-op); font-weight: normal; }
-.highlight .n, .highlight .na, .highlight .no, .highlight .ni, .highlight .nl, .highlight .nn, .highlight .nx, .highlight .nv, .highlight .py { color: var(--fg); }
-.highlight .nf, .highlight .fm { color: var(--pyg-fn); }
-.highlight .err, .highlight .ne, .highlight .gd, .highlight .gr, .highlight .gt { color: var(--pyg-err); border: none; }
-.highlight .gi { color: var(--pyg-str); }
-.highlight .go, .highlight .gp, .highlight .w { color: var(--muted); }
+/* Pygments overrides for both themes (covers every hardcoded #000 token in pygments.css) */
+div.highlight .hll { background-color: var(--target-bg); }
+div.highlight .c, div.highlight .ch, div.highlight .cm, div.highlight .c1, div.highlight .cs, div.highlight .sd { color: var(--pyg-cmt); font-style: italic; }
+div.highlight .cp, div.highlight .cpf { color: var(--pyg-preproc); font-style: normal; }
+div.highlight .k, div.highlight .kc, div.highlight .kd, div.highlight .kn, div.highlight .kp, div.highlight .kr, div.highlight .ow, div.highlight .nt, div.highlight .gh, div.highlight .gu { color: var(--pyg-kw); font-weight: 600; }
+div.highlight .kt, div.highlight .nb, div.highlight .bp, div.highlight .nc { color: var(--pyg-type); font-weight: 600; }
+div.highlight .s, div.highlight .sa, div.highlight .sb, div.highlight .sc, div.highlight .dl, div.highlight .s2, div.highlight .se, div.highlight .sh, div.highlight .si, div.highlight .sx, div.highlight .sr, div.highlight .s1, div.highlight .ss { color: var(--pyg-str); }
+div.highlight .m, div.highlight .mb, div.highlight .mf, div.highlight .mh, div.highlight .mi, div.highlight .il, div.highlight .mo { color: var(--pyg-num); }
+div.highlight .o, div.highlight .p, div.highlight .pm { color: var(--pyg-op); font-weight: normal; }
+div.highlight .n, div.highlight .na, div.highlight .no, div.highlight .nd, div.highlight .ni, div.highlight .nl, div.highlight .nn, div.highlight .nx, div.highlight .nv, div.highlight .py, div.highlight .vc, div.highlight .vg, div.highlight .vi, div.highlight .vm, div.highlight .l, div.highlight .ld, div.highlight .x, div.highlight .g, div.highlight .ge, div.highlight .ges, div.highlight .gs { color: var(--fg); }
+div.highlight .nf, div.highlight .fm { color: var(--pyg-fn); }
+div.highlight .err, div.highlight .ne, div.highlight .gd, div.highlight .gr, div.highlight .gt { color: var(--pyg-err); border: none; }
+div.highlight .gi { color: var(--pyg-str); }
+div.highlight .go, div.highlight .gp { color: var(--muted); }
+div.highlight .w { color: transparent; }
 
 /* Tables */
 table.docutils {
@@ -560,10 +583,75 @@ div.admonition p:last-child {
 .sig.c .s, .sig.c .sc { color: var(--pyg-str); }
 dl.c > dd { margin-left: 16px; margin-bottom: 16px; }
 
-/* Responsive narrow screen */
-@media screen and (max-width: 960px) {
+/* Keep two-column fixed sidebar between 861px and 1120px (overriding alabaster's max-width: 1120px rule) */
+@media screen and (min-width: 861px) and (max-width: 1120px) {
   body {
+    margin: 0;
     padding: 0;
+  }
+  div.document {
+    width: 100%;
+    margin: 0;
+  }
+  div.documentwrapper {
+    float: left;
+    width: 100%;
+    background-color: var(--bg);
+  }
+  div.sphinxsidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 252px;
+    margin: 0;
+    padding: 0;
+    background-color: var(--sidebar-bg);
+    color: var(--fg);
+  }
+  div.sphinxsidebar h3,
+  div.sphinxsidebar h4,
+  div.sphinxsidebar h3 a {
+    color: var(--muted);
+  }
+  div.sphinxsidebar p.blurb {
+    color: var(--muted);
+  }
+  div.sphinxsidebar p.caption {
+    color: var(--fg-strong);
+  }
+  div.sphinxsidebar a {
+    color: var(--fg);
+  }
+  div.bodywrapper {
+    margin: 0 0 0 252px;
+  }
+  div.body {
+    padding: 24px 32px 44px 32px;
+  }
+  div.footer {
+    display: block;
+    width: 100%;
+    padding: 12px 32px 48px 284px;
+  }
+  div.body ul {
+    margin-left: 30px;
+  }
+}
+
+/* Responsive narrow screen (<= 860px) */
+@media screen and (max-width: 860px) {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  div.document {
+    width: 100%;
+    margin: 0;
+  }
+  div.documentwrapper {
+    float: none;
+    background-color: var(--bg);
+    margin: 0;
   }
   div.sphinxsidebar {
     position: static;
@@ -571,26 +659,38 @@ dl.c > dd { margin-left: 16px; margin-bottom: 16px; }
     max-height: none;
     margin: 0;
     padding: 0;
-    background: var(--sidebar-bg);
+    background-color: var(--sidebar-bg);
     color: var(--fg);
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
   div.sphinxsidebar h3,
   div.sphinxsidebar h4,
-  div.sphinxsidebar p,
+  div.sphinxsidebar h3 a {
+    color: var(--muted);
+  }
+  div.sphinxsidebar p.blurb {
+    color: var(--muted);
+  }
+  div.sphinxsidebar p.caption {
+    color: var(--fg-strong);
+  }
   div.sphinxsidebar a {
     color: var(--fg);
   }
   div.bodywrapper {
-    margin-left: 0;
+    margin: 0;
   }
   div.body {
     padding: 20px 20px 36px 20px;
     max-width: 100%;
   }
+  div.body ul {
+    margin-left: 24px;
+  }
   div.footer {
     display: block;
-    padding: 16px 20px 24px 20px;
+    width: 100%;
+    padding: 16px 20px 40px 20px;
   }
 }

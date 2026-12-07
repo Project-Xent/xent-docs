@@ -1,7 +1,6 @@
 {%- extends "!layout.html" %}
 
-{%- block body_tag %}
-<body class="light" data-mode="auto">
+{%- block extrahead %}
 <script>
   (function () {
     var key = "xent-docs-theme";
@@ -17,8 +16,11 @@
     function apply() {
       var pref = stored();
       var resolved = pref || (media.matches ? "dark" : "light");
-      document.body.className = resolved;
-      document.body.setAttribute("data-mode", pref || "auto");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
       var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
       for (var i = 0; i < btns.length; i++) {
         var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");

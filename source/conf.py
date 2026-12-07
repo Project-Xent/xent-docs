@@ -60,6 +60,7 @@ html_sidebars = {
     ]
 }
 html_static_path = ["_static"]
+html_css_files = ["xent.css"]
 html_js_files = ["codecopy.js"]
 
 hawkmoth_root = _workspace
