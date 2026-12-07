@@ -1,0 +1,152 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/flip_view.rst:3
+msgid "FlipView"
+msgstr "FlipView"
+
+#: ../../source/imperative/components/flip_view.rst:5
+msgid ""
+"``xtk_flip_create`` displays one child page at a time with animated "
+"horizontal or vertical previous/next navigation buttons. Register "
+"``flux_controls_use(&flux_ctrl_flip)``."
+msgstr ""
+"``xtk_flip_create`` 每次只展示一个子页面，并带水平或垂直方向的上一页/下一页切换按钮与滑动动画。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_flip)`` 。"
+
+#: ../../source/imperative/components/flip_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/flip_view.rst:10
+msgid "Add each slide as a direct child of ``xtk_flip_create``:"
+msgstr "将每一页直接作为 ``xtk_flip_create`` 的子节点添加："
+
+#: ../../source/imperative/components/flip_view.rst:39
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/flip_view.rst:42
+msgid "Syncing FlipView with a PipsPager dot strip"
+msgstr "将 FlipView 与 PipsPager 圆点条同步"
+
+#: ../../source/imperative/components/flip_view.rst:44
+msgid ""
+"Pair ``xtk_flip_create`` with ``xtk_pips_create`` (registering "
+"``&flux_ctrl_pips``) and update the counterpart's ``sel`` property "
+"whenever either control fires ``onselect``:"
+msgstr ""
+"将 ``xtk_flip_create`` 与 ``xtk_pips_create`` （需注册 ``&flux_ctrl_pips`` "
+"）配对，任一控件触发 ``onselect`` 时同步更新另一方的 ``sel`` 属性："
+
+#: ../../source/imperative/components/flip_view.rst:61
+msgid "Vertical FlipView"
+msgstr "垂直方向 FlipView"
+
+#: ../../source/imperative/components/flip_view.rst:63
+msgid ""
+"Set ``dir = XTK_STACK_COLUMN`` to place navigation arrows at the top and "
+"bottom and slide pages vertically:"
+msgstr "设 ``dir = XTK_STACK_COLUMN`` 可将翻页箭头置于上下两端，并按垂直方向滑动切页："
+
+#: ../../source/imperative/components/flip_view.rst:70
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/flip_view.rst:72
+msgid ""
+"``xtk_flip_create`` accepts ``XtkFlipProps`` (``XTK_FLIP_*_MASK``). For "
+"shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_flip_create`` 接受 ``XtkFlipProps`` （ ``XTK_FLIP_*_MASK`` "
+"）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/flip_view.rst:78
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/flip_view.rst:79
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/flip_view.rst:80
+#: ../../source/imperative/components/flip_view.rst:94
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/flip_view.rst:81
+msgid "``sel`` / ``xtk_flip_setsel``"
+msgstr "``sel`` / ``xtk_flip_setsel``"
+
+#: ../../source/imperative/components/flip_view.rst:82
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/flip_view.rst:83
+msgid "Zero-based index of the active child page."
+msgstr "当前可见子页面的从零开始索引。"
+
+#: ../../source/imperative/components/flip_view.rst:84
+msgid "``dir`` / ``xtk_flip_setdir``"
+msgstr "``dir`` / ``xtk_flip_setdir``"
+
+#: ../../source/imperative/components/flip_view.rst:85
+msgid "``XtkStackDirection``"
+msgstr "``XtkStackDirection``"
+
+#: ../../source/imperative/components/flip_view.rst:86
+msgid ""
+"``XTK_STACK_ROW`` (horizontal, default) or ``XTK_STACK_COLUMN`` "
+"(vertical)."
+msgstr "``XTK_STACK_ROW`` （水平，默认）或 ``XTK_STACK_COLUMN`` （垂直）。"
+
+#: ../../source/imperative/components/flip_view.rst:92
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/flip_view.rst:93
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/flip_view.rst:95
+msgid "``xtk_flip_onselect``"
+msgstr "``xtk_flip_onselect``"
+
+#: ../../source/imperative/components/flip_view.rst:96
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/flip_view.rst:97
+msgid "Fires with the zero-based index of the newly visible child page."
+msgstr "切换页面后触发，携带新可见子页面的从零开始索引。"
+
+#: ../../source/imperative/components/flip_view.rst:98
+msgid "``xtk_flip_oninvoke``"
+msgstr "``xtk_flip_oninvoke``"
+
+#: ../../source/imperative/components/flip_view.rst:99
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/flip_view.rst:100
+msgid "Fires when a page step button is invoked."
+msgstr "翻页按钮被激活时触发。"
+

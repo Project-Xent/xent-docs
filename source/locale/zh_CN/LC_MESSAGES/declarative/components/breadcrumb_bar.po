@@ -1,0 +1,155 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:2
+msgid "BreadcrumbBar"
+msgstr "BreadcrumbBar"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:4
+msgid ""
+"``xtk_breadcrumb`` displays the trail of ancestor folders or pages "
+"leading to the current location, collapsing leading items into an "
+"ellipsis flyout when space is tight — register "
+"``flux_controls_use(&flux_ctrl_breadcrumb)``."
+msgstr ""
+"``xtk_breadcrumb`` 展示从根级到当前位置的各级父文件夹或页面路径，空间不足时自动将前段节点折叠进省略号浮层菜单——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_breadcrumb)`` 。"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:21
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:24
+msgid "Truncating the Trail on Crumb Click"
+msgstr "点击节点截断路径"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:26
+msgid ""
+"Every segment in a ``BreadcrumbBar`` (including items chosen from the "
+"``...`` overflow menu) posts ``.click`` with its zero-based index in "
+"``msg.i``:"
+msgstr ""
+"``BreadcrumbBar`` 中的每一级路径（包括从 ``...`` 溢出菜单中选中的项）被点击时都会投递 ``.click`` ，并在 "
+"``msg.i`` 中写入从 0 开始的索引："
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:37
+msgid "Automatic Ellipsis Overflow"
+msgstr "自动省略号溢出"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:39
+msgid ""
+"Constrain the bar's width with ``xtk_sized`` (or place it inside a flex "
+"row) so leading segments collapse automatically into an interactive "
+"``...`` button that opens a flyout menu of hidden ancestors:"
+msgstr ""
+"用 ``xtk_sized`` 限制宽度（或将其放入弹性行容器）后，装不下的前段路径会自动折叠为可点击的 ``...`` "
+"按钮，点击后弹出包含隐藏上级节点的菜单："
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:57
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:63
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:64
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:65
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:66
+msgid "``items``"
+msgstr "``items``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:67
+msgid "``char const *const *``"
+msgstr "``char const *const *``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:68
+msgid ""
+"Array of ``nitem`` UTF-8 path segment strings from root to current "
+"location."
+msgstr "从根级到当前位置的 ``nitem`` 段 UTF-8 路径字符串数组。"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:69
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:70
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:71
+msgid "Number of segments in ``items``."
+msgstr "``items`` 中的路径段数。"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:72
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:73
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:74
+msgid "Disables crumb and overflow clicks when ``true``."
+msgstr "为 ``true`` 时禁用各级节点与溢出按钮点击。"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:75
+msgid "``click``"
+msgstr "``click``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:76
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:77
+msgid ""
+"Posted when any visible or overflow crumb is activated; ``msg.i`` is its "
+"zero-based index."
+msgstr "激活任意可见节点或溢出菜单项时投递； ``msg.i`` 为从 0 开始的索引。"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:78
+msgid "``version``"
+msgstr "``version``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:79
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:80
+#, python-brace-format
+msgid "Optional ``{ptr, revision}`` token for persistent ``items`` arrays."
+msgstr "持久化 ``items`` 数组可选用的 ``{ptr, revision}`` 版本标记。"
+
+#: ../../source/declarative/components/breadcrumb_bar.rst:82
+msgid ""
+"See :doc:`navigation_view` for top-level app navigation and "
+":doc:`/declarative/basics` for shared wrappers."
+msgstr "顶层应用导航详见 :doc:`navigation_view` ，通用元素包装器详见 :doc:`/declarative/basics` 。"
+

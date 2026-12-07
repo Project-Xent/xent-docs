@@ -1,0 +1,179 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/checkbox.rst:3
+msgid "CheckBox"
+msgstr "CheckBox"
+
+#: ../../source/imperative/components/checkbox.rst:5
+msgid ""
+"``xtk_checkbox_create`` toggles a boolean option or cycles through three "
+"states (unchecked, checked, indeterminate) for parent summary rows. "
+"Register ``flux_controls_use(&flux_ctrl_checkbox)``."
+msgstr ""
+"``xtk_checkbox_create`` 用于切换布尔选项，也可在未选中、已选中与半选（不确定）三种状态间循环，适合父级汇总行。使用前需注册"
+" ``flux_controls_use(&flux_ctrl_checkbox)`` 。"
+
+#: ../../source/imperative/components/checkbox.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/checkbox.rst:27
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/checkbox.rst:30
+msgid "Three-state parent \"Select all\" checkbox"
+msgstr "三态父级“全选”复选框"
+
+#: ../../source/imperative/components/checkbox.rst:32
+msgid ""
+"Set ``threestate = true`` and subscribe to ``xtk_checkbox_onstate`` when "
+"a parent checkbox summarizes multiple child checkboxes:"
+msgstr ""
+"当父复选框用于汇总多个子复选框的状态时，设置 ``threestate = true`` 并订阅 ``xtk_checkbox_onstate``"
+" ："
+
+#: ../../source/imperative/components/checkbox.rst:56
+msgid "Updating mixed state from children"
+msgstr "根据子项同步半选状态"
+
+#: ../../source/imperative/components/checkbox.rst:58
+msgid ""
+"When some child checkboxes are checked and others are unchecked, set "
+"``indeterminate = true`` on the parent checkbox; otherwise clear "
+"``indeterminate`` and set ``checked``:"
+msgstr ""
+"当子复选框部分选中、部分未选中时，将父复选框设为 ``indeterminate = true`` ；否则清除 ``indeterminate``"
+" 并写入 ``checked`` ："
+
+#: ../../source/imperative/components/checkbox.rst:69
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/checkbox.rst:71
+msgid ""
+"``xtk_checkbox_create`` accepts ``XtkCheckBoxProps`` "
+"(``XTK_CHECKBOX_*_MASK``). For shared layout and accessibility fields, "
+"see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_checkbox_create`` 接受 ``XtkCheckBoxProps`` （ ``XTK_CHECKBOX_*_MASK``"
+" ）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/checkbox.rst:77
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/checkbox.rst:78
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/checkbox.rst:79
+#: ../../source/imperative/components/checkbox.rst:102
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/checkbox.rst:80
+msgid "``text`` / ``xtk_checkbox_settext``"
+msgstr "``text`` / ``xtk_checkbox_settext``"
+
+#: ../../source/imperative/components/checkbox.rst:81
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/checkbox.rst:82
+msgid "Label displayed beside the check indicator."
+msgstr "显示在勾选框旁边的文字标签。"
+
+#: ../../source/imperative/components/checkbox.rst:83
+msgid "``checked`` / ``xtk_checkbox_setchecked``"
+msgstr "``checked`` / ``xtk_checkbox_setchecked``"
+
+#: ../../source/imperative/components/checkbox.rst:84
+#: ../../source/imperative/components/checkbox.rst:87
+#: ../../source/imperative/components/checkbox.rst:90
+#: ../../source/imperative/components/checkbox.rst:93
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/checkbox.rst:85
+msgid "Checked state when ``indeterminate`` is ``false``."
+msgstr "``indeterminate`` 为 ``false`` 时的勾选状态。"
+
+#: ../../source/imperative/components/checkbox.rst:86
+msgid "``indeterminate`` / ``xtk_checkbox_setindeterminate``"
+msgstr "``indeterminate`` / ``xtk_checkbox_setindeterminate``"
+
+#: ../../source/imperative/components/checkbox.rst:88
+msgid "Displays the dash mixed-state indicator when ``true``."
+msgstr "为 ``true`` 时显示短横线半选指示器。"
+
+#: ../../source/imperative/components/checkbox.rst:89
+msgid "``threestate`` / ``xtk_checkbox_setthreestate``"
+msgstr "``threestate`` / ``xtk_checkbox_setthreestate``"
+
+#: ../../source/imperative/components/checkbox.rst:91
+msgid "Lets user clicks cycle through unchecked, checked, and indeterminate."
+msgstr "允许用户点击时依次在未选中、已选中和半选之间循环。"
+
+#: ../../source/imperative/components/checkbox.rst:92
+msgid "``enabled`` / ``xtk_checkbox_setenabled``"
+msgstr "``enabled`` / ``xtk_checkbox_setenabled``"
+
+#: ../../source/imperative/components/checkbox.rst:94
+msgid "Enables or disables user interaction."
+msgstr "启用或禁用用户交互。"
+
+#: ../../source/imperative/components/checkbox.rst:100
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/checkbox.rst:101
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/checkbox.rst:103
+msgid "``xtk_checkbox_onchange``"
+msgstr "``xtk_checkbox_onchange``"
+
+#: ../../source/imperative/components/checkbox.rst:104
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` （ ``u.b`` ）"
+
+#: ../../source/imperative/components/checkbox.rst:105
+msgid "Fires with ``true`` or ``false`` on two-state toggles."
+msgstr "双态切换时触发，携带 ``true`` 或 ``false`` 。"
+
+#: ../../source/imperative/components/checkbox.rst:106
+msgid "``xtk_checkbox_onstate``"
+msgstr "``xtk_checkbox_onstate``"
+
+#: ../../source/imperative/components/checkbox.rst:107
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/checkbox.rst:108
+msgid ""
+"Fires with ``XtkCheckState`` (``XTK_CHECK_UNCHECKED = 0``, ``CHECKED = "
+"1``, ``INDETERMINATE = 2``)."
+msgstr ""
+"状态变化时触发，携带 ``XtkCheckState`` （ ``XTK_CHECK_UNCHECKED = 0`` 、 ``CHECKED = "
+"1`` 、 ``INDETERMINATE = 2`` ）。"
+

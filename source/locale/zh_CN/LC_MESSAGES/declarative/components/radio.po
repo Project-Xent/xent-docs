@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/radio.rst:2
+msgid "RadioButton & RadioButtons"
+msgstr "RadioButton 与 RadioButtons"
+
+#: ../../source/declarative/components/radio.rst:4
+msgid ""
+"Present mutually exclusive options as a single grouped control with "
+"``xtk_radiogroup`` (register "
+"``flux_controls_use(&flux_ctrl_radiogroup)``) or compose individual "
+"``xtk_radio`` controls inside custom layouts (register "
+"``flux_controls_use(&flux_ctrl_radio)``)."
+msgstr ""
+"使用 ``xtk_radiogroup`` 可将互斥选项作为单个分组控件呈现（注册 "
+"``flux_controls_use(&flux_ctrl_radiogroup)`` ），也可在自定义布局中组合独立的 "
+"``xtk_radio`` 单选按钮（注册 ``flux_controls_use(&flux_ctrl_radio)`` ）。"
+
+#: ../../source/declarative/components/radio.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/radio.rst:29
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/radio.rst:32
+msgid "Multi-Column RadioButtons Group"
+msgstr "多列 RadioButtons 分组"
+
+#: ../../source/declarative/components/radio.rst:34
+msgid ""
+"Set ``.max_columns`` on ``XtkRadioButtonsDesc`` to lay options out across"
+" multiple columns while preserving arrow-key group navigation, and "
+"disable individual options via ``XtkRadioItem.disabled``:"
+msgstr ""
+"设置 ``XtkRadioButtonsDesc`` 的 ``.max_columns`` "
+"可将选项排成多列，同时保留组内方向键导航；单个选项可通过 ``XtkRadioItem.disabled`` 禁用："
+
+#: ../../source/declarative/components/radio.rst:58
+msgid "Individual ``xtk_radio`` Controls"
+msgstr "独立的 ``xtk_radio`` 控件"
+
+#: ../../source/declarative/components/radio.rst:60
+msgid ""
+"Use ``xtk_radio`` when each option sits inside a custom row or card. Bind"
+" each button's ``.checked`` to ``m->choice == i`` and update the index "
+"when ``msg.b`` is ``true``:"
+msgstr ""
+"当每个选项位于自定义行或卡片内时，可使用独立的 ``xtk_radio`` 。将各按钮的 ``.checked`` 绑定为 ``m->choice"
+" == i`` ，并在 ``msg.b`` 为 ``true`` 时更新选中索引："
+
+#: ../../source/declarative/components/radio.rst:79
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/radio.rst:82
+msgid "``XtkRadioButtonsDesc`` (``xtk_radiogroup``)"
+msgstr "``XtkRadioButtonsDesc`` （ ``xtk_radiogroup`` ）"
+
+#: ../../source/declarative/components/radio.rst:88
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/radio.rst:89
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/radio.rst:90
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/radio.rst:91
+msgid "``header``"
+msgstr "``header``"
+
+#: ../../source/declarative/components/radio.rst:92
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/radio.rst:93
+msgid "Optional group header text above the radio items."
+msgstr "显示在单选项上方的可选分组标题文本。"
+
+#: ../../source/declarative/components/radio.rst:94
+msgid "``items``"
+msgstr "``items``"
+
+#: ../../source/declarative/components/radio.rst:95
+msgid "``XtkRadioItem const *``"
+msgstr "``XtkRadioItem const *``"
+
+#: ../../source/declarative/components/radio.rst:96
+#, python-brace-format
+msgid "Array of ``nitem`` options (``{.label, .disabled}``)."
+msgstr "含 ``nitem`` 个选项的数组（ ``{.label, .disabled}`` ）。"
+
+#: ../../source/declarative/components/radio.rst:97
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/radio.rst:98
+#: ../../source/declarative/components/radio.rst:101
+#: ../../source/declarative/components/radio.rst:104
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/radio.rst:99
+msgid "Number of items in ``items``."
+msgstr "``items`` 中的元素个数。"
+
+#: ../../source/declarative/components/radio.rst:100
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/radio.rst:102
+msgid "Zero-based selected index (``-1`` for no selection)."
+msgstr "从 0 开始的选中项索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/declarative/components/radio.rst:103
+msgid "``max_columns``"
+msgstr "``max_columns``"
+
+#: ../../source/declarative/components/radio.rst:105
+msgid "Number of columns (defaults to ``1`` when ``<= 0``)."
+msgstr "列数（ ``<= 0`` 时默认为 ``1`` ）。"
+
+#: ../../source/declarative/components/radio.rst:106
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/radio.rst:107
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/radio.rst:108
+msgid "Disables the entire group when ``true``."
+msgstr "为 ``true`` 时禁用整个单选组。"
+
+#: ../../source/declarative/components/radio.rst:109
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/radio.rst:110
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/radio.rst:111
+msgid "Posted when selection changes; ``msg.i`` is the zero-based selected index."
+msgstr "选中项变化时投递； ``msg.i`` 为从 0 开始的选中索引。"
+
+#: ../../source/declarative/components/radio.rst:113
+msgid ""
+"``xtk_radio(ui, label, XtkToggleDesc)`` uses ``checked``, ``disabled``, "
+"and ``change`` (``msg.b``); see :doc:`checkbox` for ``XtkToggleDesc``."
+msgstr ""
+"``xtk_radio(ui, label, XtkToggleDesc)`` 使用 ``checked`` 、 ``disabled`` 与 "
+"``change`` （ ``msg.b`` ）； ``XtkToggleDesc`` 的字段说明参见 :doc:`checkbox` 。"
+

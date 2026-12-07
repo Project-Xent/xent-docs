@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/guides/files_clipboard_dnd.rst:2
+msgid "Files, Clipboard & Drag-and-Drop"
+msgstr "文件对话框、剪贴板与拖放"
+
+#: ../../source/guides/files_clipboard_dnd.rst:4
+msgid "Open native Windows file pickers, read and write clipboard data, and accept files or text dragged from Explorer and other apps."
+msgstr "调用 Windows 原生文件选择窗口、读写系统剪贴板，以及接收从资源管理器或其他程序拖进来的文件与文字。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:8
+msgid "File & Folder Dialogs"
+msgstr "文件与文件夹选择框"
+
+#: ../../source/guides/files_clipboard_dnd.rst:10
+msgid "``<fluxent/flux_filedialog.h>`` opens the standard Windows Open, Save, and Pick Folder dialogs."
+msgstr "``<fluxent/flux_filedialog.h>`` 用于打开系统原生的打开文件、保存文件和选择文件夹窗口。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:14
+msgid "Blocking Call (Imperative or Callback)"
+msgstr "同步阻塞调用（命令式或普通回调）"
+
+#: ../../source/guides/files_clipboard_dnd.rst:16
+msgid "``flux_filedialog_show`` blocks until the user picks a path or cancels. It returns a ``malloc``-allocated UTF-8 string (one path per ``\\n`` line when ``multiple`` is ``true``), or ``NULL`` if cancelled:"
+msgstr "``flux_filedialog_show`` 会等待用户选完或取消后再返回。选中时返回 ``malloc`` 分配的 UTF-8 字符串（开启 ``multiple`` 多选时每行一个路径，用 ``\\n`` 分隔），取消时返回 ``NULL`` ："
+
+#: ../../source/guides/files_clipboard_dnd.rst:41
+msgid "Use ``FLUX_FILEDIALOG_SAVE`` (with optional default ``.name`` and ``.ext``) to save a file, or ``FLUX_FILEDIALOG_FOLDER`` to choose a directory."
+msgstr "保存文件用 ``FLUX_FILEDIALOG_SAVE`` （可填默认文件名 ``.name`` 和扩展名 ``.ext`` ），选目录用 ``FLUX_FILEDIALOG_FOLDER`` 。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:45
+msgid "Posting a Message (Declarative)"
+msgstr "直接投递消息（声明式）"
+
+#: ../../source/guides/files_clipboard_dnd.rst:47
+msgid "In a declarative ``update()`` handler, call ``flux_filedialog_post`` to deliver the chosen path(s) back via ``(char const *) msg.ptr``:"
+msgstr "在声明式的 ``update()`` 里，可以直接调 ``flux_filedialog_post`` ，选好的路径会通过消息的 ``(char const *) msg.ptr`` 发回："
+
+#: ../../source/guides/files_clipboard_dnd.rst:59
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: ../../source/guides/files_clipboard_dnd.rst:61
+msgid "``<fluxent/flux_data.h>`` provides quick helpers for UTF-8 text as well as multi-format ``FluxData`` payloads (text, file lists, RGBA bitmaps, and custom binary formats)."
+msgstr "``<fluxent/flux_data.h>`` 既提供了读写 UTF-8 文本的快捷函数，也支持同时携带文本、文件列表、RGBA 位图与自定义二进制格式的 ``FluxData`` 对象。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:66
+msgid "Copy and Paste Text"
+msgstr "复制与粘贴文字"
+
+#: ../../source/guides/files_clipboard_dnd.rst:86
+msgid "Copy Files or Bitmaps"
+msgstr "复制文件列表或位图"
+
+#: ../../source/guides/files_clipboard_dnd.rst:96
+msgid "Drag and Drop"
+msgstr "拖放（Drag and Drop）"
+
+#: ../../source/guides/files_clipboard_dnd.rst:98
+msgid "Any container can act as a drop target, a drag source, or both:"
+msgstr "任意容器都可以作为拖入目标、拖出源，或同时兼任："
+
+#: ../../source/guides/files_clipboard_dnd.rst:100
+msgid "**Accepting drops**: Set the container's drop operation (``XTK_DROP_COPY``, ``XTK_DROP_MOVE``, or ``XTK_DROP_LINK``). When the user drops files from Explorer or text from another app, the container fires ``DROP_FILES`` (newline- separated UTF-8 paths) or ``DROP_TEXT``. While a drag or drop callback is running, you can also inspect ``flux_drag_data()`` for custom clipboard formats."
+msgstr "**接收拖入** ：设置容器的拖放操作类型（ ``XTK_DROP_COPY`` 、 ``XTK_DROP_MOVE`` 或 ``XTK_DROP_LINK`` ）。用户从资源管理器拖入文件或从其他应用拖入文字松手时，容器会触发 ``DROP_FILES`` （按换行分隔的 UTF-8 路径）或 ``DROP_TEXT`` 。在拖放回调执行期间，还可以通过 ``flux_drag_data()`` 读取自定义剪贴板格式。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:106
+msgid "**Starting drags**: Attach ``drag_text`` or newline-separated ``drag_files`` to a container; dragging it initiates a native Windows drag operation and fires ``DRAG_COMPLETED`` when finished."
+msgstr "**发起拖出** ：给容器挂上 ``drag_text`` 或按换行分隔的 ``drag_files`` ，按住拖动该容器就会发起系统原生拖拽，结束时触发 ``DRAG_COMPLETED`` 。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:110
+msgid "Where to attach drag-and-drop on UI elements:"
+msgstr "在界面节点上挂载拖放的写法入口："
+
+#: ../../source/guides/files_clipboard_dnd.rst:112
+msgid "**Declarative**: Wrap an element with ``xtk_dragdrop`` in :doc:`/declarative/basics`."
+msgstr "**声明式** ：在 :doc:`声明式基础 </declarative/basics>` 中用 ``xtk_dragdrop`` 包裹元素。"
+
+#: ../../source/guides/files_clipboard_dnd.rst:114
+msgid "**Imperative**: Set ``.drop`` / ``.dragtext`` / ``.dragfiles`` and subscribe with ``xtk_container_ondropfiles`` / ``ondroptext`` in :doc:`/imperative/transactions_and_events`."
+msgstr "**命令式** ：在 :doc:`事务、属性与事件 </imperative/transactions_and_events>` 中设置 ``.drop`` / ``.dragtext`` / ``.dragfiles`` 并订阅 ``xtk_container_ondropfiles`` / ``ondroptext`` 。"
+

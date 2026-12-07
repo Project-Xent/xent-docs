@@ -1,0 +1,203 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/button.rst:3
+msgid "Button"
+msgstr "Button"
+
+#: ../../source/imperative/components/button.rst:5
+msgid ""
+"``xtk_button_create`` triggers an immediate action, ``xtk_toggle_create``"
+" maintains an on/off pressed state, and ``xtk_repeat_create`` fires "
+"repeatedly while held down. Register "
+"``flux_controls_use(&flux_ctrl_button)``, ``&flux_ctrl_toggle``, or "
+"``&flux_ctrl_repeat`` for the variants you use."
+msgstr ""
+"``xtk_button_create`` 触发即时操作， ``xtk_toggle_create`` 维护按下/弹起的双态切换状态， "
+"``xtk_repeat_create`` 在按住期间连续触发回调。请按实际用到的变体注册 "
+"``flux_controls_use(&flux_ctrl_button)`` 、 ``&flux_ctrl_toggle`` 或 "
+"``&flux_ctrl_repeat`` 。"
+
+#: ../../source/imperative/components/button.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/button.rst:26
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/button.rst:29
+msgid "Button styles and icons"
+msgstr "按钮样式与图标"
+
+#: ../../source/imperative/components/button.rst:31
+msgid ""
+"Choose ``XTK_BUTTON_STANDARD``, ``XTK_BUTTON_ACCENT``, "
+"``XTK_BUTTON_SUBTLE``, or ``XTK_BUTTON_TEXT``. Always set ``aname`` on "
+"icon-only buttons so screen readers announce a label:"
+msgstr ""
+"可选 ``XTK_BUTTON_STANDARD`` 、 ``XTK_BUTTON_ACCENT`` 、 "
+"``XTK_BUTTON_SUBTLE`` 或 ``XTK_BUTTON_TEXT`` 四种外观。纯图标按钮务必设置 ``aname`` "
+"，以便读屏软件朗读标签："
+
+#: ../../source/imperative/components/button.rst:53
+msgid "ToggleButton"
+msgstr "ToggleButton"
+
+#: ../../source/imperative/components/button.rst:55
+msgid ""
+"``xtk_toggle_create`` flips ``checked`` on each click and delivers the "
+"new boolean in ``e->payload.u.b``:"
+msgstr ""
+"``xtk_toggle_create`` 每次点击都会翻转 ``checked`` 状态，并通过 ``e->payload.u.b`` "
+"传入新的布尔值："
+
+#: ../../source/imperative/components/button.rst:67
+msgid "RepeatButton"
+msgstr "RepeatButton"
+
+#: ../../source/imperative/components/button.rst:69
+msgid ""
+"``xtk_repeat_create`` accepts ``XtkButtonProps`` and fires "
+"``xtk_repeat_oninvoke`` on press and continuously after the system repeat"
+" delay while held:"
+msgstr ""
+"``xtk_repeat_create`` 同样接受 ``XtkButtonProps`` ，按下瞬间立即触发一次 "
+"``xtk_repeat_oninvoke`` ，按住超过系统重复延迟后按系统速率连续触发："
+
+#: ../../source/imperative/components/button.rst:80
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/button.rst:82
+msgid ""
+"``xtk_button_create`` and ``xtk_repeat_create`` accept ``XtkButtonProps``"
+" (``XTK_BUTTON_*_MASK``). ``xtk_toggle_create`` accepts "
+"``XtkToggleProps`` (``XTK_TOGGLE_*_MASK``; set an icon on a toggle button"
+" via ``xtk_txn_set`` with ``XTK_PROP_ICON``). For shared layout and "
+"accessibility fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_button_create`` 与 ``xtk_repeat_create`` 接受 ``XtkButtonProps`` （ "
+"``XTK_BUTTON_*_MASK`` ）； ``xtk_toggle_create`` 接受 ``XtkToggleProps`` （ "
+"``XTK_TOGGLE_*_MASK`` ；若需为切换按钮设置图标，可通过 ``xtk_txn_set`` 写入 "
+"``XTK_PROP_ICON`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/button.rst:88
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/button.rst:89
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/button.rst:90
+#: ../../source/imperative/components/button.rst:113
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/button.rst:91
+msgid "``text`` / ``settext``"
+msgstr "``text`` / ``settext``"
+
+#: ../../source/imperative/components/button.rst:92
+#: ../../source/imperative/components/button.rst:95
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/button.rst:93
+msgid "Button caption text."
+msgstr "按钮文字标题。"
+
+#: ../../source/imperative/components/button.rst:94
+msgid "``icon`` / ``xtk_button_seticon``"
+msgstr "``icon`` / ``xtk_button_seticon``"
+
+#: ../../source/imperative/components/button.rst:96
+msgid ""
+"Named Segoe Fluent glyph (for example ``\"Add\"``, ``\"Delete\"``) or "
+"UTF-8 codepoint."
+msgstr "Segoe Fluent 图标名称（如 ``\"Add\"`` 、 ``\"Delete\"`` ）或 UTF-8 码位。"
+
+#: ../../source/imperative/components/button.rst:97
+msgid "``style`` / ``xtk_button_setstyle``"
+msgstr "``style`` / ``xtk_button_setstyle``"
+
+#: ../../source/imperative/components/button.rst:98
+msgid "``XtkButtonStyle``"
+msgstr "``XtkButtonStyle``"
+
+#: ../../source/imperative/components/button.rst:99
+msgid "``XTK_BUTTON_STANDARD``, ``SUBTLE``, ``TEXT``, or ``ACCENT``."
+msgstr "``XTK_BUTTON_STANDARD`` 、 ``SUBTLE`` 、 ``TEXT`` 或 ``ACCENT`` 。"
+
+#: ../../source/imperative/components/button.rst:100
+msgid "``checked`` / ``xtk_toggle_setchecked``"
+msgstr "``checked`` / ``xtk_toggle_setchecked``"
+
+#: ../../source/imperative/components/button.rst:101
+#: ../../source/imperative/components/button.rst:104
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/button.rst:102
+msgid "Pressed state on ``ToggleButton``."
+msgstr "``ToggleButton`` 的按下选中状态。"
+
+#: ../../source/imperative/components/button.rst:103
+msgid "``enabled`` / ``setenabled``"
+msgstr "``enabled`` / ``setenabled``"
+
+#: ../../source/imperative/components/button.rst:105
+msgid "Enables or disables pointer and keyboard interaction."
+msgstr "启用或禁用指针与键盘交互。"
+
+#: ../../source/imperative/components/button.rst:111
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/button.rst:112
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/button.rst:114
+msgid "``xtk_button_oninvoke`` / ``xtk_repeat_oninvoke``"
+msgstr "``xtk_button_oninvoke`` / ``xtk_repeat_oninvoke``"
+
+#: ../../source/imperative/components/button.rst:115
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/button.rst:116
+msgid "Fires when clicked or activated via Space / Enter."
+msgstr "鼠标点击或按 Space / Enter 激活时触发。"
+
+#: ../../source/imperative/components/button.rst:117
+msgid "``xtk_toggle_onchange``"
+msgstr "``xtk_toggle_onchange``"
+
+#: ../../source/imperative/components/button.rst:118
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` （ ``u.b`` ）"
+
+#: ../../source/imperative/components/button.rst:119
+msgid "Fires with the updated ``checked`` state when a ``ToggleButton`` flips."
+msgstr "``ToggleButton`` 切换时触发，携带更新后的 ``checked`` 状态。"
+

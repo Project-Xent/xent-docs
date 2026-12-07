@@ -1,0 +1,212 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/title_bar.rst:3
+msgid "TitleBar"
+msgstr "标题栏（TitleBar）"
+
+#: ../../source/imperative/components/title_bar.rst:5
+msgid ""
+"``xtk_titlebar_create`` renders a custom window caption bar with optional"
+" Back and pane-toggle buttons, app icon, title/subtitle text, custom "
+"header slots, and native Win32 caption dragging and snap-layout "
+"integration. Register ``flux_controls_use(&flux_ctrl_titlebar)`` and "
+"``flux_controls_use(&flux_ctrl_navslot)`` when adding slot controls."
+msgstr ""
+"``xtk_titlebar_create`` "
+"绘制自定义窗口标题栏，支持可选的返回按钮与窗格折叠按钮、应用图标、主副标题文本、自定义头部插槽，并与原生 Win32 "
+"标题栏拖拽及贴靠布局（Snap Layouts）集成。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_titlebar)`` 注册模块，向插槽放入子控件时还需注册 "
+"``flux_controls_use(&flux_ctrl_navslot)`` 。"
+
+#: ../../source/imperative/components/title_bar.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/title_bar.rst:10
+msgid ""
+"Set ``integrate = true`` on a top-level title bar to extend into the "
+"native window title bar and reserve space for the system Minimize, "
+"Maximize, and Close buttons:"
+msgstr "在顶层标题栏上设 ``integrate = true`` ，即可延伸至原生窗口标题栏区域，并自动为系统最小化、最大化与关闭按钮预留空间："
+
+#: ../../source/imperative/components/title_bar.rst:27
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/title_bar.rst:30
+msgid "Embedding a centered search box or trailing actions"
+msgstr "嵌入居中搜索框或尾部操作区"
+
+#: ../../source/imperative/components/title_bar.rst:32
+msgid ""
+"Create ``xtk_navslot_create`` children under ``bar`` with "
+"``(XtkNavSlot)XTK_TITLE_BAR_SLOT_LEFT_HEADER``, "
+"``(XtkNavSlot)XTK_TITLE_BAR_SLOT_CONTENT``, or "
+"``(XtkNavSlot)XTK_TITLE_BAR_SLOT_RIGHT_HEADER`` — interactive controls "
+"placed inside slots automatically opt out of window caption dragging:"
+msgstr ""
+"在 ``bar`` 下创建 ``xtk_navslot_create`` 子节点，并将插槽设为 "
+"``(XtkNavSlot)XTK_TITLE_BAR_SLOT_LEFT_HEADER`` 、 "
+"``(XtkNavSlot)XTK_TITLE_BAR_SLOT_CONTENT`` 或 "
+"``(XtkNavSlot)XTK_TITLE_BAR_SLOT_RIGHT_HEADER`` "
+"——放入插槽内的可交互控件会自动排除在窗口标题栏拖拽命中区之外："
+
+#: ../../source/imperative/components/title_bar.rst:60
+msgid "Pairing with SplitView pane toggle"
+msgstr "配合 SplitView 切换侧边窗格"
+
+#: ../../source/imperative/components/title_bar.rst:62
+msgid ""
+"Set ``showtoggle = true`` and subscribe to ``xtk_titlebar_ontoggle`` to "
+"open or collapse a companion :doc:`split_view`."
+msgstr ""
+"设 ``showtoggle = true`` 并订阅 ``xtk_titlebar_ontoggle`` ，即可展开或收起配套的 "
+":doc:`SplitView <split_view>` 。"
+
+#: ../../source/imperative/components/title_bar.rst:65
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/title_bar.rst:67
+msgid ""
+"``xtk_titlebar_create`` accepts ``XtkTitleBarProps`` "
+"(``XTK_TITLEBAR_*_MASK``). For shared layout and accessibility fields, "
+"see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_titlebar_create`` 接收 ``XtkTitleBarProps`` （ ``XTK_TITLEBAR_*_MASK``"
+" ）。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/title_bar.rst:73
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/title_bar.rst:74
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/title_bar.rst:75
+#: ../../source/imperative/components/title_bar.rst:104
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/title_bar.rst:76
+msgid "``text`` / ``xtk_titlebar_settext``"
+msgstr "``text`` / ``xtk_titlebar_settext``"
+
+#: ../../source/imperative/components/title_bar.rst:77
+#: ../../source/imperative/components/title_bar.rst:80
+#: ../../source/imperative/components/title_bar.rst:83
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/title_bar.rst:78
+msgid "Primary window title."
+msgstr "窗口主标题。"
+
+#: ../../source/imperative/components/title_bar.rst:79
+msgid "``subtitle`` / ``xtk_titlebar_setsubtitle``"
+msgstr "``subtitle`` / ``xtk_titlebar_setsubtitle``"
+
+#: ../../source/imperative/components/title_bar.rst:81
+msgid "Secondary badge/subtitle displayed after ``text``."
+msgstr "跟在 ``text`` 后显示的副标题或状态标签。"
+
+#: ../../source/imperative/components/title_bar.rst:82
+msgid "``icon`` / ``xtk_titlebar_seticon``"
+msgstr "``icon`` / ``xtk_titlebar_seticon``"
+
+#: ../../source/imperative/components/title_bar.rst:84
+msgid "Leading application icon glyph name."
+msgstr "前导应用图标字形名称。"
+
+#: ../../source/imperative/components/title_bar.rst:85
+msgid "``showback`` / ``xtk_titlebar_setshowback``"
+msgstr "``showback`` / ``xtk_titlebar_setshowback``"
+
+#: ../../source/imperative/components/title_bar.rst:86
+#: ../../source/imperative/components/title_bar.rst:89
+#: ../../source/imperative/components/title_bar.rst:92
+#: ../../source/imperative/components/title_bar.rst:95
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/title_bar.rst:87
+msgid "Shows or hides the leading Back button."
+msgstr "显示或隐藏前导返回按钮。"
+
+#: ../../source/imperative/components/title_bar.rst:88
+msgid "``backdisabled`` / ``xtk_titlebar_setbackdisabled``"
+msgstr "``backdisabled`` / ``xtk_titlebar_setbackdisabled``"
+
+#: ../../source/imperative/components/title_bar.rst:90
+msgid "Disables the Back button while keeping it visible when ``true``."
+msgstr "为 ``true`` 时禁用返回按钮但保持可见。"
+
+#: ../../source/imperative/components/title_bar.rst:91
+msgid "``showtoggle`` / ``xtk_titlebar_setshowtoggle``"
+msgstr "``showtoggle`` / ``xtk_titlebar_setshowtoggle``"
+
+#: ../../source/imperative/components/title_bar.rst:93
+msgid "Shows or hides the hamburger pane-toggle button."
+msgstr "显示或隐藏汉堡菜单样式的窗格切换按钮。"
+
+#: ../../source/imperative/components/title_bar.rst:94
+msgid "``integrate`` / ``xtk_titlebar_setintegrate``"
+msgstr "``integrate`` / ``xtk_titlebar_setintegrate``"
+
+#: ../../source/imperative/components/title_bar.rst:96
+msgid ""
+"Integrates with native Win32 caption hit-testing and caption buttons "
+"(leave ``false`` for inline preview bars)."
+msgstr "接入原生 Win32 标题栏命中测试与系统标题栏按钮（页内预览演示条请保持 ``false`` ）。"
+
+#: ../../source/imperative/components/title_bar.rst:102
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/title_bar.rst:103
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/title_bar.rst:105
+msgid "``xtk_titlebar_oninvoke``"
+msgstr "``xtk_titlebar_oninvoke``"
+
+#: ../../source/imperative/components/title_bar.rst:106
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/title_bar.rst:107
+msgid "Fires when the Back button is clicked."
+msgstr "点击返回按钮时触发。"
+
+#: ../../source/imperative/components/title_bar.rst:108
+msgid "``xtk_titlebar_ontoggle``"
+msgstr "``xtk_titlebar_ontoggle``"
+
+#: ../../source/imperative/components/title_bar.rst:109
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` (``u.b``)"
+
+#: ../../source/imperative/components/title_bar.rst:110
+msgid "Fires when the pane-toggle button is clicked."
+msgstr "点击窗格切换按钮时触发。"
+

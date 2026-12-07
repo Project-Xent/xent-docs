@@ -1,0 +1,214 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/auto_suggest.rst:2
+msgid "AutoSuggestBox"
+msgstr "AutoSuggestBox"
+
+#: ../../source/declarative/components/auto_suggest.rst:4
+msgid ""
+"``xtk_suggest`` pairs a text input with a live suggestion popup and an "
+"optional query icon button — register "
+"``flux_controls_use(&flux_ctrl_suggest)``."
+msgstr ""
+"``xtk_suggest`` 将文本输入框与实时候选浮层、可选的查询图标按钮组合在一起——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_suggest)`` 。"
+
+#: ../../source/declarative/components/auto_suggest.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/auto_suggest.rst:33
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/auto_suggest.rst:36
+msgid "Handling Text, Chosen Item, and Query Submission"
+msgstr "处理输入文本、候选项选中与查询提交"
+
+#: ../../source/declarative/components/auto_suggest.rst:38
+msgid ""
+"Typing posts ``.on_text`` with ``msg.ptr`` so your model can update "
+"``query_text`` and supply filtered ``suggestions`` on the next frame. "
+"Arrow keys preview items in the popup, and pressing ``Enter`` or clicking"
+" the query button posts ``.query``:"
+msgstr ""
+"用户输入时会触发 ``.on_text`` 并通过 ``msg.ptr`` 传入当前文本，模型可据此更新 ``query_text`` "
+"并在下一帧提供筛选后的 ``suggestions`` 。上下方向键可在浮层中预览候选项，按 ``Enter`` 或点击查询按钮则投递 "
+"``.query`` ："
+
+#: ../../source/declarative/components/auto_suggest.rst:53
+msgid "Versioned Suggestion Lists"
+msgstr "带版本号的候选列表"
+
+#: ../../source/declarative/components/auto_suggest.rst:55
+#, python-brace-format
+msgid ""
+"When ``suggestions`` points to a persistent array owned by your model "
+"rather than per-frame stack strings, set ``.version = {.ptr = "
+"m->suggestions, .revision = m->suggestions_rev}`` (with non-zero "
+"``revision``) to avoid copying strings on frames where the list did not "
+"change."
+msgstr ""
+"当 ``suggestions`` 指向由模型长期持有的数组而非每帧临时构造的栈字符串时，可设置 ``.version = {.ptr = "
+"m->suggestions, .revision = m->suggestions_rev}`` （ ``revision`` "
+"需为非零值），从而在候选列表未变化的帧中跳过字符串复制。"
+
+#: ../../source/declarative/components/auto_suggest.rst:58
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/auto_suggest.rst:60
+msgid ""
+"The ``placeholder`` argument to ``xtk_suggest(ui, placeholder, desc)`` is"
+" displayed when ``content`` is empty."
+msgstr ""
+"``xtk_suggest(ui, placeholder, desc)`` 的 ``placeholder`` 参数会在 ``content``"
+" 为空时显示。"
+
+#: ../../source/declarative/components/auto_suggest.rst:66
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/auto_suggest.rst:67
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/auto_suggest.rst:68
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/auto_suggest.rst:69
+msgid "``content``"
+msgstr "``content``"
+
+#: ../../source/declarative/components/auto_suggest.rst:70
+#: ../../source/declarative/components/auto_suggest.rst:79
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/auto_suggest.rst:71
+msgid "Current UTF-8 text in the input box."
+msgstr "输入框当前的 UTF-8 文本。"
+
+#: ../../source/declarative/components/auto_suggest.rst:72
+msgid "``suggestions``"
+msgstr "``suggestions``"
+
+#: ../../source/declarative/components/auto_suggest.rst:73
+msgid "``char const *const *``"
+msgstr "``char const *const *``"
+
+#: ../../source/declarative/components/auto_suggest.rst:74
+msgid "Array of ``nitem`` UTF-8 suggestion strings shown in the dropdown popup."
+msgstr "下拉浮层中显示的 ``nitem`` 条 UTF-8 候选字符串数组。"
+
+#: ../../source/declarative/components/auto_suggest.rst:75
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/auto_suggest.rst:76
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/auto_suggest.rst:77
+msgid "Number of entries in ``suggestions``."
+msgstr "``suggestions`` 中的条目数量。"
+
+#: ../../source/declarative/components/auto_suggest.rst:78
+msgid "``query_icon``"
+msgstr "``query_icon``"
+
+#: ../../source/declarative/components/auto_suggest.rst:80
+msgid "Optional trailing button icon name (commonly ``\"Search\"``)."
+msgstr "尾部查询按钮的可选图标名称（常用 ``\"Search\"`` ）。"
+
+#: ../../source/declarative/components/auto_suggest.rst:81
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/auto_suggest.rst:82
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/auto_suggest.rst:83
+msgid "Disables typing and the query button when ``true``."
+msgstr "为 ``true`` 时禁用文本输入与查询按钮。"
+
+#: ../../source/declarative/components/auto_suggest.rst:84
+msgid "``on_text``"
+msgstr "``on_text``"
+
+#: ../../source/declarative/components/auto_suggest.rst:85
+#: ../../source/declarative/components/auto_suggest.rst:88
+#: ../../source/declarative/components/auto_suggest.rst:91
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/auto_suggest.rst:86
+msgid ""
+"Posted when the user edits text; ``msg.ptr`` holds the temporary UTF-8 "
+"string."
+msgstr "用户编辑文本时投递； ``msg.ptr`` 指向临时 UTF-8 字符串。"
+
+#: ../../source/declarative/components/auto_suggest.rst:87
+msgid "``query``"
+msgstr "``query``"
+
+#: ../../source/declarative/components/auto_suggest.rst:89
+msgid ""
+"Posted on ``Enter``, suggestion click, or query button click; ``msg.ptr``"
+" is the query text and ``msg.i`` is the chosen suggestion index (or "
+"``-1``)."
+msgstr ""
+"按 ``Enter`` 、点击候选项或点击查询按钮时投递； ``msg.ptr`` 为查询文本， ``msg.i`` "
+"为所选候选项的索引（未选中任何候选项时为 ``-1`` ）。"
+
+#: ../../source/declarative/components/auto_suggest.rst:90
+msgid "``on_chosen``"
+msgstr "``on_chosen``"
+
+#: ../../source/declarative/components/auto_suggest.rst:92
+msgid ""
+"Posted when a suggestion is highlighted/chosen; ``msg.i`` is its zero-"
+"based index."
+msgstr "高亮或选中某个候选项时投递； ``msg.i`` 为从 0 开始的索引。"
+
+#: ../../source/declarative/components/auto_suggest.rst:93
+msgid "``version``"
+msgstr "``version``"
+
+#: ../../source/declarative/components/auto_suggest.rst:94
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/auto_suggest.rst:95
+#, python-brace-format
+msgid "Optional ``{ptr, revision}`` token for persistent ``suggestions`` arrays."
+msgstr "持久化 ``suggestions`` 数组可选用的 ``{ptr, revision}`` 版本标记。"
+
+#: ../../source/declarative/components/auto_suggest.rst:97
+msgid ""
+"See :doc:`navigation_view` for placing an ``AutoSuggestBox`` in "
+"``XTK_NAV_SLOT_SEARCH``."
+msgstr ""
+"将 ``AutoSuggestBox`` 放入 ``XTK_NAV_SLOT_SEARCH`` 搜索槽位的做法详见 "
+":doc:`navigation_view` 。"
+

@@ -1,0 +1,152 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/expander.rst:3
+msgid "Expander"
+msgstr "Expander"
+
+#: ../../source/imperative/components/expander.rst:5
+msgid ""
+"``xtk_expander_create`` displays a clickable header card that expands or "
+"collapses a child content container. Register "
+"``flux_controls_use(&flux_ctrl_expander)`` (which automatically registers"
+" its internal ``exphead``, ``expbody``, and ``text`` modules)."
+msgstr ""
+"``xtk_expander_create`` 显示带可点击标题栏的卡片，用于展开或折叠下方的子内容容器。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_expander)`` （会自动注册内部的 ``exphead`` 、 "
+"``expbody`` 与 ``text`` 模块）。"
+
+#: ../../source/imperative/components/expander.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/expander.rst:35
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/expander.rst:38
+msgid "Structured body layout"
+msgstr "自定义折叠区内部布局"
+
+#: ../../source/imperative/components/expander.rst:40
+msgid ""
+"Parent a row or column ``xtk_container_create`` to ``xtk_ref_local(exp)``"
+" when the collapsible body needs custom padding, gaps, or multiple rows:"
+msgstr ""
+"如果折叠内容区需要自定义内边距、间距或多行排列，可在 ``xtk_ref_local(exp)`` 下挂一个行或列方向的 "
+"``xtk_container_create`` ："
+
+#: ../../source/imperative/components/expander.rst:59
+msgid "Programmatic expand and collapse"
+msgstr "由代码控制展开与折叠"
+
+#: ../../source/imperative/components/expander.rst:61
+msgid ""
+"Toggle an existing expander from another control callback with "
+"``xtk_expander_setexpanded``:"
+msgstr "在其他控件回调中调用 ``xtk_expander_setexpanded`` 即可切换已有 ``Expander`` 的展开状态："
+
+#: ../../source/imperative/components/expander.rst:68
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/expander.rst:70
+msgid ""
+"``xtk_expander_create`` accepts ``XtkExpanderProps`` "
+"(``XTK_EXPANDER_*_MASK``). Low-level part constructors "
+"``xtk_exphead_create`` (``XtkItemProps``) and ``xtk_expbody_create`` "
+"(``XtkContainerProps``) are also available when building custom composite"
+" templates. For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_expander_create`` 接受 ``XtkExpanderProps`` （ ``XTK_EXPANDER_*_MASK``"
+" ）。构建自定义复合模板时也可直接使用底层部件构造函数 ``xtk_exphead_create`` （ ``XtkItemProps`` ）与 "
+"``xtk_expbody_create`` （ ``XtkContainerProps`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/expander.rst:76
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/expander.rst:77
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/expander.rst:78
+#: ../../source/imperative/components/expander.rst:95
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/expander.rst:79
+msgid "``text`` / ``xtk_expander_settext``"
+msgstr "``text`` / ``xtk_expander_settext``"
+
+#: ../../source/imperative/components/expander.rst:80
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/expander.rst:81
+msgid "Header label shown next to the chevron."
+msgstr "显示在展开箭头旁的标题文字。"
+
+#: ../../source/imperative/components/expander.rst:82
+msgid "``expanded`` / ``xtk_expander_setexpanded``"
+msgstr "``expanded`` / ``xtk_expander_setexpanded``"
+
+#: ../../source/imperative/components/expander.rst:83
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/expander.rst:84
+msgid "Whether the body container is expanded (``false`` by default)."
+msgstr "内容区是否处于展开状态（默认为 ``false`` ）。"
+
+#: ../../source/imperative/components/expander.rst:85
+msgid "``contenth`` / ``xtk_expander_setcontenth``"
+msgstr "``contenth`` / ``xtk_expander_setcontenth``"
+
+#: ../../source/imperative/components/expander.rst:86
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/expander.rst:87
+msgid "Explicit height for the expanded content area in DIPs when needed."
+msgstr "需要时显式指定展开后内容区的高度（单位 DIP）。"
+
+#: ../../source/imperative/components/expander.rst:93
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/expander.rst:94
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/expander.rst:96
+msgid "``xtk_expander_ontoggle``"
+msgstr "``xtk_expander_ontoggle``"
+
+#: ../../source/imperative/components/expander.rst:97
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` （ ``u.b`` ）"
+
+#: ../../source/imperative/components/expander.rst:98
+msgid "Fires ``true`` when expanded and ``false`` when collapsed by the user."
+msgstr "用户点击展开时携带 ``true`` 触发，折叠时携带 ``false`` 触发。"
+

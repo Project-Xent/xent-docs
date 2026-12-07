@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:2
+msgid "PullToRefresh"
+msgstr "PullToRefresh"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:4
+msgid ""
+"``xtk_refresh`` wraps a scrollable child (such as ``xtk_list`` or "
+"``xtk_scroll``) in a pull-to-refresh container with an animated refresh "
+"visualizer — register ``flux_controls_use(&flux_ctrl_refresh)``."
+msgstr ""
+"``xtk_refresh`` 将可滚动子控件（如 ``xtk_list`` 或 ``xtk_scroll`` "
+"）包裹在带刷新动画指示器的下拉刷新容器中；使用前需注册 ``flux_controls_use(&flux_ctrl_refresh)`` 。"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:35
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:38
+msgid "Completing an Asynchronous Refresh"
+msgstr "完成异步刷新"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:40
+msgid ""
+"When the user pulls past the threshold, ``.on_refresh`` posts to "
+"``update()``. Set ``m->refresh_busy = true`` while fetching data, then "
+"clear ``m->refresh_busy = false`` (for example via ``flux_app_post`` when"
+" background work finishes) to retract the spinner:"
+msgstr ""
+"用户拉动越过阈值并松手后， ``.on_refresh`` 会向 ``update()`` 投递消息。拉取数据期间可将 "
+"``m->refresh_busy = true`` 保持为真，后台任务完成后再清回 ``m->refresh_busy = false`` "
+"（例如通过 ``flux_app_post`` 通知）即可收起旋转指示器："
+
+#: ../../source/declarative/components/pull_to_refresh.rst:53
+msgid "Custom Pull Edge and Threshold"
+msgstr "自定义拉动方向与触发阈值"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:55
+msgid ""
+"Change ``.direction`` to trigger refresh from any edge and tune "
+"``.visualizer_size`` / ``.threshold_ratio``:"
+msgstr ""
+"修改 ``.direction`` 可从任意边缘拉动触发刷新，并可按需调整 ``.visualizer_size`` 与 "
+"``.threshold_ratio`` ："
+
+#: ../../source/declarative/components/pull_to_refresh.rst:72
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:78
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:79
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:80
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:81
+msgid "``direction``"
+msgstr "``direction``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:82
+msgid "``XtkPullDirection``"
+msgstr "``XtkPullDirection``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:83
+msgid ""
+"``XTK_PULL_TOP_TO_BOTTOM`` (default), ``XTK_PULL_LEFT_TO_RIGHT``, "
+"``XTK_PULL_RIGHT_TO_LEFT``, or ``XTK_PULL_BOTTOM_TO_TOP``."
+msgstr ""
+"``XTK_PULL_TOP_TO_BOTTOM`` （默认）、 ``XTK_PULL_LEFT_TO_RIGHT`` 、 "
+"``XTK_PULL_RIGHT_TO_LEFT`` 或 ``XTK_PULL_BOTTOM_TO_TOP`` 。"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:84
+msgid "``visualizer_size``"
+msgstr "``visualizer_size``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:85
+#: ../../source/declarative/components/pull_to_refresh.rst:88
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:86
+msgid "Pull distance extent in DIPs (defaults to ``100.0f`` when ``<= 0.0f``)."
+msgstr "拉动指示行程范围，单位为 DIP（ ``<= 0.0f`` 时默认为 ``100.0f`` ）。"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:87
+msgid "``threshold_ratio``"
+msgstr "``threshold_ratio``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:89
+msgid ""
+"Fraction of ``visualizer_size`` required to trigger refresh (defaults to "
+"``0.8f`` when ``<= 0.0f``)."
+msgstr "触发刷新所需的拉动比例，相对于 ``visualizer_size`` （ ``<= 0.0f`` 时默认为 ``0.8f`` ）。"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:90
+msgid "``is_refreshing``"
+msgstr "``is_refreshing``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:91
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:92
+msgid "Keeps the refresh spinner active while ``true``."
+msgstr "为 ``true`` 时保持刷新指示器处于旋转状态。"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:93
+msgid "``on_refresh``"
+msgstr "``on_refresh``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:94
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:95
+msgid "Posted when a pull gesture crosses the threshold and releases."
+msgstr "拉动手势越过阈值并释放时投递。"
+
+#: ../../source/declarative/components/pull_to_refresh.rst:97
+msgid ""
+"See :doc:`list_view` and :doc:`scroll` for scrollable children to place "
+"inside ``xtk_refresh``."
+msgstr "可放入 ``xtk_refresh`` 内部的可滚动子控件参见 :doc:`list_view` 与 :doc:`scroll` 。"
+

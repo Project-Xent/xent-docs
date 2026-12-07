@@ -1,0 +1,842 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/transactions_and_events.rst:2
+msgid "Transactions, Props & Events"
+msgstr "事务、属性与事件"
+
+#: ../../source/imperative/transactions_and_events.rst:4
+msgid ""
+"All tree mutations and event subscriptions in the imperative API go "
+"through ``XtkTxn`` transactions on an ``XtkScene``. Either every "
+"operation in a transaction succeeds together, or the scene rolls back "
+"untouched."
+msgstr ""
+"命令式 API 中的所有控件树变更与事件订阅，都通过 ``XtkScene`` 上的 ``XtkTxn`` "
+"事务完成。同一事务内的操作要么全部成功生效，要么完整回滚、不改动现场。"
+
+#: ../../source/imperative/transactions_and_events.rst:7
+msgid "Working with ``XtkTxn``"
+msgstr "使用 ``XtkTxn``"
+
+#: ../../source/imperative/transactions_and_events.rst:9
+msgid ""
+"Open a transaction with ``xtk_txn_begin(&scene, &txn)`` and commit it "
+"with ``xtk_txn_commit(&txn, &diag)``. Inside a transaction, controls are "
+"addressed through ``XtkNodeRef`` values:"
+msgstr ""
+"用 ``xtk_txn_begin(&scene, &txn)`` 开启事务，用 ``xtk_txn_commit(&txn, &diag)`` "
+"提交事务。在事务内部，控件统一通过 ``XtkNodeRef`` 引用："
+
+#: ../../source/imperative/transactions_and_events.rst:11
+msgid ""
+"``xtk_ref_existing(ctrl)`` — References an already-committed ``XtkCtrl`` "
+"handle (such as ``xtk_scene_root(&scene)``)."
+msgstr ""
+"``xtk_ref_existing(ctrl)`` —— 引用已提交的 ``XtkCtrl`` 句柄（例如 "
+"``xtk_scene_root(&scene)`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:12
+msgid ""
+"``xtk_ref_local(local_id)`` — References a control created earlier in the"
+" *same* transaction."
+msgstr "``xtk_ref_local(local_id)`` —— 引用在 *同一个* 事务中早先创建的控件。"
+
+#: ../../source/imperative/transactions_and_events.rst:13
+msgid ""
+"``xtk_ref_none()`` — Represents an empty anchor (for example, appending "
+"at the end of a parent's child list)."
+msgstr "``xtk_ref_none()`` —— 表示空锚点（例如追加到父节点子列表末尾）。"
+
+#: ../../source/imperative/transactions_and_events.rst:16
+msgid "Creating, Moving, Reparenting & Destroying Controls"
+msgstr "创建、移动、跨父节点重挂与销毁控件"
+
+#: ../../source/imperative/transactions_and_events.rst:18
+msgid ""
+"**Create**: Call typed helpers such as ``xtk_button_create(&txn, parent, "
+"&props)`` (which append at the end of ``parent``), or call "
+"``xtk_txn_create(&txn, XTK_CTRL_BUTTON, parent, before, patches, count)``"
+" to insert directly before a specific sibling."
+msgstr ""
+"**创建** ：调用 ``xtk_button_create(&txn, parent, &props)`` 等强类型辅助函数（追加到 "
+"``parent`` 末尾），或调用 ``xtk_txn_create(&txn, XTK_CTRL_BUTTON, parent, "
+"before, patches, count)`` 直接插入到指定兄弟节点之前。"
+
+#: ../../source/imperative/transactions_and_events.rst:19
+msgid ""
+"**Reorder within the same parent**: ``xtk_txn_move(&txn, parent, child, "
+"before)`` moves ``child`` before ``before`` under ``parent`` (pass "
+"``xtk_ref_none()`` for ``before`` to move to the end)."
+msgstr ""
+"**同父节点内调整顺序** ： ``xtk_txn_move(&txn, parent, child, before)`` 将 "
+"``parent`` 下的 ``child`` 移到 ``before`` 之前（ ``before`` 传 ``xtk_ref_none()``"
+" 则移到末尾）。"
+
+#: ../../source/imperative/transactions_and_events.rst:20
+msgid ""
+"**Move to a different parent**: ``xtk_txn_reparent(&txn, child, "
+"new_parent, before)`` detaches ``child`` from its old parent and inserts "
+"it under ``new_parent`` before ``before``."
+msgstr ""
+"**跨父节点移动** ： ``xtk_txn_reparent(&txn, child, new_parent, before)`` 将 "
+"``child`` 从原父节点摘下，插入到 ``new_parent`` 下的 ``before`` 之前。"
+
+#: ../../source/imperative/transactions_and_events.rst:21
+msgid ""
+"**Destroy**: ``xtk_txn_drop(&txn, target)`` destroys ``target`` and its "
+"entire subtree, automatically removing any event subscriptions attached "
+"to those controls."
+msgstr ""
+"**销毁** ： ``xtk_txn_drop(&txn, target)`` 销毁 ``target`` "
+"及其整棵子树，并自动移除挂在这些控件上的全部事件订阅。"
+
+#: ../../source/imperative/transactions_and_events.rst:51
+msgid "Handling Commit Diagnostics & Aborting"
+msgstr "处理提交诊断与中止事务"
+
+#: ../../source/imperative/transactions_and_events.rst:53
+msgid ""
+"If you abandon a transaction *before* calling ``xtk_txn_commit``, free "
+"its batch buffer with ``xtk_txn_abort(&txn)``."
+msgstr "如果在调用 ``xtk_txn_commit`` *之前* 放弃了事务，需调用 ``xtk_txn_abort(&txn)`` 释放其批处理缓冲区。"
+
+#: ../../source/imperative/transactions_and_events.rst:55
+msgid ""
+"When ``xtk_txn_commit(&txn, &diag)`` fails, it frees the transaction's "
+"batch, rolls back any partial work, fills ``diag``, and returns ``NULL``:"
+msgstr ""
+"当 ``xtk_txn_commit(&txn, &diag)`` 失败时，它会释放事务批处理缓冲、回滚半途修改、填充 ``diag`` 并返回 "
+"``NULL`` ："
+
+#: ../../source/imperative/transactions_and_events.rst:57
+msgid ""
+"``diag.error`` — ``XtkBatchError`` code (such as "
+"``XTK_BATCH_ERR_INVALID_HANDLE`` for a destroyed ``XtkCtrl``, "
+"``XTK_BATCH_ERR_INVALID_PROPERTY`` for an unsupported property/type pair,"
+" or ``XTK_BATCH_ERR_BACKEND`` when a control's "
+"``flux_controls_use(&flux_ctrl_*)`` module was not registered)."
+msgstr ""
+"``diag.error`` —— ``XtkBatchError`` 错误码（例如访问已销毁 ``XtkCtrl`` 时为 "
+"``XTK_BATCH_ERR_INVALID_HANDLE`` ，属性与类型不匹配时为 "
+"``XTK_BATCH_ERR_INVALID_PROPERTY`` ，未调用 "
+"``flux_controls_use(&flux_ctrl_*)`` 注册控件模块时为 ``XTK_BATCH_ERR_BACKEND`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:58
+msgid ""
+"``diag.failed_op`` — Zero-based index of the operation in the batch that "
+"failed, or ``UINT32_MAX`` for batch-level errors."
+msgstr "``diag.failed_op`` —— 批处理中失败操作的从零开始索引；若是批处理级错误则为 ``UINT32_MAX`` 。"
+
+#: ../../source/imperative/transactions_and_events.rst:59
+msgid ""
+"``diag.stage`` — ``XtkBatchStage`` (``XTK_BATCH_STAGE_VALIDATE``, "
+"``XTK_BATCH_STAGE_PREFLIGHT``, ``XTK_BATCH_STAGE_PREPARE``, or "
+"``XTK_BATCH_STAGE_COMMIT``)."
+msgstr ""
+"``diag.stage`` —— ``XtkBatchStage`` 阶段枚举（ ``XTK_BATCH_STAGE_VALIDATE`` 、 "
+"``XTK_BATCH_STAGE_PREFLIGHT`` 、 ``XTK_BATCH_STAGE_PREPARE`` 或 "
+"``XTK_BATCH_STAGE_COMMIT`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:62
+msgid "``Xtk*Props`` Bitmasks & UTF-8 Strings"
+msgstr "``Xtk*Props`` 位掩码与 UTF-8 字符串"
+
+#: ../../source/imperative/transactions_and_events.rst:64
+msgid ""
+"Every typed ``Xtk*Props`` struct in ``<xtk/xtk_controls.h>`` starts with "
+"two header fields:"
+msgstr "``<xtk/xtk_controls.h>`` 中的每个强类型 ``Xtk*Props`` 结构体都以两个头字段开头："
+
+#: ../../source/imperative/transactions_and_events.rst:71
+msgid ""
+"Only struct fields whose bit is present in ``.set`` are written to the "
+"batch; unset fields keep the control's default values (even if non-zero "
+"in memory, or zero in a designated initializer). Always combine the "
+"matching ``XTK_<GROUP>_<FIELD>_MASK`` constants in ``.set``:"
+msgstr ""
+"只有对应位出现在 ``.set`` "
+"位掩码中的结构体字段才会写入批处理；未置位的字段保持控件默认值（即使内存中非零，或在指定初始化器中被清零）。请务必在 ``.set`` "
+"中按位或组合对应的 ``XTK_<GROUP>_<FIELD>_MASK`` 常量："
+
+#: ../../source/imperative/transactions_and_events.rst:86
+msgid "UTF-8 String + ``*_len`` Pairs"
+msgstr "UTF-8 字符串与 ``*_len`` 字段对"
+
+#: ../../source/imperative/transactions_and_events.rst:88
+msgid ""
+"Every string property in an ``Xtk*Props`` struct has a pointer field and "
+"a ``uint32_t`` byte-length field (such as ``.text`` + ``.text_len``, "
+"``.placeholder`` + ``.placeholder_len``, ``.icon`` + ``.icon_len``, and "
+"``.tip`` + ``.tip_len``):"
+msgstr ""
+"``Xtk*Props`` 结构体中的每个字符串属性都由一个指针字段和一个 ``uint32_t`` 字节长度字段组成（如 ``.text`` +"
+" ``.text_len`` 、 ``.placeholder`` + ``.placeholder_len`` 、 ``.icon`` + "
+"``.icon_len`` 、 ``.tip`` + ``.tip_len`` ）："
+
+#: ../../source/imperative/transactions_and_events.rst:90
+msgid ""
+"**In** ``Xtk*Props`` **and typed** ``xtk_*_set*`` **setters**: If ``len``"
+" is non-zero, exact ``len`` UTF-8 bytes are copied (the slice does not "
+"need a trailing NUL). If ``len`` is ``0`` and the pointer is non-NULL, "
+"``strlen`` is used automatically. The host copies string bytes during the"
+" call, so stack buffers can be freed immediately afterward."
+msgstr ""
+"**在** ``Xtk*Props`` **和强类型** ``xtk_*_set*`` **函数中** ：若 ``len`` 非零，则精确拷贝 "
+"``len`` 个 UTF-8 字节（切片无需以 NUL 结尾）；若 ``len`` 为 ``0`` 且指针非 ``NULL`` ，则自动调用 "
+"``strlen`` 计算长度。宿主在调用期间就会拷走字符串字节，因此栈上缓冲区在调用返回后即可立即释放。"
+
+#: ../../source/imperative/transactions_and_events.rst:91
+msgid ""
+"**In low-level** ``xtk_ctrl_setstring`` **and** ``XtkValue`` "
+"(``XTK_VALUE_STRING``): ``len`` is always the exact byte length (``0`` "
+"means the empty string ``\"\"``)."
+msgstr ""
+"**在底层** ``xtk_ctrl_setstring`` **和** ``XtkValue`` （ ``XTK_VALUE_STRING`` "
+"） **中** ： ``len`` 始终表示精确字节长度（ ``0`` 代表空字符串 ``\"\"`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:94
+msgid "Reading & Updating Single Properties"
+msgstr "读取与更新单个属性"
+
+#: ../../source/imperative/transactions_and_events.rst:96
+#, python-brace-format
+msgid ""
+"Outside a multi-step ``XtkTxn``, update a single property on a committed "
+"``XtkCtrl`` using its generated setter (for example "
+"``xtk_button_setenabled(&scene, btn, false, (XtkChangeStamp){0})``) or "
+"the generic ``xtk_ctrl_set*`` helpers in ``<xtk/xtk_scene.h>``. Read a "
+"stored property back with ``xtk_ctrl_get``:"
+msgstr ""
+"在多步 ``XtkTxn`` 事务之外，若要修改已提交 ``XtkCtrl`` 的单个属性，可直接调用生成的强类型 setter（例如 "
+"``xtk_button_setenabled(&scene, btn, false, (XtkChangeStamp){0})`` ），或使用 "
+"``<xtk/xtk_scene.h>`` 中的通用 ``xtk_ctrl_set*`` 函数；需要读回已存属性时调用 "
+"``xtk_ctrl_get`` ："
+
+#: ../../source/imperative/transactions_and_events.rst:109
+msgid "Shared Properties Across Controls"
+msgstr "各控件通用属性"
+
+#: ../../source/imperative/transactions_and_events.rst:111
+msgid ""
+"Most ``Xtk*Props`` structs share a common prefix of layout, tooltip, "
+"localization, keyboard navigation, and accessibility fields (with mask "
+"names prefixed by the struct's group, such as ``XTK_BUTTON_W_MASK`` or "
+"``XTK_CONTAINER_ANAME_MASK``):"
+msgstr ""
+"大多数 ``Xtk*Props`` 结构体共享一套通用的布局、工具提示、区域语言、键盘导航与无障碍字段前缀（位掩码名称以该结构体的组名为前缀，如 "
+"``XTK_BUTTON_W_MASK`` 或 ``XTK_CONTAINER_ANAME_MASK`` ）："
+
+#: ../../source/imperative/transactions_and_events.rst:117
+msgid "Field(s)"
+msgstr "字段"
+
+#: ../../source/imperative/transactions_and_events.rst:118
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/transactions_and_events.rst:119
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/transactions_and_events.rst:120
+msgid "``w``, ``h``"
+msgstr "``w``, ``h``"
+
+#: ../../source/imperative/transactions_and_events.rst:121
+#: ../../source/imperative/transactions_and_events.rst:124
+#: ../../source/imperative/transactions_and_events.rst:130
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/transactions_and_events.rst:122
+msgid ""
+"Explicit width and height in DIPs. Pass ``NAN`` via ``xtk_ctrl_setf32`` /"
+" ``xtk_txn_set`` to clear back to auto-sizing."
+msgstr "显式宽高（单位 DIP）。通过 ``xtk_ctrl_setf32`` / ``xtk_txn_set`` 传入 ``NAN`` 可恢复为自动尺寸。"
+
+#: ../../source/imperative/transactions_and_events.rst:123
+msgid "``grow``, ``shrink``"
+msgstr "``grow``, ``shrink``"
+
+#: ../../source/imperative/transactions_and_events.rst:125
+msgid ""
+"Flex grow factor (all controls) and flex shrink factor (containers and "
+"flex slots)."
+msgstr "Flex 放大系数（所有控件支持）与 Flex 缩小系数（容器及 Flex 插槽支持）。"
+
+#: ../../source/imperative/transactions_and_events.rst:126
+msgid "``self``"
+msgstr "``self``"
+
+#: ../../source/imperative/transactions_and_events.rst:127
+msgid "``XentFlexAlign``"
+msgstr "``XentFlexAlign``"
+
+#: ../../source/imperative/transactions_and_events.rst:128
+msgid ""
+"Cross-axis alignment override on this item (``XENT_FLEX_ALIGN_AUTO``, "
+"``START``, ``END``, ``CENTER``, ``STRETCH``, ``BASELINE``)."
+msgstr ""
+"覆盖当前项的交叉轴对齐方式（ ``XENT_FLEX_ALIGN_AUTO`` 、 ``START`` 、 ``END`` 、 "
+"``CENTER`` 、 ``STRETCH`` 、 ``BASELINE`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:129
+msgid "``ml``, ``mt``, ``mr``, ``mb``"
+msgstr "``ml``, ``mt``, ``mr``, ``mb``"
+
+#: ../../source/imperative/transactions_and_events.rst:131
+msgid "Outer left, top, right, and bottom margins in DIPs."
+msgstr "左、上、右、下外边距（单位 DIP）。"
+
+#: ../../source/imperative/transactions_and_events.rst:132
+msgid "``tip`` (+ ``tip_len``)"
+msgstr "``tip`` (+ ``tip_len``)"
+
+#: ../../source/imperative/transactions_and_events.rst:133
+#: ../../source/imperative/transactions_and_events.rst:136
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/transactions_and_events.rst:134
+msgid ""
+"Hover tooltip text (register ``&flux_ctrl_tooltip`` if creating "
+"standalone tooltip overlays; the ``.tip`` property works on any control)."
+msgstr ""
+"悬停工具提示文本（若创建独立 ``Tooltip`` 浮层需注册 ``&flux_ctrl_tooltip`` ；而 ``.tip`` "
+"属性在任意控件上均可直接使用）。"
+
+#: ../../source/imperative/transactions_and_events.rst:135
+msgid "``lang`` (+ ``lang_len``)"
+msgstr "``lang`` (+ ``lang_len``)"
+
+#: ../../source/imperative/transactions_and_events.rst:137
+msgid ""
+"BCP-47 language tag (for example ``\"en-US\"``, ``\"zh-CN\"``, ``\"ja-"
+"JP\"``) inherited by DirectWrite text shaping and UI Automation."
+msgstr ""
+"BCP-47 语言标签（如 ``\"en-US\"`` 、 ``\"zh-CN\"`` 、 ``\"ja-JP\"`` ），供 "
+"DirectWrite 文本塑形与 UI Automation 继承。"
+
+#: ../../source/imperative/transactions_and_events.rst:138
+msgid "``tabstop``, ``tabindex``, ``tabnav``"
+msgstr "``tabstop``, ``tabindex``, ``tabnav``"
+
+#: ../../source/imperative/transactions_and_events.rst:139
+msgid "``bool``, ``int32_t``, ``XtkTabNav``"
+msgstr "``bool``, ``int32_t``, ``XtkTabNav``"
+
+#: ../../source/imperative/transactions_and_events.rst:140
+msgid ""
+"Overrides whether Tab visits the control, its numeric Tab order, and "
+"container Tab cycling (``XTK_TAB_NAV_LOCAL``, ``XTK_TAB_NAV_CYCLE``, "
+"``XTK_TAB_NAV_ONCE``)."
+msgstr ""
+"覆盖控件是否参与 Tab 停靠、数字 Tab 顺序，以及容器的 Tab 循环模式（ ``XTK_TAB_NAV_LOCAL`` 、 "
+"``XTK_TAB_NAV_CYCLE`` 、 ``XTK_TAB_NAV_ONCE`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:143
+msgid "Container Flow Direction & Drag-and-Drop Fields"
+msgstr "容器流向与拖放字段"
+
+#: ../../source/imperative/transactions_and_events.rst:145
+msgid ""
+"Controls that use ``XtkContainerProps`` (``container``, ``card``, "
+"``expbody``, ``dialogbody``, ``splitpane``, ``splitbody``) additionally "
+"support:"
+msgstr ""
+"使用 ``XtkContainerProps`` 的控件（ ``container`` 、 ``card`` 、 ``expbody`` 、 "
+"``dialogbody`` 、 ``splitpane`` 、 ``splitbody`` ）额外支持以下字段："
+
+#: ../../source/imperative/transactions_and_events.rst:147
+msgid ""
+"**Flow direction** (``flow``): ``XENT_DIRECTION_INHERIT``, "
+"``XENT_DIRECTION_LTR``, or ``XENT_DIRECTION_RTL``. Setting "
+"``XTK_PROP_FLOW_DIRECTION`` on ``xtk_scene_root(&scene)`` mirrors the "
+"entire window and popups for right-to-left languages."
+msgstr ""
+"**布局流向** （ ``flow`` ）： ``XENT_DIRECTION_INHERIT`` 、 "
+"``XENT_DIRECTION_LTR`` 或 ``XENT_DIRECTION_RTL`` 。在 "
+"``xtk_scene_root(&scene)`` 上设置 ``XTK_PROP_FLOW_DIRECTION`` "
+"，即可为从右向左书写的语言镜像翻转整个窗口及弹出层。"
+
+#: ../../source/imperative/transactions_and_events.rst:148
+msgid ""
+"**OLE drag and drop** (``drop``, ``dragtext``, ``dragfiles``): Set "
+"``.drop`` to ``XTK_DROP_COPY``, ``XTK_DROP_MOVE``, or ``XTK_DROP_LINK`` "
+"to accept drops (subscribe with ``xtk_container_ondraghover``, "
+"``ondropfiles``, ``ondroptext``). Set ``.dragtext`` or ``.dragfiles`` "
+"(newline-separated paths) to make the container a drag source (subscribe "
+"with ``xtk_container_ondragcompleted``)."
+msgstr ""
+"**OLE 拖放** （ ``drop`` 、 ``dragtext`` 、 ``dragfiles`` ）：将 ``.drop`` 设为 "
+"``XTK_DROP_COPY`` 、 ``XTK_DROP_MOVE`` 或 ``XTK_DROP_LINK`` 即可接收拖入数据（配合 "
+"``xtk_container_ondraghover`` 、 ``ondropfiles`` 、 ``ondroptext`` 订阅事件）；设置"
+" ``.dragtext`` 或 ``.dragfiles`` （换行符分隔的路径列表）即可让容器作为拖拽源（配合 "
+"``xtk_container_ondragcompleted`` 订阅完成事件）。"
+
+#: ../../source/imperative/transactions_and_events.rst:151
+msgid "Accessibility (``a*``) Fields"
+msgstr "无障碍（ ``a*`` ）字段"
+
+#: ../../source/imperative/transactions_and_events.rst:153
+msgid ""
+"Every standard control includes UI Automation properties directly on its "
+"``Xtk*Props`` struct:"
+msgstr "每个标准控件的 ``Xtk*Props`` 结构体都直接内建了 UI Automation 属性："
+
+#: ../../source/imperative/transactions_and_events.rst:155
+msgid ""
+"**Identity & labels**: ``aname`` (AutomationProperties.Name — always set "
+"this on icon-only buttons), ``aid`` (AutomationId), ``ahelp`` (HelpText),"
+" ``adesc`` (FullDescription), ``actype`` (LocalizedControlType), "
+"``aitem`` (ItemType), ``astatus`` (ItemStatus)."
+msgstr ""
+"**标识与标签** ： ``aname`` （ ``AutomationProperties.Name`` —— 纯图标按钮务必设置此项）、 "
+"``aid`` （ ``AutomationId`` ）、 ``ahelp`` （ ``HelpText`` ）、 ``adesc`` （ "
+"``FullDescription`` ）、 ``actype`` （ ``LocalizedControlType`` ）、 ``aitem``"
+" （ ``ItemType`` ）、 ``astatus`` （ ``ItemStatus`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:156
+msgid ""
+"**Shortcuts**: ``aaccel`` (AcceleratorKey display string), ``akey`` "
+"(AccessKey mnemonic, triggers KeyTips on Alt)."
+msgstr ""
+"**快捷键** ： ``aaccel`` （ ``AcceleratorKey`` 显示字符串）、 ``akey`` （ "
+"``AccessKey`` 助记键，按 Alt 时触发 KeyTips）。"
+
+#: ../../source/imperative/transactions_and_events.rst:157
+msgid ""
+"**Landmarks, headings & live regions**: ``alandmark`` (``XtkLandmark``: "
+"``NONE``, ``CUSTOM``, ``FORM``, ``MAIN``, ``NAVIGATION``, ``SEARCH``), "
+"``alandname``, ``aheading`` (``XtkHeadingLevel``: ``NONE``, ``LEVEL1`` .."
+" ``LEVEL9``), ``alive`` (``XtkLiveSetting``: ``XTK_LIVE_OFF``, "
+"``XTK_LIVE_POLITE``, ``XTK_LIVE_ASSERTIVE``), ``aview`` "
+"(``XtkAccessView``: ``CONTENT``, ``CONTROL``, ``RAW``)."
+msgstr ""
+"**地标、标题与实时区域** ： ``alandmark`` （ ``XtkLandmark`` ： ``NONE`` 、 ``CUSTOM`` "
+"、 ``FORM`` 、 ``MAIN`` 、 ``NAVIGATION`` 、 ``SEARCH`` ）、 ``alandname`` 、 "
+"``aheading`` （ ``XtkHeadingLevel`` ： ``NONE`` 、 ``LEVEL1`` .. ``LEVEL9`` "
+"）、 ``alive`` （ ``XtkLiveSetting`` ： ``XTK_LIVE_OFF`` 、 "
+"``XTK_LIVE_POLITE`` 、 ``XTK_LIVE_ASSERTIVE`` ）、 ``aview`` （ "
+"``XtkAccessView`` ： ``CONTENT`` 、 ``CONTROL`` 、 ``RAW`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:158
+msgid ""
+"**Form & set metadata**: ``arequired``, ``avalid``, ``aperipheral``, "
+"``adialog`` (``bool``); ``apos`` (PositionInSet), ``asize`` (SizeOfSet), "
+"``alevel``, ``aculture`` (``int32_t``)."
+msgstr ""
+"**表单与集合元数据** ： ``arequired`` 、 ``avalid`` 、 ``aperipheral`` 、 ``adialog``"
+" （ ``bool`` ）； ``apos`` （ ``PositionInSet`` ）、 ``asize`` （ ``SizeOfSet`` "
+"）、 ``alevel`` 、 ``aculture`` （ ``int32_t`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:159
+msgid ""
+"**Peer relationships** (target ``aid`` strings): ``alabel`` (LabeledBy), "
+"``adescribed`` (DescribedBy), ``aflowsto``, ``aflowsfrom``, "
+"``acontrols``."
+msgstr ""
+"**关联节点** （填入目标控件的 ``aid`` 字符串）： ``alabel`` （ ``LabeledBy`` ）、 "
+"``adescribed`` （ ``DescribedBy`` ）、 ``aflowsto`` 、 ``aflowsfrom`` 、 "
+"``acontrols`` 。"
+
+#: ../../source/imperative/transactions_and_events.rst:162
+msgid "Subscribing to Events & Reading Payloads"
+msgstr "订阅事件与读取载荷"
+
+#: ../../source/imperative/transactions_and_events.rst:164
+msgid "Event callbacks share a single signature:"
+msgstr "所有事件回调共用同一个函数签名："
+
+#: ../../source/imperative/transactions_and_events.rst:170
+msgid ""
+"The host borrows ``arg`` until the subscription is removed with "
+"``xtk_txn_off(&txn, sub_id)``, the target control is dropped, or the host"
+" is destroyed."
+msgstr "宿主会借用 ``arg`` 指针，直到通过 ``xtk_txn_off(&txn, sub_id)`` 取消订阅、目标控件被销毁或宿主被销毁。"
+
+#: ../../source/imperative/transactions_and_events.rst:173
+msgid "Typed ``xtk_*_on*`` vs. Phase Routing with ``xtk_txn_on``"
+msgstr "强类型 ``xtk_*_on*`` 与 ``xtk_txn_on`` 阶段路由"
+
+#: ../../source/imperative/transactions_and_events.rst:175
+msgid ""
+"Generated helpers like ``xtk_button_oninvoke(&txn, target, fn, arg)`` "
+"subscribe to ``XTK_EVENT_PHASE_MASK_TARGET`` (and ``xtk_*_onkeydown`` / "
+"``xtk_*_onkeyup`` subscribe to ``XTK_EVENT_PHASE_MASK_TARGET | "
+"XTK_EVENT_PHASE_MASK_BUBBLE``)."
+msgstr ""
+"``xtk_button_oninvoke(&txn, target, fn, arg)`` 等生成的辅助函数默认订阅 "
+"``XTK_EVENT_PHASE_MASK_TARGET`` 阶段（而 ``xtk_*_onkeydown`` / "
+"``xtk_*_onkeyup`` 默认订阅 ``XTK_EVENT_PHASE_MASK_TARGET | "
+"XTK_EVENT_PHASE_MASK_BUBBLE`` ）。"
+
+#: ../../source/imperative/transactions_and_events.rst:176
+msgid ""
+"Call ``xtk_txn_on(&txn, target, event_id, phases, fn, arg)`` directly "
+"when you want to intercept routed events on an ancestor container during "
+"``XTK_EVENT_PHASE_MASK_CAPTURE`` or ``XTK_EVENT_PHASE_MASK_BUBBLE``. "
+"Inside ``fn``, ``event->target`` is the originating control, "
+"``event->current_target`` is the control whose listener is running, and "
+"``event->phase`` is the active phase."
+msgstr ""
+"若要在祖先容器上于 ``XTK_EVENT_PHASE_MASK_CAPTURE`` （捕获）或 "
+"``XTK_EVENT_PHASE_MASK_BUBBLE`` （冒泡）阶段拦截路由事件，可直接调用 ``xtk_txn_on(&txn, "
+"target, event_id, phases, fn, arg)`` 。在回调 ``fn`` 内， ``event->target`` "
+"是最初触发事件的控件， ``event->current_target`` 是当前正在执行监听器的控件， ``event->phase`` "
+"是当前所处的传播阶段。"
+
+#: ../../source/imperative/transactions_and_events.rst:178
+msgid "Callback return values combine ``XtkEventDisposition`` flags:"
+msgstr "回调返回值可按位组合 ``XtkEventDisposition`` 标志："
+
+#: ../../source/imperative/transactions_and_events.rst:180
+msgid "``XTK_EVENT_CONTINUE`` (``0``) — Leave unhandled and keep routing."
+msgstr "``XTK_EVENT_CONTINUE`` （ ``0`` ）—— 保持未处理状态并继续路由。"
+
+#: ../../source/imperative/transactions_and_events.rst:181
+msgid ""
+"``XTK_EVENT_HANDLED`` — Mark handled while allowing remaining listeners "
+"to run."
+msgstr "``XTK_EVENT_HANDLED`` —— 标记为已处理，但允许后续监听器继续执行。"
+
+#: ../../source/imperative/transactions_and_events.rst:182
+msgid ""
+"``XTK_EVENT_PREVENT_DEFAULT`` — Suppress the host's built-in action (such"
+" as key handling and ``WM_CHAR`` text insertion on "
+"``XTK_EVENT_KEY_DOWN``)."
+msgstr ""
+"``XTK_EVENT_PREVENT_DEFAULT`` —— 阻止宿主的默认行为（例如在 ``XTK_EVENT_KEY_DOWN`` "
+"上阻止默认按键处理与 ``WM_CHAR`` 字符输入）。"
+
+#: ../../source/imperative/transactions_and_events.rst:183
+msgid ""
+"``XTK_EVENT_STOP_PROPAGATION`` — Stop routing to subsequent "
+"capture/target/bubble phases after the current node finishes."
+msgstr "``XTK_EVENT_STOP_PROPAGATION`` —— 当前节点的监听器执行完毕后，停止向后续捕获/目标/冒泡阶段传播。"
+
+#: ../../source/imperative/transactions_and_events.rst:184
+msgid ""
+"``XTK_EVENT_STOP_IMMEDIATE`` — Stop invoking any further listeners, even "
+"on the same node."
+msgstr "``XTK_EVENT_STOP_IMMEDIATE`` —— 立即停止调用后续任何监听器，包括挂在同一节点上的其余监听器。"
+
+#: ../../source/imperative/transactions_and_events.rst:187
+msgid "Reading ``XtkEventPayload``"
+msgstr "读取 ``XtkEventPayload``"
+
+#: ../../source/imperative/transactions_and_events.rst:189
+msgid ""
+"Inspect ``event->payload.kind`` and read the matching union member from "
+"``event->payload.u``:"
+msgstr "先检查 ``event->payload.kind`` ，再从 ``event->payload.u`` 读取对应的联合体成员："
+
+#: ../../source/imperative/transactions_and_events.rst:195
+msgid "``XtkEventPayloadKind``"
+msgstr "``XtkEventPayloadKind``"
+
+#: ../../source/imperative/transactions_and_events.rst:196
+msgid "Union Member"
+msgstr "联合体成员"
+
+#: ../../source/imperative/transactions_and_events.rst:197
+msgid "Typical Events & Notes"
+msgstr "典型事件与说明"
+
+#: ../../source/imperative/transactions_and_events.rst:198
+msgid "``XTK_EVENT_PAYLOAD_NONE``"
+msgstr "``XTK_EVENT_PAYLOAD_NONE``"
+
+#: ../../source/imperative/transactions_and_events.rst:199
+msgid "*(none)*"
+msgstr "*（无）*"
+
+#: ../../source/imperative/transactions_and_events.rst:200
+msgid ""
+"``XTK_EVENT_INVOKE``, ``XTK_EVENT_FIT``, ``XTK_EVENT_BACK_REQUESTED``, "
+"``XTK_EVENT_IMAGE_OPENED``, ``XTK_EVENT_IMAGE_FAILED``"
+msgstr ""
+"``XTK_EVENT_INVOKE`` 、 ``XTK_EVENT_FIT`` 、 ``XTK_EVENT_BACK_REQUESTED`` 、"
+" ``XTK_EVENT_IMAGE_OPENED`` 、 ``XTK_EVENT_IMAGE_FAILED``"
+
+#: ../../source/imperative/transactions_and_events.rst:201
+msgid "``XTK_EVENT_PAYLOAD_BOOL``"
+msgstr "``XTK_EVENT_PAYLOAD_BOOL``"
+
+#: ../../source/imperative/transactions_and_events.rst:202
+msgid "``u.b``"
+msgstr "``u.b``"
+
+#: ../../source/imperative/transactions_and_events.rst:203
+msgid ""
+"``XTK_EVENT_CHANGE_BOOL``, ``XTK_EVENT_TOGGLE``, ``XTK_EVENT_OPEN``, "
+"``XTK_EVENT_DRAG_HOVER``"
+msgstr ""
+"``XTK_EVENT_CHANGE_BOOL`` 、 ``XTK_EVENT_TOGGLE`` 、 ``XTK_EVENT_OPEN`` 、 "
+"``XTK_EVENT_DRAG_HOVER``"
+
+#: ../../source/imperative/transactions_and_events.rst:204
+msgid "``XTK_EVENT_PAYLOAD_I32``"
+msgstr "``XTK_EVENT_PAYLOAD_I32``"
+
+#: ../../source/imperative/transactions_and_events.rst:205
+msgid "``u.i32``"
+msgstr "``u.i32``"
+
+#: ../../source/imperative/transactions_and_events.rst:206
+msgid ""
+"``XTK_EVENT_SELECT``, ``XTK_EVENT_CHANGE_I32``, ``XTK_EVENT_CLOSE``, "
+"``XTK_EVENT_VALUE_CHANGED``, ``XTK_EVENT_REORDER``, ``XTK_EVENT_REFRESH``"
+msgstr ""
+"``XTK_EVENT_SELECT`` 、 ``XTK_EVENT_CHANGE_I32`` 、 ``XTK_EVENT_CLOSE`` 、 "
+"``XTK_EVENT_VALUE_CHANGED`` 、 ``XTK_EVENT_REORDER`` 、 "
+"``XTK_EVENT_REFRESH``"
+
+#: ../../source/imperative/transactions_and_events.rst:207
+msgid "``XTK_EVENT_PAYLOAD_F32``"
+msgstr "``XTK_EVENT_PAYLOAD_F32``"
+
+#: ../../source/imperative/transactions_and_events.rst:208
+msgid "``u.f32``"
+msgstr "``u.f32``"
+
+#: ../../source/imperative/transactions_and_events.rst:209
+msgid ""
+"``XTK_EVENT_CHANGE_F32`` (``Slider``), ``XTK_EVENT_RESIZE`` "
+"(``ColumnItem``)"
+msgstr ""
+"``XTK_EVENT_CHANGE_F32`` （ ``Slider`` ）、 ``XTK_EVENT_RESIZE`` （ "
+"``ColumnItem`` ）"
+
+#: ../../source/imperative/transactions_and_events.rst:210
+msgid "``XTK_EVENT_PAYLOAD_F64``"
+msgstr "``XTK_EVENT_PAYLOAD_F64``"
+
+#: ../../source/imperative/transactions_and_events.rst:211
+msgid "``u.f64``"
+msgstr "``u.f64``"
+
+#: ../../source/imperative/transactions_and_events.rst:212
+msgid "``XTK_EVENT_CHANGE_F64`` (``NumberBox``, ``ScrollBar``)"
+msgstr "``XTK_EVENT_CHANGE_F64`` （ ``NumberBox`` 、 ``ScrollBar`` ）"
+
+#: ../../source/imperative/transactions_and_events.rst:213
+msgid "``XTK_EVENT_PAYLOAD_STRING``"
+msgstr "``XTK_EVENT_PAYLOAD_STRING``"
+
+#: ../../source/imperative/transactions_and_events.rst:214
+msgid "``u.string.data``, ``u.string.len``"
+msgstr "``u.string.data``, ``u.string.len``"
+
+#: ../../source/imperative/transactions_and_events.rst:215
+msgid ""
+"``XTK_EVENT_CHANGE_STRING``, ``XTK_EVENT_SUBMIT_STRING``, "
+"``XTK_EVENT_DROP_FILES``, ``XTK_EVENT_DROP_TEXT``. **Valid only during "
+"the callback** — copy if retained."
+msgstr ""
+"``XTK_EVENT_CHANGE_STRING`` 、 ``XTK_EVENT_SUBMIT_STRING`` 、 "
+"``XTK_EVENT_DROP_FILES`` 、 ``XTK_EVENT_DROP_TEXT`` 。 **仅在回调执行期间有效** —— "
+"若需留存请自行拷贝。"
+
+#: ../../source/imperative/transactions_and_events.rst:216
+msgid "``XTK_EVENT_PAYLOAD_QUERY``"
+msgstr "``XTK_EVENT_PAYLOAD_QUERY``"
+
+#: ../../source/imperative/transactions_and_events.rst:217
+msgid "``u.query.text``, ``len``, ``index``"
+msgstr "``u.query.text``, ``len``, ``index``"
+
+#: ../../source/imperative/transactions_and_events.rst:218
+msgid ""
+"``XTK_EVENT_QUERY`` (``AutoSuggestBox``; ``index >= 0`` if a suggestion "
+"was picked, ``-1`` if submitted directly). ``text`` is valid only during "
+"the callback."
+msgstr ""
+"``XTK_EVENT_QUERY`` （ ``AutoSuggestBox`` ；选中候选项时 ``index >= 0`` ，直接提交输入时为"
+" ``-1`` ）。 ``text`` 仅在回调执行期间有效。"
+
+#: ../../source/imperative/transactions_and_events.rst:219
+msgid "``XTK_EVENT_PAYLOAD_RATING``"
+msgstr "``XTK_EVENT_PAYLOAD_RATING``"
+
+#: ../../source/imperative/transactions_and_events.rst:220
+msgid "``u.rating.value``, ``count``"
+msgstr "``u.rating.value``, ``count``"
+
+#: ../../source/imperative/transactions_and_events.rst:221
+msgid "``XTK_EVENT_RATING_CHANGED`` (``-1.0`` when cleared)"
+msgstr "``XTK_EVENT_RATING_CHANGED`` （清除评分时为 ``-1.0`` ）"
+
+#: ../../source/imperative/transactions_and_events.rst:222
+msgid "``XTK_EVENT_PAYLOAD_INDEX_BOOL``"
+msgstr "``XTK_EVENT_PAYLOAD_INDEX_BOOL``"
+
+#: ../../source/imperative/transactions_and_events.rst:223
+msgid "``u.index_bool.index``, ``value``"
+msgstr "``u.index_bool.index``, ``value``"
+
+#: ../../source/imperative/transactions_and_events.rst:224
+msgid ""
+"``XTK_EVENT_TREE_EXPAND``, ``XTK_EVENT_TREE_SELECT``, "
+"``XTK_EVENT_DATE_SELECT``"
+msgstr ""
+"``XTK_EVENT_TREE_EXPAND`` 、 ``XTK_EVENT_TREE_SELECT`` 、 "
+"``XTK_EVENT_DATE_SELECT``"
+
+#: ../../source/imperative/transactions_and_events.rst:225
+msgid "``XTK_EVENT_PAYLOAD_RANGE``"
+msgstr "``XTK_EVENT_PAYLOAD_RANGE``"
+
+#: ../../source/imperative/transactions_and_events.rst:226
+msgid "``u.range.start``, ``u.range.end``"
+msgstr "``u.range.start``, ``u.range.end``"
+
+#: ../../source/imperative/transactions_and_events.rst:227
+msgid "``XTK_EVENT_CHANGE_RANGE`` (two-thumb ``Slider``)"
+msgstr "``XTK_EVENT_CHANGE_RANGE`` （双滑块 ``Slider`` ）"
+
+#: ../../source/imperative/transactions_and_events.rst:228
+msgid "``XTK_EVENT_PAYLOAD_WINDOW``"
+msgstr "``XTK_EVENT_PAYLOAD_WINDOW``"
+
+#: ../../source/imperative/transactions_and_events.rst:229
+msgid "``u.window.first``, ``last``, ``lanes``"
+msgstr "``u.window.first``, ``last``, ``lanes``"
+
+#: ../../source/imperative/transactions_and_events.rst:230
+msgid ""
+"``XTK_EVENT_REALIZE`` (virtualized ``ListView`` / ``GridView`` / "
+"``ItemsView`` / ``ItemsRepeater``)"
+msgstr ""
+"``XTK_EVENT_REALIZE`` （虚拟化 ``ListView`` / ``GridView`` / ``ItemsView`` / "
+"``ItemsRepeater`` ）"
+
+#: ../../source/imperative/transactions_and_events.rst:231
+msgid "``XTK_EVENT_PAYLOAD_SCROLL``"
+msgstr "``XTK_EVENT_PAYLOAD_SCROLL``"
+
+#: ../../source/imperative/transactions_and_events.rst:232
+msgid "``u.scroll.x``, ``y``, ``max_x``, ``max_y``"
+msgstr "``u.scroll.x``, ``y``, ``max_x``, ``max_y``"
+
+#: ../../source/imperative/transactions_and_events.rst:233
+msgid "``XTK_EVENT_SCROLL`` (``Scroll`` container)"
+msgstr "``XTK_EVENT_SCROLL`` （ ``Scroll`` 滚动容器）"
+
+#: ../../source/imperative/transactions_and_events.rst:234
+msgid "``XTK_EVENT_PAYLOAD_MOVE``"
+msgstr "``XTK_EVENT_PAYLOAD_MOVE``"
+
+#: ../../source/imperative/transactions_and_events.rst:235
+msgid "``u.move.from``, ``u.move.to``"
+msgstr "``u.move.from``, ``u.move.to``"
+
+#: ../../source/imperative/transactions_and_events.rst:236
+msgid "``XTK_EVENT_MOVE`` (``TabView`` drag reorder via ``xtk_tabs_onmove``)"
+msgstr "``XTK_EVENT_MOVE`` （通过 ``xtk_tabs_onmove`` 监听 ``TabView`` 拖拽重排）"
+
+#: ../../source/imperative/transactions_and_events.rst:237
+msgid "``XTK_EVENT_PAYLOAD_KEY``"
+msgstr "``XTK_EVENT_PAYLOAD_KEY``"
+
+#: ../../source/imperative/transactions_and_events.rst:238
+msgid "``u.key.code``, ``u.key.mods``"
+msgstr "``u.key.code``, ``u.key.mods``"
+
+#: ../../source/imperative/transactions_and_events.rst:239
+msgid ""
+"``XTK_EVENT_KEY_DOWN``, ``XTK_EVENT_KEY_UP`` (``XtkKeyCode`` and "
+"``XtkKeyMod`` bitmask)"
+msgstr ""
+"``XTK_EVENT_KEY_DOWN`` 、 ``XTK_EVENT_KEY_UP`` （ ``XtkKeyCode`` 与 "
+"``XtkKeyMod`` 位掩码）"
+
+#: ../../source/imperative/transactions_and_events.rst:242
+msgid "Keyboard Interception & Tab Drag Reorder Example"
+msgstr "键盘拦截与标签页拖拽重排示例"
+
+#: ../../source/imperative/transactions_and_events.rst:264
+msgid "Passing ``XtkChangeStamp`` on Active Inputs"
+msgstr "在活动输入控件上传入 ``XtkChangeStamp``"
+
+#: ../../source/imperative/transactions_and_events.rst:266
+msgid ""
+"When a user edits a control (for example typing in a ``TextBox`` or "
+"dragging a ``Slider``), ``event->change`` carries a non-zero "
+"``XtkChangeStamp`` identifying that control and an incrementing user "
+"revision."
+msgstr ""
+"用户编辑控件（如在 ``TextBox`` 中打字或拖动 ``Slider`` ）时， ``event->change`` 会携带非零的 "
+"``XtkChangeStamp`` ，用来标识该控件及递增的用户编辑版本号。"
+
+#: ../../source/imperative/transactions_and_events.rst:268
+msgid ""
+"**Deferred echo of user input**: If you normalize or validate input "
+"asynchronously and write back to the *same* control, pass the "
+"``event->change`` stamp you received. If the user typed another character"
+" while your work was in flight, the host sees that the stamp's revision "
+"is older than the control's latest user edit and drops the stale write "
+"instead of clobbering newer text or jumping the caret."
+msgstr ""
+"**异步回写用户输入** ：如果程序异步规范化或校验输入后再写回 *同一个* 控件，请原样传回当初收到的 ``event->change`` "
+"变更戳。若异步处理期间用户又敲入了新字符，宿主发现该变更戳的版本号早于控件最新的用户编辑，就会直接丢弃这次过期写入，避免覆盖新文本或导致光标跳动。"
+
+#: ../../source/imperative/transactions_and_events.rst:269
+#, python-brace-format
+msgid ""
+"**Programmatic override**: When your code intentionally replaces an "
+"input's value (such as clicking a \"Clear\" button or loading a file), "
+"pass ``(XtkChangeStamp){0}``. A zero stamp always applies. Note that "
+"``source`` and ``revision`` in ``XtkChangeStamp`` must either both be "
+"``0`` or both be non-zero."
+msgstr ""
+"**程序主动覆盖** ：当代码有意替换输入值时（例如点击“清空”按钮或加载文件），传入 ``(XtkChangeStamp){0}`` "
+"即可。零值变更戳始终生效。注意 ``XtkChangeStamp`` 中的 ``source`` 与 ``revision`` 必须同时为 "
+"``0`` 或同时非零。"
+
+#: ../../source/imperative/transactions_and_events.rst:272
+msgid "Imperative Motion with ``<fluxent/flux_motion.h>``"
+msgstr "使用 ``<fluxent/flux_motion.h>`` 驱动命令式动画"
+
+#: ../../source/imperative/transactions_and_events.rst:274
+msgid ""
+"To animate controls directly on the Fluxent host, include "
+"``<fluxent/flux_motion.h>``. Grab ``FluxStore *store = "
+"flux_app_store(app)`` and ``XentCtx *ctx = flux_app_ctx(app)``, and cast "
+"any committed ``XtkCtrl`` handle to ``(XentNodeId)ctrl``:"
+msgstr ""
+"若要直接在 Fluxent 宿主上为控件驱动动画，请包含 ``<fluxent/flux_motion.h>`` ，取出 ``FluxStore "
+"*store = flux_app_store(app)`` 与 ``XentCtx *ctx = flux_app_ctx(app)`` "
+"，并将已提交的 ``XtkCtrl`` 句柄强转为 ``(XentNodeId)ctrl`` ："
+
+#: ../../source/imperative/transactions_and_events.rst:310
+msgid ""
+"You can also set ``XTK_PROP_STYLE_*``, ``XTK_PROP_MOTION_IMPLICIT``, "
+"``XTK_PROP_MOTION_ENTER_EXIT``, and ``XTK_PROP_CONNECTED_*`` through "
+"``xtk_txn_set`` when batching visual updates inside an ``XtkTxn``. See "
+":doc:`/guides/motion_and_transitions` for transition curves, reduced-"
+"motion respect, and ``Frame`` page transitions."
+msgstr ""
+"在 ``XtkTxn`` 中批量更新视觉状态时，也可以通过 ``xtk_txn_set`` 设置 ``XTK_PROP_STYLE_*`` 、 "
+"``XTK_PROP_MOTION_IMPLICIT`` 、 ``XTK_PROP_MOTION_ENTER_EXIT`` 与 "
+"``XTK_PROP_CONNECTED_*`` 。关于缓动曲线、减弱动画（Reduced Motion）适配以及 ``Frame`` "
+"页面过渡动画，请参见 :doc:`/guides/motion_and_transitions` 。"
+

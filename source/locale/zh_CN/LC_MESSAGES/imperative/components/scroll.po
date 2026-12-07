@@ -1,0 +1,210 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/scroll.rst:3
+msgid "Scroll"
+msgstr "滚动视图（Scroll）"
+
+#: ../../source/imperative/components/scroll.rst:5
+msgid ""
+"``xtk_scroll_create`` wraps child controls in a scrollable flex viewport,"
+" while ``xtk_scrollbar_create`` provides a standalone scroll bar track. "
+"Register ``flux_controls_use(&flux_ctrl_scroll)`` and, if needed, "
+"``flux_controls_use(&flux_ctrl_scrollbar)``."
+msgstr ""
+"``xtk_scroll_create`` 将子控件包裹在可滚动的 Flex 视口中， ``xtk_scrollbar_create`` "
+"则提供独立的滚动条控件。使用前需调用 ``flux_controls_use(&flux_ctrl_scroll)`` ，若用到独立滚动条还需注册"
+" ``flux_controls_use(&flux_ctrl_scrollbar)`` 。"
+
+#: ../../source/imperative/components/scroll.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/scroll.rst:33
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/scroll.rst:36
+msgid "Programmatic scroll jump"
+msgstr "代码控制滚动位置"
+
+#: ../../source/imperative/components/scroll.rst:38
+msgid ""
+"Update the scroll offset on a committed ``XtkCtrl`` handle with "
+"``xtk_scroll_sety`` or ``xtk_scroll_setx``:"
+msgstr ""
+"对已提交的 ``XtkCtrl`` 句柄调用 ``xtk_scroll_sety`` 或 ``xtk_scroll_setx`` "
+"即可跳转到指定滚动偏移量："
+
+#: ../../source/imperative/components/scroll.rst:46
+msgid "Horizontal strip"
+msgstr "横向滚动条带"
+
+#: ../../source/imperative/components/scroll.rst:48
+msgid ""
+"Set ``dir = XTK_STACK_ROW`` to lay out items horizontally and scroll "
+"along the X axis:"
+msgstr "设 ``dir = XTK_STACK_ROW`` 可横向排列子项并沿 X 轴滚动："
+
+#: ../../source/imperative/components/scroll.rst:60
+msgid "Standalone ScrollBar"
+msgstr "独立 ScrollBar"
+
+#: ../../source/imperative/components/scroll.rst:62
+msgid ""
+"Use ``xtk_scrollbar_create`` when driving a custom canvas or timeline "
+"viewport directly:"
+msgstr "直接驱动自定义画布或时间轴视口时，可单独创建 ``xtk_scrollbar_create`` ："
+
+#: ../../source/imperative/components/scroll.rst:80
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/scroll.rst:82
+msgid ""
+"``xtk_scroll_create`` accepts ``XtkScrollProps`` (``XTK_SCROLL_*_MASK``) "
+"and includes the same flex layout fields as ``XtkContainerProps`` "
+"(``dir``, ``items``, ``justify``, ``gap``, ``pl/pt/pr/pb``, ``fill``, "
+"``fitw``, ``fith``, ``wrap``). ``xtk_scrollbar_create`` accepts "
+"``XtkScrollBarProps`` (``XTK_SCROLLBAR_*_MASK``). For shared layout and "
+"accessibility fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_scroll_create`` 接收 ``XtkScrollProps`` （ ``XTK_SCROLL_*_MASK`` ），包含与"
+" ``XtkContainerProps`` 相同的 Flex 布局字段（ ``dir`` 、 ``items`` 、 ``justify`` 、"
+" ``gap`` 、 ``pl/pt/pr/pb`` 、 ``fill`` 、 ``fitw`` 、 ``fith`` 、 ``wrap`` ）。"
+" ``xtk_scrollbar_create`` 接收 ``XtkScrollBarProps`` （ "
+"``XTK_SCROLLBAR_*_MASK`` ）。通用布局与无障碍字段见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/scroll.rst:88
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/scroll.rst:89
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/scroll.rst:90
+#: ../../source/imperative/components/scroll.rst:116
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/scroll.rst:91
+msgid "``x``, ``y`` / ``xtk_scroll_setx``, ``sety``"
+msgstr "``x``, ``y`` / ``xtk_scroll_setx``, ``sety``"
+
+#: ../../source/imperative/components/scroll.rst:92
+#: ../../source/imperative/components/scroll.rst:104
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/scroll.rst:93
+msgid "Horizontal and vertical scroll offsets in DIPs on ``Scroll``."
+msgstr "``Scroll`` 的横向与纵向滚动偏移量（单位 DIP）。"
+
+#: ../../source/imperative/components/scroll.rst:94
+msgid "``dir`` / ``xtk_scrollbar_setdir``"
+msgstr "``dir`` / ``xtk_scrollbar_setdir``"
+
+#: ../../source/imperative/components/scroll.rst:95
+msgid "``XtkStackDirection``"
+msgstr "``XtkStackDirection``"
+
+#: ../../source/imperative/components/scroll.rst:96
+msgid ""
+"``XTK_STACK_COLUMN`` (vertical) or ``XTK_STACK_ROW`` (horizontal) on "
+"``ScrollBar``."
+msgstr "``ScrollBar`` 的方向： ``XTK_STACK_COLUMN`` （纵向）或 ``XTK_STACK_ROW`` （横向）。"
+
+#: ../../source/imperative/components/scroll.rst:97
+msgid "``min``, ``max``, ``value``"
+msgstr "``min``, ``max``, ``value``"
+
+#: ../../source/imperative/components/scroll.rst:98
+#: ../../source/imperative/components/scroll.rst:101
+msgid "``double``"
+msgstr "``double``"
+
+#: ../../source/imperative/components/scroll.rst:99
+msgid "Scroll range bounds and current thumb position on ``ScrollBar``."
+msgstr "``ScrollBar`` 的滚动范围上下限与当前滑块位置。"
+
+#: ../../source/imperative/components/scroll.rst:100
+msgid "``viewport`` / ``xtk_scrollbar_setviewport``"
+msgstr "``viewport`` / ``xtk_scrollbar_setviewport``"
+
+#: ../../source/imperative/components/scroll.rst:102
+msgid "Visible page size used to scale the ``ScrollBar`` thumb."
+msgstr "可见页面跨度，用于按比例计算 ``ScrollBar`` 滑块长度。"
+
+#: ../../source/imperative/components/scroll.rst:103
+msgid "``smallchange``, ``largechange``"
+msgstr "``smallchange``, ``largechange``"
+
+#: ../../source/imperative/components/scroll.rst:105
+msgid "Arrow-button and track-page step sizes on ``ScrollBar``."
+msgstr "``ScrollBar`` 点击两端箭头与点击轨道翻页时的步长。"
+
+#: ../../source/imperative/components/scroll.rst:106
+msgid "``indicator`` / ``xtk_scrollbar_setindicator``"
+msgstr "``indicator`` / ``xtk_scrollbar_setindicator``"
+
+#: ../../source/imperative/components/scroll.rst:107
+msgid "``XtkScrollBarIndicator``"
+msgstr "``XtkScrollBarIndicator``"
+
+#: ../../source/imperative/components/scroll.rst:108
+msgid "``XTK_SCROLLBAR_INDICATOR_NONE``, ``TOUCH``, or ``MOUSE``."
+msgstr "``XTK_SCROLLBAR_INDICATOR_NONE`` 、 ``TOUCH`` 或 ``MOUSE`` 。"
+
+#: ../../source/imperative/components/scroll.rst:114
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/scroll.rst:115
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/scroll.rst:117
+msgid "``xtk_scroll_onscroll``"
+msgstr "``xtk_scroll_onscroll``"
+
+#: ../../source/imperative/components/scroll.rst:118
+msgid "``SCROLL`` (``u.scroll``)"
+msgstr "``SCROLL`` (``u.scroll``)"
+
+#: ../../source/imperative/components/scroll.rst:119
+msgid ""
+"Fires with ``x``, ``y``, ``max_x``, and ``max_y`` in DIPs when the "
+"viewport scrolls."
+msgstr "视口滚动时触发，携带以 DIP 为单位的 ``x`` 、 ``y`` 、 ``max_x`` 与 ``max_y`` 。"
+
+#: ../../source/imperative/components/scroll.rst:120
+msgid "``xtk_scrollbar_onchange``"
+msgstr "``xtk_scrollbar_onchange``"
+
+#: ../../source/imperative/components/scroll.rst:121
+msgid "``F64`` (``u.f64``)"
+msgstr "``F64`` (``u.f64``)"
+
+#: ../../source/imperative/components/scroll.rst:122
+msgid "Fires with the updated ``double`` thumb position on ``ScrollBar``."
+msgstr "``ScrollBar`` 滑块移动时触发，携带更新后的 ``double`` 位置值。"
+

@@ -1,0 +1,166 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/selector_bar.rst:2
+msgid "SelectorBar"
+msgstr "SelectorBar"
+
+#: ../../source/declarative/components/selector_bar.rst:4
+msgid ""
+"``xtk_selector`` renders a horizontal strip of mutually exclusive pill "
+"items with an animated selection indicator for switching views or filters"
+" — register ``flux_controls_use(&flux_ctrl_selector)``."
+msgstr ""
+"``xtk_selector`` 渲染一排互斥的胶囊形选项与带动画的选中指示条，常用于切换视图或筛选条件；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_selector)`` 。"
+
+#: ../../source/declarative/components/selector_bar.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/selector_bar.rst:29
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/selector_bar.rst:32
+msgid "Text-Only Items and Disabled Segments"
+msgstr "纯文本项与禁用分段"
+
+#: ../../source/declarative/components/selector_bar.rst:34
+msgid ""
+"Leave ``XtkSelectorItem.icon = NULL`` for text-only pills, and set "
+"``.disabled = true`` on individual items that are currently unavailable:"
+msgstr ""
+"将 ``XtkSelectorItem.icon = NULL`` 留空即可显示纯文本项，暂不可用的单项可设置 ``.disabled = "
+"true`` ："
+
+#: ../../source/declarative/components/selector_bar.rst:57
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/selector_bar.rst:63
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/selector_bar.rst:64
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/selector_bar.rst:65
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/selector_bar.rst:66
+msgid "``XtkSelectorBarDesc.items``"
+msgstr "``XtkSelectorBarDesc.items``"
+
+#: ../../source/declarative/components/selector_bar.rst:67
+msgid "``XtkSelectorItem const *``"
+msgstr "``XtkSelectorItem const *``"
+
+#: ../../source/declarative/components/selector_bar.rst:68
+msgid "Array of ``nitem`` items."
+msgstr "含 ``nitem`` 个选项的数组。"
+
+#: ../../source/declarative/components/selector_bar.rst:69
+msgid "``XtkSelectorBarDesc.nitem``"
+msgstr "``XtkSelectorBarDesc.nitem``"
+
+#: ../../source/declarative/components/selector_bar.rst:70
+#: ../../source/declarative/components/selector_bar.rst:73
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/selector_bar.rst:71
+msgid "Number of items in ``items``."
+msgstr "``items`` 中的元素个数。"
+
+#: ../../source/declarative/components/selector_bar.rst:72
+msgid "``XtkSelectorBarDesc.sel``"
+msgstr "``XtkSelectorBarDesc.sel``"
+
+#: ../../source/declarative/components/selector_bar.rst:74
+msgid "Zero-based selected item index (``-1`` for none)."
+msgstr "从 0 开始的选中项索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/declarative/components/selector_bar.rst:75
+msgid "``XtkSelectorBarDesc.select``"
+msgstr "``XtkSelectorBarDesc.select``"
+
+#: ../../source/declarative/components/selector_bar.rst:76
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/selector_bar.rst:77
+msgid "Posted when selection changes; ``msg.i`` is the zero-based item index."
+msgstr "选中项变化时投递； ``msg.i`` 为从 0 开始的项索引。"
+
+#: ../../source/declarative/components/selector_bar.rst:78
+msgid "``XtkSelectorBarDesc.version``"
+msgstr "``XtkSelectorBarDesc.version``"
+
+#: ../../source/declarative/components/selector_bar.rst:79
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/selector_bar.rst:80
+#, python-brace-format
+msgid "Optional ``{ptr, revision}`` token for static ``items`` arrays."
+msgstr "面向静态 ``items`` 数组的可选 ``{ptr, revision}`` 版本标记。"
+
+#: ../../source/declarative/components/selector_bar.rst:81
+msgid "``XtkSelectorItem.text``"
+msgstr "``XtkSelectorItem.text``"
+
+#: ../../source/declarative/components/selector_bar.rst:82
+#: ../../source/declarative/components/selector_bar.rst:85
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/selector_bar.rst:83
+msgid "Item label text."
+msgstr "选项标签文本。"
+
+#: ../../source/declarative/components/selector_bar.rst:84
+msgid "``XtkSelectorItem.icon``"
+msgstr "``XtkSelectorItem.icon``"
+
+#: ../../source/declarative/components/selector_bar.rst:86
+msgid "Optional leading Fluent icon name or UTF-8 glyph."
+msgstr "前置可选 Fluent 图标名称或 UTF-8 字形。"
+
+#: ../../source/declarative/components/selector_bar.rst:87
+msgid "``XtkSelectorItem.disabled``"
+msgstr "``XtkSelectorItem.disabled``"
+
+#: ../../source/declarative/components/selector_bar.rst:88
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/selector_bar.rst:89
+msgid "Disables selecting this item when ``true``."
+msgstr "为 ``true`` 时禁止选中该项。"
+
+#: ../../source/declarative/components/selector_bar.rst:91
+msgid ""
+"See :doc:`tab_view` for document tabs with close, add, and drag-reorder "
+"support."
+msgstr "需要支持关闭、新建和拖拽重排的文档标签页时，请参见 :doc:`tab_view` 。"
+

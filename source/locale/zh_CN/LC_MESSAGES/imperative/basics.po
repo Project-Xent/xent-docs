@@ -1,0 +1,250 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/basics.rst:2
+msgid "Imperative Basics"
+msgstr "命令式基础"
+
+#: ../../source/imperative/basics.rst:4
+msgid ""
+"The imperative C API builds and mutates retained native controls directly"
+" through ``XtkScene`` and ``XtkTxn``. Include ``<fluxent/fluxent.h>``, "
+"``<fluxent/flux_app.h>``, ``<fluxent/flux_host.h>``, and "
+"``<xtk/xtk_controls.h>``."
+msgstr ""
+"命令式 C API 通过 ``XtkScene`` 与 ``XtkTxn`` 直接创建并修改保留式原生控件。使用时需包含 "
+"``<fluxent/fluxent.h>`` 、 ``<fluxent/flux_app.h>`` 、 "
+"``<fluxent/flux_host.h>`` 和 ``<xtk/xtk_controls.h>`` 。"
+
+#: ../../source/imperative/basics.rst:7
+msgid "App, Host & Scene Lifecycle"
+msgstr "App、Host 与 Scene 生命周期"
+
+#: ../../source/imperative/basics.rst:9
+msgid "An imperative Fluxent application connects three objects:"
+msgstr "命令式 Fluxent 应用由三部分串联而成："
+
+#: ../../source/imperative/basics.rst:11
+msgid ""
+"**Control modules** — Register only the controls your binary uses with "
+"``flux_controls_use(&flux_ctrl_*)`` (or call ``flux_controls_all()`` "
+"while prototyping). Composite modules pull in their required sub-controls"
+" automatically. Exclude unused modules to keep your executable small."
+msgstr ""
+"**控件模块** —— 用 ``flux_controls_use(&flux_ctrl_*)`` 只注册程序实际用到的控件（原型阶段也可以直接调"
+" ``flux_controls_all()`` ）。复合控件会自动拉入所需的子控件，不用的模块不注册可减小可执行文件体积。"
+
+#: ../../source/imperative/basics.rst:12
+msgid ""
+"``FluxApp`` — Owns the native Win32 window, "
+"Direct2D/DirectWrite/DirectComposition swap chain, input router, and "
+"message loop. Create it with ``flux_app_create`` and start the event loop"
+" with ``flux_app_run``."
+msgstr ""
+"``FluxApp`` —— 持有原生 Win32 窗口、Direct2D/DirectWrite/DirectComposition "
+"交换链、输入路由和消息循环。通过 ``flux_app_create`` 创建，调用 ``flux_app_run`` 启动事件循环。"
+
+#: ../../source/imperative/basics.rst:13
+msgid ""
+"``XtkHost`` **and** ``XtkScene`` — ``flux_app_attachhost(app)`` creates "
+"and binds a retained host to the window. ``xtk_scene_fromhost(host)`` "
+"returns the ``XtkScene`` value used by every transaction and property "
+"setter."
+msgstr ""
+"``XtkHost`` **与** ``XtkScene`` —— ``flux_app_attachhost(app)`` "
+"创建保留式宿主并绑定到窗口； ``xtk_scene_fromhost(host)`` 返回所有事务和属性设置函数共用的 ``XtkScene``"
+" 值。"
+
+#: ../../source/imperative/basics.rst:15
+msgid ""
+"On shutdown, clear any ``flux_app_onframe`` callback, destroy the host "
+"with ``flux_host_destroy``, and destroy the app with "
+"``flux_app_destroy``."
+msgstr ""
+"退出时，先清空 ``flux_app_onframe`` 回调，再用 ``flux_host_destroy`` 销毁宿主，最后用 "
+"``flux_app_destroy`` 销毁应用。"
+
+#: ../../source/imperative/basics.rst:18
+msgid "Complete Counter Example"
+msgstr "完整计数器示例"
+
+#: ../../source/imperative/basics.rst:190
+msgid "Resolving ``XtkLocalId`` into ``XtkCtrl`` Handles"
+msgstr "将 ``XtkLocalId`` 解析为 ``XtkCtrl`` 句柄"
+
+#: ../../source/imperative/basics.rst:192
+msgid ""
+"Inside a transaction, ``xtk_*_create`` does not touch the live control "
+"tree yet. Instead, it appends a create operation and returns a temporary "
+"``XtkLocalId`` token valid only inside that ``XtkTxn``:"
+msgstr ""
+"在事务内部调用 ``xtk_*_create`` 时，并不会立刻改动实时控件树，而是追加一条创建操作，并返回一个仅在该 ``XtkTxn`` "
+"内有效的临时标记 ``XtkLocalId`` ："
+
+#: ../../source/imperative/basics.rst:194
+msgid ""
+"While the transaction is still open, wrap the token with "
+"``xtk_ref_local(id)`` to attach child controls or subscribe to events on "
+"the pending control."
+msgstr "事务尚未提交时，用 ``xtk_ref_local(id)`` 包装该标记，即可在这个待创建控件下挂载子控件或订阅事件。"
+
+#: ../../source/imperative/basics.rst:195
+msgid ""
+"When ``xtk_txn_commit`` succeeds, it returns an ``XtkBatchResult *`` "
+"mapping every ``XtkLocalId`` to its permanent ``XtkCtrl`` handle "
+"(``result->controls``) and every ``XtkSubRef`` subscription token to its "
+"``XtkSubId`` (``result->subscriptions``)."
+msgstr ""
+"``xtk_txn_commit`` 成功后会返回 ``XtkBatchResult *`` ，其中保存了每个 ``XtkLocalId`` "
+"到持久 ``XtkCtrl`` 句柄的映射（ ``result->controls`` ），以及每个 ``XtkSubRef`` 订阅标记到 "
+"``XtkSubId`` 的映射（ ``result->subscriptions`` ）。"
+
+#: ../../source/imperative/basics.rst:196
+msgid ""
+"Extract the ``XtkCtrl`` handles you need to mutate later, then free the "
+"result immediately with ``xtk_batchresult_destroy(result)``. Controls you"
+" never update again (such as static labels or layout wrappers) do not "
+"need to be saved."
+msgstr ""
+"取出后续需要修改的 ``XtkCtrl`` 句柄后，立即调用 ``xtk_batchresult_destroy(result)`` "
+"释放结果。后续不再更新的控件（例如静态文本或布局容器）无需保存句柄。"
+
+#: ../../source/imperative/basics.rst:215
+msgid ""
+"Once you have a live ``XtkCtrl``, update individual properties with typed"
+" setters like ``xtk_text_settext`` or ``xtk_button_setenabled``, or pass "
+"``xtk_ref_existing(ctrl)`` inside a later ``XtkTxn`` to group multiple "
+"edits into one commit."
+msgstr ""
+"拿到实时 ``XtkCtrl`` 句柄后，既可以用 ``xtk_text_settext`` 、 "
+"``xtk_button_setenabled`` 等强类型 setter 修改单个属性，也可以在后续 ``XtkTxn`` 中传入 "
+"``xtk_ref_existing(ctrl)`` 将多处改动合并到一次提交中。"
+
+#: ../../source/imperative/basics.rst:218
+msgid "Coalescing Updates per Frame"
+msgstr "按帧合并界面更新"
+
+#: ../../source/imperative/basics.rst:220
+msgid ""
+"Input callbacks (mouse drags, text edits, scroll wheel ticks, or queued "
+"worker-thread messages) can fire multiple times before the next display "
+"vsync. Updating controls immediately inside every callback can repeat "
+"formatting and layout work unnecessarily."
+msgstr "在下一次垂直同步到来之前，输入回调（鼠标拖拽、文本编辑、滚轮滚动或工作线程投递的消息）可能触发多次。如果在每次回调里立即写控件属性，会反复触发文本排版和布局计算。"
+
+#: ../../source/imperative/basics.rst:222
+msgid ""
+"Use ``flux_app_onframe`` and ``flux_app_redraw`` to coalesce updates once"
+" per frame:"
+msgstr "配合使用 ``flux_app_onframe`` 与 ``flux_app_redraw`` 可以将每帧的界面更新合并为一次："
+
+#: ../../source/imperative/basics.rst:224
+msgid ""
+"Register a frame callback once during startup with "
+"``flux_app_onframe(app, on_frame, &state)``. ``FluxApp`` borrows "
+"``&state`` until you clear the callback or destroy the app."
+msgstr ""
+"启动时调用 ``flux_app_onframe(app, on_frame, &state)`` 注册一次帧回调。 ``FluxApp`` "
+"会借用 ``&state`` 指针，直到清空该回调或销毁应用。"
+
+#: ../../source/imperative/basics.rst:225
+msgid ""
+"In your ``XtkEventFn`` callbacks, update your C structs, set a dirty flag"
+" (or push a pending message), and call ``flux_app_redraw(app)``."
+msgstr ""
+"在 ``XtkEventFn`` 事件回调中只更新 C 结构体、置脏标记（或推入待处理消息），然后调用 "
+"``flux_app_redraw(app)`` 。"
+
+#: ../../source/imperative/basics.rst:226
+msgid ""
+"Before rendering the next frame, ``FluxApp`` invokes ``on_frame(&state)``"
+" on the window thread. Flush all pending property writes there in one "
+"pass (either with typed ``xtk_*_set*`` setters or a single ``XtkTxn``)."
+msgstr ""
+"渲染下一帧前， ``FluxApp`` 会在窗口线程调用 ``on_frame(&state)`` 。在此处一次性刷入所有待定属性写入（使用强类型"
+" ``xtk_*_set*`` 或单个 ``XtkTxn`` 均可）。"
+
+#: ../../source/imperative/basics.rst:229
+msgid "Imperative Page Hot Reload"
+msgstr "命令式页面热重载"
+
+#: ../../source/imperative/basics.rst:231
+msgid ""
+"During development, you can split imperative pages into a reloadable DLL "
+"so editing page layout or callbacks updates the running window without "
+"losing application state."
+msgstr "开发阶段可以把命令式页面拆成可重载的 DLL，修改页面布局或事件回调后直接更新运行中的窗口，同时保留应用状态。"
+
+#: ../../source/imperative/basics.rst:233
+msgid ""
+"In the page DLL, implement three lifecycle callbacks and export the "
+"module descriptor with ``XTK_HOT_PAGE`` from ``<xtk/xtk_hot.h>``:"
+msgstr "在页面 DLL 中实现三个生命周期回调，并用 ``<xtk/xtk_hot.h>`` 中的 ``XTK_HOT_PAGE`` 导出模块描述符："
+
+#: ../../source/imperative/basics.rst:235
+msgid ""
+"``page_build(scene, txn, slot, model, out_page)`` — Allocates per-page "
+"state (such as callback context structs and ``XtkLocalId`` slots), builds"
+" controls under ``slot`` inside ``txn``, and stores the page pointer in "
+"``*out_page``. Do not subscribe to events on controls outside the subtree"
+" created under ``slot``."
+msgstr ""
+"``page_build(scene, txn, slot, model, out_page)`` —— 分配页面私有状态（如回调上下文结构体和 "
+"``XtkLocalId`` 槽位），在 ``txn`` 中于 ``slot`` 下构建控件，并将页面指针写入 ``*out_page`` "
+"。注意不要在 ``slot`` 下新建子树以外的控件上订阅事件。"
+
+#: ../../source/imperative/basics.rst:236
+msgid ""
+"``page_adopt(page, result)`` — Runs after ``txn`` commits; resolves "
+"``XtkLocalId`` tokens from ``result`` into live ``XtkCtrl`` handles."
+msgstr ""
+"``page_adopt(page, result)`` —— 在 ``txn`` 提交后运行，从 ``result`` 中将 "
+"``XtkLocalId`` 临时标记解析为实时 ``XtkCtrl`` 句柄。"
+
+#: ../../source/imperative/basics.rst:237
+msgid ""
+"``page_release(page)`` — Frees the per-page allocations created in "
+"``page_build`` after the old page's controls are dropped or if a build "
+"fails."
+msgstr "``page_release(page)`` —— 在旧页面的控件被销毁后（或构建失败时），释放 ``page_build`` 分配的页面内存。"
+
+#: ../../source/imperative/basics.rst:280
+msgid ""
+"In the host executable, include ``<fluxent/flux_hot.h>`` (available when "
+"linking ``xent_dev``) and manage the hot session around a persistent "
+"container or ``Frame`` slot:"
+msgstr ""
+"在宿主可执行程序中包含 ``<fluxent/flux_hot.h>`` （链接 ``xent_dev`` 时可用），围绕持久容器或 "
+"``Frame`` 插槽管理热重载会话："
+
+#: ../../source/imperative/basics.rst:301
+msgid ""
+"When a source file under ``watch`` changes, the loader rebuilds "
+"``module``, drops only the root controls previously created directly "
+"under ``slot``, runs the new ``page_build`` + ``page_adopt``, and calls "
+"``page_release`` on the previous page instance. See "
+":doc:`/guides/hot_reload` for configuring ``--hot=y`` targets in "
+"``xmake.lua`` and linking ``xent_dev``."
+msgstr ""
+"当 ``watch`` 目录下的源文件变动时，加载器会重新编译 ``module`` ，仅移除此前直接在 ``slot`` "
+"下创建的根控件，执行新模块的 ``page_build`` + ``page_adopt`` ，并对旧页面实例调用 "
+"``page_release`` 。关于在 ``xmake.lua`` 中配置 ``--hot=y`` 目标及链接 ``xent_dev`` "
+"的方法，请参见 :doc:`/guides/hot_reload` 。"
+

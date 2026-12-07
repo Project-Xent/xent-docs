@@ -1,0 +1,141 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/expander.rst:2
+msgid "Expander"
+msgstr "Expander"
+
+#: ../../source/declarative/components/expander.rst:4
+msgid ""
+"``xtk_expander`` renders a clickable header bar that expands or collapses"
+" a child container below it — register "
+"``flux_controls_use(&flux_ctrl_expander)``."
+msgstr ""
+"``xtk_expander`` 绘制可点击的标题栏，用于展开或收起下方的子容器——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_expander)`` 。"
+
+#: ../../source/declarative/components/expander.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/expander.rst:28
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/expander.rst:31
+msgid "Handling Toggle State in ``update``"
+msgstr "在 ``update`` 中处理展开状态"
+
+#: ../../source/declarative/components/expander.rst:33
+msgid ""
+"When the user clicks the header or presses Space/Enter while focused, "
+"``.toggle`` posts the new expanded boolean in ``msg.b``:"
+msgstr "用户点击标题栏，或在聚焦时按空格/回车键，都会通过 ``.toggle`` 将新的展开布尔值写入 ``msg.b`` 投递："
+
+#: ../../source/declarative/components/expander.rst:42
+msgid "Explicit Width and Content Height"
+msgstr "显式指定宽度与内容高度"
+
+#: ../../source/declarative/components/expander.rst:44
+msgid ""
+"By default, an ``Expander`` stretches to its parent container's width and"
+" sizes its body to fit its children. Set ``.w`` and ``.contenth`` when "
+"you want fixed dimensions:"
+msgstr ""
+"默认情况下， ``Expander`` 会横向撑满父容器宽度，并按子节点高度自动测量内容区。需要固定尺寸时可设置 ``.w`` 与 "
+"``.contenth`` ："
+
+#: ../../source/declarative/components/expander.rst:61
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/expander.rst:63
+msgid ""
+"The first string argument to ``xtk_expander(ui, header, desc, children)``"
+" sets the header text."
+msgstr "``xtk_expander(ui, header, desc, children)`` 的 ``header`` 字符串参数设置标题栏文本。"
+
+#: ../../source/declarative/components/expander.rst:69
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/expander.rst:70
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/expander.rst:71
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/expander.rst:72
+msgid "``expanded``"
+msgstr "``expanded``"
+
+#: ../../source/declarative/components/expander.rst:73
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/expander.rst:74
+msgid "``true`` when the content region is open."
+msgstr "内容区处于展开状态时为 ``true`` 。"
+
+#: ../../source/declarative/components/expander.rst:75
+msgid "``w``"
+msgstr "``w``"
+
+#: ../../source/declarative/components/expander.rst:76
+#: ../../source/declarative/components/expander.rst:79
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/expander.rst:77
+msgid "Explicit expander width in DIPs (``0.0f`` uses parent layout width)."
+msgstr "显式宽度，单位 DIP（ ``0.0f`` 表示跟随父容器布局宽度）。"
+
+#: ../../source/declarative/components/expander.rst:78
+msgid "``contenth``"
+msgstr "``contenth``"
+
+#: ../../source/declarative/components/expander.rst:80
+msgid "Explicit body height in DIPs (``0.0f`` measures children automatically)."
+msgstr "显式内容区高度，单位 DIP（ ``0.0f`` 表示自动测量子节点高度）。"
+
+#: ../../source/declarative/components/expander.rst:81
+msgid "``toggle``"
+msgstr "``toggle``"
+
+#: ../../source/declarative/components/expander.rst:82
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/expander.rst:83
+msgid ""
+"Posted when the user toggles the header; ``msg.b`` is the new "
+"``expanded`` state."
+msgstr "用户点击切换标题栏时投递； ``msg.b`` 为新的 ``expanded`` 状态。"
+
+#: ../../source/declarative/components/expander.rst:85
+msgid ""
+"See :doc:`/declarative/basics` and :doc:`/declarative/layout_and_motion` "
+"for shared element wrappers."
+msgstr ""
+"通用元素包装器详见 :doc:`/declarative/basics` 与 "
+":doc:`/declarative/layout_and_motion` 。"
+

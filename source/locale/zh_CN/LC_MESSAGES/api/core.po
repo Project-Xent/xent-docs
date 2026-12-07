@@ -1,16 +1,17 @@
-# Project Xent API Reference — xent-core (zh_CN)
+# SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2026, Project Xent
 # This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Xent 0.4.0\n"
+"Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:05+0800\n"
-"PO-Revision-Date: 2026-11-18 01:38+0800\n"
-"Last-Translator: Project Xent\n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
-"Language-Team: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -24,117 +25,82 @@ msgstr "xent-core"
 #: ../../../xent-core/include/xent/xent.h:17
 #: ../../../xent-core/include/xent/xent.h:24
 msgid "Fails while an observer is running."
-msgstr "生命周期观察者正在执行期间调用将返回失败。"
+msgstr "观察者回调执行期间调用会失败。"
 
 #: ../../../xent-core/include/xent/xent.h:19
 msgid "Destroys the subtree. Fails while an observer is running."
-msgstr "销毁整棵子树。生命周期观察者正在执行期间调用将返回失败。"
+msgstr "销毁整棵子树。观察者回调执行期间调用会失败。"
 
 #: ../../../xent-core/include/xent/xent.h:22
-msgid ""
-"Detaches `child` from its current parent and appends it. Fails while an "
-"observer is running, or if `child` is an ancestor of `parent`."
-msgstr "将 `child` 从当前父节点分离并追加到 `parent` 末尾。观察者执行期间或 `child` 为 `parent` 祖先时返回失败。"
+msgid "Detaches `child` from its current parent and appends it. Fails while an observer is running, or if `child` is an ancestor of `parent`."
+msgstr "将 `child` 从当前父节点拆下并追加到末尾。若观察者正在执行，或 `child` 是 `parent` 的祖先节点则失败。"
 
 #: ../../../xent-core/include/xent/xent.h:27
-msgid ""
-"`before == XENT_NODE_INVALID` appends. `child` must have no parent. Fails"
-" while an observer is running, or if `child` is an ancestor of `parent`."
-msgstr ""
-"当 `before == XENT_NODE_INVALID` 时追加到末尾。要求 `child` 尚无父节点；观察者执行期间或 `child` "
-"为 `parent` 祖先时返回失败。"
+msgid "`before == XENT_NODE_INVALID` appends. `child` must have no parent. Fails while an observer is running, or if `child` is an ancestor of `parent`."
+msgstr "`before == XENT_NODE_INVALID` 时追加到末尾。 `child` 必须尚无父节点。若观察者正在执行，或 `child` 是 `parent` 的祖先节点则失败。"
 
 #: ../../../xent-core/include/xent/xent.h:29
-msgid ""
-"`before == XENT_NODE_INVALID` moves to the end. `child` must already be "
-"under `parent`. Fails while an observer is running."
-msgstr ""
-"当 `before == XENT_NODE_INVALID` 时移至末尾。要求 `child` 已位于 `parent` "
-"之下；观察者执行期间返回失败。"
+msgid "`before == XENT_NODE_INVALID` moves to the end. `child` must already be under `parent`. Fails while an observer is running."
+msgstr "`before == XENT_NODE_INVALID` 时移到末尾。 `child` 必须已经在 `parent` 下。观察者正在执行时调用会失败。"
 
 #: ../../../xent-core/include/xent/xent.h:31
-msgid ""
-"`before == XENT_NODE_INVALID` appends. `child` must already have a "
-"different parent. Fails while an observer is running, or if `child` is an"
-" ancestor of `new_parent`."
-msgstr ""
-"当 `before == XENT_NODE_INVALID` 时追加到末尾。要求 `child` 原先挂在另一个父节点下；观察者执行期间或 "
-"`child` 为 `new_parent` 祖先时返回失败。"
+msgid "`before == XENT_NODE_INVALID` appends. `child` must already have a different parent. Fails while an observer is running, or if `child` is an ancestor of `new_parent`."
+msgstr "`before == XENT_NODE_INVALID` 时追加到末尾。 `child` 必须原本挂在另一个父节点下。若观察者正在执行，或 `child` 是 `new_parent` 的祖先节点则失败。"
 
 #: ../../../xent-core/include/xent/xent.h:34
-msgid ""
-"Borrows `observer->userdata` until `xent_node_delobs` or "
-"`xent_ctx_destroy`."
-msgstr "借用 `observer->userdata` 直至调用 `xent_node_delobs` 或 `xent_ctx_destroy` 。"
+msgid "Borrows `observer->userdata` until `xent_node_delobs` or `xent_ctx_destroy`."
+msgstr "借用 `observer->userdata` ，直到调用 `xent_node_delobs` 或 `xent_ctx_destroy` 。"
 
 #: ../../../xent-core/include/xent/xent.h:39
 msgid "Copies `label`. NULL is stored as an empty string. The caller may free it."
-msgstr "拷贝 `label` （传入 NULL 时存为空字符串），调用方随后可释放原缓冲区。"
+msgstr "复制 `label` （传入 NULL 时存为空字符串），调用方可立即释放原指针。"
 
 #: ../../../xent-core/include/xent/xent.h:68
-msgid ""
-"Borrowed until the next `xent_sem_setlabel` on this node, or until the "
-"node is destroyed."
-msgstr "借用指针有效至该节点下一次调用 `xent_sem_setlabel` 或节点销毁为止。"
+msgid "Borrowed until the next `xent_sem_setlabel` on this node, or until the node is destroyed."
+msgstr "返回借用指针，在下次对该节点调用 `xent_sem_setlabel` 或节点销毁前有效。"
 
 #: ../../../xent-core/include/xent/xent.h:70
-msgid ""
-"Borrowed until the next `xent_settext` on this node, or until the node is"
-" destroyed."
-msgstr "借用指针有效至该节点下一次调用 `xent_settext` 或节点销毁为止。"
+msgid "Borrowed until the next `xent_settext` on this node, or until the node is destroyed."
+msgstr "返回借用指针，在下次对该节点调用 `xent_settext` 或节点销毁前有效。"
 
 #: ../../../xent-core/include/xent/xent_layout.h:43
-msgid ""
-"RTL lays the subtree out as LTR, then mirrors each child inside its "
-"parent's border box. Margins, padding and positions mirror with it."
-msgstr "RTL 会先按 LTR 对子树排版，再将每个子节点在其父容器边框盒内水平镜像；外边距、内边距与坐标一并镜像。"
+msgid "RTL lays the subtree out as LTR, then mirrors each child inside its parent's border box. Margins, padding and positions mirror with it."
+msgstr "RTL 模式下先按 LTR 排版子树，再将每个子节点在父节点边框盒内水平翻转；外边距、内边距和定位坐标随之一起翻转。"
 
 #: ../../../xent-core/include/xent/xent_layout.h:45
-msgid ""
-"A collapsed node lays out as 0x0 at its parent's content origin, takes no"
-" place in its parent's flow, and leaves its subtree unlaid."
-msgstr "折叠节点在父容器内容原点处排版为 0x0，不占用父容器流式空间，且不对其子树执行排版。"
+msgid "A collapsed node lays out as 0x0 at its parent's content origin, takes no place in its parent's flow, and leaves its subtree unlaid."
+msgstr "折叠（collapsed）节点尺寸为 0x0，在父容器中不占空间也不参与间距分摊，其子树跳过排版。"
 
 #: ../../../xent-core/include/xent/xent_text.h:27
 msgid "Copies `text`. NULL is stored as an empty string. The caller may free it."
-msgstr "拷贝 `text` （传入 NULL 时存为空字符串），调用方随后可释放原缓冲区。"
+msgstr "复制 `text` （传入 NULL 时存为空字符串），调用方可立即释放原指针。"
 
 #: ../../../xent-core/include/xent/xent_text.h:36
 msgid "Copies `family`. NULL or \"\" clears it. The caller may free it."
-msgstr "拷贝 `family` （传入 NULL 或 \"\" 清空设置），调用方随后可释放原缓冲区。"
+msgstr "复制 `family` （传入 NULL 或 \"\" 清空设置），调用方可立即释放原指针。"
 
-#: ../../../xent-core/include/xent/xent_text.h:43
+#: ../../../xent-core/include/xent/xent_text.h:46
 msgid "Copies `runs` and each `font_family`. The caller may free the input."
-msgstr "拷贝 `runs` 数组及每个 `font_family` 字符串，调用方随后可释放输入缓冲区。"
+msgstr "复制 `runs` 数组及每段的 `font_family` ，调用方可立即释放输入缓冲。"
 
 #: ../../../xent-core/include/xent/xent_measure.h:15
-msgid ""
-"Borrows `userdata` until `xent_node_clearmeasure` or the node is "
-"destroyed."
-msgstr "借用 `userdata` 直至调用 `xent_node_clearmeasure` 或节点销毁。"
+msgid "Borrows `userdata` until `xent_node_clearmeasure` or the node is destroyed."
+msgstr "借用 `userdata` ，直到调用 `xent_node_clearmeasure` 或节点销毁。"
 
-#: ../../../xent-core/include/xent/xent_display.h:198
-#: ../../../xent-core/include/xent/xent_display.h:202
+#: ../../../xent-core/include/xent/xent_display.h:201
+#: ../../../xent-core/include/xent/xent_display.h:205
 msgid "Copies `utf8`. The caller may free it."
-msgstr "拷贝 `utf8` 字符串，调用方随后可释放原缓冲区。"
+msgstr "复制 `utf8` ，调用方可立即释放原指针。"
 
-#: ../../../xent-core/include/xent/xent_display.h:232
-msgid ""
-"Consumes `b`, including when a clip, transform, or opacity push is still "
-"open."
-msgstr "消费并结束构建器 `b` （即使仍有未闭合的裁剪、变换或透明度压栈状态）。"
+#: ../../../xent-core/include/xent/xent_display.h:235
+msgid "Consumes `b`, including when a clip, transform, or opacity push is still open."
+msgstr "消耗并释放构建器 `b` （即使仍有未闭合的裁剪、变换或透明度层）。"
 
-#: ../../../xent-core/include/xent/xent_display.h:238
+#: ../../../xent-core/include/xent/xent_display.h:241
 msgid "Points into `list` until `xent_dl_free`."
-msgstr "返回指向 `list` 内部的只读指针，有效至调用 `xent_dl_free` 为止。"
+msgstr "返回指向 `list` 内部的指针，在调用 `xent_dl_free` 前有效。"
 
-#: ../../../xent-core/include/xent/xent_display.h:240
-msgid ""
-"Mirrors `list` inside [0, width]. Text, images and shapes move but keep "
-"their pixels; text gains `XENT_DL_TEXT_RTL`, and "
-"`XENT_DL_TEXT_MIRRORABLE` text gains `XENT_DL_TEXT_FLIP`, which draws its"
-" glyphs flipped about the bounds' centre."
-msgstr ""
-"在 [0, width] 范围内水平镜像 `list` 。文本、图像与形状会移动位置但保留原像素；文本会附加 `XENT_DL_TEXT_RTL` ，"
-"带有 `XENT_DL_TEXT_MIRRORABLE` 的文本还会附加 `XENT_DL_TEXT_FLIP` ，使其字形绕边界中心水平翻转绘制。"
+#: ../../../xent-core/include/xent/xent_display.h:243
+msgid "Mirrors `list` inside [0, width]. Text, images and shapes move but keep their pixels; text gains `XENT_DL_TEXT_RTL`, and `XENT_DL_TEXT_MIRRORABLE` text gains `XENT_DL_TEXT_FLIP`, which draws its glyphs flipped about the bounds' centre."
+msgstr "在 [0, width] 范围内镜像翻转 `list` 。文本、图片和图形位置翻转但像素不倒置；文本会加上 `XENT_DL_TEXT_RTL` ，标有 `XENT_DL_TEXT_MIRRORABLE` 的文本会加上 `XENT_DL_TEXT_FLIP` 以中心水平翻转字形。"
 

@@ -1,0 +1,179 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/looping_selector.rst:2
+msgid "LoopingSelector"
+msgstr "LoopingSelector"
+
+#: ../../source/declarative/components/looping_selector.rst:4
+msgid ""
+"``xtk_looping_selector`` is a vertical wheel picker that snaps to whole "
+"items and optionally wraps continuously from end to start — register "
+"``flux_controls_use(&flux_ctrl_looping)``."
+msgstr ""
+"``xtk_looping_selector`` 是纵向滚轮选择器，滚动后会自动吸附到整行条目，并可选开启首尾连续循环——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_looping)`` 。"
+
+#: ../../source/declarative/components/looping_selector.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/looping_selector.rst:32
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/looping_selector.rst:35
+msgid "Bounded Non-Looping Wheel"
+msgstr "有界非循环滚轮"
+
+#: ../../source/declarative/components/looping_selector.rst:37
+msgid ""
+"Leave ``.loop = false`` when values have natural endpoints so scrolling "
+"stops cleanly at the first and last items:"
+msgstr "当选项具有自然上下边界时，保持 ``.loop = false`` 可让滚动在首项和末项处停住："
+
+#: ../../source/declarative/components/looping_selector.rst:58
+msgid ""
+"Always give ``xtk_looping_selector`` an explicit width and height via "
+"``xtk_sized`` so its center selection band and surrounding items have a "
+"defined viewport."
+msgstr ""
+"请始终通过 ``xtk_sized`` 为 ``xtk_looping_selector`` "
+"指定明确宽高，使中心选中带和上下候选项拥有确定的视口尺寸。"
+
+#: ../../source/declarative/components/looping_selector.rst:61
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/looping_selector.rst:67
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/looping_selector.rst:68
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/looping_selector.rst:69
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/looping_selector.rst:70
+msgid "``items``"
+msgstr "``items``"
+
+#: ../../source/declarative/components/looping_selector.rst:71
+msgid "``char const *const *``"
+msgstr "``char const *const *``"
+
+#: ../../source/declarative/components/looping_selector.rst:72
+msgid "Array of ``nitem`` UTF-8 item labels."
+msgstr "包含 ``nitem`` 个 UTF-8 选项标签的数组。"
+
+#: ../../source/declarative/components/looping_selector.rst:73
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/looping_selector.rst:74
+#: ../../source/declarative/components/looping_selector.rst:77
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/looping_selector.rst:75
+msgid "Number of entries in ``items``."
+msgstr "``items`` 中的条目数。"
+
+#: ../../source/declarative/components/looping_selector.rst:76
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/looping_selector.rst:78
+msgid "Zero-based index currently resting in the center slot."
+msgstr "当前停留在中心选中槽位、从 0 开始的索引。"
+
+#: ../../source/declarative/components/looping_selector.rst:79
+msgid "``itemh``, ``itemw``"
+msgstr "``itemh``, ``itemw``"
+
+#: ../../source/declarative/components/looping_selector.rst:80
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/looping_selector.rst:81
+msgid ""
+"Optional custom row height and width in DIPs (``0.0f`` uses theme "
+"defaults)."
+msgstr "可选的自定义行高与行宽，单位 DIP（留 ``0.0f`` 使用主题默认值）。"
+
+#: ../../source/declarative/components/looping_selector.rst:82
+msgid "``loop``"
+msgstr "``loop``"
+
+#: ../../source/declarative/components/looping_selector.rst:83
+#: ../../source/declarative/components/looping_selector.rst:86
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/looping_selector.rst:84
+msgid "Wraps past the first and last items continuously when ``true``."
+msgstr "为 ``true`` 时越过首尾项后首尾相连连续滚动。"
+
+#: ../../source/declarative/components/looping_selector.rst:85
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/looping_selector.rst:87
+msgid "Disables wheel, drag, and keyboard selection when ``true``."
+msgstr "为 ``true`` 时禁用滚轮、拖拽和键盘选择。"
+
+#: ../../source/declarative/components/looping_selector.rst:88
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/looping_selector.rst:89
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/looping_selector.rst:90
+msgid ""
+"Posted when a new item snaps into the center slot; ``msg.i`` is the zero-"
+"based index."
+msgstr "新条目吸附到中心选中槽位时投递； ``msg.i`` 为从 0 开始的索引。"
+
+#: ../../source/declarative/components/looping_selector.rst:91
+msgid "``version``"
+msgstr "``version``"
+
+#: ../../source/declarative/components/looping_selector.rst:92
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/looping_selector.rst:93
+#, python-brace-format
+msgid "Optional ``{ptr, revision}`` token for persistent ``items`` arrays."
+msgstr "持久化 ``items`` 数组可选用的 ``{ptr, revision}`` 版本标记。"
+
+#: ../../source/declarative/components/looping_selector.rst:95
+msgid ""
+"See :doc:`date_picker` and :doc:`time_picker` for flyout pickers built on"
+" ``LoopingSelector``."
+msgstr ""
+"基于 ``LoopingSelector`` 构建的弹出式日期与时间选择器见 :doc:`date_picker` 与 "
+":doc:`time_picker` 。"
+

@@ -1,55 +1,69 @@
 Project Xent
 ============
 
-Project Xent is a native cross-platform UI stack written in C23 (current
-release **0.4.0**). Application code runs against a platform-neutral control
-protocol while a native host provides OS windowing, text shaping, input
-handling, and accessibility.
+Xent is a native Windows desktop UI toolkit written in C23 (release **0.4.2**).
+You build real desktop interfaces with standard Fluent controls, native text
+rendering, keyboard navigation, and screen reader support, compiling down to a
+single small executable without a browser runtime.
 
-Stack Overview
---------------
+Pick a path to get started:
 
-Project Xent consists of three C23 packages. Application code works directly
-with ``xent-kit`` and the target platform host (``fluxent`` on Windows):
-
-.. list-table::
-   :header-rows: 1
-   :widths: 20 24 56
-
-   * - Package
-     - Application Usage
-     - Responsibilities
-   * - ``xent-core``
-     - Pulled automatically as a dependency
-     - Platform-neutral layout engine (Flex, Grid, SwiftStack, Absolute),
-       generation-checked node tree, collapsed subtrees, RTL mirroring,
-       intrinsic and text measurement caches, semantics, and immutable display
-       lists.
-   * - ``xent-kit``
-     - ``<xtk/xtk.h>`` or ``<xtk/xtk_controls.h>``
-     - Standard control catalog, atomic ``XtkBatch`` transaction protocol,
-       imperative ``XtkScene`` API, and the declarative ``xtk_*`` runtime.
-   * - ``fluxent``
-     - ``<fluxent/fluxent.h>``
-     - Native Windows 10 1903+ host built on Win32, Direct2D, DirectWrite,
-       DirectComposition, UI Automation, and ``cwinrt``. Manages windows,
-       Fluent control rendering, Mica/Acrylic backdrops, Windows contrast
-       themes, RTL UI, IME, keyboard accelerators and KeyTips, taskbar/tray/toast
-       shell integration, and the application event loop (``flux_run`` /
-       ``flux_app_run``).
-
-.. note::
-
-   Official **0.4.0** language bindings share the same control catalog and host:
-   ``oxent`` (Rust), ``zxent`` (Zig), ``xenthon`` (Python 3.12+), and ``hsxent``
-   (Haskell). This manual covers the C23 stack.
+- **New to Xent?** Read :doc:`overview` to see how the packages fit together
+  and choose between the **Declarative** and **Imperative** styles, then run
+  your first app in :doc:`quickstart` (or link against the :doc:`sdk`).
+- **Building screens?** Jump straight to :doc:`declarative/components/index` or
+  :doc:`imperative/components/index`.
+- **Adding desktop features?** Browse the **Guides** below for window themes,
+  file dialogs, system tray icons, keyboard shortcuts, localization, and hot
+  reload.
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Manual
+   :maxdepth: 1
+   :caption: Start
 
+   overview
    quickstart
-   declarative/index
-   imperative/index
-   concepts
+   sdk
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Declarative
+
+   declarative/basics
+   declarative/layout_and_motion
+   declarative/components/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Imperative
+
+   imperative/basics
+   imperative/transactions_and_events
+   imperative/components/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Guides
+
+   guides/window_and_themes
+   guides/motion_and_transitions
+   guides/keyboard_and_focus
+   guides/localization_and_rtl
+   guides/files_clipboard_dnd
+   guides/tray_taskbar_notifications
+   guides/background_threads
+   guides/hot_reload
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Distribute
+
+   distribute/release_build
+   distribute/icon_and_dpi
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Reference
+
    api/index
+   bindings

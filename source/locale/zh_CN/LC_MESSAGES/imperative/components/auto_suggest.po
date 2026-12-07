@@ -1,0 +1,178 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/auto_suggest.rst:3
+msgid "AutoSuggestBox"
+msgstr "AutoSuggestBox"
+
+#: ../../source/imperative/components/auto_suggest.rst:5
+msgid ""
+"``xtk_suggest_create`` combines a text box, a popup list of dynamically "
+"filtered suggestions, and a query button. Register "
+"``flux_controls_use(&flux_ctrl_suggest)``."
+msgstr ""
+"``xtk_suggest_create`` 将文本输入框、动态过滤的候选项弹出列表与查询按钮组合在一起。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_suggest)`` 。"
+
+#: ../../source/imperative/components/auto_suggest.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/auto_suggest.rst:10
+msgid ""
+"Populate initial suggestions with ``xtk_txn_setitems`` and filter them "
+"live with ``xtk_ctrl_setitems`` inside ``xtk_suggest_onchange``:"
+msgstr ""
+"创建时通过 ``xtk_txn_setitems`` 填入初始候选列表，并在 ``xtk_suggest_onchange`` 回调中调用 "
+"``xtk_ctrl_setitems`` 实时更新过滤结果："
+
+#: ../../source/imperative/components/auto_suggest.rst:42
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/auto_suggest.rst:45
+msgid "Handling suggestion selection and Enter queries"
+msgstr "处理候选项点击与回车查询"
+
+#: ../../source/imperative/components/auto_suggest.rst:47
+msgid ""
+"Subscribe to ``xtk_suggest_onselect`` for clicks on a dropdown row, and "
+"``xtk_suggest_onquery`` for pressing Enter or clicking the trailing "
+"search icon:"
+msgstr ""
+"订阅 ``xtk_suggest_onselect`` 处理下拉列表项点击，订阅 ``xtk_suggest_onquery`` "
+"处理回车键或末尾搜索图标点击："
+
+#: ../../source/imperative/components/auto_suggest.rst:71
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/auto_suggest.rst:73
+msgid ""
+"``xtk_suggest_create`` accepts ``XtkSuggestProps`` "
+"(``XTK_SUGGEST_*_MASK``). Suggestion strings are attached via "
+"``xtk_txn_setitems`` or ``xtk_ctrl_setitems``. For shared layout and "
+"accessibility fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_suggest_create`` 接受 ``XtkSuggestProps`` （ ``XTK_SUGGEST_*_MASK`` "
+"）。候选项字符串通过 ``xtk_txn_setitems`` 或 ``xtk_ctrl_setitems`` 绑定。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/auto_suggest.rst:79
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/auto_suggest.rst:80
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/auto_suggest.rst:81
+#: ../../source/imperative/components/auto_suggest.rst:101
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/auto_suggest.rst:82
+msgid "``text`` / ``xtk_suggest_settext``"
+msgstr "``text`` / ``xtk_suggest_settext``"
+
+#: ../../source/imperative/components/auto_suggest.rst:83
+#: ../../source/imperative/components/auto_suggest.rst:86
+#: ../../source/imperative/components/auto_suggest.rst:89
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/auto_suggest.rst:84
+msgid "Current text in the input field."
+msgstr "输入框中的当前文本。"
+
+#: ../../source/imperative/components/auto_suggest.rst:85
+msgid "``placeholder`` / ``xtk_suggest_setplaceholder``"
+msgstr "``placeholder`` / ``xtk_suggest_setplaceholder``"
+
+#: ../../source/imperative/components/auto_suggest.rst:87
+msgid "Hint string shown when ``text`` is empty."
+msgstr "``text`` 为空时显示的提示文本。"
+
+#: ../../source/imperative/components/auto_suggest.rst:88
+msgid "``icon`` / ``xtk_suggest_seticon``"
+msgstr "``icon`` / ``xtk_suggest_seticon``"
+
+#: ../../source/imperative/components/auto_suggest.rst:90
+msgid ""
+"Trailing query button glyph name (for example ``\"Search\"`` or "
+"``\"Forward\"``)."
+msgstr "末尾查询按钮的字体图标名称（例如 ``\"Search\"`` 或 ``\"Forward\"`` ）。"
+
+#: ../../source/imperative/components/auto_suggest.rst:91
+msgid "``enabled`` / ``xtk_suggest_setenabled``"
+msgstr "``enabled`` / ``xtk_suggest_setenabled``"
+
+#: ../../source/imperative/components/auto_suggest.rst:92
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/auto_suggest.rst:93
+msgid "Enables or disables typing and popup suggestions."
+msgstr "启用或禁用文本输入与候选弹出层。"
+
+#: ../../source/imperative/components/auto_suggest.rst:99
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/auto_suggest.rst:100
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/auto_suggest.rst:102
+msgid "``xtk_suggest_onchange``"
+msgstr "``xtk_suggest_onchange``"
+
+#: ../../source/imperative/components/auto_suggest.rst:103
+msgid "``STRING`` (``u.string``)"
+msgstr "``STRING`` （ ``u.string`` ）"
+
+#: ../../source/imperative/components/auto_suggest.rst:104
+msgid "Fires when the user edits the input text."
+msgstr "用户编辑输入文本时触发。"
+
+#: ../../source/imperative/components/auto_suggest.rst:105
+msgid "``xtk_suggest_onselect``"
+msgstr "``xtk_suggest_onselect``"
+
+#: ../../source/imperative/components/auto_suggest.rst:106
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/auto_suggest.rst:107
+msgid "Fires with the zero-based index of the clicked suggestion item."
+msgstr "点击候选项时触发，载荷为从零开始的项索引。"
+
+#: ../../source/imperative/components/auto_suggest.rst:108
+msgid "``xtk_suggest_onquery``"
+msgstr "``xtk_suggest_onquery``"
+
+#: ../../source/imperative/components/auto_suggest.rst:109
+msgid "``QUERY`` (``u.query``)"
+msgstr "``QUERY`` （ ``u.query`` ）"
+
+#: ../../source/imperative/components/auto_suggest.rst:110
+msgid "Fires on Enter or query-icon click with ``text``, ``len``, and ``index``."
+msgstr "按回车键或点击查询图标时触发，携带 ``text`` 、 ``len`` 与 ``index`` 。"
+

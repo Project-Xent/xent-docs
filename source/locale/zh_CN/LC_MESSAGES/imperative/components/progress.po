@@ -1,0 +1,159 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/progress.rst:3
+msgid "Progress"
+msgstr "进度条与进度环（Progress）"
+
+#: ../../source/imperative/components/progress.rst:5
+msgid ""
+"``xtk_progress_create`` renders a horizontal determinate or indeterminate"
+" progress bar, while ``xtk_progressring_create`` renders a circular "
+"activity spinner or radial progress arc. Register "
+"``flux_controls_use(&flux_ctrl_progress)`` or "
+"``flux_controls_use(&flux_ctrl_progressring)``."
+msgstr ""
+"``xtk_progress_create`` 绘制水平方向的确定进度条或不确定进度条， ``xtk_progressring_create`` "
+"则绘制圆形加载转圈或环形进度弧。使用前需按需调用 ``flux_controls_use(&flux_ctrl_progress)`` 或 "
+"``flux_controls_use(&flux_ctrl_progressring)`` 注册模块。"
+
+#: ../../source/imperative/components/progress.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/progress.rst:10
+msgid "Both controls accept ``XtkProgressProps`` (``XTK_PROGRESS_*_MASK``):"
+msgstr "两种控件均接收 ``XtkProgressProps`` （ ``XTK_PROGRESS_*_MASK`` ）："
+
+#: ../../source/imperative/components/progress.rst:24
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/progress.rst:27
+msgid "Paused, error, and indeterminate bars"
+msgstr "暂停、错误与不确定状态进度条"
+
+#: ../../source/imperative/components/progress.rst:29
+msgid ""
+"Switch ``state`` to ``XTK_PROGRESS_PAUSED`` (caution yellow) or "
+"``XTK_PROGRESS_ERROR`` (error red) when a job stalls, or set "
+"``indeterminate = true`` when total work is unknown:"
+msgstr ""
+"任务停滞时可将 ``state`` 切换为 ``XTK_PROGRESS_PAUSED`` （警示黄）或 "
+"``XTK_PROGRESS_ERROR`` （错误红）；总工作量未知时可设 ``indeterminate = true`` ："
+
+#: ../../source/imperative/components/progress.rst:43
+msgid "ProgressRing spinner and determinate ring"
+msgstr "ProgressRing 加载转圈与确定进度环"
+
+#: ../../source/imperative/components/progress.rst:45
+msgid ""
+"Set ``w`` and ``h`` to control the ring diameter, ``indeterminate = "
+"true`` for an animated spinner, and ``active = false`` to stop and hide "
+"the ring when idle:"
+msgstr ""
+"通过 ``w`` 与 ``h`` 控制进度环直径，设 ``indeterminate = true`` 显示旋转加载动画，空闲时设 "
+"``active = false`` 停止动画并隐藏进度环："
+
+#: ../../source/imperative/components/progress.rst:62
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/progress.rst:64
+msgid ""
+"``xtk_progress_create`` and ``xtk_progressring_create`` share "
+"``XtkProgressProps`` (``XTK_PROGRESS_*_MASK``) and expose no custom "
+"events. For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_progress_create`` 与 ``xtk_progressring_create`` 共用 "
+"``XtkProgressProps`` （ ``XTK_PROGRESS_*_MASK`` ），无自定义事件。通用布局与无障碍字段见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/progress.rst:70
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/progress.rst:71
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/progress.rst:72
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/progress.rst:73
+msgid "``min``, ``max``, ``value``"
+msgstr "``min``, ``max``, ``value``"
+
+#: ../../source/imperative/components/progress.rst:74
+#: ../../source/imperative/components/progress.rst:86
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/progress.rst:75
+msgid "Range bounds (defaults ``0.0f..100.0f``) and current progress value."
+msgstr "取值范围上下限（默认 ``0.0f..100.0f`` ）与当前进度值。"
+
+#: ../../source/imperative/components/progress.rst:76
+msgid "``indeterminate`` / ``setindeterminate``"
+msgstr "``indeterminate`` / ``setindeterminate``"
+
+#: ../../source/imperative/components/progress.rst:77
+#: ../../source/imperative/components/progress.rst:83
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/progress.rst:78
+msgid "Plays continuous indeterminate animation instead of a ``value`` fraction."
+msgstr "播放连续的不确定进度动画，不再按 ``value`` 比例填充。"
+
+#: ../../source/imperative/components/progress.rst:79
+msgid "``state`` / ``setstate``"
+msgstr "``state`` / ``setstate``"
+
+#: ../../source/imperative/components/progress.rst:80
+msgid "``XtkProgressState``"
+msgstr "``XtkProgressState``"
+
+#: ../../source/imperative/components/progress.rst:81
+msgid ""
+"``XTK_PROGRESS_NORMAL``, ``XTK_PROGRESS_PAUSED``, or "
+"``XTK_PROGRESS_ERROR``."
+msgstr ""
+"``XTK_PROGRESS_NORMAL`` 、 ``XTK_PROGRESS_PAUSED`` 或 "
+"``XTK_PROGRESS_ERROR`` 。"
+
+#: ../../source/imperative/components/progress.rst:82
+msgid "``active`` / ``xtk_progressring_setactive``"
+msgstr "``active`` / ``xtk_progressring_setactive``"
+
+#: ../../source/imperative/components/progress.rst:84
+msgid "Starts or stops rendering on ``ProgressRing`` (``true`` by default)."
+msgstr "启动或停止 ``ProgressRing`` 的绘制与动画（默认为 ``true`` ）。"
+
+#: ../../source/imperative/components/progress.rst:85
+msgid "``pl``, ``pt``, ``pr``, ``pb``, ``border_width``"
+msgstr "``pl``, ``pt``, ``pr``, ``pb``, ``border_width``"
+
+#: ../../source/imperative/components/progress.rst:87
+msgid "Track inset padding and border thickness overrides on ``ProgressBar``."
+msgstr "覆盖 ``ProgressBar`` 轨道内边距与边框宽度。"
+

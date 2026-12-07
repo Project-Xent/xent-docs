@@ -1,0 +1,285 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/stack_and_card.rst:3
+msgid "Stack and Card"
+msgstr "堆栈与卡片（Stack & Card）"
+
+#: ../../source/imperative/components/stack_and_card.rst:5
+msgid ""
+"``xtk_container_create`` and ``xtk_card_create`` arrange child controls "
+"in a row or column, while ``xtk_divider_create`` and "
+"``xtk_canvas_create`` provide visual rules and unstyled surfaces. "
+"Register ``flux_controls_use(&flux_ctrl_container)``, "
+"``&flux_ctrl_card``, ``&flux_ctrl_divider``, or ``&flux_ctrl_canvas`` for"
+" the controls you use."
+msgstr ""
+"``xtk_container_create`` 与 ``xtk_card_create`` 按行或按列排布子控件， "
+"``xtk_divider_create`` 与 ``xtk_canvas_create`` "
+"则分别提供分隔线与无样式画布容器。按实际用到的控件调用 ``flux_controls_use(&flux_ctrl_container)`` 、"
+" ``&flux_ctrl_card`` 、 ``&flux_ctrl_divider`` 或 ``&flux_ctrl_canvas`` "
+"注册模块。"
+
+#: ../../source/imperative/components/stack_and_card.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/stack_and_card.rst:31
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/stack_and_card.rst:34
+msgid "Horizontal row with spacer and divider"
+msgstr "带弹性占位与分隔线的水平行"
+
+#: ../../source/imperative/components/stack_and_card.rst:36
+msgid ""
+"Set ``grow = 1.0f`` on an inline child or an empty container to push "
+"trailing actions to the far edge, and insert ``xtk_divider_create`` "
+"between sections:"
+msgstr ""
+"在行内子节点或空容器上设 ``grow = 1.0f`` 可将尾部操作项推向末端，不同区块之间可插入 ``xtk_divider_create``"
+" 分隔："
+
+#: ../../source/imperative/components/stack_and_card.rst:62
+msgid "Wrapping chip flow"
+msgstr "自动换行的流式标签组"
+
+#: ../../source/imperative/components/stack_and_card.rst:64
+msgid ""
+"Enable ``XENT_FLEX_WRAP`` on a row container so children wrap onto new "
+"lines when width runs out:"
+msgstr "在横向容器上开启 ``XENT_FLEX_WRAP`` ，当剩余宽度不足时子节点会自动折行："
+
+#: ../../source/imperative/components/stack_and_card.rst:76
+msgid "Drag source and drop target"
+msgstr "拖拽源与放置目标"
+
+#: ../../source/imperative/components/stack_and_card.rst:78
+msgid "Both ``container`` and ``card`` support OLE drag-and-drop:"
+msgstr "``container`` 与 ``card`` 均支持原生 OLE 拖放："
+
+#: ../../source/imperative/components/stack_and_card.rst:91
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/stack_and_card.rst:93
+msgid ""
+"``xtk_container_create`` and ``xtk_card_create`` accept "
+"``XtkContainerProps`` (``XTK_CONTAINER_*_MASK``). ``xtk_divider_create`` "
+"and ``xtk_canvas_create`` accept ``XtkLayoutProps`` "
+"(``XTK_LAYOUT_*_MASK``). For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_container_create`` 与 ``xtk_card_create`` 接收 ``XtkContainerProps`` （"
+" ``XTK_CONTAINER_*_MASK`` ）； ``xtk_divider_create`` 与 "
+"``xtk_canvas_create`` 接收 ``XtkLayoutProps`` （ ``XTK_LAYOUT_*_MASK`` "
+"）。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/stack_and_card.rst:99
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/stack_and_card.rst:100
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/stack_and_card.rst:101
+#: ../../source/imperative/components/stack_and_card.rst:139
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/stack_and_card.rst:102
+msgid "``dir`` / ``setdir``"
+msgstr "``dir`` / ``setdir``"
+
+#: ../../source/imperative/components/stack_and_card.rst:103
+msgid "``XtkStackDirection``"
+msgstr "``XtkStackDirection``"
+
+#: ../../source/imperative/components/stack_and_card.rst:104
+msgid "``XTK_STACK_COLUMN`` (vertical) or ``XTK_STACK_ROW`` (horizontal)."
+msgstr "``XTK_STACK_COLUMN`` （纵向）或 ``XTK_STACK_ROW`` （横向）。"
+
+#: ../../source/imperative/components/stack_and_card.rst:105
+msgid "``items`` / ``setitems``"
+msgstr "``items`` / ``setitems``"
+
+#: ../../source/imperative/components/stack_and_card.rst:106
+msgid "``XentFlexAlign``"
+msgstr "``XentFlexAlign``"
+
+#: ../../source/imperative/components/stack_and_card.rst:107
+msgid ""
+"Cross-axis alignment (``START``, ``END``, ``CENTER``, ``STRETCH``, "
+"``BASELINE``)."
+msgstr "交叉轴对齐方式（ ``START`` 、 ``END`` 、 ``CENTER`` 、 ``STRETCH`` 、 ``BASELINE`` ）。"
+
+#: ../../source/imperative/components/stack_and_card.rst:108
+msgid "``justify`` / ``setjustify``"
+msgstr "``justify`` / ``setjustify``"
+
+#: ../../source/imperative/components/stack_and_card.rst:109
+msgid "``XentFlexJustify``"
+msgstr "``XentFlexJustify``"
+
+#: ../../source/imperative/components/stack_and_card.rst:110
+msgid ""
+"Main-axis distribution (``START``, ``END``, ``CENTER``, "
+"``SPACE_BETWEEN``, ``SPACE_AROUND``, ``SPACE_EVENLY``)."
+msgstr ""
+"主轴分布方式（ ``START`` 、 ``END`` 、 ``CENTER`` 、 ``SPACE_BETWEEN`` 、 "
+"``SPACE_AROUND`` 、 ``SPACE_EVENLY`` ）。"
+
+#: ../../source/imperative/components/stack_and_card.rst:111
+msgid "``gap`` / ``setgap``"
+msgstr "``gap`` / ``setgap``"
+
+#: ../../source/imperative/components/stack_and_card.rst:112
+#: ../../source/imperative/components/stack_and_card.rst:115
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/stack_and_card.rst:113
+msgid "Spacing between adjacent children in DIPs."
+msgstr "相邻子节点之间的间距（单位 DIP）。"
+
+#: ../../source/imperative/components/stack_and_card.rst:114
+msgid "``pl``, ``pt``, ``pr``, ``pb``"
+msgstr "``pl``, ``pt``, ``pr``, ``pb``"
+
+#: ../../source/imperative/components/stack_and_card.rst:116
+msgid "Inner padding on each side in DIPs."
+msgstr "四边内边距（单位 DIP）。"
+
+#: ../../source/imperative/components/stack_and_card.rst:117
+msgid "``fill`` / ``setfill``"
+msgstr "``fill`` / ``setfill``"
+
+#: ../../source/imperative/components/stack_and_card.rst:118
+#: ../../source/imperative/components/stack_and_card.rst:121
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/stack_and_card.rst:119
+msgid "Expand along the parent's main axis and stretch across its cross axis."
+msgstr "沿父容器主轴撑满并在交叉轴方向拉伸对齐。"
+
+#: ../../source/imperative/components/stack_and_card.rst:120
+msgid "``fitw``, ``fith``"
+msgstr "``fitw``, ``fith``"
+
+#: ../../source/imperative/components/stack_and_card.rst:122
+msgid "Shrink-wrap width or height to content instead of stretching."
+msgstr "宽度或高度按内容紧缩包裹，不再拉伸填满。"
+
+#: ../../source/imperative/components/stack_and_card.rst:123
+msgid "``wrap`` / ``setwrap``"
+msgstr "``wrap`` / ``setwrap``"
+
+#: ../../source/imperative/components/stack_and_card.rst:124
+msgid "``XentFlexWrap``"
+msgstr "``XentFlexWrap``"
+
+#: ../../source/imperative/components/stack_and_card.rst:125
+msgid "``XENT_FLEX_NO_WRAP`` or ``XENT_FLEX_WRAP``."
+msgstr "``XENT_FLEX_NO_WRAP`` 或 ``XENT_FLEX_WRAP`` 。"
+
+#: ../../source/imperative/components/stack_and_card.rst:126
+msgid "``drop``, ``dragtext``, ``dragfiles``"
+msgstr "``drop``, ``dragtext``, ``dragfiles``"
+
+#: ../../source/imperative/components/stack_and_card.rst:127
+msgid "``XtkDropOperation`` / ``char const *``"
+msgstr "``XtkDropOperation`` / ``char const *``"
+
+#: ../../source/imperative/components/stack_and_card.rst:128
+msgid ""
+"Accepted drop operation and outgoing UTF-8 text or newline-separated file"
+" paths."
+msgstr "接受的拖放操作类型，以及向外拖出时的 UTF-8 文本或换行分隔文件路径。"
+
+#: ../../source/imperative/components/stack_and_card.rst:129
+msgid "``flow`` / ``setflow``"
+msgstr "``flow`` / ``setflow``"
+
+#: ../../source/imperative/components/stack_and_card.rst:130
+msgid "``XentDirection``"
+msgstr "``XentDirection``"
+
+#: ../../source/imperative/components/stack_and_card.rst:131
+msgid "Text and layout direction (``XENT_DIRECTION_INHERIT``, ``LTR``, ``RTL``)."
+msgstr "文本与布局流向（ ``XENT_DIRECTION_INHERIT`` 、 ``LTR`` 、 ``RTL`` ）。"
+
+#: ../../source/imperative/components/stack_and_card.rst:137
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/stack_and_card.rst:138
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/stack_and_card.rst:140
+msgid "``xtk_container_ondraghover`` / ``xtk_card_ondraghover``"
+msgstr "``xtk_container_ondraghover`` / ``xtk_card_ondraghover``"
+
+#: ../../source/imperative/components/stack_and_card.rst:141
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` (``u.b``)"
+
+#: ../../source/imperative/components/stack_and_card.rst:142
+msgid ""
+"Pointer entered (``true``) or left (``false``) the drop target during a "
+"drag."
+msgstr "拖拽过程中指针进入（ ``true`` ）或离开（ ``false`` ）放置目标时触发。"
+
+#: ../../source/imperative/components/stack_and_card.rst:143
+msgid "``xtk_container_ondropfiles`` / ``xtk_card_ondropfiles``"
+msgstr "``xtk_container_ondropfiles`` / ``xtk_card_ondropfiles``"
+
+#: ../../source/imperative/components/stack_and_card.rst:144
+#: ../../source/imperative/components/stack_and_card.rst:147
+msgid "``STRING`` (``u.string``)"
+msgstr "``STRING`` (``u.string``)"
+
+#: ../../source/imperative/components/stack_and_card.rst:145
+msgid "Dropped file paths separated by ``'\\n'``."
+msgstr "拖入的文件路径列表，以 ``'\\n'`` 分隔。"
+
+#: ../../source/imperative/components/stack_and_card.rst:146
+msgid "``xtk_container_ondroptext`` / ``xtk_card_ondroptext``"
+msgstr "``xtk_container_ondroptext`` / ``xtk_card_ondroptext``"
+
+#: ../../source/imperative/components/stack_and_card.rst:148
+msgid "Dropped UTF-8 plain text."
+msgstr "拖入的 UTF-8 纯文本。"
+
+#: ../../source/imperative/components/stack_and_card.rst:149
+msgid "``xtk_container_ondragcompleted`` / ``xtk_card_ondragcompleted``"
+msgstr "``xtk_container_ondragcompleted`` / ``xtk_card_ondragcompleted``"
+
+#: ../../source/imperative/components/stack_and_card.rst:150
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` (``u.i32``)"
+
+#: ../../source/imperative/components/stack_and_card.rst:151
+msgid "Resulting ``XtkDropOperation`` after a drag finishes."
+msgstr "拖出操作结束后的结果 ``XtkDropOperation`` 。"
+

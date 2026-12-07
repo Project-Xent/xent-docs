@@ -1,0 +1,189 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/person_picture.rst:2
+msgid "PersonPicture"
+msgstr "PersonPicture"
+
+#: ../../source/declarative/components/person_picture.rst:4
+msgid ""
+"``xtk_avatar`` renders a circular avatar showing a profile photo, "
+"initials derived from a display name, explicit initials, or a "
+"person/group placeholder glyph, with an optional corner badge — register "
+"``flux_controls_use(&flux_ctrl_avatar)``."
+msgstr ""
+"``xtk_avatar`` "
+"用于渲染圆形头像，可显示个人照片、从显示名称提取的首字母、显式指定的首字母，或单人/群组占位图标，并支持在角落附加角标；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_avatar)`` 。"
+
+#: ../../source/declarative/components/person_picture.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/person_picture.rst:20
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/person_picture.rst:23
+msgid "Photo, Explicit Initials, and Group Mode"
+msgstr "头像图片、显式首字母与群组模式"
+
+#: ../../source/declarative/components/person_picture.rst:25
+msgid ""
+"``xtk_avatar`` picks its primary content in priority order: ``.image`` "
+"(loaded via ``flux_image_respath``), explicit ``.initials``, initials "
+"extracted automatically from ``.display_name``, a group icon when "
+"``.is_group = true``, or a single-person silhouette:"
+msgstr ""
+"``xtk_avatar`` 按优先级依次选择主体内容： ``.image`` （通过 ``flux_image_respath`` "
+"加载）、显式指定的 ``.initials`` 、从 ``.display_name`` 自动提取的首字母、 ``.is_group = "
+"true`` 时的群组图标，最后回退为单人剪影图标："
+
+#: ../../source/declarative/components/person_picture.rst:44
+msgid "Numeric, Glyph, and Image Badges"
+msgstr "数字、字形与图像角标"
+
+#: ../../source/declarative/components/person_picture.rst:46
+msgid ""
+"Attach a status or unread indicator on the bottom-right corner using "
+"``.badge_number``, ``.badge_glyph``, or ``.badge_image``, and describe "
+"the badge for screen readers with ``.badge_text``:"
+msgstr ""
+"通过 ``.badge_number`` 、 ``.badge_glyph`` 或 ``.badge_image`` "
+"可在右下角附加状态或未读数角标，并用 ``.badge_text`` 为读屏软件提供角标说明："
+
+#: ../../source/declarative/components/person_picture.rst:70
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/person_picture.rst:76
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/person_picture.rst:77
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/person_picture.rst:78
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/person_picture.rst:79
+msgid "``display_name``"
+msgstr "``display_name``"
+
+#: ../../source/declarative/components/person_picture.rst:80
+#: ../../source/declarative/components/person_picture.rst:83
+#: ../../source/declarative/components/person_picture.rst:98
+#: ../../source/declarative/components/person_picture.rst:104
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/person_picture.rst:81
+msgid "Full name used for automatic initials and UI Automation accessible naming."
+msgstr "完整显示名称，用于自动提取首字母并作为 UI Automation 无障碍名称。"
+
+#: ../../source/declarative/components/person_picture.rst:82
+msgid "``initials``"
+msgstr "``initials``"
+
+#: ../../source/declarative/components/person_picture.rst:84
+msgid "Explicit initials override displayed when ``image`` is unset."
+msgstr "未设置 ``image`` 时优先显示的首字母字符串。"
+
+#: ../../source/declarative/components/person_picture.rst:85
+msgid "``image``"
+msgstr "``image``"
+
+#: ../../source/declarative/components/person_picture.rst:86
+#: ../../source/declarative/components/person_picture.rst:101
+msgid "``XtkResource``"
+msgstr "``XtkResource``"
+
+#: ../../source/declarative/components/person_picture.rst:87
+msgid "Optional profile image handle from ``flux_image_respath``."
+msgstr "由 ``flux_image_respath`` 返回的可选头像图像资源句柄。"
+
+#: ../../source/declarative/components/person_picture.rst:88
+msgid "``size``"
+msgstr "``size``"
+
+#: ../../source/declarative/components/person_picture.rst:89
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/person_picture.rst:90
+msgid "Avatar diameter in DIPs (defaults to ``96.0f`` when ``<= 0.0f``)."
+msgstr "头像直径，单位为 DIP（ ``<= 0.0f`` 时默认为 ``96.0f`` ）。"
+
+#: ../../source/declarative/components/person_picture.rst:91
+msgid "``is_group``"
+msgstr "``is_group``"
+
+#: ../../source/declarative/components/person_picture.rst:92
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/person_picture.rst:93
+msgid ""
+"Displays the multi-person group glyph when no photo or initials are "
+"present."
+msgstr "未提供头像图片或首字母时显示多人占位图标。"
+
+#: ../../source/declarative/components/person_picture.rst:94
+msgid "``badge_number``"
+msgstr "``badge_number``"
+
+#: ../../source/declarative/components/person_picture.rst:95
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/person_picture.rst:96
+msgid ""
+"Positive count shown in a numeric corner badge (``0`` hides the number "
+"badge)."
+msgstr "数字角标中显示的正整数计数（设为 ``0`` 时隐藏数字角标）。"
+
+#: ../../source/declarative/components/person_picture.rst:97
+msgid "``badge_glyph``"
+msgstr "``badge_glyph``"
+
+#: ../../source/declarative/components/person_picture.rst:99
+msgid "Optional Fluent icon name or UTF-8 glyph shown in the corner badge."
+msgstr "角标中显示的可选 Fluent 图标名称或 UTF-8 字形。"
+
+#: ../../source/declarative/components/person_picture.rst:100
+msgid "``badge_image``"
+msgstr "``badge_image``"
+
+#: ../../source/declarative/components/person_picture.rst:102
+msgid "Optional image resource shown inside the corner badge."
+msgstr "角标内显示的可选图像资源。"
+
+#: ../../source/declarative/components/person_picture.rst:103
+msgid "``badge_text``"
+msgstr "``badge_text``"
+
+#: ../../source/declarative/components/person_picture.rst:105
+msgid ""
+"Accessible description of the badge content for UI Automation (for "
+"example ``\"messages\"``)."
+msgstr "供 UI Automation 使用的角标无障碍描述（例如 ``\"messages\"`` ）。"
+

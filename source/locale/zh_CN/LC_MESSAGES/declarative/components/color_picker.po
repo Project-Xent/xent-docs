@@ -1,0 +1,167 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/color_picker.rst:2
+msgid "ColorPicker"
+msgstr "ColorPicker"
+
+#: ../../source/declarative/components/color_picker.rst:4
+msgid ""
+"``xtk_color_picker`` combines a 2D color spectrum, third-axis slider, "
+"optional alpha slider, and RGB/HSV/hex channel inputs — register "
+"``flux_controls_use(&flux_ctrl_colorpicker)`` (plus "
+"``&flux_ctrl_colorspectrum`` and ``&flux_ctrl_colorslider`` for UI "
+"Automation sub-sliders)."
+msgstr ""
+"``xtk_color_picker`` 集成了二维色谱、第三分量滑块、可选的 Alpha 滑块，以及 "
+"RGB/HSV/十六进制数值输入框——使用前请注册 ``flux_controls_use(&flux_ctrl_colorpicker)`` "
+"（以及用于子滑块 UI Automation 的 ``&flux_ctrl_colorspectrum`` 和 "
+"``&flux_ctrl_colorslider`` ）。"
+
+#: ../../source/declarative/components/color_picker.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/color_picker.rst:26
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/color_picker.rst:29
+msgid "Alpha Channel and Expandable Channel Fields"
+msgstr "Alpha 通道与可折叠通道输入框"
+
+#: ../../source/declarative/components/color_picker.rst:31
+msgid ""
+"Enable ``.alpha = true`` to expose opacity editing and ``.morebutton = "
+"true`` to let the user collapse or expand the numeric RGB/HSV text "
+"inputs. ``XtkColor`` stores a packed ``0xRRGGBBAA`` word:"
+msgstr ""
+"设 ``.alpha = true`` 可开启不透明度编辑，设 ``.morebutton = true`` 允许用户展开或收起 RGB/HSV "
+"数值输入框。 ``XtkColor`` 内部保存打包的 ``0xRRGGBBAA`` 32 位值："
+
+#: ../../source/declarative/components/color_picker.rst:53
+msgid ""
+"Create initial colors with ``xtk_color_rgb(r, g, b)``, "
+"``xtk_color_rgba(r, g, b, a)``, or ``xtk_color_hex(0x0078d4)``, and read "
+"normalized ``0.0f..1.0f`` channels with ``xtk_color_rf``, "
+"``xtk_color_gf``, ``xtk_color_bf``, and ``xtk_color_af``."
+msgstr ""
+"可用 ``xtk_color_rgb(r, g, b)`` 、 ``xtk_color_rgba(r, g, b, a)`` 或 "
+"``xtk_color_hex(0x0078d4)`` 构造初始颜色，并用 ``xtk_color_rf`` 、 ``xtk_color_gf``"
+" 、 ``xtk_color_bf`` 、 ``xtk_color_af`` 读取归一化到 ``0.0f..1.0f`` 的各通道分量。"
+
+#: ../../source/declarative/components/color_picker.rst:56
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/color_picker.rst:62
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/color_picker.rst:63
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/color_picker.rst:64
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/color_picker.rst:65
+msgid "``color``"
+msgstr "``color``"
+
+#: ../../source/declarative/components/color_picker.rst:66
+msgid "``XtkColor``"
+msgstr "``XtkColor``"
+
+#: ../../source/declarative/components/color_picker.rst:67
+msgid "Current packed ``0xRRGGBBAA`` color value."
+msgstr "当前打包的 ``0xRRGGBBAA`` 颜色值。"
+
+#: ../../source/declarative/components/color_picker.rst:68
+msgid "``alpha``"
+msgstr "``alpha``"
+
+#: ../../source/declarative/components/color_picker.rst:69
+#: ../../source/declarative/components/color_picker.rst:72
+#: ../../source/declarative/components/color_picker.rst:78
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/color_picker.rst:70
+msgid "Shows the alpha slider and alpha numeric input when ``true``."
+msgstr "为 ``true`` 时显示 Alpha 滑块与数值输入框。"
+
+#: ../../source/declarative/components/color_picker.rst:71
+msgid "``morebutton``"
+msgstr "``morebutton``"
+
+#: ../../source/declarative/components/color_picker.rst:73
+msgid ""
+"Shows a More/Less toggle button over the numeric channel fields when "
+"``true``."
+msgstr "为 ``true`` 时在各通道数值框上方显示“更多/收起”切换按钮。"
+
+#: ../../source/declarative/components/color_picker.rst:74
+msgid "``spectrum``"
+msgstr "``spectrum``"
+
+#: ../../source/declarative/components/color_picker.rst:75
+msgid "``XtkSpectrum``"
+msgstr "``XtkSpectrum``"
+
+#: ../../source/declarative/components/color_picker.rst:76
+msgid ""
+"2D spectrum axes: ``XTK_SPECTRUM_HUE_SATURATION`` (default), "
+"``XTK_SPECTRUM_HUE_VALUE``, or ``XTK_SPECTRUM_SATURATION_VALUE``."
+msgstr ""
+"二维色谱坐标轴： ``XTK_SPECTRUM_HUE_SATURATION`` （默认）、 ``XTK_SPECTRUM_HUE_VALUE``"
+" 或 ``XTK_SPECTRUM_SATURATION_VALUE`` 。"
+
+#: ../../source/declarative/components/color_picker.rst:77
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/color_picker.rst:79
+msgid "Disables spectrum, sliders, and text inputs when ``true``."
+msgstr "为 ``true`` 时禁用色谱、滑块和全部输入框。"
+
+#: ../../source/declarative/components/color_picker.rst:80
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/color_picker.rst:81
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/color_picker.rst:82
+msgid ""
+"Posted live as the color changes; ``(uint32_t)msg.i`` holds the packed "
+"``0xRRGGBBAA`` value."
+msgstr "颜色变化时实时投递； ``(uint32_t)msg.i`` 保存打包后的 ``0xRRGGBBAA`` 值。"
+
+#: ../../source/declarative/components/color_picker.rst:84
+msgid ""
+"See :doc:`/declarative/layout_and_motion` for applying ``XtkColor`` "
+"values with ``xtk_style``."
+msgstr ""
+"用 ``xtk_style`` 应用 ``XtkColor`` 颜色值的写法详见 "
+":doc:`/declarative/layout_and_motion` 。"
+

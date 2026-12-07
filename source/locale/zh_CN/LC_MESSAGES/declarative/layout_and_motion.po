@@ -1,0 +1,501 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/layout_and_motion.rst:2
+msgid "Layout, Styling & Motion"
+msgstr "布局、样式与动效"
+
+#: ../../source/declarative/layout_and_motion.rst:4
+msgid ""
+"Declarative layouts in Xent combine flex containers (``xtk_column``, "
+"``xtk_row``, ``xtk_card``) with composable element wrappers for sizing, "
+"visual styling, and DirectComposition animations."
+msgstr ""
+"Xent 的声明式布局把弹性容器（ ``xtk_column`` 、 ``xtk_row`` 、 ``xtk_card`` "
+"）与可组合的元素包装器结合起来，用于控制尺寸、视觉样式以及 DirectComposition 动画。"
+
+#: ../../source/declarative/layout_and_motion.rst:7
+msgid "Stack Containers"
+msgstr "堆叠容器"
+
+#: ../../source/declarative/layout_and_motion.rst:9
+msgid ""
+"Register ``flux_controls_use(&flux_ctrl_container)`` for ``xtk_column``, "
+"``xtk_row``, and ``xtk_spacer``; ``flux_controls_use(&flux_ctrl_card)`` "
+"for ``xtk_card``; and ``flux_controls_use(&flux_ctrl_divider)`` for "
+"``xtk_divider``."
+msgstr ""
+"使用 ``xtk_column`` 、 ``xtk_row`` 和 ``xtk_spacer`` 需注册 "
+"``flux_controls_use(&flux_ctrl_container)`` ；使用 ``xtk_card`` 需注册 "
+"``flux_controls_use(&flux_ctrl_card)`` ；使用 ``xtk_divider`` 需注册 "
+"``flux_controls_use(&flux_ctrl_divider)`` 。"
+
+#: ../../source/declarative/layout_and_motion.rst:35
+msgid "``xtk_column(ui, desc, children)`` arranges children top-to-bottom."
+msgstr "``xtk_column(ui, desc, children)`` 从上到下纵向排列子节点。"
+
+#: ../../source/declarative/layout_and_motion.rst:36
+msgid ""
+"``xtk_row(ui, desc, children)`` arranges children along the reading "
+"direction (left-to-right in LTR, mirrored in RTL)."
+msgstr "``xtk_row(ui, desc, children)`` 沿阅读方向横向排列子节点（LTR 下从左到右，RTL 下自动镜像）。"
+
+#: ../../source/declarative/layout_and_motion.rst:37
+msgid ""
+"``xtk_card(ui, desc, children)`` renders a themed card surface with "
+"rounded corners and border stroke, defaulting to ``16`` px padding on all"
+" sides and ``8`` px ``gap`` when both are left zero."
+msgstr ""
+"``xtk_card(ui, desc, children)`` 绘制带圆角和描边的主题卡片容器；当内边距和间距均保持为零时，默认使用四边 "
+"``16`` px 内边距与 ``8`` px 的 ``gap`` 。"
+
+#: ../../source/declarative/layout_and_motion.rst:38
+msgid ""
+"``xtk_spacer(ui)`` inserts an empty flex child with ``grow = 1.0f`` that "
+"pushes following siblings to the far end of a row or column (`fill = "
+"true` on the parent row lets it span the available width)."
+msgstr ""
+"``xtk_spacer(ui)`` 插入一个 ``grow = 1.0f`` 的空白弹性子节点，把后续同级元素推向行或列的末端（父级行设置 "
+"``fill = true`` 时才会撑满可用宽度）。"
+
+#: ../../source/declarative/layout_and_motion.rst:39
+msgid "``xtk_divider(ui)`` draws a ``1`` px horizontal separator line."
+msgstr "``xtk_divider(ui)`` 绘制一条 ``1`` px 高的水平分隔线。"
+
+#: ../../source/declarative/layout_and_motion.rst:42
+msgid "``XtkStackDesc`` Fields"
+msgstr "``XtkStackDesc`` 字段"
+
+#: ../../source/declarative/layout_and_motion.rst:48
+#: ../../source/declarative/layout_and_motion.rst:132
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/layout_and_motion.rst:49
+#: ../../source/declarative/layout_and_motion.rst:133
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/layout_and_motion.rst:50
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/layout_and_motion.rst:51
+msgid "``gap``"
+msgstr "``gap``"
+
+#: ../../source/declarative/layout_and_motion.rst:52
+#: ../../source/declarative/layout_and_motion.rst:145
+#: ../../source/declarative/layout_and_motion.rst:149
+#: ../../source/declarative/layout_and_motion.rst:153
+#: ../../source/declarative/layout_and_motion.rst:157
+#: ../../source/declarative/layout_and_motion.rst:161
+#: ../../source/declarative/layout_and_motion.rst:165
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/layout_and_motion.rst:53
+msgid "Space in DIPs between adjacent children."
+msgstr "相邻子节点之间的间距（单位 DIP）。"
+
+#: ../../source/declarative/layout_and_motion.rst:54
+msgid "``padding``"
+msgstr "``padding``"
+
+#: ../../source/declarative/layout_and_motion.rst:55
+msgid "``XentInsets``"
+msgstr "``XentInsets``"
+
+#: ../../source/declarative/layout_and_motion.rst:56
+#, python-brace-format
+msgid ""
+"``{left, top, right, bottom}`` inner padding in DIPs. Mirrors "
+"horizontally under RTL."
+msgstr "``{left, top, right, bottom}`` 内边距（单位 DIP），RTL 下左右自动镜像。"
+
+#: ../../source/declarative/layout_and_motion.rst:57
+msgid "``align``"
+msgstr "``align``"
+
+#: ../../source/declarative/layout_and_motion.rst:58
+msgid "``XentFlexAlign``"
+msgstr "``XentFlexAlign``"
+
+#: ../../source/declarative/layout_and_motion.rst:59
+msgid ""
+"Cross-axis child alignment: ``XENT_FLEX_ALIGN_START`` (default), "
+"``XENT_FLEX_ALIGN_CENTER``, ``XENT_FLEX_ALIGN_END``, "
+"``XENT_FLEX_ALIGN_STRETCH``, ``XENT_FLEX_ALIGN_BASELINE``."
+msgstr ""
+"交叉轴子节点对齐方式： ``XENT_FLEX_ALIGN_START`` （默认）、 ``XENT_FLEX_ALIGN_CENTER`` 、 "
+"``XENT_FLEX_ALIGN_END`` 、 ``XENT_FLEX_ALIGN_STRETCH`` 、 "
+"``XENT_FLEX_ALIGN_BASELINE`` 。"
+
+#: ../../source/declarative/layout_and_motion.rst:60
+msgid "``justify``"
+msgstr "``justify``"
+
+#: ../../source/declarative/layout_and_motion.rst:61
+msgid "``XentFlexJustify``"
+msgstr "``XentFlexJustify``"
+
+#: ../../source/declarative/layout_and_motion.rst:62
+msgid ""
+"Main-axis distribution: ``XENT_FLEX_JUSTIFY_START`` (default), "
+"``XENT_FLEX_JUSTIFY_END``, ``XENT_FLEX_JUSTIFY_CENTER``, "
+"``XENT_FLEX_JUSTIFY_SPACE_BETWEEN``, ``XENT_FLEX_JUSTIFY_SPACE_AROUND``, "
+"``XENT_FLEX_JUSTIFY_SPACE_EVENLY``."
+msgstr ""
+"主轴分布方式： ``XENT_FLEX_JUSTIFY_START`` （默认）、 ``XENT_FLEX_JUSTIFY_END`` 、 "
+"``XENT_FLEX_JUSTIFY_CENTER`` 、 ``XENT_FLEX_JUSTIFY_SPACE_BETWEEN`` 、 "
+"``XENT_FLEX_JUSTIFY_SPACE_AROUND`` 、 ``XENT_FLEX_JUSTIFY_SPACE_EVENLY`` 。"
+
+#: ../../source/declarative/layout_and_motion.rst:63
+msgid "``fill``"
+msgstr "``fill``"
+
+#: ../../source/declarative/layout_and_motion.rst:64
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/layout_and_motion.rst:65
+msgid ""
+"Expands the container along its main axis instead of shrink-wrapping its "
+"children."
+msgstr "让容器沿主轴撑满可用空间，而不是紧缩包裹子节点。"
+
+#: ../../source/declarative/layout_and_motion.rst:66
+msgid "``wrap``"
+msgstr "``wrap``"
+
+#: ../../source/declarative/layout_and_motion.rst:67
+msgid "``XentFlexWrap``"
+msgstr "``XentFlexWrap``"
+
+#: ../../source/declarative/layout_and_motion.rst:68
+msgid ""
+"``XENT_FLEX_NO_WRAP`` (default) or ``XENT_FLEX_WRAP`` to wrap overflowing"
+" items onto additional lines."
+msgstr "``XENT_FLEX_NO_WRAP`` （默认），或设为 ``XENT_FLEX_WRAP`` 让超出的子项自动换行。"
+
+#: ../../source/declarative/layout_and_motion.rst:69
+msgid "``flow``"
+msgstr "``flow``"
+
+#: ../../source/declarative/layout_and_motion.rst:70
+msgid "``XentDirection``"
+msgstr "``XentDirection``"
+
+#: ../../source/declarative/layout_and_motion.rst:71
+msgid ""
+"Reading direction inherited by the subtree: ``XENT_DIRECTION_INHERIT`` "
+"(default), ``XENT_DIRECTION_LTR``, or ``XENT_DIRECTION_RTL``. Setting "
+"``XENT_DIRECTION_RTL`` on your root container mirrors rows, margins, "
+"padding, and RTL-aware icons across the entire window, including popups."
+msgstr ""
+"由整棵子树继承的阅读方向： ``XENT_DIRECTION_INHERIT`` （默认）、 ``XENT_DIRECTION_LTR`` 或 "
+"``XENT_DIRECTION_RTL`` 。在根容器上设置 ``XENT_DIRECTION_RTL`` "
+"后，整个窗口（包括浮层）中的行排列、外边距、内边距以及支持 RTL 的图标都会自动镜像。"
+
+#: ../../source/declarative/layout_and_motion.rst:74
+msgid "Sizing and Alignment Modifiers"
+msgstr "尺寸与对齐修饰器"
+
+#: ../../source/declarative/layout_and_motion.rst:76
+msgid ""
+"Wrap any ``XtkEl *`` to control its box dimensions or flex behavior "
+"inside its parent container:"
+msgstr "包装任意 ``XtkEl *`` 以控制其盒尺寸或在父容器中的弹性行为："
+
+#: ../../source/declarative/layout_and_motion.rst:87
+msgid ""
+"``xtk_sized(el, width, height)`` — sets explicit width and/or height in "
+"DIPs. Pass ``NAN`` for either axis to keep automatic content or stretch "
+"sizing on that axis."
+msgstr ""
+"``xtk_sized(el, width, height)`` —— 显式指定宽度和/或高度（单位 DIP）。任一轴传入 ``NAN`` "
+"则保持该轴按内容自适应或拉伸。"
+
+#: ../../source/declarative/layout_and_motion.rst:88
+msgid ""
+"``xtk_grow(el, grow)`` — sets the flex-grow factor (with ``0`` flex-basis"
+" when ``grow > 0``) so the element claims remaining space along its "
+"parent's main axis."
+msgstr ""
+"``xtk_grow(el, grow)`` —— 设置弹性伸展系数（ ``grow > 0`` 时 flex-basis 为 ``0`` "
+"），使元素占据父容器主轴上的剩余空间。"
+
+#: ../../source/declarative/layout_and_motion.rst:89
+msgid ""
+"``xtk_align(el, align_self)`` — overrides the parent's ``align`` on the "
+"cross axis for this single child (for example ``XENT_FLEX_ALIGN_START`` "
+"inside a stretched column)."
+msgstr ""
+"``xtk_align(el, align_self)`` —— 单独覆盖该子节点在交叉轴上的对齐方式（例如在拉伸对齐的列中对某个控件设为 "
+"``XENT_FLEX_ALIGN_START`` ）。"
+
+#: ../../source/declarative/layout_and_motion.rst:90
+#, python-brace-format
+msgid ""
+"``xtk_margin(el, (XentInsets){left, top, right, bottom})`` — adds outer "
+"margin around the element."
+msgstr "``xtk_margin(el, (XentInsets){left, top, right, bottom})`` —— 为元素四周添加外边距。"
+
+#: ../../source/declarative/layout_and_motion.rst:93
+msgid "Inherited Typography and Visual Overrides"
+msgstr "字号字重继承与视觉样式覆盖"
+
+#: ../../source/declarative/layout_and_motion.rst:96
+msgid "Typography Inheritance"
+msgstr "字号与字重继承"
+
+#: ../../source/declarative/layout_and_motion.rst:98
+msgid ""
+"When ``XtkTextDesc.size`` is left at ``0`` and ``XtkTextDesc.weight`` is "
+"left at ``XTK_FONT_INHERIT`` (``0``), text elements inherit font size and"
+" font weight from their enclosing control or container (falling back to "
+"the ``14`` DIP regular body font). Likewise, ``XtkStackDesc.flow`` and "
+"``xtk_lang(ui, el, \"...\")`` propagate reading direction and locale down"
+" the entire subtree without repeating them on every leaf control."
+msgstr ""
+"当 ``XtkTextDesc.size`` 保持为 ``0`` 且 ``XtkTextDesc.weight`` 保持为 "
+"``XTK_FONT_INHERIT`` （ ``0`` ）时，文本元素会继承外层控件或容器的字号与字重（顶层默认回退到 ``14`` DIP "
+"常规正文字体）。同样， ``XtkStackDesc.flow`` 和 ``xtk_lang(ui, el, \"...\")`` "
+"会把阅读方向与语言区域沿子树向下传递，无需在每个叶子控件上重复指定。"
+
+#: ../../source/declarative/layout_and_motion.rst:101
+msgid "Per-Element Visual Style (``xtk_style``)"
+msgstr "单元素视觉样式（ ``xtk_style`` ）"
+
+#: ../../source/declarative/layout_and_motion.rst:103
+msgid ""
+"``xtk_style`` applies background/border brushes, corner rounding, "
+"opacity, and 2D transforms (around the element's visual geometry) to any "
+"``XtkEl *``:"
+msgstr "``xtk_style`` 可为任意 ``XtkEl *`` 设置背景与边框画刷、圆角、不透明度以及基于元素视觉几何的 2D 变换："
+
+#: ../../source/declarative/layout_and_motion.rst:124
+msgid ""
+"Construct ``XtkColor`` values with ``xtk_color_rgb(r, g, b)``, "
+"``xtk_color_rgba(r, g, b, a)``, or ``xtk_color_hex(0xRRGGBB)``."
+msgstr ""
+"可用 ``xtk_color_rgb(r, g, b)`` 、 ``xtk_color_rgba(r, g, b, a)`` 或 "
+"``xtk_color_hex(0xRRGGBB)`` 构造 ``XtkColor`` 颜色值。"
+
+#: ../../source/declarative/layout_and_motion.rst:126
+msgid ""
+"If ``style.mask`` is ``0``, ``xtk_style`` enables bits automatically for "
+"every non-zero field. Set ``style.mask`` explicitly whenever you need to "
+"apply an explicit zero value (such as ``opacity = 0.0f`` or returning "
+"``translate_x`` to ``0.0f``):"
+msgstr ""
+"当 ``style.mask`` 为 ``0`` 时， ``xtk_style`` 会自动启用所有非零字段对应的掩码位。若需要显式应用零值（例如设"
+" ``opacity = 0.0f`` ，或把 ``translate_x`` 恢复为 ``0.0f`` ），请显式指定 "
+"``style.mask`` ："
+
+#: ../../source/declarative/layout_and_motion.rst:134
+msgid "Mask Bit"
+msgstr "掩码位"
+
+#: ../../source/declarative/layout_and_motion.rst:135
+msgid "Default When Unset"
+msgstr "未设置时的默认值"
+
+#: ../../source/declarative/layout_and_motion.rst:136
+msgid "``background``"
+msgstr "``background``"
+
+#: ../../source/declarative/layout_and_motion.rst:137
+#: ../../source/declarative/layout_and_motion.rst:141
+msgid "``XtkColor``"
+msgstr "``XtkColor``"
+
+#: ../../source/declarative/layout_and_motion.rst:138
+msgid "``XTK_STYLE_BACKGROUND``"
+msgstr "``XTK_STYLE_BACKGROUND``"
+
+#: ../../source/declarative/layout_and_motion.rst:139
+#: ../../source/declarative/layout_and_motion.rst:143
+msgid "Transparent"
+msgstr "透明"
+
+#: ../../source/declarative/layout_and_motion.rst:140
+msgid "``border_color``"
+msgstr "``border_color``"
+
+#: ../../source/declarative/layout_and_motion.rst:142
+msgid "``XTK_STYLE_BORDER_COLOR``"
+msgstr "``XTK_STYLE_BORDER_COLOR``"
+
+#: ../../source/declarative/layout_and_motion.rst:144
+msgid "``corner_radius``"
+msgstr "``corner_radius``"
+
+#: ../../source/declarative/layout_and_motion.rst:146
+msgid "``XTK_STYLE_CORNER_RADIUS``"
+msgstr "``XTK_STYLE_CORNER_RADIUS``"
+
+#: ../../source/declarative/layout_and_motion.rst:147
+#: ../../source/declarative/layout_and_motion.rst:151
+msgid "``0.0f``"
+msgstr "``0.0f``"
+
+#: ../../source/declarative/layout_and_motion.rst:148
+msgid "``border_width``"
+msgstr "``border_width``"
+
+#: ../../source/declarative/layout_and_motion.rst:150
+msgid "``XTK_STYLE_BORDER_WIDTH``"
+msgstr "``XTK_STYLE_BORDER_WIDTH``"
+
+#: ../../source/declarative/layout_and_motion.rst:152
+msgid "``opacity``"
+msgstr "``opacity``"
+
+#: ../../source/declarative/layout_and_motion.rst:154
+msgid "``XTK_STYLE_OPACITY``"
+msgstr "``XTK_STYLE_OPACITY``"
+
+#: ../../source/declarative/layout_and_motion.rst:155
+#: ../../source/declarative/layout_and_motion.rst:163
+msgid "``1.0f``"
+msgstr "``1.0f``"
+
+#: ../../source/declarative/layout_and_motion.rst:156
+msgid "``translate_x``, ``translate_y``"
+msgstr "``translate_x``, ``translate_y``"
+
+#: ../../source/declarative/layout_and_motion.rst:158
+msgid "``XTK_STYLE_TRANSLATE_X``, ``XTK_STYLE_TRANSLATE_Y``"
+msgstr "``XTK_STYLE_TRANSLATE_X``, ``XTK_STYLE_TRANSLATE_Y``"
+
+#: ../../source/declarative/layout_and_motion.rst:159
+msgid "``0.0f`` (DIPs)"
+msgstr "``0.0f`` （DIP）"
+
+#: ../../source/declarative/layout_and_motion.rst:160
+msgid "``scale_x``, ``scale_y``"
+msgstr "``scale_x``, ``scale_y``"
+
+#: ../../source/declarative/layout_and_motion.rst:162
+msgid "``XTK_STYLE_SCALE_X``, ``XTK_STYLE_SCALE_Y``"
+msgstr "``XTK_STYLE_SCALE_X``, ``XTK_STYLE_SCALE_Y``"
+
+#: ../../source/declarative/layout_and_motion.rst:164
+msgid "``rotation``"
+msgstr "``rotation``"
+
+#: ../../source/declarative/layout_and_motion.rst:166
+msgid "``XTK_STYLE_ROTATION``"
+msgstr "``XTK_STYLE_ROTATION``"
+
+#: ../../source/declarative/layout_and_motion.rst:167
+msgid "``0.0f`` (degrees)"
+msgstr "``0.0f`` （度）"
+
+#: ../../source/declarative/layout_and_motion.rst:170
+msgid "Motion and Connected Animations"
+msgstr "动效与连贯动画"
+
+#: ../../source/declarative/layout_and_motion.rst:173
+msgid "Implicit and Enter/Exit Transitions (``xtk_motion``)"
+msgstr "隐式动画与进出场过渡（ ``xtk_motion`` ）"
+
+#: ../../source/declarative/layout_and_motion.rst:175
+msgid ""
+"Wrap an element in ``xtk_motion`` to animate ``XtkStyle`` property "
+"changes smoothly or play WinUI theme transitions when keyed items enter, "
+"leave, or reorder:"
+msgstr ""
+"用 ``xtk_motion`` 包装元素，可让 ``XtkStyle`` 属性变化平滑过渡，或在带键元素进入、离开、重排时播放 WinUI "
+"主题过渡动画："
+
+#: ../../source/declarative/layout_and_motion.rst:196
+msgid ""
+"``implicit_mask`` combines ``XTK_MOTION_OPACITY``, "
+"``XTK_MOTION_TRANSLATE_X``, ``XTK_MOTION_TRANSLATE_Y`` (or "
+"``XTK_MOTION_TRANSLATE``), ``XTK_MOTION_SCALE_X``, ``XTK_MOTION_SCALE_Y``"
+" (or ``XTK_MOTION_SCALE``), ``XTK_MOTION_ROTATION``, "
+"``XTK_MOTION_BACKGROUND``, ``XTK_MOTION_BORDER_COLOR``, "
+"``XTK_MOTION_CORNER_RADIUS``, or ``XTK_MOTION_ALL``. Rapid state changes "
+"retarget mid-flight without snapping."
+msgstr ""
+"``implicit_mask`` 可组合 ``XTK_MOTION_OPACITY`` 、 ``XTK_MOTION_TRANSLATE_X``"
+" 、 ``XTK_MOTION_TRANSLATE_Y`` （或 ``XTK_MOTION_TRANSLATE`` ）、 "
+"``XTK_MOTION_SCALE_X`` 、 ``XTK_MOTION_SCALE_Y`` （或 ``XTK_MOTION_SCALE`` "
+"）、 ``XTK_MOTION_ROTATION`` 、 ``XTK_MOTION_BACKGROUND`` 、 "
+"``XTK_MOTION_BORDER_COLOR`` 、 ``XTK_MOTION_CORNER_RADIUS`` 或 "
+"``XTK_MOTION_ALL`` 。状态快速连续变化时，动画会在运行途中平滑转向新目标，不会跳变。"
+
+#: ../../source/declarative/layout_and_motion.rst:197
+msgid ""
+"``opacity_duration``, ``transform_duration``, and ``brush_duration`` "
+"specify optional durations in seconds (leave ``0.0`` to use theme "
+"defaults)."
+msgstr ""
+"``opacity_duration`` 、 ``transform_duration`` 和 ``brush_duration`` "
+"可选指定动画时长（单位秒，留 ``0.0`` 则使用主题默认时长）。"
+
+#: ../../source/declarative/layout_and_motion.rst:198
+msgid ""
+"``enter_exit`` selects an ``XtkThemeTransitionKind``: "
+"``XTK_THEME_TRANSITION_NONE``, ``XTK_THEME_TRANSITION_ENTRANCE``, "
+"``XTK_THEME_TRANSITION_ADD_DELETE``, ``XTK_THEME_TRANSITION_CONTENT``, "
+"``XTK_THEME_TRANSITION_REORDER``, or ``XTK_THEME_TRANSITION_POPUP``. "
+"Always pair ``enter_exit`` transitions on dynamic lists with "
+"``xtk_keyed`` or ``xtk_keyed_u64``."
+msgstr ""
+"``enter_exit`` 选择 ``XtkThemeTransitionKind`` ： "
+"``XTK_THEME_TRANSITION_NONE`` 、 ``XTK_THEME_TRANSITION_ENTRANCE`` 、 "
+"``XTK_THEME_TRANSITION_ADD_DELETE`` 、 ``XTK_THEME_TRANSITION_CONTENT`` 、 "
+"``XTK_THEME_TRANSITION_REORDER`` 或 ``XTK_THEME_TRANSITION_POPUP`` "
+"。在动态列表上使用 ``enter_exit`` 过渡时，请务必配合 ``xtk_keyed`` 或 ``xtk_keyed_u64`` 。"
+
+#: ../../source/declarative/layout_and_motion.rst:201
+msgid "Shared-Element Transitions (``xtk_connected``)"
+msgstr "共享元素连贯动画（ ``xtk_connected`` ）"
+
+#: ../../source/declarative/layout_and_motion.rst:203
+msgid ""
+"When transitioning between a summary view and a detail view (or across "
+"pages inside :doc:`components/frame`), tag the shared hero element in "
+"both views with the same key using ``xtk_connected``. Tag any companion "
+"detail text that should fly in alongside the hero with "
+"``xtk_connected_coord``:"
+msgstr ""
+"在列表概览与详情视图之间切换（或在 :doc:`components/frame` 内跨页导航）时，可用 ``xtk_connected`` "
+"为前后两个视图中的共享主元素打上相同的键；需要跟随主元素一同飞入的附属详情文本，可用 ``xtk_connected_coord`` 标记："
+
+#: ../../source/declarative/layout_and_motion.rst:218
+msgid ""
+"``XtkConnectedDesc.kind`` supports ``XTK_CONNECTED_GRAVITY`` (arc with "
+"elevation shadow), ``XTK_CONNECTED_DIRECT`` (point-to-point), and "
+"``XTK_CONNECTED_BASIC`` (cross-fade). All animations respect Windows "
+"``UISettings.AnimationsEnabled`` (queryable via "
+"``flux_animations_enabled()``). For full timing curves and page "
+"choreography, see :doc:`/guides/motion_and_transitions` and "
+":doc:`components/frame`."
+msgstr ""
+"``XtkConnectedDesc.kind`` 支持 ``XTK_CONNECTED_GRAVITY`` （带阴影抬升的弧线轨迹）、 "
+"``XTK_CONNECTED_DIRECT`` （点对点直线）和 ``XTK_CONNECTED_BASIC`` "
+"（交叉淡入淡出）。所有动画均遵循 Windows 的 ``UISettings.AnimationsEnabled`` 设置（可通过 "
+"``flux_animations_enabled()`` 查询）。完整的缓动曲线与页面编排详见 "
+":doc:`/guides/motion_and_transitions` 与 :doc:`components/frame` 。"
+

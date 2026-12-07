@@ -1,0 +1,150 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/date_picker.rst:2
+msgid "DatePicker"
+msgstr "DatePicker"
+
+#: ../../source/declarative/components/date_picker.rst:4
+msgid ""
+"``xtk_date_picker`` displays a date button in the system locale's column "
+"order and opens a flyout of looping wheels when activated — register "
+"``flux_controls_use(&flux_ctrl_datepicker)``."
+msgstr ""
+"``xtk_date_picker`` 按系统语言区域的列顺序显示日期按钮，点击后弹出循环滚轮选择浮层——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_datepicker)`` 。"
+
+#: ../../source/declarative/components/date_picker.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/date_picker.rst:24
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/date_picker.rst:27
+msgid "Unset Placeholder State and Decoding ``YYYYMMDD``"
+msgstr "未设置占位态与 ``YYYYMMDD`` 解包"
+
+#: ../../source/declarative/components/date_picker.rst:29
+msgid ""
+"Dates are represented as packed ``YYYYMMDD`` integers (``year * 10000 + "
+"month * 100 + day``). Leave ``.date = 0`` to show placeholder column "
+"names (month/day/year) until the user accepts a date in the flyout:"
+msgstr ""
+"日期以打包后的 ``YYYYMMDD`` 整数表示（ ``year * 10000 + month * 100 + day`` ）。保持 "
+"``.date = 0`` 会显示年/月/日占位文本，直到用户在浮层中确认选择日期："
+
+#: ../../source/declarative/components/date_picker.rst:45
+msgid "Restricting the Year Range"
+msgstr "限制可选年份范围"
+
+#: ../../source/declarative/components/date_picker.rst:47
+msgid "Set ``.minyear`` and ``.maxyear`` to clamp the year wheel:"
+msgstr "设置 ``.minyear`` 与 ``.maxyear`` 可限制年份滚轮的上下界："
+
+#: ../../source/declarative/components/date_picker.rst:63
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/date_picker.rst:69
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/date_picker.rst:70
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/date_picker.rst:71
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/date_picker.rst:72
+msgid "``header``"
+msgstr "``header``"
+
+#: ../../source/declarative/components/date_picker.rst:73
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/date_picker.rst:74
+msgid "Optional label rendered above the picker button."
+msgstr "显示在选择按钮上方的可选标题标签。"
+
+#: ../../source/declarative/components/date_picker.rst:75
+msgid "``date``"
+msgstr "``date``"
+
+#: ../../source/declarative/components/date_picker.rst:76
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/date_picker.rst:77
+msgid ""
+"Packed ``YYYYMMDD`` date (via ``xtk_date(y, m, d)``), or ``0`` for unset "
+"placeholders."
+msgstr "打包的 ``YYYYMMDD`` 日期（可用 ``xtk_date(y, m, d)`` 构造）， ``0`` 表示未设置占位态。"
+
+#: ../../source/declarative/components/date_picker.rst:78
+msgid "``minyear``, ``maxyear``"
+msgstr "``minyear``, ``maxyear``"
+
+#: ../../source/declarative/components/date_picker.rst:79
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/date_picker.rst:80
+msgid ""
+"Minimum and maximum selectable years (``0`` uses the default ``±100`` "
+"year span)."
+msgstr "最小与最大可选年份（留 ``0`` 使用默认的 ``±100`` 年范围）。"
+
+#: ../../source/declarative/components/date_picker.rst:81
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/date_picker.rst:82
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/date_picker.rst:83
+msgid "Disables opening the flyout when ``true``."
+msgstr "为 ``true`` 时禁止打开选择浮层。"
+
+#: ../../source/declarative/components/date_picker.rst:84
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/date_picker.rst:85
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/date_picker.rst:86
+msgid ""
+"Posted when the user accepts the flyout; ``msg.i`` holds the packed "
+"``YYYYMMDD`` ``int32_t``."
+msgstr "用户在浮层中确认日期时投递； ``msg.i`` 为打包后的 ``YYYYMMDD`` ``int32_t`` 值。"
+
+#: ../../source/declarative/components/date_picker.rst:88
+msgid ""
+"See :doc:`calendar_view` for an inline month grid and "
+":doc:`/declarative/basics` for shared wrappers."
+msgstr "内嵌月历网格见 :doc:`calendar_view` ，通用包装器见 :doc:`/declarative/basics` 。"
+

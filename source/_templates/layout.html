@@ -1,25 +1,39 @@
 {%- extends "!layout.html" %}
 
 {%- block body_tag %}
-<body class="sepia">
+<body class="light" data-mode="auto">
 <script>
   (function () {
-    var key = "sphinx-library-mode";
-    var dark = window.matchMedia("(prefers-color-scheme: dark)");
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
     function stored() {
-      try { return localStorage.getItem(key); } catch (e) { return null; }
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
     }
     function apply() {
-      document.body.className = stored() || (dark.matches ? "dark" : "sepia");
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.body.className = resolved;
+      document.body.setAttribute("data-mode", pref || "auto");
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
     }
-    window.toggleMode = function (theme) {
+    window.setReadingMode = function (mode) {
       try {
-        if (theme) localStorage.setItem(key, theme);
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
         else localStorage.removeItem(key);
       } catch (e) {}
       apply();
     };
-    dark.addEventListener("change", apply);
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
     apply();
   })();
 </script>

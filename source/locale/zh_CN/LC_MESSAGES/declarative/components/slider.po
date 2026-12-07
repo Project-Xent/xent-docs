@@ -1,0 +1,215 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/slider.rst:2
+msgid "Slider"
+msgstr "Slider"
+
+#: ../../source/declarative/components/slider.rst:4
+msgid ""
+"``xtk_slider`` selects a single ``float`` value or a ``[range_start, "
+"range_end]`` interval along a horizontal or vertical track — register "
+"``flux_controls_use(&flux_ctrl_slider)``."
+msgstr ""
+"``xtk_slider`` 用于在水平或垂直轨道上选择单个 ``float`` 数值或 ``[range_start, range_end]``"
+" 区间；使用前需注册 ``flux_controls_use(&flux_ctrl_slider)`` 。"
+
+#: ../../source/declarative/components/slider.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/slider.rst:26
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/slider.rst:29
+msgid "Tick Marks and Vertical Orientation"
+msgstr "刻度线与垂直方向"
+
+#: ../../source/declarative/components/slider.rst:31
+msgid ""
+"Enable tick marks by setting ``.tick`` to a positive interval and "
+"choosing ``.tick_placement``. Set ``.snap_to_ticks = true`` to snap the "
+"thumb to tick multiples, or ``.vertical = true`` for a vertical track "
+"(minimum at bottom):"
+msgstr ""
+"将 ``.tick`` 设为正数间距并指定 ``.tick_placement`` 即可显示刻度线。设置 ``.snap_to_ticks = "
+"true`` 可让滑块吸附到刻度整数倍位置；设置 ``.vertical = true`` 则切换为垂直轨道（最小值在底部）："
+
+#: ../../source/declarative/components/slider.rst:54
+msgid "Dual-Thumb Range Slider"
+msgstr "双滑块区间滑杆"
+
+#: ../../source/declarative/components/slider.rst:56
+msgid ""
+"Set ``.range = true`` to render two independently focusable thumbs that "
+"cannot cross. Bind ``.change_range`` to receive ``range_start`` in "
+"``msg.f`` and ``range_end`` in ``msg.d``:"
+msgstr ""
+"设置 ``.range = true`` 可渲染两个可独立聚焦且不会交叉的滑块。绑定 ``.change_range`` 后，可通过 "
+"``msg.f`` 接收 ``range_start`` ，通过 ``msg.d`` 接收 ``range_end`` ："
+
+#: ../../source/declarative/components/slider.rst:85
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/slider.rst:91
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/slider.rst:92
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/slider.rst:93
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/slider.rst:94
+msgid "``min``, ``max``"
+msgstr "``min``, ``max``"
+
+#: ../../source/declarative/components/slider.rst:95
+#: ../../source/declarative/components/slider.rst:98
+#: ../../source/declarative/components/slider.rst:101
+#: ../../source/declarative/components/slider.rst:104
+#: ../../source/declarative/components/slider.rst:113
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/slider.rst:96
+msgid "Track bounds (defaults to ``0.0f``..``100.0f`` when both are ``0.0f``)."
+msgstr "轨道取值上下界（两者均为 ``0.0f`` 时默认为 ``0.0f`` 至 ``100.0f`` ）。"
+
+#: ../../source/declarative/components/slider.rst:97
+msgid "``value``"
+msgstr "``value``"
+
+#: ../../source/declarative/components/slider.rst:99
+msgid "Current thumb value in single-value mode."
+msgstr "单滑块模式下的当前值。"
+
+#: ../../source/declarative/components/slider.rst:100
+msgid "``step``"
+msgstr "``step``"
+
+#: ../../source/declarative/components/slider.rst:102
+msgid "Quantization step (defaults to ``1.0f`` when ``0.0f``)."
+msgstr "步进量化粒度（为 ``0.0f`` 时默认为 ``1.0f`` ）。"
+
+#: ../../source/declarative/components/slider.rst:103
+msgid "``tick``"
+msgstr "``tick``"
+
+#: ../../source/declarative/components/slider.rst:105
+msgid "Distance between tick marks (``0.0f`` draws no ticks)."
+msgstr "刻度线间距（为 ``0.0f`` 时不绘制刻度）。"
+
+#: ../../source/declarative/components/slider.rst:106
+msgid "``tick_placement``"
+msgstr "``tick_placement``"
+
+#: ../../source/declarative/components/slider.rst:107
+msgid "``XtkTickPlacement``"
+msgstr "``XtkTickPlacement``"
+
+#: ../../source/declarative/components/slider.rst:108
+msgid ""
+"``XTK_TICK_INLINE`` (default), ``XTK_TICK_TOP_LEFT``, "
+"``XTK_TICK_BOTTOM_RIGHT``, ``XTK_TICK_OUTSIDE``, or ``XTK_TICK_NONE``."
+msgstr ""
+"``XTK_TICK_INLINE`` （默认）、 ``XTK_TICK_TOP_LEFT`` 、 "
+"``XTK_TICK_BOTTOM_RIGHT`` 、 ``XTK_TICK_OUTSIDE`` 或 ``XTK_TICK_NONE`` 。"
+
+#: ../../source/declarative/components/slider.rst:109
+msgid "``snap_to_ticks``"
+msgstr "``snap_to_ticks``"
+
+#: ../../source/declarative/components/slider.rst:110
+#: ../../source/declarative/components/slider.rst:116
+#: ../../source/declarative/components/slider.rst:119
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/slider.rst:111
+msgid "Snaps to ``tick`` multiples instead of ``step`` when ``true``."
+msgstr "为 ``true`` 时吸附到 ``tick`` 的倍数而非 ``step`` 。"
+
+#: ../../source/declarative/components/slider.rst:112
+msgid "``small_change``, ``large_change``"
+msgstr "``small_change``, ``large_change``"
+
+#: ../../source/declarative/components/slider.rst:114
+msgid ""
+"Arrow-key step (default ``1.0f``) and PageUp/PageDown step (default "
+"``10.0f``)."
+msgstr "方向键步长（默认 ``1.0f`` ）与 PageUp/PageDown 翻页步长（默认 ``10.0f`` ）。"
+
+#: ../../source/declarative/components/slider.rst:115
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/slider.rst:117
+msgid "Disables pointer and keyboard input when ``true``."
+msgstr "为 ``true`` 时禁用指针与键盘输入。"
+
+#: ../../source/declarative/components/slider.rst:118
+msgid "``vertical``"
+msgstr "``vertical``"
+
+#: ../../source/declarative/components/slider.rst:120
+msgid "Orient track vertically when ``true``."
+msgstr "为 ``true`` 时将轨道改为垂直方向。"
+
+#: ../../source/declarative/components/slider.rst:121
+msgid "``range``, ``range_start``, ``range_end``"
+msgstr "``range``, ``range_start``, ``range_end``"
+
+#: ../../source/declarative/components/slider.rst:122
+msgid "``bool``, ``float``, ``float``"
+msgstr "``bool``, ``float``, ``float``"
+
+#: ../../source/declarative/components/slider.rst:123
+msgid "Enables dual-thumb mode and sets lower/upper thumb positions."
+msgstr "开启双滑块模式并设置起止滑块位置。"
+
+#: ../../source/declarative/components/slider.rst:124
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/slider.rst:125
+#: ../../source/declarative/components/slider.rst:128
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/slider.rst:126
+msgid "Posted in single-thumb mode; ``msg.f`` holds the new ``float`` value."
+msgstr "单滑块模式下投递； ``msg.f`` 为新的 ``float`` 值。"
+
+#: ../../source/declarative/components/slider.rst:127
+msgid "``change_range``"
+msgstr "``change_range``"
+
+#: ../../source/declarative/components/slider.rst:129
+msgid ""
+"Posted in ``range`` mode; ``msg.f`` = ``range_start`` and ``msg.d`` = "
+"``range_end``."
+msgstr "``range`` 模式下投递； ``msg.f`` = ``range_start`` ， ``msg.d`` = ``range_end`` 。"
+

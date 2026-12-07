@@ -1,0 +1,214 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/split_button.rst:3
+msgid "Split Button"
+msgstr "拆分按钮（SplitButton）"
+
+#: ../../source/imperative/components/split_button.rst:5
+msgid ""
+"``xtk_dropdown_create`` opens an attached menu on click, "
+"``xtk_split_create`` pairs a primary action button with a menu chevron, "
+"and ``xtk_togglesplit_create`` combines a toggleable primary button with "
+"a menu chevron. Register ``&flux_ctrl_menufly`` and "
+"``&flux_ctrl_menuitem`` alongside ``&flux_ctrl_dropdown``, "
+"``&flux_ctrl_split``, or ``&flux_ctrl_togglesplit``."
+msgstr ""
+"``xtk_dropdown_create`` 点击时展开关联菜单， ``xtk_split_create`` "
+"将主操作按钮与右侧下拉箭头组合在一起， ``xtk_togglesplit_create`` "
+"则将可切换选中态的主按钮与下拉箭头组合在一起。使用前除注册 ``&flux_ctrl_dropdown`` 、 "
+"``&flux_ctrl_split`` 或 ``&flux_ctrl_togglesplit`` 外，还需一并注册 "
+"``&flux_ctrl_menufly`` 与 ``&flux_ctrl_menuitem`` 。"
+
+#: ../../source/imperative/components/split_button.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/split_button.rst:10
+msgid ""
+"Attach the flyout menu by creating ``xtk_menufly_create`` as a child of "
+"the button and adding ``xtk_menuitem_create`` children inside it:"
+msgstr ""
+"将 ``xtk_menufly_create`` 创建为按钮的子节点，并在其中添加 ``xtk_menuitem_create`` "
+"子项即可挂载弹出菜单："
+
+#: ../../source/imperative/components/split_button.rst:41
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/split_button.rst:44
+msgid "DropDownButton"
+msgstr "DropDownButton"
+
+#: ../../source/imperative/components/split_button.rst:46
+msgid ""
+"Use ``xtk_dropdown_create`` when every click on the button should open "
+"the attached ``menufly`` instead of running a separate primary command:"
+msgstr "若点击按钮任意位置都应直接展开关联的 ``menufly`` 而不单独执行主命令，请使用 ``xtk_dropdown_create`` ："
+
+#: ../../source/imperative/components/split_button.rst:62
+msgid "ToggleSplitButton"
+msgstr "ToggleSplitButton"
+
+#: ../../source/imperative/components/split_button.rst:64
+msgid ""
+"``xtk_togglesplit_create`` toggles ``checked`` when its leading half is "
+"clicked while its trailing chevron lets the user switch which tool or "
+"mode the toggle controls:"
+msgstr ""
+"``xtk_togglesplit_create`` 在点击前半部分时切换 ``checked`` "
+"状态，点击右侧箭头则用于切换该开关所控制的工具或模式："
+
+#: ../../source/imperative/components/split_button.rst:86
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/split_button.rst:88
+msgid ""
+"``xtk_dropdown_create`` and ``xtk_split_create`` accept "
+"``XtkButtonProps`` (``XTK_BUTTON_*_MASK``). ``xtk_togglesplit_create`` "
+"accepts ``XtkToggleProps`` (``XTK_TOGGLE_*_MASK``, plus ``XTK_PROP_ICON``"
+" via ``xtk_txn_set``). For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_dropdown_create`` 与 ``xtk_split_create`` 接收 ``XtkButtonProps`` （ "
+"``XTK_BUTTON_*_MASK`` ）； ``xtk_togglesplit_create`` 接收 ``XtkToggleProps``"
+" （ ``XTK_TOGGLE_*_MASK`` ，图标可通过 ``xtk_txn_set`` 设置 ``XTK_PROP_ICON`` "
+"）。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/split_button.rst:94
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/split_button.rst:95
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/split_button.rst:96
+#: ../../source/imperative/components/split_button.rst:119
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/split_button.rst:97
+msgid "``text`` / ``settext``"
+msgstr "``text`` / ``settext``"
+
+#: ../../source/imperative/components/split_button.rst:98
+#: ../../source/imperative/components/split_button.rst:101
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/split_button.rst:99
+msgid "Primary button label."
+msgstr "主按钮文本标签。"
+
+#: ../../source/imperative/components/split_button.rst:100
+msgid "``icon`` / ``seticon``"
+msgstr "``icon`` / ``seticon``"
+
+#: ../../source/imperative/components/split_button.rst:102
+msgid "Named glyph on ``DropDownButton`` or ``SplitButton``."
+msgstr "``DropDownButton`` 或 ``SplitButton`` 上的具名图标字形。"
+
+#: ../../source/imperative/components/split_button.rst:103
+msgid "``style`` / ``setstyle``"
+msgstr "``style`` / ``setstyle``"
+
+#: ../../source/imperative/components/split_button.rst:104
+msgid "``XtkButtonStyle``"
+msgstr "``XtkButtonStyle``"
+
+#: ../../source/imperative/components/split_button.rst:105
+msgid "``XTK_BUTTON_STANDARD``, ``SUBTLE``, ``TEXT``, or ``ACCENT``."
+msgstr "``XTK_BUTTON_STANDARD`` 、 ``SUBTLE`` 、 ``TEXT`` 或 ``ACCENT`` 。"
+
+#: ../../source/imperative/components/split_button.rst:106
+msgid "``checked`` / ``xtk_togglesplit_setchecked``"
+msgstr "``checked`` / ``xtk_togglesplit_setchecked``"
+
+#: ../../source/imperative/components/split_button.rst:107
+#: ../../source/imperative/components/split_button.rst:110
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/split_button.rst:108
+msgid "Active toggle state on ``ToggleSplitButton``."
+msgstr "``ToggleSplitButton`` 当前的选中状态。"
+
+#: ../../source/imperative/components/split_button.rst:109
+msgid "``enabled`` / ``setenabled``"
+msgstr "``enabled`` / ``setenabled``"
+
+#: ../../source/imperative/components/split_button.rst:111
+msgid "Enables or disables both button halves."
+msgstr "同时启用或禁用主按钮与下拉箭头两部分。"
+
+#: ../../source/imperative/components/split_button.rst:117
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/split_button.rst:118
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/split_button.rst:120
+msgid "``xtk_split_oninvoke``"
+msgstr "``xtk_split_oninvoke``"
+
+#: ../../source/imperative/components/split_button.rst:121
+#: ../../source/imperative/components/split_button.rst:124
+#: ../../source/imperative/components/split_button.rst:130
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/split_button.rst:122
+msgid "Fires when the primary (left) half of ``SplitButton`` is activated."
+msgstr "``SplitButton`` 的主按钮（左半部分）被触发时调用。"
+
+#: ../../source/imperative/components/split_button.rst:123
+msgid "``xtk_dropdown_oninvoke``"
+msgstr "``xtk_dropdown_oninvoke``"
+
+#: ../../source/imperative/components/split_button.rst:125
+msgid "Fires when ``DropDownButton`` is activated."
+msgstr "``DropDownButton`` 被触发时调用。"
+
+#: ../../source/imperative/components/split_button.rst:126
+msgid "``xtk_togglesplit_onchange``"
+msgstr "``xtk_togglesplit_onchange``"
+
+#: ../../source/imperative/components/split_button.rst:127
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` (``u.b``)"
+
+#: ../../source/imperative/components/split_button.rst:128
+msgid ""
+"Fires with the updated ``checked`` boolean when ``ToggleSplitButton`` "
+"flips."
+msgstr "``ToggleSplitButton`` 切换状态时触发，携带更新后的 ``checked`` 布尔值。"
+
+#: ../../source/imperative/components/split_button.rst:129
+msgid "``xtk_togglesplit_oninvoke``"
+msgstr "``xtk_togglesplit_oninvoke``"
+
+#: ../../source/imperative/components/split_button.rst:131
+msgid "Fires when the primary half of ``ToggleSplitButton`` is activated."
+msgstr "``ToggleSplitButton`` 的主按钮部分被触发时调用。"
+

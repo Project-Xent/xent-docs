@@ -1,0 +1,159 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/image.rst:2
+msgid "Image"
+msgstr "Image"
+
+#: ../../source/declarative/components/image.rst:4
+msgid ""
+"``xtk_image`` decodes and renders raster images (PNG, JPEG, BMP, WebP), "
+"SVG vectors, animated GIFs, and APNGs off the UI thread — register "
+"``flux_controls_use(&flux_ctrl_image)``."
+msgstr ""
+"``xtk_image`` 在后台线程解码并渲染位图（PNG、JPEG、BMP、WebP）、SVG 矢量图以及 GIF、APNG 动图，不阻塞 "
+"UI 线程——使用前请注册 ``flux_controls_use(&flux_ctrl_image)`` 。"
+
+#: ../../source/declarative/components/image.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/image.rst:29
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/image.rst:32
+msgid "Natural Sizing vs. Stretch Modes"
+msgstr "原始尺寸与拉伸模式"
+
+#: ../../source/declarative/components/image.rst:34
+msgid ""
+"When you omit ``xtk_sized``, ``xtk_image`` measures to the image's "
+"natural pixel/SVG dimensions as soon as its header finishes decoding. "
+"Inside a fixed box, ``.stretch`` controls aspect handling "
+"(``XTK_IMAGE_UNIFORM``, ``XTK_IMAGE_FILL``, "
+"``XTK_IMAGE_UNIFORM_TO_FILL``, or ``XTK_IMAGE_NONE``):"
+msgstr ""
+"未套用 ``xtk_sized`` 时， ``xtk_image`` 会在图像头解码完成后按图像的原始像素尺寸或 SVG "
+"尺寸参与布局测量。放在固定尺寸框内时，由 ``.stretch`` 控制宽高比适配策略（ ``XTK_IMAGE_UNIFORM`` 、 "
+"``XTK_IMAGE_FILL`` 、 ``XTK_IMAGE_UNIFORM_TO_FILL`` 或 ``XTK_IMAGE_NONE`` "
+"）："
+
+#: ../../source/declarative/components/image.rst:50
+msgid "Nine-Grid (9-Slice) Frame Scaling"
+msgstr "九宫格（9-Slice）边框缩放"
+
+#: ../../source/declarative/components/image.rst:52
+#, python-brace-format
+msgid ""
+"Combine ``.stretch = XTK_IMAGE_FILL`` with ``.nine = {left, top, right, "
+"bottom}`` to keep corner regions unscaled while stretching edges and "
+"center:"
+msgstr ""
+"将 ``.stretch = XTK_IMAGE_FILL`` 与 ``.nine = {left, top, right, bottom}`` "
+"配合使用，即可保持四角区域不缩放，仅拉伸四边与中心区域："
+
+#: ../../source/declarative/components/image.rst:70
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/image.rst:76
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/image.rst:77
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/image.rst:78
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/image.rst:79
+msgid "``source``"
+msgstr "``source``"
+
+#: ../../source/declarative/components/image.rst:80
+msgid "``XtkResource``"
+msgstr "``XtkResource``"
+
+#: ../../source/declarative/components/image.rst:81
+msgid "Image resource handle returned by ``flux_image_respath(utf8_path)``."
+msgstr "由 ``flux_image_respath(utf8_path)`` 返回的图像资源句柄。"
+
+#: ../../source/declarative/components/image.rst:82
+msgid "``stretch``"
+msgstr "``stretch``"
+
+#: ../../source/declarative/components/image.rst:83
+msgid "``XtkImageStretch``"
+msgstr "``XtkImageStretch``"
+
+#: ../../source/declarative/components/image.rst:84
+msgid ""
+"``XTK_IMAGE_NONE`` (``0``), ``XTK_IMAGE_FILL``, ``XTK_IMAGE_UNIFORM``, or"
+" ``XTK_IMAGE_UNIFORM_TO_FILL``."
+msgstr ""
+"``XTK_IMAGE_NONE`` （ ``0`` ）、 ``XTK_IMAGE_FILL`` 、 ``XTK_IMAGE_UNIFORM`` "
+"或 ``XTK_IMAGE_UNIFORM_TO_FILL`` 。"
+
+#: ../../source/declarative/components/image.rst:85
+msgid "``nine``"
+msgstr "``nine``"
+
+#: ../../source/declarative/components/image.rst:86
+msgid "``XentInsets``"
+msgstr "``XentInsets``"
+
+#: ../../source/declarative/components/image.rst:87
+#, python-brace-format
+msgid "``{left, top, right, bottom}`` 9-slice corner insets in DIPs."
+msgstr "``{left, top, right, bottom}`` 九宫格四角切分边距（单位 DIP）。"
+
+#: ../../source/declarative/components/image.rst:88
+msgid "``opened``"
+msgstr "``opened``"
+
+#: ../../source/declarative/components/image.rst:89
+#: ../../source/declarative/components/image.rst:92
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/image.rst:90
+msgid "Posted once the image finishes decoding and is ready to display."
+msgstr "图像解码完成、可正常显示时投递。"
+
+#: ../../source/declarative/components/image.rst:91
+msgid "``failed``"
+msgstr "``failed``"
+
+#: ../../source/declarative/components/image.rst:93
+msgid "Posted if the file cannot be read or decoded."
+msgstr "文件无法读取或解码失败时投递。"
+
+#: ../../source/declarative/components/image.rst:95
+#, python-brace-format
+msgid ""
+"Attach ``xtk_automation(ui, img, &(XtkAutomation){.name = \"...\"})`` to "
+"provide alt text for screen readers; see :doc:`/declarative/basics`."
+msgstr ""
+"请附加 ``xtk_automation(ui, img, &(XtkAutomation){.name = \"...\"})`` "
+"为屏幕阅读器提供替代文本；详见 :doc:`/declarative/basics` 。"
+

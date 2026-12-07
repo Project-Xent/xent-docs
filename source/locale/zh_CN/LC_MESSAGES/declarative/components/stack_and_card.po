@@ -1,0 +1,202 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/stack_and_card.rst:2
+msgid "Stack & Card"
+msgstr "Stack 与 Card"
+
+#: ../../source/declarative/components/stack_and_card.rst:4
+msgid ""
+"Arrange children horizontally or vertically with ``xtk_row``, "
+"``xtk_column``, ``xtk_card``, ``xtk_divider``, and ``xtk_spacer`` — "
+"register ``flux_controls_use(&flux_ctrl_container)`` for rows, columns, "
+"and spacers, ``flux_controls_use(&flux_ctrl_card)`` for cards, and "
+"``flux_controls_use(&flux_ctrl_divider)`` for dividers."
+msgstr ""
+"使用 ``xtk_row`` 、 ``xtk_column`` 、 ``xtk_card`` 、 ``xtk_divider`` 与 "
+"``xtk_spacer`` 横向或纵向排列子元素；行、列和弹性空白需注册 "
+"``flux_controls_use(&flux_ctrl_container)`` ，卡片需注册 "
+"``flux_controls_use(&flux_ctrl_card)`` ，分隔线需注册 "
+"``flux_controls_use(&flux_ctrl_divider)`` 。"
+
+#: ../../source/declarative/components/stack_and_card.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/stack_and_card.rst:30
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/stack_and_card.rst:33
+msgid "Wrapping Tag or Button Rows"
+msgstr "自动换行的标签行或按钮行"
+
+#: ../../source/declarative/components/stack_and_card.rst:35
+msgid ""
+"Set ``.wrap = XENT_FLEX_WRAP`` on ``xtk_row`` so items flow onto new "
+"lines when the window narrows:"
+msgstr "在 ``xtk_row`` 上设置 ``.wrap = XENT_FLEX_WRAP`` ，窗口变窄时子项即可自动折行排列："
+
+#: ../../source/declarative/components/stack_and_card.rst:50
+msgid "Right-to-Left Subtree"
+msgstr "从右到左（RTL）子树"
+
+#: ../../source/declarative/components/stack_and_card.rst:52
+msgid ""
+"Set ``.flow = XENT_DIRECTION_RTL`` on any container to mirror horizontal "
+"rows, padding, margins, and RTL-aware controls inside that subtree:"
+msgstr ""
+"在任意容器上设置 ``.flow = XENT_DIRECTION_RTL`` ，即可水平镜像该子树内的横向行、内边距、外边距以及支持 RTL "
+"的控件："
+
+#: ../../source/declarative/components/stack_and_card.rst:66
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/stack_and_card.rst:68
+#, python-brace-format
+msgid ""
+"``xtk_column``, ``xtk_row``, and ``xtk_card`` all take ``XtkStackDesc``. "
+"``xtk_card`` defaults ``padding`` to ``{16, 16, 16, 16}`` and ``gap`` to "
+"``8.0f`` when both are left zero."
+msgstr ""
+"``xtk_column`` 、 ``xtk_row`` 与 ``xtk_card`` 均接收 ``XtkStackDesc`` 。当 "
+"``padding`` 与 ``gap`` 都留零时， ``xtk_card`` 默认将 ``padding`` 设为 ``{16, 16, "
+"16, 16}`` 、 ``gap`` 设为 ``8.0f`` 。"
+
+#: ../../source/declarative/components/stack_and_card.rst:74
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/stack_and_card.rst:75
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/stack_and_card.rst:76
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/stack_and_card.rst:77
+msgid "``gap``"
+msgstr "``gap``"
+
+#: ../../source/declarative/components/stack_and_card.rst:78
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/stack_and_card.rst:79
+msgid "Space in DIPs between adjacent children."
+msgstr "相邻子元素之间的间距（单位 DIP）。"
+
+#: ../../source/declarative/components/stack_and_card.rst:80
+msgid "``padding``"
+msgstr "``padding``"
+
+#: ../../source/declarative/components/stack_and_card.rst:81
+msgid "``XentInsets``"
+msgstr "``XentInsets``"
+
+#: ../../source/declarative/components/stack_and_card.rst:82
+#, python-brace-format
+msgid "``{left, top, right, bottom}`` inner padding in DIPs."
+msgstr "``{left, top, right, bottom}`` 四向内边距（单位 DIP）。"
+
+#: ../../source/declarative/components/stack_and_card.rst:83
+msgid "``align``"
+msgstr "``align``"
+
+#: ../../source/declarative/components/stack_and_card.rst:84
+msgid "``XentFlexAlign``"
+msgstr "``XentFlexAlign``"
+
+#: ../../source/declarative/components/stack_and_card.rst:85
+msgid ""
+"Cross-axis alignment (``XENT_FLEX_ALIGN_START`` default, ``CENTER``, "
+"``END``, ``STRETCH``, ``BASELINE``)."
+msgstr ""
+"交叉轴对齐方式（默认为 ``XENT_FLEX_ALIGN_START`` ，可选 ``CENTER`` 、 ``END`` 、 "
+"``STRETCH`` 、 ``BASELINE`` ）。"
+
+#: ../../source/declarative/components/stack_and_card.rst:86
+msgid "``justify``"
+msgstr "``justify``"
+
+#: ../../source/declarative/components/stack_and_card.rst:87
+msgid "``XentFlexJustify``"
+msgstr "``XentFlexJustify``"
+
+#: ../../source/declarative/components/stack_and_card.rst:88
+msgid ""
+"Main-axis distribution (``XENT_FLEX_JUSTIFY_START`` default, ``END``, "
+"``CENTER``, ``SPACE_BETWEEN``, ``SPACE_AROUND``, ``SPACE_EVENLY``)."
+msgstr ""
+"主轴分布方式（默认为 ``XENT_FLEX_JUSTIFY_START`` ，可选 ``END`` 、 ``CENTER`` 、 "
+"``SPACE_BETWEEN`` 、 ``SPACE_AROUND`` 、 ``SPACE_EVENLY`` ）。"
+
+#: ../../source/declarative/components/stack_and_card.rst:89
+msgid "``fill``"
+msgstr "``fill``"
+
+#: ../../source/declarative/components/stack_and_card.rst:90
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/stack_and_card.rst:91
+msgid "Expands along the main axis instead of shrink-wrapping children."
+msgstr "沿主轴撑满可用空间，而非紧缩包裹子元素。"
+
+#: ../../source/declarative/components/stack_and_card.rst:92
+msgid "``wrap``"
+msgstr "``wrap``"
+
+#: ../../source/declarative/components/stack_and_card.rst:93
+msgid "``XentFlexWrap``"
+msgstr "``XentFlexWrap``"
+
+#: ../../source/declarative/components/stack_and_card.rst:94
+msgid "``XENT_FLEX_NO_WRAP`` (default) or ``XENT_FLEX_WRAP``."
+msgstr "``XENT_FLEX_NO_WRAP`` （默认）或 ``XENT_FLEX_WRAP`` 。"
+
+#: ../../source/declarative/components/stack_and_card.rst:95
+msgid "``flow``"
+msgstr "``flow``"
+
+#: ../../source/declarative/components/stack_and_card.rst:96
+msgid "``XentDirection``"
+msgstr "``XentDirection``"
+
+#: ../../source/declarative/components/stack_and_card.rst:97
+msgid ""
+"``XENT_DIRECTION_INHERIT`` (default), ``XENT_DIRECTION_LTR``, or "
+"``XENT_DIRECTION_RTL``."
+msgstr ""
+"``XENT_DIRECTION_INHERIT`` （默认）、 ``XENT_DIRECTION_LTR`` 或 "
+"``XENT_DIRECTION_RTL`` 。"
+
+#: ../../source/declarative/components/stack_and_card.rst:99
+msgid ""
+"See :doc:`/declarative/layout_and_motion` for child sizing wrappers "
+"(``xtk_sized``, ``xtk_grow``, ``xtk_align``, ``xtk_margin``) and "
+":doc:`/declarative/basics` for keys and accessibility wrappers."
+msgstr ""
+"子元素尺寸与定位包装函数（ ``xtk_sized`` 、 ``xtk_grow`` 、 ``xtk_align`` 、 "
+"``xtk_margin`` ）参见 :doc:`/declarative/layout_and_motion` ，节点键与无障碍包装函数参见 "
+":doc:`/declarative/basics` 。"
+

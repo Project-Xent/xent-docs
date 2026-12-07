@@ -1,0 +1,191 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/tab_view.rst:2
+msgid "TabView"
+msgstr "TabView"
+
+#: ../../source/declarative/components/tab_view.rst:4
+msgid ""
+"``xtk_tabs`` renders a horizontal document tab strip above a content "
+"area, supporting tab selection, close buttons, an add-tab button, and "
+"drag-to-reorder — register ``flux_controls_use(&flux_ctrl_tabs)``."
+msgstr ""
+"``xtk_tabs`` 在内容区上方渲染横向文档标签栏，支持标签切换、关闭按钮、新建标签按钮及拖拽重排；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_tabs)`` 。"
+
+#: ../../source/declarative/components/tab_view.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/tab_view.rst:38
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/tab_view.rst:41
+msgid "Closable Tabs, Add Button, and Drag Reorder"
+msgstr "可关闭标签、新建按钮与拖拽重排"
+
+#: ../../source/declarative/components/tab_view.rst:43
+msgid ""
+"Binding ``.add`` to a non-zero message tag automatically reveals the "
+"trailing ``+`` button."
+msgstr "将 ``.add`` 绑定为非零消息标签会自动显示末尾的 ``+`` 新建按钮。"
+
+#: ../../source/declarative/components/tab_view.rst:44
+msgid ""
+"Binding ``.close`` enables per-tab close buttons and posts the closed "
+"tab's zero-based index in ``msg.i``."
+msgstr "绑定 ``.close`` 会启用各标签页上的关闭按钮，并在关闭时通过 ``msg.i`` 投递从 0 开始的标签索引。"
+
+#: ../../source/declarative/components/tab_view.rst:45
+msgid ""
+"Binding ``.move`` lets users drag tabs along the strip and posts the "
+"source index in ``msg.i`` and the destination index in ``(int)msg.d``:"
+msgstr ""
+"绑定 ``.move`` 允许用户沿标签栏拖动排序，拖动完成后在 ``msg.i`` 中投递源索引，在 ``(int)msg.d`` "
+"中投递目标索引："
+
+#: ../../source/declarative/components/tab_view.rst:65
+msgid ""
+"When reordering or closing tabs in ``update()``, shift ``m->active_tab`` "
+"along with the moved/removed entry so the same document remains active."
+msgstr ""
+"在 ``update()`` 中处理标签重排或关闭时，请随被移动或移除的条目同步调整 ``m->active_tab`` "
+"，使原先激活的文档保持选中。"
+
+#: ../../source/declarative/components/tab_view.rst:68
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/tab_view.rst:74
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/tab_view.rst:75
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/tab_view.rst:76
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/tab_view.rst:77
+msgid "``tabs``"
+msgstr "``tabs``"
+
+#: ../../source/declarative/components/tab_view.rst:78
+msgid "``XtkTabDesc const *``"
+msgstr "``XtkTabDesc const *``"
+
+#: ../../source/declarative/components/tab_view.rst:79
+#, python-brace-format
+msgid "Array of ``ntab`` tab descriptors (``{.icon, .label}``)."
+msgstr "含 ``ntab`` 个标签描述符（ ``{.icon, .label}`` ）的数组。"
+
+#: ../../source/declarative/components/tab_view.rst:80
+msgid "``ntab``"
+msgstr "``ntab``"
+
+#: ../../source/declarative/components/tab_view.rst:81
+#: ../../source/declarative/components/tab_view.rst:84
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/tab_view.rst:82
+msgid "Number of open tabs."
+msgstr "当前打开的标签页数量。"
+
+#: ../../source/declarative/components/tab_view.rst:83
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/tab_view.rst:85
+msgid "Zero-based index of the selected tab."
+msgstr "当前选中标签页的索引（从 0 开始）。"
+
+#: ../../source/declarative/components/tab_view.rst:86
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/tab_view.rst:87
+#: ../../source/declarative/components/tab_view.rst:90
+#: ../../source/declarative/components/tab_view.rst:93
+#: ../../source/declarative/components/tab_view.rst:96
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/tab_view.rst:88
+msgid ""
+"Posted when the user activates a tab; ``msg.i`` is the zero-based tab "
+"index."
+msgstr "用户激活标签页时投递； ``msg.i`` 为从 0 开始的标签索引。"
+
+#: ../../source/declarative/components/tab_view.rst:89
+msgid "``close``"
+msgstr "``close``"
+
+#: ../../source/declarative/components/tab_view.rst:91
+msgid ""
+"Posted when a tab's close button (or middle-click / ``Ctrl+F4``) fires; "
+"``msg.i`` is the tab index."
+msgstr "点击标签关闭按钮（或鼠标中键 / ``Ctrl+F4`` ）时投递； ``msg.i`` 为对应标签索引。"
+
+#: ../../source/declarative/components/tab_view.rst:92
+msgid "``add``"
+msgstr "``add``"
+
+#: ../../source/declarative/components/tab_view.rst:94
+msgid ""
+"Shows the ``+`` add button when bound (``tag != 0``) and posts when "
+"clicked."
+msgstr "绑定有效消息（ ``tag != 0`` ）时显示 ``+`` 新建按钮，并在点击时投递。"
+
+#: ../../source/declarative/components/tab_view.rst:95
+msgid "``move``"
+msgstr "``move``"
+
+#: ../../source/declarative/components/tab_view.rst:97
+msgid ""
+"Posted after drag-reordering a tab; ``msg.i`` = ``from`` index and "
+"``(int)msg.d`` = ``to`` index."
+msgstr "拖拽调整标签顺序后投递； ``msg.i`` 为 ``from`` 源索引， ``(int)msg.d`` 为 ``to`` 目标索引。"
+
+#: ../../source/declarative/components/tab_view.rst:98
+msgid "``version``"
+msgstr "``version``"
+
+#: ../../source/declarative/components/tab_view.rst:99
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/tab_view.rst:100
+#, python-brace-format
+msgid ""
+"Optional ``{ptr, revision}`` token skipping tab-array copies when "
+"unchanged."
+msgstr "可选的 ``{ptr, revision}`` 版本标记，未变化时跳过标签数组复制。"
+
+#: ../../source/declarative/components/tab_view.rst:102
+msgid ""
+"See :doc:`selector_bar` for lightweight filter strips that do not add, "
+"close, or reorder items."
+msgstr "若只需轻量筛选切换条，无需新建、关闭或重排项，请参见 :doc:`selector_bar` 。"
+

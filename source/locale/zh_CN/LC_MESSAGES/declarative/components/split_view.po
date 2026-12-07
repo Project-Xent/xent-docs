@@ -1,0 +1,171 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/split_view.rst:2
+msgid "SplitView"
+msgstr "SplitView"
+
+#: ../../source/declarative/components/split_view.rst:4
+msgid ""
+"``xtk_splitview`` pairs a collapsible side pane with a main content area "
+"in inline, compact, or light-dismiss overlay modes — register "
+"``flux_controls_use(&flux_ctrl_splitview)``."
+msgstr ""
+"``xtk_splitview`` "
+"将可折叠侧边窗格与主内容区组合在一起，支持内联（Inline）、紧凑（Compact）及点击外部轻关闭的覆盖层（Overlay）模式；使用前需注册"
+" ``flux_controls_use(&flux_ctrl_splitview)`` 。"
+
+#: ../../source/declarative/components/split_view.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/split_view.rst:28
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/split_view.rst:31
+msgid "Compact Rail and Right-Side Overlay Drawer"
+msgstr "紧凑图标栏与右侧覆盖抽屉"
+
+#: ../../source/declarative/components/split_view.rst:33
+msgid ""
+"Use ``XTK_SPLITVIEW_COMPACT_INLINE`` or ``XTK_SPLITVIEW_COMPACT_OVERLAY``"
+" to keep a narrow icon strip visible (``compact_pane_length``, typically "
+"``48.0f``) when closed, or place an inspector drawer on the right edge "
+"with ``XTK_SPLITVIEW_RIGHT``:"
+msgstr ""
+"使用 ``XTK_SPLITVIEW_COMPACT_INLINE`` 或 ``XTK_SPLITVIEW_COMPACT_OVERLAY`` "
+"可在窗格收起时保留一列窄图标栏（宽度由 ``compact_pane_length`` 指定，通常为 ``48.0f`` ）；配合 "
+"``XTK_SPLITVIEW_RIGHT`` 可在右侧边缘放置属性检查器抽屉："
+
+#: ../../source/declarative/components/split_view.rst:51
+msgid ""
+"In ``XTK_SPLITVIEW_OVERLAY`` and ``XTK_SPLITVIEW_COMPACT_OVERLAY``, "
+"clicking outside the open pane light-dismisses it and posts ``.change`` "
+"with ``msg.b = false``. Update ``m->inspector_open = msg.b`` in "
+"``update()`` to keep your model synchronized."
+msgstr ""
+"在 ``XTK_SPLITVIEW_OVERLAY`` 与 ``XTK_SPLITVIEW_COMPACT_OVERLAY`` "
+"模式下，点击展开窗格外部会自动轻关闭窗格，并通过 ``.change`` 投递 ``msg.b = false`` 。请在 "
+"``update()`` 中同步更新 ``m->inspector_open = msg.b`` ，使模型与界面状态保持一致。"
+
+#: ../../source/declarative/components/split_view.rst:54
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/split_view.rst:56
+msgid ""
+"``xtk_splitview(ui, desc, pane, content)`` takes the pane element first "
+"and the main content element second."
+msgstr "``xtk_splitview(ui, desc, pane, content)`` 依次接收侧边窗格元素与主内容元素。"
+
+#: ../../source/declarative/components/split_view.rst:62
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/split_view.rst:63
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/split_view.rst:64
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/split_view.rst:65
+msgid "``pane_open``"
+msgstr "``pane_open``"
+
+#: ../../source/declarative/components/split_view.rst:66
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/split_view.rst:67
+msgid "Whether the side pane is expanded to ``open_pane_length``."
+msgstr "侧边窗格是否展开至 ``open_pane_length`` 宽度。"
+
+#: ../../source/declarative/components/split_view.rst:68
+msgid "``display_mode``"
+msgstr "``display_mode``"
+
+#: ../../source/declarative/components/split_view.rst:69
+msgid "``XtkSplitViewDisplayMode``"
+msgstr "``XtkSplitViewDisplayMode``"
+
+#: ../../source/declarative/components/split_view.rst:70
+msgid ""
+"``XTK_SPLITVIEW_INLINE`` (default), ``XTK_SPLITVIEW_COMPACT_INLINE``, "
+"``XTK_SPLITVIEW_OVERLAY``, or ``XTK_SPLITVIEW_COMPACT_OVERLAY``."
+msgstr ""
+"``XTK_SPLITVIEW_INLINE`` （默认）、 ``XTK_SPLITVIEW_COMPACT_INLINE`` 、 "
+"``XTK_SPLITVIEW_OVERLAY`` 或 ``XTK_SPLITVIEW_COMPACT_OVERLAY`` 。"
+
+#: ../../source/declarative/components/split_view.rst:71
+msgid "``pane_placement``"
+msgstr "``pane_placement``"
+
+#: ../../source/declarative/components/split_view.rst:72
+msgid "``XtkSplitViewPanePlacement``"
+msgstr "``XtkSplitViewPanePlacement``"
+
+#: ../../source/declarative/components/split_view.rst:73
+msgid "``XTK_SPLITVIEW_LEFT`` (default) or ``XTK_SPLITVIEW_RIGHT``."
+msgstr "``XTK_SPLITVIEW_LEFT`` （默认）或 ``XTK_SPLITVIEW_RIGHT`` 。"
+
+#: ../../source/declarative/components/split_view.rst:74
+msgid "``open_pane_length``"
+msgstr "``open_pane_length``"
+
+#: ../../source/declarative/components/split_view.rst:75
+#: ../../source/declarative/components/split_view.rst:78
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/split_view.rst:76
+msgid "Width of the expanded pane in DIPs."
+msgstr "窗格展开时的宽度（单位 DIP）。"
+
+#: ../../source/declarative/components/split_view.rst:77
+msgid "``compact_pane_length``"
+msgstr "``compact_pane_length``"
+
+#: ../../source/declarative/components/split_view.rst:79
+msgid "Width of the closed rail in compact modes in DIPs."
+msgstr "紧凑模式下窗格收起时的窄栏宽度（单位 DIP）。"
+
+#: ../../source/declarative/components/split_view.rst:80
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/split_view.rst:81
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/split_view.rst:82
+msgid ""
+"Posted when the pane opens or light-dismisses; ``msg.b`` holds the new "
+"open state."
+msgstr "窗格展开或轻关闭时投递； ``msg.b`` 为新的展开状态。"
+
+#: ../../source/declarative/components/split_view.rst:84
+msgid ""
+"See :doc:`navigation_view` when you need a full application navigation "
+"shell with built-in menu items and top-mode overflow."
+msgstr "若需要带内置菜单项与顶部溢出管理的完整应用导航框架，请参见 :doc:`navigation_view` 。"
+

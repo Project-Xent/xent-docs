@@ -1,0 +1,268 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/command_bar.rst:3
+msgid "Command Bar"
+msgstr "CommandBar"
+
+#: ../../source/imperative/components/command_bar.rst:5
+msgid ""
+"``xtk_commandbar_create`` hosts primary toolbar commands and an ``...`` "
+"overflow menu built from ``xtk_appbarbutton_create``, "
+"``xtk_appbartoggle_create``, and ``xtk_appbarsep_create``. Register "
+"``&flux_ctrl_commandbar`` along with ``&flux_ctrl_appbarbutton``, "
+"``&flux_ctrl_appbartoggle``, and ``&flux_ctrl_appbarsep``."
+msgstr ""
+"``xtk_commandbar_create`` 承载主工具栏命令与 ``...`` 二级溢出菜单，内部子项由 "
+"``xtk_appbarbutton_create`` 、 ``xtk_appbartoggle_create`` 与 "
+"``xtk_appbarsep_create`` 组成。使用前需注册 ``&flux_ctrl_commandbar`` 及 "
+"``&flux_ctrl_appbarbutton`` 、 ``&flux_ctrl_appbartoggle`` 、 "
+"``&flux_ctrl_appbarsep`` 。"
+
+#: ../../source/imperative/components/command_bar.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/command_bar.rst:38
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/command_bar.rst:41
+msgid "Secondary overflow commands"
+msgstr "固定放入二级溢出菜单的命令"
+
+#: ../../source/imperative/components/command_bar.rst:43
+msgid ""
+"Set ``secondary = true`` on any ``appbarbutton``, ``appbartoggle``, or "
+"``appbarsep`` to place it permanently inside the ``...`` overflow flyout:"
+msgstr ""
+"在任意 ``appbarbutton`` 、 ``appbartoggle`` 或 ``appbarsep`` 上设置 ``secondary ="
+" true`` ，即可将其常驻放入 ``...`` 溢出弹出菜单："
+
+#: ../../source/imperative/components/command_bar.rst:58
+msgid "Dynamic width-based overflow"
+msgstr "按宽度自动溢出"
+
+#: ../../source/imperative/components/command_bar.rst:60
+msgid ""
+"Enable ``dynamic = true`` on the command bar and assign ``order`` values "
+"on primary commands so lower-priority items move into the overflow menu "
+"first as the bar narrows:"
+msgstr ""
+"在命令栏上开启 ``dynamic = true`` ，并为主命令指定 ``order`` "
+"顺序值；当工具栏变窄时，优先级较低的项会率先移入溢出菜单："
+
+#: ../../source/imperative/components/command_bar.rst:79
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/command_bar.rst:81
+msgid ""
+"``xtk_commandbar_create`` accepts ``XtkCommandBarProps`` "
+"(``XTK_COMMANDBAR_*_MASK``). Child items use ``XtkAppBarButtonProps`` "
+"(``XTK_APPBARBUTTON_*_MASK``), ``XtkAppBarToggleProps`` "
+"(``XTK_APPBARTOGGLE_*_MASK``), and ``XtkAppBarSeparatorProps`` "
+"(``XTK_APPBARSEP_*_MASK``). For shared layout and accessibility fields, "
+"see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_commandbar_create`` 接受 ``XtkCommandBarProps`` （ "
+"``XTK_COMMANDBAR_*_MASK`` ）。子项分别使用 ``XtkAppBarButtonProps`` （ "
+"``XTK_APPBARBUTTON_*_MASK`` ）、 ``XtkAppBarToggleProps`` （ "
+"``XTK_APPBARTOGGLE_*_MASK`` ）与 ``XtkAppBarSeparatorProps`` （ "
+"``XTK_APPBARSEP_*_MASK`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/command_bar.rst:87
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/command_bar.rst:88
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/command_bar.rst:89
+#: ../../source/imperative/components/command_bar.rst:127
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/command_bar.rst:90
+msgid "``open`` / ``xtk_commandbar_setopen``"
+msgstr "``open`` / ``xtk_commandbar_setopen``"
+
+#: ../../source/imperative/components/command_bar.rst:91
+#: ../../source/imperative/components/command_bar.rst:94
+#: ../../source/imperative/components/command_bar.rst:106
+#: ../../source/imperative/components/command_bar.rst:118
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/command_bar.rst:92
+msgid "Expands or closes the command bar and its overflow menu."
+msgstr "展开或收起命令栏及其溢出菜单。"
+
+#: ../../source/imperative/components/command_bar.rst:93
+msgid "``sticky`` / ``xtk_commandbar_setsticky``"
+msgstr "``sticky`` / ``xtk_commandbar_setsticky``"
+
+#: ../../source/imperative/components/command_bar.rst:95
+msgid "Prevents light-dismiss when open."
+msgstr "展开后阻止点击外部轻触关闭（Light Dismiss）。"
+
+#: ../../source/imperative/components/command_bar.rst:96
+msgid "``mode`` / ``xtk_commandbar_setmode``"
+msgstr "``mode`` / ``xtk_commandbar_setmode``"
+
+#: ../../source/imperative/components/command_bar.rst:97
+msgid "``XtkAppBarMode``"
+msgstr "``XtkAppBarMode``"
+
+#: ../../source/imperative/components/command_bar.rst:98
+msgid "``XTK_APPBAR_COMPACT`` (default), ``MINIMAL``, or ``HIDDEN`` when closed."
+msgstr "收起状态下的显示模式： ``XTK_APPBAR_COMPACT`` （默认）、 ``MINIMAL`` 或 ``HIDDEN`` 。"
+
+#: ../../source/imperative/components/command_bar.rst:99
+msgid "``labels`` / ``xtk_commandbar_setlabels``"
+msgstr "``labels`` / ``xtk_commandbar_setlabels``"
+
+#: ../../source/imperative/components/command_bar.rst:100
+msgid "``XtkLabelPosition``"
+msgstr "``XtkLabelPosition``"
+
+#: ../../source/imperative/components/command_bar.rst:101
+msgid "``XTK_LABEL_BOTTOM``, ``XTK_LABEL_RIGHT``, or ``XTK_LABEL_COLLAPSED``."
+msgstr "``XTK_LABEL_BOTTOM`` 、 ``XTK_LABEL_RIGHT`` 或 ``XTK_LABEL_COLLAPSED`` 。"
+
+#: ../../source/imperative/components/command_bar.rst:102
+msgid "``more`` / ``xtk_commandbar_setmore``"
+msgstr "``more`` / ``xtk_commandbar_setmore``"
+
+#: ../../source/imperative/components/command_bar.rst:103
+msgid "``XtkOverflowButton``"
+msgstr "``XtkOverflowButton``"
+
+#: ../../source/imperative/components/command_bar.rst:104
+msgid "``XTK_OVERFLOW_BUTTON_AUTO``, ``VISIBLE``, or ``COLLAPSED``."
+msgstr "``XTK_OVERFLOW_BUTTON_AUTO`` 、 ``VISIBLE`` 或 ``COLLAPSED`` 。"
+
+#: ../../source/imperative/components/command_bar.rst:105
+msgid "``dynamic`` / ``xtk_commandbar_setdynamic``"
+msgstr "``dynamic`` / ``xtk_commandbar_setdynamic``"
+
+#: ../../source/imperative/components/command_bar.rst:107
+msgid ""
+"Automatically spills primary items into overflow when width is "
+"constrained."
+msgstr "宽度受限时自动将主命令折入溢出菜单。"
+
+#: ../../source/imperative/components/command_bar.rst:108
+msgid "``text``, ``icon``, ``accel``"
+msgstr "``text``, ``icon``, ``accel``"
+
+#: ../../source/imperative/components/command_bar.rst:109
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/command_bar.rst:110
+msgid ""
+"Label, glyph name, and shortcut hint on ``AppBarButton`` / "
+"``AppBarToggleButton``."
+msgstr "``AppBarButton`` / ``AppBarToggleButton`` 的标签文本、图标名称与快捷键提示字符串。"
+
+#: ../../source/imperative/components/command_bar.rst:111
+msgid "``labelpos``"
+msgstr "``labelpos``"
+
+#: ../../source/imperative/components/command_bar.rst:112
+msgid "``XtkElementLabel``"
+msgstr "``XtkElementLabel``"
+
+#: ../../source/imperative/components/command_bar.rst:113
+msgid ""
+"Per-item override: ``XTK_ELEMENT_LABEL_DEFAULT`` or "
+"``XTK_ELEMENT_LABEL_COLLAPSED``."
+msgstr ""
+"单项标签显示覆盖： ``XTK_ELEMENT_LABEL_DEFAULT`` 或 ``XTK_ELEMENT_LABEL_COLLAPSED``"
+" 。"
+
+#: ../../source/imperative/components/command_bar.rst:114
+msgid "``secondary``, ``order``"
+msgstr "``secondary``, ``order``"
+
+#: ../../source/imperative/components/command_bar.rst:115
+msgid "``bool`` / ``int32_t``"
+msgstr "``bool`` / ``int32_t``"
+
+#: ../../source/imperative/components/command_bar.rst:116
+msgid ""
+"Places an item in overflow permanently or sets its dynamic overflow "
+"priority."
+msgstr "将子项常驻放入溢出菜单，或指定动态溢出的优先顺序。"
+
+#: ../../source/imperative/components/command_bar.rst:117
+msgid "``checked``"
+msgstr "``checked``"
+
+#: ../../source/imperative/components/command_bar.rst:119
+msgid "Toggle state on ``AppBarToggleButton``."
+msgstr "``AppBarToggleButton`` 的按下选中状态。"
+
+#: ../../source/imperative/components/command_bar.rst:125
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/command_bar.rst:126
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/command_bar.rst:128
+msgid "``xtk_commandbar_onopen``"
+msgstr "``xtk_commandbar_onopen``"
+
+#: ../../source/imperative/components/command_bar.rst:129
+#: ../../source/imperative/components/command_bar.rst:135
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` （ ``u.b`` ）"
+
+#: ../../source/imperative/components/command_bar.rst:130
+msgid "Fires when the command bar opens or closes."
+msgstr "命令栏展开或收起时触发。"
+
+#: ../../source/imperative/components/command_bar.rst:131
+msgid "``xtk_appbarbutton_oninvoke``"
+msgstr "``xtk_appbarbutton_oninvoke``"
+
+#: ../../source/imperative/components/command_bar.rst:132
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/command_bar.rst:133
+msgid "Fires when an ``AppBarButton`` is clicked."
+msgstr "点击 ``AppBarButton`` 时触发。"
+
+#: ../../source/imperative/components/command_bar.rst:134
+msgid "``xtk_appbartoggle_onchange``"
+msgstr "``xtk_appbartoggle_onchange``"
+
+#: ../../source/imperative/components/command_bar.rst:136
+msgid ""
+"Fires with the new ``checked`` state when an ``AppBarToggleButton`` "
+"toggles."
+msgstr "``AppBarToggleButton`` 切换时触发，携带新的 ``checked`` 状态。"
+

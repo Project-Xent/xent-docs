@@ -1,0 +1,142 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/frame.rst:3
+msgid "Frame"
+msgstr "Frame"
+
+#: ../../source/imperative/components/frame.rst:5
+msgid ""
+"``xtk_frame_create`` hosts a single active page subtree and plays Fluent "
+"entrance, slide, or drill transitions whenever you swap its child page "
+"and increment ``page_key``. Register "
+"``flux_controls_use(&flux_ctrl_frame)``."
+msgstr ""
+"``xtk_frame_create`` 承载单个活动页面子树；每当你替换其子页面并递增 ``page_key`` 时，自动播放 Fluent "
+"入场、平推或钻入（Drill）过渡动画。使用前需注册 ``flux_controls_use(&flux_ctrl_frame)`` 。"
+
+#: ../../source/imperative/components/frame.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/frame.rst:25
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/frame.rst:28
+msgid "Swapping pages with ``xtk_nav_recommended_transition``"
+msgstr "配合 ``xtk_nav_recommended_transition`` 切换页面"
+
+#: ../../source/imperative/components/frame.rst:30
+msgid ""
+"Use ``xtk_nav_recommended_transition(prev_index, next_index, pane_mode)``"
+" from ``<xtk/xtk.h>`` to pick the right transition automatically "
+"(vertical entrance for left-nav panes, left/right horizontal slide for "
+"top-nav panes). Drop the outgoing page root, update ``transition`` and "
+"``page_key``, and create the incoming page root in the **same** "
+"``XtkTxn``:"
+msgstr ""
+"使用 ``<xtk/xtk.h>`` 中的 ``xtk_nav_recommended_transition(prev_index, "
+"next_index, pane_mode)`` 自动挑选合适的过渡类型（左侧导航栏用垂直入场，顶部导航栏按索引方向左右平推）。在 **同一个**"
+" ``XtkTxn`` 事务内销毁旧页面根节点、更新 ``transition`` 与 ``page_key`` ，并创建新页面根节点："
+
+#: ../../source/imperative/components/frame.rst:57
+msgid "Drill-in and back navigation"
+msgstr "钻入详情页与返回导航"
+
+#: ../../source/imperative/components/frame.rst:59
+msgid ""
+"Use ``XTK_NAV_TRANSITION_DRILL_IN`` with ``is_back = false`` when "
+"navigating deeper into a detail page, and ``is_back = true`` when "
+"returning to the parent list so the zoom direction reverses:"
+msgstr ""
+"进入下级详情页时使用 ``XTK_NAV_TRANSITION_DRILL_IN`` 且 ``is_back = false`` "
+"；退回上级列表时设 ``is_back = true`` 使缩放动画反向播放："
+
+#: ../../source/imperative/components/frame.rst:71
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/frame.rst:73
+msgid ""
+"``xtk_frame_create`` accepts ``XtkFrameProps`` (``XTK_FRAME_*_MASK``) and"
+" exposes no custom events beyond shared keyboard hooks. For shared layout"
+" fields and motion APIs, see :doc:`/imperative/transactions_and_events` "
+"and :doc:`/guides/motion_and_transitions`."
+msgstr ""
+"``xtk_frame_create`` 接受 ``XtkFrameProps`` （ ``XTK_FRAME_*_MASK`` "
+"），除通用键盘事件外无专有事件。关于通用布局字段与动画 API，请参见 "
+":doc:`/imperative/transactions_and_events` 与 "
+":doc:`/guides/motion_and_transitions` 。"
+
+#: ../../source/imperative/components/frame.rst:79
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/frame.rst:80
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/frame.rst:81
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/frame.rst:82
+msgid "``transition`` / ``xtk_frame_settransition``"
+msgstr "``transition`` / ``xtk_frame_settransition``"
+
+#: ../../source/imperative/components/frame.rst:83
+msgid "``XtkNavTransitionKind``"
+msgstr "``XtkNavTransitionKind``"
+
+#: ../../source/imperative/components/frame.rst:84
+msgid ""
+"``XTK_NAV_TRANSITION_ENTRANCE``, ``SLIDE_RIGHT``, ``SLIDE_LEFT``, "
+"``SLIDE_BOTTOM``, ``DRILL_IN``, or ``SUPPRESS``."
+msgstr ""
+"``XTK_NAV_TRANSITION_ENTRANCE`` 、 ``SLIDE_RIGHT`` 、 ``SLIDE_LEFT`` 、 "
+"``SLIDE_BOTTOM`` 、 ``DRILL_IN`` 或 ``SUPPRESS`` 。"
+
+#: ../../source/imperative/components/frame.rst:85
+msgid "``is_back`` / ``xtk_frame_setis_back``"
+msgstr "``is_back`` / ``xtk_frame_setis_back``"
+
+#: ../../source/imperative/components/frame.rst:86
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/frame.rst:87
+msgid "Reverses transition direction for back navigation (such as drill-out)."
+msgstr "为返回导航反转过渡方向（例如从详情页钻出）。"
+
+#: ../../source/imperative/components/frame.rst:88
+msgid "``page_key`` / ``xtk_frame_setpage_key``"
+msgstr "``page_key`` / ``xtk_frame_setpage_key``"
+
+#: ../../source/imperative/components/frame.rst:89
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/frame.rst:90
+msgid ""
+"Changing this key triggers the configured transition between outgoing and"
+" incoming children."
+msgstr "改变此键值即可在旧子节点与新子节点之间触发所配置的过渡动画。"
+

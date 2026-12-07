@@ -1,0 +1,211 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/tab_view.rst:3
+msgid "TabView"
+msgstr "标签页（TabView）"
+
+#: ../../source/imperative/components/tab_view.rst:5
+msgid ""
+"``xtk_tabs_create`` renders a document tab strip with close buttons, an "
+"optional ``+`` add-tab button, overflow scroll arrows, and drag-to-"
+"reorder tabs. Register ``flux_controls_use(&flux_ctrl_tabs)`` (which "
+"automatically registers ``tabitem`` and ``scroll``)."
+msgstr ""
+"``xtk_tabs_create`` 绘制多文档标签栏，支持标签关闭按钮、可选的 ``+`` "
+"新建按钮、溢出滚动箭头以及拖拽调整标签顺序。使用前需调用 ``flux_controls_use(&flux_ctrl_tabs)`` "
+"注册模块（会自动一并注册 ``tabitem`` 与 ``scroll`` ）。"
+
+#: ../../source/imperative/components/tab_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/tab_view.rst:10
+msgid ""
+"Supply tab headers with ``xtk_txn_settabs`` (an array of ``XtkTabDesc``),"
+" enable the ``+`` button with ``XTK_PROP_ADD_VISIBLE``, and parent the "
+"active tab's body content under ``xtk_ref_local(tabs)``:"
+msgstr ""
+"通过 ``xtk_txn_settabs`` 传入 ``XtkTabDesc`` 数组配置标签头，用 "
+"``XTK_PROP_ADD_VISIBLE`` 显示 ``+`` 新建按钮，并将当前活动标签页的正文节点挂载到 "
+"``xtk_ref_local(tabs)`` 下："
+
+#: ../../source/imperative/components/tab_view.rst:39
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/tab_view.rst:42
+msgid "Handling drag-to-reorder with ``xtk_tabs_onmove``"
+msgstr "通过 ``xtk_tabs_onmove`` 处理拖拽排序"
+
+#: ../../source/imperative/components/tab_view.rst:44
+msgid ""
+"When the user drags a tab to a new slot in the strip, ``xtk_tabs_onmove``"
+" fires with ``e->payload.u.move.from`` and ``e->payload.u.move.to`` so "
+"you can reorder your open-document array to match:"
+msgstr ""
+"用户将标签拖到新位置后， ``xtk_tabs_onmove`` 会携带 ``e->payload.u.move.from`` 与 "
+"``e->payload.u.move.to`` 触发，便于同步重排应用侧的打开文档数组："
+
+#: ../../source/imperative/components/tab_view.rst:67
+msgid "Adding and closing tabs"
+msgstr "新建与关闭标签页"
+
+#: ../../source/imperative/components/tab_view.rst:69
+msgid ""
+"When ``xtk_tabs_oninvoke`` (``+`` clicked) or ``xtk_tabs_onclose`` (tab "
+"close ``x`` clicked at ``e->payload.u.i32``) fires, update your "
+"``XtkTabDesc`` array and commit a transaction calling ``xtk_txn_settabs``"
+" and updating ``sel``. Low-level ``xtk_tabitem_create`` "
+"(``XtkItemProps``) and ``xtk_tab_create`` (``XtkLayoutProps``) "
+"constructors are also available in ``<xtk/xtk_controls.h>``."
+msgstr ""
+"当 ``xtk_tabs_oninvoke`` （点击 ``+`` 按钮）或 ``xtk_tabs_onclose`` （点击下标 "
+"``e->payload.u.i32`` 处的关闭按钮 ``x`` ）触发时，更新本地 ``XtkTabDesc`` "
+"数组并提交一次事务，在事务内调用 ``xtk_txn_settabs`` 并同步更新 ``sel`` 即可。此外 "
+"``<xtk/xtk_controls.h>`` 也提供底层 ``xtk_tabitem_create`` （ ``XtkItemProps`` "
+"）与 ``xtk_tab_create`` （ ``XtkLayoutProps`` ）构建函数。"
+
+#: ../../source/imperative/components/tab_view.rst:72
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/tab_view.rst:74
+msgid ""
+"``xtk_tabs_create`` accepts ``XtkSelectionProps`` "
+"(``XTK_SELECTION_*_MASK``). Tab headers are configured with "
+"``xtk_txn_settabs`` (``XtkTabDesc``: ``.icon``, ``.label``). For shared "
+"layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_tabs_create`` 接收 ``XtkSelectionProps`` （ ``XTK_SELECTION_*_MASK`` "
+"），标签头通过 ``xtk_txn_settabs`` （ ``XtkTabDesc`` ： ``.icon`` 、 ``.label`` "
+"）配置。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/tab_view.rst:80
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/tab_view.rst:81
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/tab_view.rst:82
+#: ../../source/imperative/components/tab_view.rst:102
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/tab_view.rst:83
+msgid "``sel`` / ``xtk_tabs_setsel``"
+msgstr "``sel`` / ``xtk_tabs_setsel``"
+
+#: ../../source/imperative/components/tab_view.rst:84
+#: ../../source/imperative/components/tab_view.rst:87
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/tab_view.rst:85
+msgid "Zero-based index of the active tab."
+msgstr "当前活动标签页从 0 开始的下标。"
+
+#: ../../source/imperative/components/tab_view.rst:86
+msgid "``nitem`` / ``xtk_tabs_setnitem``"
+msgstr "``nitem`` / ``xtk_tabs_setnitem``"
+
+#: ../../source/imperative/components/tab_view.rst:88
+msgid "Explicit tab count when managed manually."
+msgstr "手动管理标签项时显式指定的标签数量。"
+
+#: ../../source/imperative/components/tab_view.rst:89
+msgid "``XTK_PROP_ADD_VISIBLE``"
+msgstr "``XTK_PROP_ADD_VISIBLE``"
+
+#: ../../source/imperative/components/tab_view.rst:90
+#: ../../source/imperative/components/tab_view.rst:93
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/tab_view.rst:91
+msgid "Shows or hides the trailing ``+`` button on the tab strip."
+msgstr "显示或隐藏标签栏末尾的 ``+`` 新建按钮。"
+
+#: ../../source/imperative/components/tab_view.rst:92
+msgid "``enabled`` / ``xtk_tabs_setenabled``"
+msgstr "``enabled`` / ``xtk_tabs_setenabled``"
+
+#: ../../source/imperative/components/tab_view.rst:94
+msgid "Enables or disables tab switching, closing, and dragging."
+msgstr "启用或禁用标签切换、关闭与拖拽排序。"
+
+#: ../../source/imperative/components/tab_view.rst:100
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/tab_view.rst:101
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/tab_view.rst:103
+msgid "``xtk_tabs_onselect``"
+msgstr "``xtk_tabs_onselect``"
+
+#: ../../source/imperative/components/tab_view.rst:104
+#: ../../source/imperative/components/tab_view.rst:107
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` (``u.i32``)"
+
+#: ../../source/imperative/components/tab_view.rst:105
+msgid "Fires with the zero-based index of the newly selected tab."
+msgstr "切换选中标签时触发，携带新标签从 0 开始的下标。"
+
+#: ../../source/imperative/components/tab_view.rst:106
+msgid "``xtk_tabs_onclose``"
+msgstr "``xtk_tabs_onclose``"
+
+#: ../../source/imperative/components/tab_view.rst:108
+msgid "Fires with the index of the tab whose close button was clicked."
+msgstr "点击某个标签的关闭按钮时触发，携带该标签的下标。"
+
+#: ../../source/imperative/components/tab_view.rst:109
+msgid "``xtk_tabs_oninvoke``"
+msgstr "``xtk_tabs_oninvoke``"
+
+#: ../../source/imperative/components/tab_view.rst:110
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/tab_view.rst:111
+msgid "Fires when the trailing ``+`` add-tab button is clicked."
+msgstr "点击标签栏末尾的 ``+`` 新建按钮时触发。"
+
+#: ../../source/imperative/components/tab_view.rst:112
+msgid "``xtk_tabs_onmove``"
+msgstr "``xtk_tabs_onmove``"
+
+#: ../../source/imperative/components/tab_view.rst:113
+msgid "``MOVE`` (``u.move``)"
+msgstr "``MOVE`` (``u.move``)"
+
+#: ../../source/imperative/components/tab_view.rst:114
+msgid ""
+"Fires with ``from`` and ``to`` indices after the user drags a tab to "
+"reorder it."
+msgstr "用户拖拽标签完成重排后触发，携带 ``from`` 与 ``to`` 下标。"
+

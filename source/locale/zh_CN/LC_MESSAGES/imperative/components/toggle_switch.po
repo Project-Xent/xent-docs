@@ -1,0 +1,139 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/toggle_switch.rst:3
+msgid "ToggleSwitch"
+msgstr "开关（ToggleSwitch）"
+
+#: ../../source/imperative/components/toggle_switch.rst:5
+msgid ""
+"``xtk_switch_create`` renders a sliding on/off switch for instant boolean"
+" settings. Register ``flux_controls_use(&flux_ctrl_switch)``."
+msgstr ""
+"``xtk_switch_create`` 绘制即时生效的滑动布尔开关。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_switch)`` 注册模块。"
+
+#: ../../source/imperative/components/toggle_switch.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/toggle_switch.rst:27
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/toggle_switch.rst:30
+msgid "Settings card row with dynamic state text"
+msgstr "带动态状态文本的设置卡片行"
+
+#: ../../source/imperative/components/toggle_switch.rst:32
+msgid ""
+"Place a descriptive label on the left with ``grow = 1.0f`` and a "
+"``ToggleSwitch`` on the right inside a horizontal ``card``:"
+msgstr "在横向 ``card`` 左侧放置 ``grow = 1.0f`` 的说明标签，右侧放置 ``ToggleSwitch`` ："
+
+#: ../../source/imperative/components/toggle_switch.rst:57
+msgid "Updating switch state from code"
+msgstr "代码更新开关状态"
+
+#: ../../source/imperative/components/toggle_switch.rst:59
+msgid ""
+"Call ``xtk_switch_setchecked`` to flip an existing switch without "
+"recreating it:"
+msgstr "调用 ``xtk_switch_setchecked`` 可直接切换现有开关的状态，无需重建节点："
+
+#: ../../source/imperative/components/toggle_switch.rst:66
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/toggle_switch.rst:68
+msgid ""
+"``xtk_switch_create`` accepts ``XtkToggleProps`` (``XTK_TOGGLE_*_MASK``)."
+" For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_switch_create`` 接收 ``XtkToggleProps`` （ ``XTK_TOGGLE_*_MASK`` "
+"）。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/toggle_switch.rst:74
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/toggle_switch.rst:75
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/toggle_switch.rst:76
+#: ../../source/imperative/components/toggle_switch.rst:93
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/toggle_switch.rst:77
+msgid "``checked`` / ``xtk_switch_setchecked``"
+msgstr "``checked`` / ``xtk_switch_setchecked``"
+
+#: ../../source/imperative/components/toggle_switch.rst:78
+#: ../../source/imperative/components/toggle_switch.rst:84
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/toggle_switch.rst:79
+msgid "Switch position (``true`` for On, ``false`` for Off)."
+msgstr "开关位置（ ``true`` 为开， ``false`` 为关）。"
+
+#: ../../source/imperative/components/toggle_switch.rst:80
+msgid "``text`` / ``xtk_switch_settext``"
+msgstr "``text`` / ``xtk_switch_settext``"
+
+#: ../../source/imperative/components/toggle_switch.rst:81
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/toggle_switch.rst:82
+msgid "Inline caption displayed next to the switch track."
+msgstr "显示在开关轨道旁的行内文字标题。"
+
+#: ../../source/imperative/components/toggle_switch.rst:83
+msgid "``enabled`` / ``xtk_switch_setenabled``"
+msgstr "``enabled`` / ``xtk_switch_setenabled``"
+
+#: ../../source/imperative/components/toggle_switch.rst:85
+msgid "Enables or disables pointer and keyboard toggling."
+msgstr "启用或禁用鼠标点击与键盘切换。"
+
+#: ../../source/imperative/components/toggle_switch.rst:91
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/toggle_switch.rst:92
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/toggle_switch.rst:94
+msgid "``xtk_switch_onchange``"
+msgstr "``xtk_switch_onchange``"
+
+#: ../../source/imperative/components/toggle_switch.rst:95
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` (``u.b``)"
+
+#: ../../source/imperative/components/toggle_switch.rst:96
+msgid "Fires with ``true`` or ``false`` when the user flips the switch."
+msgstr "用户拨动开关时触发，携带 ``true`` 或 ``false`` 。"
+

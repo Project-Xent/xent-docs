@@ -1,0 +1,160 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:3
+msgid "BreadcrumbBar"
+msgstr "BreadcrumbBar"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:5
+msgid ""
+"``xtk_breadcrumb_create`` displays a horizontal trail of path segments "
+"that collapses leading segments into an ``...`` overflow menu when space "
+"is tight. Register ``flux_controls_use(&flux_ctrl_breadcrumb)`` (which "
+"automatically registers ``crumb``)."
+msgstr ""
+"``xtk_breadcrumb_create`` 横向展示层级路径节点，宽度不足时自动将前导节点折叠进 ``...`` 溢出菜单。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_breadcrumb)`` （会自动注册子控件 ``crumb`` ）。"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:10
+msgid ""
+"Populate segments with ``xtk_txn_setitems`` during creation and subscribe"
+" to ``xtk_breadcrumb_onselect``:"
+msgstr "创建期间调用 ``xtk_txn_setitems`` 填入路径段，并订阅 ``xtk_breadcrumb_onselect`` ："
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:28
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:31
+msgid "Truncating the trail when an ancestor is clicked"
+msgstr "点击上级节点时截断后续路径"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:33
+msgid ""
+"Inside ``xtk_breadcrumb_onselect``, slice your path array down to ``idx +"
+" 1`` and call ``xtk_ctrl_setitems`` to update the bar immediately:"
+msgstr ""
+"在 ``xtk_breadcrumb_onselect`` 回调中将路径数组截断至 ``idx + 1`` 项，再调用 "
+"``xtk_ctrl_setitems`` 立即刷新面包屑："
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:48
+msgid "Pushing a deeper folder segment"
+msgstr "压入下一级目录节点"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:50
+msgid ""
+"Append a new string pointer to your path array and call "
+"``xtk_ctrl_setitems(&scene, bar_ctrl, segments, new_depth)``."
+msgstr ""
+"往路径数组末尾追加新的字符串指针，然后调用 ``xtk_ctrl_setitems(&scene, bar_ctrl, segments, "
+"new_depth)`` 。"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:53
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:55
+msgid ""
+"``xtk_breadcrumb_create`` accepts ``XtkSelectionProps`` "
+"(``XTK_SELECTION_*_MASK``). Trail labels are set with "
+"``xtk_txn_setitems`` or ``xtk_ctrl_setitems`` (``xtk_crumb_create`` with "
+"``XtkItemProps`` is also available). For shared layout and accessibility "
+"fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_breadcrumb_create`` 接受 ``XtkSelectionProps`` （ "
+"``XTK_SELECTION_*_MASK`` ）。路径标签通过 ``xtk_txn_setitems`` 或 "
+"``xtk_ctrl_setitems`` 设置（也可用 ``xtk_crumb_create`` 配合 ``XtkItemProps`` "
+"手动构建子节点）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:61
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:62
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:63
+#: ../../source/imperative/components/breadcrumb_bar.rst:77
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:64
+msgid "``nitem`` / ``xtk_breadcrumb_setnitem``"
+msgstr "``nitem`` / ``xtk_breadcrumb_setnitem``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:65
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:66
+msgid "Segment count when constructing ``crumb`` children manually."
+msgstr "手动创建 ``crumb`` 子节点时的路径段数量。"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:67
+msgid "``enabled`` / ``xtk_breadcrumb_setenabled``"
+msgstr "``enabled`` / ``xtk_breadcrumb_setenabled``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:68
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:69
+msgid "Enables or disables clicking trail segments and the overflow button."
+msgstr "启用或禁用路径节点与溢出按钮点击。"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:75
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:76
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:78
+msgid "``xtk_breadcrumb_onselect``"
+msgstr "``xtk_breadcrumb_onselect``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:79
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:80
+msgid ""
+"Fires with the zero-based index of the clicked segment (including items "
+"chosen from ``...`` overflow)."
+msgstr "点击路径段（含从 ``...`` 溢出菜单中选中的项）时触发，载荷为从零开始的索引。"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:81
+msgid "``xtk_breadcrumb_oninvoke``"
+msgstr "``xtk_breadcrumb_oninvoke``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:82
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/breadcrumb_bar.rst:83
+msgid "Fires when a breadcrumb segment is invoked."
+msgstr "任意面包屑节点被激活时触发。"
+

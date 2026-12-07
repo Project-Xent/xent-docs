@@ -1,0 +1,154 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/tooltip.rst:3
+msgid "Tooltip"
+msgstr "工具提示（Tooltip）"
+
+#: ../../source/imperative/components/tooltip.rst:5
+msgid ""
+"Every control supports hover and keyboard-focus tooltips directly through"
+" its ``.tip`` field without registering an extra module; "
+"``xtk_tooltip_create`` (``flux_controls_use(&flux_ctrl_tooltip)``) is "
+"also available for explicit tooltip overlay nodes."
+msgstr ""
+"所有控件均可直接通过自身的 ``.tip`` 字段支持鼠标悬停与键盘焦点工具提示，无需额外注册模块；若需显式创建独立的工具提示浮层节点，也可使用 "
+"``xtk_tooltip_create`` （需注册 ``flux_controls_use(&flux_ctrl_tooltip)`` ）。"
+
+#: ../../source/imperative/components/tooltip.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/tooltip.rst:10
+msgid "Set ``.tip`` and the control group's ``*_TIP_MASK`` bit on any control:"
+msgstr "在任意控件上设置 ``.tip`` 及该控件对应的 ``*_TIP_MASK`` 位掩码即可："
+
+#: ../../source/imperative/components/tooltip.rst:21
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/tooltip.rst:24
+msgid "Pairing ``.tip`` and ``.aname`` on icon-only buttons"
+msgstr "纯图标按钮同时设置 ``.tip`` 与 ``.aname``"
+
+#: ../../source/imperative/components/tooltip.rst:26
+msgid ""
+"Icon-only controls have no visible caption text, so always set both "
+"``.tip`` (for sighted pointer/keyboard users) and ``.aname`` (for UI "
+"Automation screen readers):"
+msgstr ""
+"纯图标控件没有可见标题文字，因此应同时设置 ``.tip`` （供鼠标和键盘用户查看）与 ``.aname`` （供 UI Automation "
+"读屏软件播报）："
+
+#: ../../source/imperative/components/tooltip.rst:40
+msgid "Updating tooltip text at runtime"
+msgstr "运行期更新工具提示文本"
+
+#: ../../source/imperative/components/tooltip.rst:42
+msgid ""
+"Every control exposes a typed ``xtk_<token>_settip`` setter (or "
+"``xtk_ctrl_setstring`` with ``XTK_PROP_TOOLTIP``). Pass ``NULL`` or "
+"``\"\"`` to remove an existing tooltip:"
+msgstr ""
+"每种控件都提供强类型的 ``xtk_<token>_settip`` 设置函数（也可使用 ``xtk_ctrl_setstring`` 配合 "
+"``XTK_PROP_TOOLTIP`` ）。传入 ``NULL`` 或 ``\"\"`` 即可移除已有提示："
+
+#: ../../source/imperative/components/tooltip.rst:49
+msgid "Standalone tooltip overlay"
+msgstr "独立工具提示浮层"
+
+#: ../../source/imperative/components/tooltip.rst:51
+msgid ""
+"When building custom composite surfaces that manage their own tooltip "
+"node, register ``flux_controls_use(&flux_ctrl_tooltip)`` and create "
+"``xtk_tooltip_create`` with ``XtkOverlayProps``:"
+msgstr ""
+"构建自行管理工具提示节点的自定义复合界面时，可注册 ``flux_controls_use(&flux_ctrl_tooltip)`` 并传入 "
+"``XtkOverlayProps`` 调用 ``xtk_tooltip_create`` ："
+
+#: ../../source/imperative/components/tooltip.rst:62
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/tooltip.rst:64
+msgid ""
+"``.tip`` (``XTK_PROP_TOOLTIP``) is present on every ``Xtk*Props`` struct."
+" Standalone ``xtk_tooltip_create`` accepts ``XtkOverlayProps`` "
+"(``XTK_OVERLAY_*_MASK``) and exposes no custom events. For shared "
+"properties, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"每个 ``Xtk*Props`` 结构体均包含 ``.tip`` （ ``XTK_PROP_TOOLTIP`` ）字段。独立的 "
+"``xtk_tooltip_create`` 接收 ``XtkOverlayProps`` （ ``XTK_OVERLAY_*_MASK`` "
+"），无自定义事件。通用属性见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/tooltip.rst:70
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/tooltip.rst:71
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/tooltip.rst:72
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/tooltip.rst:73
+msgid "``tip`` / ``xtk_<token>_settip``"
+msgstr "``tip`` / ``xtk_<token>_settip``"
+
+#: ../../source/imperative/components/tooltip.rst:74
+#: ../../source/imperative/components/tooltip.rst:77
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/tooltip.rst:75
+msgid "Tooltip text shown automatically on pointer hover or keyboard focus."
+msgstr "鼠标悬停或获得键盘焦点时自动显示的工具提示文本。"
+
+#: ../../source/imperative/components/tooltip.rst:76
+msgid "``text`` / ``xtk_tooltip_settext``"
+msgstr "``text`` / ``xtk_tooltip_settext``"
+
+#: ../../source/imperative/components/tooltip.rst:78
+msgid "Text content on a standalone ``xtk_tooltip_create`` node."
+msgstr "独立 ``xtk_tooltip_create`` 节点上的提示文本内容。"
+
+#: ../../source/imperative/components/tooltip.rst:79
+msgid "``open`` / ``xtk_tooltip_setopen``"
+msgstr "``open`` / ``xtk_tooltip_setopen``"
+
+#: ../../source/imperative/components/tooltip.rst:80
+#: ../../source/imperative/components/tooltip.rst:83
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/tooltip.rst:81
+msgid "Opens or hides a standalone ``xtk_tooltip_create`` node."
+msgstr "显示或隐藏独立的 ``xtk_tooltip_create`` 节点。"
+
+#: ../../source/imperative/components/tooltip.rst:82
+msgid "``enabled`` / ``xtk_tooltip_setenabled``"
+msgstr "``enabled`` / ``xtk_tooltip_setenabled``"
+
+#: ../../source/imperative/components/tooltip.rst:84
+msgid "Enables or disables a standalone ``xtk_tooltip_create`` node."
+msgstr "启用或禁用独立的 ``xtk_tooltip_create`` 节点。"
+

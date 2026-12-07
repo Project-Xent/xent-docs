@@ -1,0 +1,52 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/guides/background_threads.rst:2
+msgid "Background Threads"
+msgstr "后台线程与异步回传"
+
+#: ../../source/guides/background_threads.rst:4
+msgid "UI controls, ``XtkScene``, and ``FluxWindow`` run on the main window thread—never mutate UI controls directly from a worker thread. When running network calls, file I/O, or heavy calculations in the background, send results back to the UI thread with ``FluxApp``'s thread-safe posting functions."
+msgstr "界面控件、 ``XtkScene`` 和 ``FluxWindow`` 都运行在主窗口线程上——不要在后台线程里直接读写界面控件。后台跑完网络请求、文件读写或耗时计算后，请用 ``FluxApp`` 提供的线程安全投递函数把结果发回主线程。"
+
+#: ../../source/guides/background_threads.rst:10
+msgid "Posting Messages (Declarative Apps)"
+msgstr "投递消息（声明式应用）"
+
+#: ../../source/guides/background_threads.rst:12
+msgid "From any worker thread, ``flux_app_post`` enqueues an ``XtkMsg`` and wakes the event loop so ``update()`` runs on the main thread:"
+msgstr "在任意工作线程调用 ``flux_app_post`` ，即可把一条 ``XtkMsg`` 放进队列并唤醒主循环，让 ``update()`` 在主线程上执行："
+
+#: ../../source/guides/background_threads.rst:27
+msgid "Inside ``update(void *model, XtkMsg msg)``, read the copied string from ``(char const *) msg.ptr``."
+msgstr "在 ``update(void *model, XtkMsg msg)`` 里，通过 ``(char const *) msg.ptr`` 读取复制过来的字符串。"
+
+#: ../../source/guides/background_threads.rst:31
+msgid "Running a Callback on the UI Thread (Imperative Apps)"
+msgstr "在主线程执行回调（命令式应用）"
+
+#: ../../source/guides/background_threads.rst:33
+msgid "Use ``flux_app_invoke`` to schedule a function ``fn(ctx)`` to execute on the window thread:"
+msgstr "使用 ``flux_app_invoke`` 把函数 ``fn(ctx)`` 排到窗口主线程上执行："
+
+#: ../../source/guides/background_threads.rst:59
+msgid "``flux_app_invoke`` borrows ``ctx`` until ``fn`` runs on the window thread, so allocate ``ctx`` on the heap (or keep it alive in shared state) rather than passing a worker-thread stack variable."
+msgstr "``flux_app_invoke`` 只借用 ``ctx`` 指针直到 ``fn`` 在窗口线程执行完，所以请把 ``ctx`` 分配在堆上（或放在长生命周期结构体里），不要传后台线程的栈上局部变量。"
+

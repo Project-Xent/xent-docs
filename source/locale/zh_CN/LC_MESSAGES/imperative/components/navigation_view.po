@@ -1,0 +1,267 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/navigation_view.rst:3
+msgid "NavigationView"
+msgstr "NavigationView"
+
+#: ../../source/imperative/components/navigation_view.rst:5
+msgid ""
+"``xtk_nav_create`` provides an adaptive application shell with left, "
+"compact, minimal, or top navigation panes, built-in Settings and Back "
+"buttons, and named content slots. Register "
+"``flux_controls_use(&flux_ctrl_nav)`` (which automatically registers "
+"``navitem``, ``scroll``, ``titlebar``, and ``flyout``) and "
+"``flux_controls_use(&flux_ctrl_navslot)`` when populating named slots."
+msgstr ""
+"``xtk_nav_create`` "
+"提供自适应的应用导航外壳，支持左侧展开、紧凑图标、极简折叠与顶部导航栏四种模式，内建设置按钮、返回按钮与具名内容插槽。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_nav)`` （会自动注册 ``navitem`` 、 ``scroll`` 、 "
+"``titlebar`` 与 ``flyout`` ）；若使用具名插槽还需注册 "
+"``flux_controls_use(&flux_ctrl_navslot)`` 。"
+
+#: ../../source/imperative/components/navigation_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/navigation_view.rst:10
+msgid ""
+"Populate the menu model and optional integrated window title bar with "
+"``xtk_txn_setnav``, and parent your page container (or "
+"``xtk_frame_create``) directly under ``xtk_ref_local(nav)``:"
+msgstr ""
+"用 ``xtk_txn_setnav`` 配置菜单项模型及可选的一体化窗口标题栏，再将页面容器（或 ``xtk_frame_create`` "
+"）直接挂在 ``xtk_ref_local(nav)`` 下："
+
+#: ../../source/imperative/components/navigation_view.rst:58
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/navigation_view.rst:61
+msgid "Search box and header slots with ``xtk_navslot_create``"
+msgstr "使用 ``xtk_navslot_create`` 挂载搜索框与页眉插槽"
+
+#: ../../source/imperative/components/navigation_view.rst:63
+msgid ""
+"Attach controls to named pane or content regions by creating "
+"``xtk_navslot_create`` children under ``nav`` with "
+"``XTK_NAV_SLOT_SEARCH``, ``XTK_NAV_SLOT_PAGE_HEADER``, "
+"``XTK_NAV_SLOT_CUSTOM``, ``XTK_NAV_SLOT_FOOTER``, or "
+"``XTK_NAV_SLOT_CONTENT_OVERLAY``:"
+msgstr ""
+"在 ``nav`` 下创建指定了 ``XTK_NAV_SLOT_SEARCH`` 、 ``XTK_NAV_SLOT_PAGE_HEADER`` 、"
+" ``XTK_NAV_SLOT_CUSTOM`` 、 ``XTK_NAV_SLOT_FOOTER`` 或 "
+"``XTK_NAV_SLOT_CONTENT_OVERLAY`` 的 ``xtk_navslot_create`` "
+"子节点，即可将任意控件嵌入侧栏或内容区的对应具名区域："
+
+#: ../../source/imperative/components/navigation_view.rst:78
+msgid "Hierarchical child items and built-in Settings"
+msgstr "层级子菜单项与内建设置项"
+
+#: ../../source/imperative/components/navigation_view.rst:80
+msgid ""
+"Place ``XTK_NAV_CHILD`` items immediately after a parent ``XTK_NAV_ITEM``"
+" in ``XtkNavItemDesc[]`` to create collapsible sub-items (rendered as "
+"inline indented rows in Left mode and flyout menus in Compact / Top "
+"modes). Selecting the built-in Settings gear fires ``xtk_nav_onselect`` "
+"with ``e->payload.u.i32 == XTK_NAV_SETTINGS`` (``-2``)."
+msgstr ""
+"在 ``XtkNavItemDesc[]`` 数组中紧跟父级 ``XTK_NAV_ITEM`` 之后放置 ``XTK_NAV_CHILD`` "
+"项，即可创建可折叠子菜单（左侧展开模式下渲染为内联缩进行，紧凑/顶部模式下渲染为弹出菜单）。点击内建的设置齿轮项会触发 "
+"``xtk_nav_onselect`` ，载荷 ``e->payload.u.i32`` 为 ``XTK_NAV_SETTINGS`` （ "
+"``-2`` ）。"
+
+#: ../../source/imperative/components/navigation_view.rst:83
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/navigation_view.rst:85
+msgid ""
+"``xtk_nav_create`` accepts ``XtkNavProps`` (``XTK_NAV_*_MASK``); "
+"``xtk_navslot_create`` accepts ``XtkNavSlotProps`` "
+"(``XTK_NAVSLOT_*_MASK``). Menu items and window title bar integration are"
+" configured with ``xtk_txn_setnav`` (``XtkNavDesc``); "
+"``xtk_navitem_create`` (``XtkItemProps``) is also available. For shared "
+"layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_nav_create`` 接受 ``XtkNavProps`` （ ``XTK_NAV_*_MASK`` ）； "
+"``xtk_navslot_create`` 接受 ``XtkNavSlotProps`` （ ``XTK_NAVSLOT_*_MASK`` "
+"）。菜单项与窗口标题栏集成通过 ``xtk_txn_setnav`` （ ``XtkNavDesc`` ）配置；也可单独调用 "
+"``xtk_navitem_create`` （ ``XtkItemProps`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/navigation_view.rst:91
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/navigation_view.rst:92
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/navigation_view.rst:93
+#: ../../source/imperative/components/navigation_view.rst:125
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/navigation_view.rst:94
+msgid "``sel`` / ``xtk_nav_setsel``"
+msgstr "``sel`` / ``xtk_nav_setsel``"
+
+#: ../../source/imperative/components/navigation_view.rst:95
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/navigation_view.rst:96
+msgid ""
+"Active item index in ``items[]``, ``-1`` for none, or "
+"``XTK_NAV_SETTINGS`` (``-2``)."
+msgstr ""
+"``items[]`` 中的当前选中项索引； ``-1`` 表示未选中， ``XTK_NAV_SETTINGS`` （ ``-2`` "
+"）表示选中设置项。"
+
+#: ../../source/imperative/components/navigation_view.rst:97
+msgid "``display`` / ``xtk_nav_setdisplay``"
+msgstr "``display`` / ``xtk_nav_setdisplay``"
+
+#: ../../source/imperative/components/navigation_view.rst:98
+msgid "``XtkNavPaneMode``"
+msgstr "``XtkNavPaneMode``"
+
+#: ../../source/imperative/components/navigation_view.rst:99
+msgid ""
+"``XTK_NAV_PANE_AUTO``, ``LEFT``, ``TOP``, ``LEFT_COMPACT``, or "
+"``LEFT_MINIMAL``."
+msgstr ""
+"``XTK_NAV_PANE_AUTO`` 、 ``LEFT`` 、 ``TOP`` 、 ``LEFT_COMPACT`` 或 "
+"``LEFT_MINIMAL`` 。"
+
+#: ../../source/imperative/components/navigation_view.rst:100
+msgid "``settings_visible`` / ``xtk_nav_setsettings_visible``"
+msgstr "``settings_visible`` / ``xtk_nav_setsettings_visible``"
+
+#: ../../source/imperative/components/navigation_view.rst:101
+#: ../../source/imperative/components/navigation_view.rst:107
+#: ../../source/imperative/components/navigation_view.rst:113
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/navigation_view.rst:102
+msgid "Shows or hides the built-in Settings gear item."
+msgstr "显示或隐藏内建的设置齿轮项。"
+
+#: ../../source/imperative/components/navigation_view.rst:103
+msgid "``pane_title`` / ``xtk_nav_setpane_title``"
+msgstr "``pane_title`` / ``xtk_nav_setpane_title``"
+
+#: ../../source/imperative/components/navigation_view.rst:104
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/navigation_view.rst:105
+msgid "Title text shown next to the pane toggle button."
+msgstr "显示在侧栏折叠按钮旁的标题文字。"
+
+#: ../../source/imperative/components/navigation_view.rst:106
+msgid "``always_show_header`` / ``xtk_nav_setalways_show_header``"
+msgstr "``always_show_header`` / ``xtk_nav_setalways_show_header``"
+
+#: ../../source/imperative/components/navigation_view.rst:108
+msgid "Keeps the page header slot visible in minimal/compact modes."
+msgstr "在极简/紧凑模式下仍保持页眉插槽可见。"
+
+#: ../../source/imperative/components/navigation_view.rst:109
+msgid "``back_button`` / ``xtk_nav_setback_button``"
+msgstr "``back_button`` / ``xtk_nav_setback_button``"
+
+#: ../../source/imperative/components/navigation_view.rst:110
+msgid "``XtkNavBackButton``"
+msgstr "``XtkNavBackButton``"
+
+#: ../../source/imperative/components/navigation_view.rst:111
+msgid "``XTK_NAV_BACK_AUTO``, ``VISIBLE``, or ``COLLAPSED``."
+msgstr "``XTK_NAV_BACK_AUTO`` 、 ``VISIBLE`` 或 ``COLLAPSED`` 。"
+
+#: ../../source/imperative/components/navigation_view.rst:112
+msgid "``back_enabled`` / ``xtk_nav_setback_enabled``"
+msgstr "``back_enabled`` / ``xtk_nav_setback_enabled``"
+
+#: ../../source/imperative/components/navigation_view.rst:114
+msgid "Enables or disables the shell Back button."
+msgstr "启用或禁用导航外壳的返回按钮。"
+
+#: ../../source/imperative/components/navigation_view.rst:115
+msgid "``slot`` / ``xtk_navslot_setslot``"
+msgstr "``slot`` / ``xtk_navslot_setslot``"
+
+#: ../../source/imperative/components/navigation_view.rst:116
+msgid "``XtkNavSlot``"
+msgstr "``XtkNavSlot``"
+
+#: ../../source/imperative/components/navigation_view.rst:117
+msgid ""
+"Target region on ``xtk_navslot_create`` (``CONTENT``, ``HEADER``, "
+"``CUSTOM``, ``FOOTER``, ``SEARCH``, ``PAGE_HEADER``, "
+"``CONTENT_OVERLAY``)."
+msgstr ""
+"``xtk_navslot_create`` 挂载的目标区域（ ``CONTENT`` 、 ``HEADER`` 、 ``CUSTOM`` 、 "
+"``FOOTER`` 、 ``SEARCH`` 、 ``PAGE_HEADER`` 、 ``CONTENT_OVERLAY`` ）。"
+
+#: ../../source/imperative/components/navigation_view.rst:123
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/navigation_view.rst:124
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/navigation_view.rst:126
+msgid "``xtk_nav_onselect``"
+msgstr "``xtk_nav_onselect``"
+
+#: ../../source/imperative/components/navigation_view.rst:127
+#: ../../source/imperative/components/navigation_view.rst:133
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/navigation_view.rst:128
+msgid "Fires with the selected item index or ``XTK_NAV_SETTINGS`` (``-2``)."
+msgstr "选中导航项变化时触发，携带项索引或 ``XTK_NAV_SETTINGS`` （ ``-2`` ）。"
+
+#: ../../source/imperative/components/navigation_view.rst:129
+msgid "``xtk_nav_onbackrequested``"
+msgstr "``xtk_nav_onbackrequested``"
+
+#: ../../source/imperative/components/navigation_view.rst:130
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/navigation_view.rst:131
+msgid "Fires when the shell Back button is clicked."
+msgstr "点击导航外壳返回按钮时触发。"
+
+#: ../../source/imperative/components/navigation_view.rst:132
+msgid "``xtk_nav_oninvoke``"
+msgstr "``xtk_nav_oninvoke``"
+
+#: ../../source/imperative/components/navigation_view.rst:134
+msgid "Fires whenever a navigation item is invoked (even if already selected)."
+msgstr "任意导航项被点击激活时触发（即使该项原本已处于选中状态）。"
+

@@ -1,0 +1,178 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/color_picker.rst:3
+msgid "ColorPicker"
+msgstr "ColorPicker"
+
+#: ../../source/imperative/components/color_picker.rst:5
+msgid ""
+"``xtk_colorpicker_create`` provides a 2D color spectrum, value/alpha "
+"sliders, and optional RGB/HSV/hex text inputs. Register "
+"``flux_controls_use(&flux_ctrl_colorpicker)``."
+msgstr ""
+"``xtk_colorpicker_create`` 提供二维色谱面板、明度/透明度滑块，以及可选的 "
+"RGB/HSV/十六进制文本输入框。使用前需注册 ``flux_controls_use(&flux_ctrl_colorpicker)`` 。"
+
+#: ../../source/imperative/components/color_picker.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/color_picker.rst:10
+msgid ""
+"Colors use ``XtkColor`` (packed ``0xRRGGBBAA`` via ``xtk_color_rgb``, "
+"``xtk_color_rgba``, or ``xtk_color_hex``). In "
+"``xtk_colorpicker_onvalue``, read ``(uint32_t)e->payload.u.i32`` as the "
+"packed ``0xRRGGBBAA`` word:"
+msgstr ""
+"颜色统一使用 ``XtkColor`` （紧凑 ``0xRRGGBBAA`` 格式，可用 ``xtk_color_rgb`` 、 "
+"``xtk_color_rgba`` 或 ``xtk_color_hex`` 构造）。在 ``xtk_colorpicker_onvalue`` "
+"回调中，将 ``(uint32_t)e->payload.u.i32`` 作为 ``0xRRGGBBAA`` 无符号整数读取即可："
+
+#: ../../source/imperative/components/color_picker.rst:35
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/color_picker.rst:38
+msgid "Switching spectrum axes"
+msgstr "切换色谱坐标轴"
+
+#: ../../source/imperative/components/color_picker.rst:40
+msgid ""
+"Choose which two HSV axes map onto the 2D spectrum box (leaving the third"
+" axis on the companion slider):"
+msgstr "选择将哪两个 HSV 分量映射到二维色谱面板上（剩下的第三个分量由旁边的配套滑块控制）："
+
+#: ../../source/imperative/components/color_picker.rst:48
+msgid "Compact picker without channel fields"
+msgstr "隐藏通道输入框的紧凑模式"
+
+#: ../../source/imperative/components/color_picker.rst:50
+msgid ""
+"Leave ``alpha = false`` and ``morebutton = false`` when embedding "
+"``ColorPicker`` inside a toolbar flyout where only the spectrum, third-"
+"channel slider, and hex preview are needed:"
+msgstr ""
+"将 ``ColorPicker`` 嵌进工具栏弹出层、只需保留色谱、第三通道滑块与十六进制预览时，保持 ``alpha = false`` 和 "
+"``morebutton = false`` 即可："
+
+#: ../../source/imperative/components/color_picker.rst:60
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/color_picker.rst:62
+msgid ""
+"``xtk_colorpicker_create`` accepts ``XtkColorPickerProps`` "
+"(``XTK_COLORPICKER_*_MASK``). For shared layout and accessibility fields,"
+" see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_colorpicker_create`` 接受 ``XtkColorPickerProps`` （ "
+"``XTK_COLORPICKER_*_MASK`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/color_picker.rst:68
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/color_picker.rst:69
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/color_picker.rst:70
+#: ../../source/imperative/components/color_picker.rst:93
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/color_picker.rst:71
+msgid "``color`` / ``xtk_colorpicker_setcolor``"
+msgstr "``color`` / ``xtk_colorpicker_setcolor``"
+
+#: ../../source/imperative/components/color_picker.rst:72
+msgid "``XtkColor``"
+msgstr "``XtkColor``"
+
+#: ../../source/imperative/components/color_picker.rst:73
+msgid "Current RGBA color (packed ``0xRRGGBBAA``)."
+msgstr "当前 RGBA 颜色（紧凑 ``0xRRGGBBAA`` 格式）。"
+
+#: ../../source/imperative/components/color_picker.rst:74
+msgid "``alpha`` / ``xtk_colorpicker_setalpha``"
+msgstr "``alpha`` / ``xtk_colorpicker_setalpha``"
+
+#: ../../source/imperative/components/color_picker.rst:75
+#: ../../source/imperative/components/color_picker.rst:78
+#: ../../source/imperative/components/color_picker.rst:84
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/color_picker.rst:76
+msgid "Shows the opacity slider and alpha numeric channel when ``true``."
+msgstr "为 ``true`` 时显示不透明度滑块与 Alpha 数值输入框。"
+
+#: ../../source/imperative/components/color_picker.rst:77
+msgid "``morebutton`` / ``xtk_colorpicker_setmorebutton``"
+msgstr "``morebutton`` / ``xtk_colorpicker_setmorebutton``"
+
+#: ../../source/imperative/components/color_picker.rst:79
+msgid "Shows the \"More / Less\" toggle for numeric RGB/HSV channel boxes."
+msgstr "显示展开/收起 RGB/HSV 数值通道输入框的“更多 / 收起”切换按钮。"
+
+#: ../../source/imperative/components/color_picker.rst:80
+msgid "``spectrum`` / ``xtk_colorpicker_setspectrum``"
+msgstr "``spectrum`` / ``xtk_colorpicker_setspectrum``"
+
+#: ../../source/imperative/components/color_picker.rst:81
+msgid "``XtkSpectrum``"
+msgstr "``XtkSpectrum``"
+
+#: ../../source/imperative/components/color_picker.rst:82
+msgid "``XTK_SPECTRUM_HUE_SATURATION``, ``HUE_VALUE``, or ``SATURATION_VALUE``."
+msgstr "``XTK_SPECTRUM_HUE_SATURATION`` 、 ``HUE_VALUE`` 或 ``SATURATION_VALUE`` 。"
+
+#: ../../source/imperative/components/color_picker.rst:83
+msgid "``enabled`` / ``xtk_colorpicker_setenabled``"
+msgstr "``enabled`` / ``xtk_colorpicker_setenabled``"
+
+#: ../../source/imperative/components/color_picker.rst:85
+msgid "Enables or disables color picking and channel text inputs."
+msgstr "启用或禁用取色操作与通道文本输入。"
+
+#: ../../source/imperative/components/color_picker.rst:91
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/color_picker.rst:92
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/color_picker.rst:94
+msgid "``xtk_colorpicker_onvalue``"
+msgstr "``xtk_colorpicker_onvalue``"
+
+#: ../../source/imperative/components/color_picker.rst:95
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/color_picker.rst:96
+msgid ""
+"Fires continuously with the packed ``0xRRGGBBAA`` word in "
+"``(uint32_t)u.i32``."
+msgstr "颜色变化时连续触发， ``(uint32_t)u.i32`` 中存放紧凑 ``0xRRGGBBAA`` 颜色值。"
+

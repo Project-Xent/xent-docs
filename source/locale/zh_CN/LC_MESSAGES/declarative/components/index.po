@@ -1,0 +1,614 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/index.rst:2
+msgid "Declarative Components"
+msgstr "声明式控件"
+
+#: ../../source/declarative/components/index.rst:4
+msgid "Every built-in control has a typed ``xtk_*`` builder in ``<xtk/xtk.h>`` and a matching ``flux_ctrl_*`` module in ``<fluxent/flux_controls.h>``. Call ``flux_controls_use(&flux_ctrl_*)`` before ``flux_run`` to link only the controls your app uses, or ``flux_controls_all()`` to enable the entire catalog."
+msgstr "每个内置控件在 ``<xtk/xtk.h>`` 中都有强类型的 ``xtk_*`` 构造函数，并在 ``<fluxent/flux_controls.h>`` 中配有对应的 ``flux_ctrl_*`` 模块。在 ``flux_run`` 之前调用 ``flux_controls_use(&flux_ctrl_*)`` 可只链接应用实际用到的控件；调用 ``flux_controls_all()`` 则启用全部内置控件。"
+
+#: ../../source/declarative/components/index.rst:7
+msgid "Layout"
+msgstr "布局"
+
+#: ../../source/declarative/components/index.rst:13
+#: ../../source/declarative/components/index.rst:39
+#: ../../source/declarative/components/index.rst:65
+#: ../../source/declarative/components/index.rst:103
+#: ../../source/declarative/components/index.rst:129
+#: ../../source/declarative/components/index.rst:158
+#: ../../source/declarative/components/index.rst:187
+msgid "Component"
+msgstr "组件"
+
+#: ../../source/declarative/components/index.rst:14
+#: ../../source/declarative/components/index.rst:40
+#: ../../source/declarative/components/index.rst:66
+#: ../../source/declarative/components/index.rst:104
+#: ../../source/declarative/components/index.rst:130
+#: ../../source/declarative/components/index.rst:159
+#: ../../source/declarative/components/index.rst:188
+msgid "Builders"
+msgstr "构造函数"
+
+#: ../../source/declarative/components/index.rst:15
+#: ../../source/declarative/components/index.rst:41
+#: ../../source/declarative/components/index.rst:67
+#: ../../source/declarative/components/index.rst:105
+#: ../../source/declarative/components/index.rst:131
+#: ../../source/declarative/components/index.rst:160
+#: ../../source/declarative/components/index.rst:189
+msgid "Summary"
+msgstr "简介"
+
+#: ../../source/declarative/components/index.rst:16
+msgid ":doc:`stack_and_card`"
+msgstr ":doc:`stack_and_card`"
+
+#: ../../source/declarative/components/index.rst:17
+msgid "``xtk_row``, ``xtk_column``, ``xtk_card``, ``xtk_divider``, ``xtk_spacer``"
+msgstr "``xtk_row``, ``xtk_column``, ``xtk_card``, ``xtk_divider``, ``xtk_spacer``"
+
+#: ../../source/declarative/components/index.rst:18
+msgid "Horizontal and vertical flex stacks, themed card surfaces, dividers, and flexible spacers."
+msgstr "水平与垂直弹性堆叠容器、主题卡片容器、分隔线与弹性占位符。"
+
+#: ../../source/declarative/components/index.rst:19
+msgid ":doc:`scroll`"
+msgstr ":doc:`scroll`"
+
+#: ../../source/declarative/components/index.rst:20
+msgid "``xtk_scroll``, ``xtk_scroll_bar``"
+msgstr "``xtk_scroll``, ``xtk_scroll_bar``"
+
+#: ../../source/declarative/components/index.rst:21
+msgid "Scrollable viewport container and standalone range scroll bar."
+msgstr "可滚动视口容器与独立滚动条控件。"
+
+#: ../../source/declarative/components/index.rst:22
+msgid ":doc:`expander`"
+msgstr ":doc:`expander`"
+
+#: ../../source/declarative/components/index.rst:23
+msgid "``xtk_expander``"
+msgstr "``xtk_expander``"
+
+#: ../../source/declarative/components/index.rst:24
+msgid "Collapsible header strip that reveals a child container when expanded."
+msgstr "可折叠标题栏，展开后显示子容器内容。"
+
+#: ../../source/declarative/components/index.rst:25
+msgid ":doc:`split_view`"
+msgstr ":doc:`split_view`"
+
+#: ../../source/declarative/components/index.rst:26
+msgid "``xtk_splitview``"
+msgstr "``xtk_splitview``"
+
+#: ../../source/declarative/components/index.rst:27
+msgid "Collapsible side pane alongside main content in inline, compact, or overlay modes."
+msgstr "主内容旁的可折叠侧栏，支持内嵌、紧凑和覆盖三种模式。"
+
+#: ../../source/declarative/components/index.rst:28
+msgid ":doc:`pager`"
+msgstr ":doc:`pager`"
+
+#: ../../source/declarative/components/index.rst:29
+msgid "``xtk_pager``, ``xtk_pips``"
+msgstr "``xtk_pager``, ``xtk_pips``"
+
+#: ../../source/declarative/components/index.rst:30
+msgid "Numeric/button page switcher and dot-indicator pips pager."
+msgstr "数字/按钮分页器与圆点指示分页器。"
+
+#: ../../source/declarative/components/index.rst:33
+msgid "Buttons & Menus"
+msgstr "按钮与菜单"
+
+#: ../../source/declarative/components/index.rst:42
+msgid ":doc:`button`"
+msgstr ":doc:`button`"
+
+#: ../../source/declarative/components/index.rst:43
+msgid "``xtk_button``, ``xtk_repeat``"
+msgstr "``xtk_button``, ``xtk_repeat``"
+
+#: ../../source/declarative/components/index.rst:44
+msgid "Push buttons in standard, accent, subtle, or text styles, plus hold-to-repeat buttons."
+msgstr "支持标准、强调色、轻量与纯文本样式的按钮，以及按住连发按钮。"
+
+#: ../../source/declarative/components/index.rst:45
+msgid ":doc:`split_button`"
+msgstr ":doc:`split_button`"
+
+#: ../../source/declarative/components/index.rst:46
+msgid "``xtk_split``, ``xtk_togglesplit``"
+msgstr "``xtk_split``, ``xtk_togglesplit``"
+
+#: ../../source/declarative/components/index.rst:47
+msgid "Primary action or toggle button paired with a chevron flyout menu of alternatives."
+msgstr "主操作按钮或切换按钮，右侧带展开箭头以弹出备选菜单。"
+
+#: ../../source/declarative/components/index.rst:48
+msgid ":doc:`command_bar`"
+msgstr ":doc:`command_bar`"
+
+#: ../../source/declarative/components/index.rst:49
+msgid "``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, ``xtk_appbarsep``"
+msgstr "``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, ``xtk_appbarsep``"
+
+#: ../../source/declarative/components/index.rst:50
+msgid "Primary command toolbar with automatic or secondary overflow menu."
+msgstr "主命令工具栏，支持自动溢出与次级溢出菜单。"
+
+#: ../../source/declarative/components/index.rst:51
+msgid ":doc:`menus_and_flyout`"
+msgstr ":doc:`menus_and_flyout`"
+
+#: ../../source/declarative/components/index.rst:52
+msgid "``xtk_menubar``, ``xtk_dropdown``"
+msgstr "``xtk_menubar``, ``xtk_dropdown``"
+
+#: ../../source/declarative/components/index.rst:53
+msgid "Top-level menu bar and dropdown menu button with icons and separators."
+msgstr "顶部菜单栏与下拉菜单按钮，支持图标与分隔线。"
+
+#: ../../source/declarative/components/index.rst:54
+msgid ":doc:`hyperlink`"
+msgstr ":doc:`hyperlink`"
+
+#: ../../source/declarative/components/index.rst:55
+msgid "``xtk_link``"
+msgstr "``xtk_link``"
+
+#: ../../source/declarative/components/index.rst:56
+msgid "Styled link button that opens a URL or posts a click message."
+msgstr "超链接样式按钮，可打开 URL 或投递点击消息。"
+
+#: ../../source/declarative/components/index.rst:59
+msgid "Inputs"
+msgstr "输入控件"
+
+#: ../../source/declarative/components/index.rst:68
+msgid ":doc:`textbox`"
+msgstr ":doc:`textbox`"
+
+#: ../../source/declarative/components/index.rst:69
+msgid "``xtk_textbox``, ``xtk_password``"
+msgstr "``xtk_textbox``, ``xtk_password``"
+
+#: ../../source/declarative/components/index.rst:70
+msgid "Single-line, auto-growing or scrollable multiline text input, and masked password input."
+msgstr "单行输入框、自动增高或可滚动多行文本框，以及掩码密码框。"
+
+#: ../../source/declarative/components/index.rst:71
+msgid ":doc:`number_box`"
+msgstr ":doc:`number_box`"
+
+#: ../../source/declarative/components/index.rst:72
+msgid "``xtk_number``"
+msgstr "``xtk_number``"
+
+#: ../../source/declarative/components/index.rst:73
+msgid "Numeric entry field with optional spin buttons, step increments, and wheel stepping."
+msgstr "数值输入框，支持微调按钮、步长增减与滚轮调节。"
+
+#: ../../source/declarative/components/index.rst:74
+msgid ":doc:`auto_suggest`"
+msgstr ":doc:`auto_suggest`"
+
+#: ../../source/declarative/components/index.rst:75
+msgid "``xtk_suggest``"
+msgstr "``xtk_suggest``"
+
+#: ../../source/declarative/components/index.rst:76
+msgid "Search and autocomplete text box with live suggestion popup and query button."
+msgstr "搜索与自动补全输入框，带实时候选浮层与查询按钮。"
+
+#: ../../source/declarative/components/index.rst:77
+msgid ":doc:`checkbox`"
+msgstr ":doc:`checkbox`"
+
+#: ../../source/declarative/components/index.rst:78
+msgid "``xtk_checkbox``"
+msgstr "``xtk_checkbox``"
+
+#: ../../source/declarative/components/index.rst:79
+msgid "Two-state and three-state (indeterminate) check boxes."
+msgstr "二态与三态（含半选态）复选框。"
+
+#: ../../source/declarative/components/index.rst:80
+msgid ":doc:`radio`"
+msgstr ":doc:`radio`"
+
+#: ../../source/declarative/components/index.rst:81
+msgid "``xtk_radio``, ``xtk_radiogroup``"
+msgstr "``xtk_radio``, ``xtk_radiogroup``"
+
+#: ../../source/declarative/components/index.rst:82
+msgid "Individual radio buttons and multi-column grouped ``RadioButtons`` controls."
+msgstr "独立单选按钮与支持多列排布的 ``RadioButtons`` 单选组。"
+
+#: ../../source/declarative/components/index.rst:83
+msgid ":doc:`toggle_switch`"
+msgstr ":doc:`toggle_switch`"
+
+#: ../../source/declarative/components/index.rst:84
+msgid "``xtk_switch``"
+msgstr "``xtk_switch``"
+
+#: ../../source/declarative/components/index.rst:85
+msgid "Binary on/off switch for immediate settings."
+msgstr "用于即时生效设置的二元开关。"
+
+#: ../../source/declarative/components/index.rst:86
+msgid ":doc:`combo_box`"
+msgstr ":doc:`combo_box`"
+
+#: ../../source/declarative/components/index.rst:87
+msgid "``xtk_combo``"
+msgstr "``xtk_combo``"
+
+#: ../../source/declarative/components/index.rst:88
+msgid "Drop-down single-item picker with optional editable text entry."
+msgstr "下拉单选框，可选开启文本编辑输入。"
+
+#: ../../source/declarative/components/index.rst:89
+msgid ":doc:`slider`"
+msgstr ":doc:`slider`"
+
+#: ../../source/declarative/components/index.rst:90
+msgid "``xtk_slider``"
+msgstr "``xtk_slider``"
+
+#: ../../source/declarative/components/index.rst:91
+msgid "Horizontal, vertical, ticked, and dual-thumb range sliders."
+msgstr "支持水平、垂直、刻度线及双滑块区间的滑动条。"
+
+#: ../../source/declarative/components/index.rst:92
+msgid ":doc:`rating`"
+msgstr ":doc:`rating`"
+
+#: ../../source/declarative/components/index.rst:93
+msgid "``xtk_rating``"
+msgstr "``xtk_rating``"
+
+#: ../../source/declarative/components/index.rst:94
+msgid "Interactive star rating strip and read-only fractional rating display."
+msgstr "可交互星级评分条与只读小数星级展示。"
+
+#: ../../source/declarative/components/index.rst:97
+msgid "Date, Time & Color"
+msgstr "日期、时间与颜色"
+
+#: ../../source/declarative/components/index.rst:106
+msgid ":doc:`date_picker`"
+msgstr ":doc:`date_picker`"
+
+#: ../../source/declarative/components/index.rst:107
+msgid "``xtk_date_picker``"
+msgstr "``xtk_date_picker``"
+
+#: ../../source/declarative/components/index.rst:108
+msgid "Locale-ordered date button that opens a three-wheel date picker flyout."
+msgstr "按语言区域排列年月日的日期按钮，点击弹出三滚轮日期选择浮层。"
+
+#: ../../source/declarative/components/index.rst:109
+msgid ":doc:`time_picker`"
+msgstr ":doc:`time_picker`"
+
+#: ../../source/declarative/components/index.rst:110
+msgid "``xtk_time_picker``"
+msgstr "``xtk_time_picker``"
+
+#: ../../source/declarative/components/index.rst:111
+msgid "12-hour or 24-hour time button with configurable minute increments."
+msgstr "支持 12 小时制或 24 小时制的时间选择按钮，分钟步长可配。"
+
+#: ../../source/declarative/components/index.rst:112
+msgid ":doc:`calendar_view`"
+msgstr ":doc:`calendar_view`"
+
+#: ../../source/declarative/components/index.rst:113
+msgid "``xtk_calendar_view``"
+msgstr "``xtk_calendar_view``"
+
+#: ../../source/declarative/components/index.rst:114
+msgid "Month, year, and decade calendar grid with single or multiple date selection."
+msgstr "支持月、年、十年视图切换及单选/多选日期的日历网格。"
+
+#: ../../source/declarative/components/index.rst:115
+msgid ":doc:`looping_selector`"
+msgstr ":doc:`looping_selector`"
+
+#: ../../source/declarative/components/index.rst:116
+msgid "``xtk_looping_selector``"
+msgstr "``xtk_looping_selector``"
+
+#: ../../source/declarative/components/index.rst:117
+msgid "Standalone snapping wheel picker with optional wrap-around looping."
+msgstr "独立吸附滚轮选择器，可选首尾循环滚动。"
+
+#: ../../source/declarative/components/index.rst:118
+msgid ":doc:`color_picker`"
+msgstr ":doc:`color_picker`"
+
+#: ../../source/declarative/components/index.rst:119
+msgid "``xtk_color_picker``"
+msgstr "``xtk_color_picker``"
+
+#: ../../source/declarative/components/index.rst:120
+msgid "2D color spectrum, hue/value slider, alpha channel, and RGB/hex text fields."
+msgstr "包含二维色谱、色相/明度滑块、Alpha 通道及 RGB/十六进制输入框的取色器。"
+
+#: ../../source/declarative/components/index.rst:123
+msgid "Lists & Collections"
+msgstr "列表与集合"
+
+#: ../../source/declarative/components/index.rst:132
+msgid ":doc:`list_view`"
+msgstr ":doc:`list_view`"
+
+#: ../../source/declarative/components/index.rst:133
+msgid "``xtk_list``, ``xtk_listbox``, ``xtk_repeater``"
+msgstr "``xtk_list``, ``xtk_listbox``, ``xtk_repeater``"
+
+#: ../../source/declarative/components/index.rst:134
+msgid "Virtualized single/multi-select list, bordered list box, sticky group headers, and raw repeater."
+msgstr "虚拟化单选/多选列表、带边框列表框、吸顶分组标题与基础重复器。"
+
+#: ../../source/declarative/components/index.rst:135
+msgid ":doc:`grid_and_items_view`"
+msgstr ":doc:`grid_and_items_view`"
+
+#: ../../source/declarative/components/index.rst:136
+msgid "``xtk_gridview``, ``xtk_itemsview``"
+msgstr "``xtk_gridview``, ``xtk_itemsview``"
+
+#: ../../source/declarative/components/index.rst:137
+msgid "Virtualized 2D tile grid with 2D keyboard navigation and flexible flow/stack ``ItemsView``."
+msgstr "支持二维方向键导航的虚拟化二维磁贴网格，以及支持流式/堆叠布局的 ``ItemsView`` 。"
+
+#: ../../source/declarative/components/index.rst:138
+msgid ":doc:`details_header`"
+msgstr ":doc:`details_header`"
+
+#: ../../source/declarative/components/index.rst:139
+msgid "``xtk_colheader``, ``xtk_colitem``"
+msgstr "``xtk_colheader``, ``xtk_colitem``"
+
+#: ../../source/declarative/components/index.rst:140
+msgid "Resizable, sortable, reorderable table column header bar for ``ListView``."
+msgstr "搭配 ``ListView`` 使用的表格列头栏，支持拖拽列宽、排序与拖动调序。"
+
+#: ../../source/declarative/components/index.rst:141
+msgid ":doc:`tree_view`"
+msgstr ":doc:`tree_view`"
+
+#: ../../source/declarative/components/index.rst:142
+msgid "``xtk_tree``"
+msgstr "``xtk_tree``"
+
+#: ../../source/declarative/components/index.rst:143
+msgid "Virtualized hierarchical tree with animated expand/collapse and cascading multi-select checkboxes."
+msgstr "虚拟化层级树，支持展开/折叠动画与级联多选复选框。"
+
+#: ../../source/declarative/components/index.rst:144
+msgid ":doc:`flip_view`"
+msgstr ":doc:`flip_view`"
+
+#: ../../source/declarative/components/index.rst:145
+msgid "``xtk_flip``"
+msgstr "``xtk_flip``"
+
+#: ../../source/declarative/components/index.rst:146
+msgid "Single-item carousel with hover arrows, wheel/arrow navigation, and horizontal or vertical orientation."
+msgstr "单项轮播视图，支持悬停翻页箭头、滚轮与方向键翻页，以及水平或垂直方向。"
+
+#: ../../source/declarative/components/index.rst:147
+msgid ":doc:`pull_to_refresh`"
+msgstr ":doc:`pull_to_refresh`"
+
+#: ../../source/declarative/components/index.rst:148
+msgid "``xtk_refresh``"
+msgstr "``xtk_refresh``"
+
+#: ../../source/declarative/components/index.rst:149
+msgid "Pull-gesture refresh wrapper around scrollable lists or content."
+msgstr "包在可滚动列表或内容外层的下拉刷新容器。"
+
+#: ../../source/declarative/components/index.rst:152
+msgid "Navigation & Chrome"
+msgstr "导航与窗口框架"
+
+#: ../../source/declarative/components/index.rst:161
+msgid ":doc:`navigation_view`"
+msgstr ":doc:`navigation_view`"
+
+#: ../../source/declarative/components/index.rst:162
+msgid "``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_header_template``"
+msgstr "``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_header_template``"
+
+#: ../../source/declarative/components/index.rst:163
+msgid "Top-level app navigation shell with left, compact, minimal, and top overflow modes."
+msgstr "顶层应用导航外壳，支持左侧展开、紧凑、极简及顶部溢出四种模式。"
+
+#: ../../source/declarative/components/index.rst:164
+msgid ":doc:`tab_view`"
+msgstr ":doc:`tab_view`"
+
+#: ../../source/declarative/components/index.rst:165
+msgid "``xtk_tabs``"
+msgstr "``xtk_tabs``"
+
+#: ../../source/declarative/components/index.rst:166
+msgid "Document tab strip with selection, close buttons, add button, and drag-to-reorder."
+msgstr "文档标签栏，支持切换选中、关闭按钮、新建按钮与拖拽重排。"
+
+#: ../../source/declarative/components/index.rst:167
+msgid ":doc:`breadcrumb_bar`"
+msgstr ":doc:`breadcrumb_bar`"
+
+#: ../../source/declarative/components/index.rst:168
+msgid "``xtk_breadcrumb``"
+msgstr "``xtk_breadcrumb``"
+
+#: ../../source/declarative/components/index.rst:169
+msgid "Hierarchical path bar that collapses leading segments into an ellipsis overflow menu."
+msgstr "层级路径面包屑栏，空间不足时自动将前段折叠进省略号溢出菜单。"
+
+#: ../../source/declarative/components/index.rst:170
+msgid ":doc:`selector_bar`"
+msgstr ":doc:`selector_bar`"
+
+#: ../../source/declarative/components/index.rst:171
+msgid "``xtk_selector``"
+msgstr "``xtk_selector``"
+
+#: ../../source/declarative/components/index.rst:172
+msgid "Horizontal strip of mutually exclusive icon/text filter pills."
+msgstr "水平排列的互斥图文筛选胶囊栏。"
+
+#: ../../source/declarative/components/index.rst:173
+msgid ":doc:`frame`"
+msgstr ":doc:`frame`"
+
+#: ../../source/declarative/components/index.rst:174
+msgid "``xtk_frame``, ``xtk_nav_recommended_transition``"
+msgstr "``xtk_frame``, ``xtk_nav_recommended_transition``"
+
+#: ../../source/declarative/components/index.rst:175
+msgid "Single-child page container that plays directional WinUI navigation transitions on ``page_key`` changes."
+msgstr "单子节点页面容器，在 ``page_key`` 变化时播放带方向感的 WinUI 页面切换动画。"
+
+#: ../../source/declarative/components/index.rst:176
+msgid ":doc:`title_bar`"
+msgstr ":doc:`title_bar`"
+
+#: ../../source/declarative/components/index.rst:177
+msgid "``xtk_titlebar``, ``xtk_titlebar_slots``"
+msgstr "``xtk_titlebar``, ``xtk_titlebar_slots``"
+
+#: ../../source/declarative/components/index.rst:178
+msgid "Custom window title bar with icon, subtitle, back/pane buttons, drag caption integration, and header slots."
+msgstr "自定义窗口标题栏，集成图标、副标题、返回/侧栏按钮、拖拽标题区命中及头部插槽。"
+
+#: ../../source/declarative/components/index.rst:181
+msgid "Dialogs, Media & Status"
+msgstr "对话框、媒体与状态反馈"
+
+#: ../../source/declarative/components/index.rst:190
+msgid ":doc:`content_dialog`"
+msgstr ":doc:`content_dialog`"
+
+#: ../../source/declarative/components/index.rst:191
+msgid "``xtk_dialog``"
+msgstr "``xtk_dialog``"
+
+#: ../../source/declarative/components/index.rst:192
+msgid "Modal overlay dialog with primary, secondary, and close buttons."
+msgstr "模态遮罩对话框，带主按钮、次按钮和关闭按钮。"
+
+#: ../../source/declarative/components/index.rst:193
+msgid ":doc:`teaching_tip`"
+msgstr ":doc:`teaching_tip`"
+
+#: ../../source/declarative/components/index.rst:194
+msgid "``xtk_teachtip``"
+msgstr "``xtk_teachtip``"
+
+#: ../../source/declarative/components/index.rst:195
+msgid "Non-modal callout surface with icon, subtitle, action button, and close reason reporting."
+msgstr "非模态引导气泡，支持图标、副标题、操作按钮与关闭原因回报。"
+
+#: ../../source/declarative/components/index.rst:196
+msgid ":doc:`tooltip`"
+msgstr ":doc:`tooltip`"
+
+#: ../../source/declarative/components/index.rst:197
+msgid "``xtk_tooltip``"
+msgstr "``xtk_tooltip``"
+
+#: ../../source/declarative/components/index.rst:198
+msgid "Hover and keyboard tooltip wrapper attachable to any element."
+msgstr "可附加到任意元素上的鼠标悬停与键盘焦点工具提示包装器。"
+
+#: ../../source/declarative/components/index.rst:199
+msgid ":doc:`info_bar`"
+msgstr ":doc:`info_bar`"
+
+#: ../../source/declarative/components/index.rst:200
+msgid "``xtk_infobar``, ``xtk_badge``"
+msgstr "``xtk_infobar``, ``xtk_badge``"
+
+#: ../../source/declarative/components/index.rst:201
+msgid "Inline status banner across four severities and compact dot/number/icon notification badges."
+msgstr "支持四种严重级别的内嵌状态横幅，以及圆点/数字/图标通知角标。"
+
+#: ../../source/declarative/components/index.rst:202
+msgid ":doc:`progress`"
+msgstr ":doc:`progress`"
+
+#: ../../source/declarative/components/index.rst:203
+msgid "``xtk_progress``, ``xtk_progressring``"
+msgstr "``xtk_progress``, ``xtk_progressring``"
+
+#: ../../source/declarative/components/index.rst:204
+msgid "Determinate and indeterminate linear progress bars and circular progress rings."
+msgstr "支持确定进度与不确定循环动画的条形进度条和环形进度圈。"
+
+#: ../../source/declarative/components/index.rst:205
+msgid ":doc:`text_and_icon`"
+msgstr ":doc:`text_and_icon`"
+
+#: ../../source/declarative/components/index.rst:206
+msgid "``xtk_text``, ``xtk_fonticon``"
+msgstr "``xtk_text``, ``xtk_fonticon``"
+
+#: ../../source/declarative/components/index.rst:207
+msgid "DirectWrite text blocks with wrapping/truncation/selection and named or Unicode Fluent glyphs."
+msgstr "支持换行、截断与文本选择的 DirectWrite 文本块，以及具名或 Unicode 码点 Fluent 字体图标。"
+
+#: ../../source/declarative/components/index.rst:208
+msgid ":doc:`image`"
+msgstr ":doc:`image`"
+
+#: ../../source/declarative/components/index.rst:209
+msgid "``xtk_image``"
+msgstr "``xtk_image``"
+
+#: ../../source/declarative/components/index.rst:210
+msgid "Async WIC/SVG/animated GIF/APNG image control with stretch modes and 9-slice scaling."
+msgstr "支持 WIC 位图、SVG、GIF/APNG 动图异步加载的图像控件，提供多种拉伸模式与九宫格缩放。"
+
+#: ../../source/declarative/components/index.rst:211
+msgid ":doc:`person_picture`"
+msgstr ":doc:`person_picture`"
+
+#: ../../source/declarative/components/index.rst:212
+msgid "``xtk_avatar``"
+msgstr "``xtk_avatar``"
+
+#: ../../source/declarative/components/index.rst:213
+msgid "Circular user or group avatar displaying a photo, derived initials, or glyph with an optional badge."
+msgstr "圆形用户或群组头像控件，可显示照片、自动提取的首字母或图标，并支持附加角标。"
+

@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/frame.rst:2
+msgid "Frame"
+msgstr "Frame"
+
+#: ../../source/declarative/components/frame.rst:4
+msgid ""
+"``xtk_frame`` hosts a single active page element and runs directional "
+"WinUI page transitions whenever ``page_key`` changes — register "
+"``flux_controls_use(&flux_ctrl_frame)``."
+msgstr ""
+"``xtk_frame`` 承载单个当前活动页面元素，并在 ``page_key`` 变化时播放带方向感的 WinUI "
+"页面切换过渡动画——使用前请注册 ``flux_controls_use(&flux_ctrl_frame)`` 。"
+
+#: ../../source/declarative/components/frame.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/frame.rst:30
+msgid ""
+"Always attach a distinct key (``xtk_keyed`` or ``xtk_keyed_u64``) to each"
+" page root so the outgoing page can animate out while the incoming page "
+"mounts and animates in."
+msgstr ""
+"请始终为每个页面的根节点附加不同的键（ ``xtk_keyed`` 或 ``xtk_keyed_u64`` "
+"），这样旧页面执行退场动画的同时，新页面才能并行挂载并执行进场动画。"
+
+#: ../../source/declarative/components/frame.rst:33
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/frame.rst:36
+msgid "Recommended Transitions with ``NavigationView``"
+msgstr "配合 ``NavigationView`` 使用推荐过渡动画"
+
+#: ../../source/declarative/components/frame.rst:38
+msgid ""
+"Call ``xtk_nav_recommended_transition(prev_index, next_index, "
+"pane_mode)`` to pick ``XTK_NAV_TRANSITION_ENTRANCE`` in left-pane modes "
+"and directional ``SLIDE_RIGHT`` / ``SLIDE_LEFT`` transitions in "
+"``XTK_NAV_PANE_TOP`` mode:"
+msgstr ""
+"调用 ``xtk_nav_recommended_transition(prev_index, next_index, pane_mode)`` "
+"可在左侧栏模式下自动选用 ``XTK_NAV_TRANSITION_ENTRANCE`` ，并在顶部栏 ``XTK_NAV_PANE_TOP`` "
+"模式下按索引先后选用 ``SLIDE_RIGHT`` / ``SLIDE_LEFT`` 左右滑动过渡："
+
+#: ../../source/declarative/components/frame.rst:57
+msgid "Drill-In and Back Navigation"
+msgstr "下钻进入与返回导航"
+
+#: ../../source/declarative/components/frame.rst:59
+msgid ""
+"Use ``XTK_NAV_TRANSITION_DRILL_IN`` when navigating from a master list "
+"into an item detail screen, and set ``.is_back = true`` when popping back"
+" to play the matching reverse zoom-out animation:"
+msgstr ""
+"从主列表进入详情页时使用 ``XTK_NAV_TRANSITION_DRILL_IN`` ，返回上一级时设置 ``.is_back = "
+"true`` 即可播放对应的反向缩小退回动画："
+
+#: ../../source/declarative/components/frame.rst:74
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/frame.rst:80
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/frame.rst:81
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/frame.rst:82
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/frame.rst:83
+msgid "``transition``"
+msgstr "``transition``"
+
+#: ../../source/declarative/components/frame.rst:84
+msgid "``XtkNavTransitionKind``"
+msgstr "``XtkNavTransitionKind``"
+
+#: ../../source/declarative/components/frame.rst:85
+msgid ""
+"``XTK_NAV_TRANSITION_ENTRANCE`` (default), "
+"``XTK_NAV_TRANSITION_SLIDE_RIGHT``, ``XTK_NAV_TRANSITION_SLIDE_LEFT``, "
+"``XTK_NAV_TRANSITION_SLIDE_BOTTOM``, ``XTK_NAV_TRANSITION_DRILL_IN``, or "
+"``XTK_NAV_TRANSITION_SUPPRESS``."
+msgstr ""
+"``XTK_NAV_TRANSITION_ENTRANCE`` （默认）、 ``XTK_NAV_TRANSITION_SLIDE_RIGHT`` "
+"、 ``XTK_NAV_TRANSITION_SLIDE_LEFT`` 、 ``XTK_NAV_TRANSITION_SLIDE_BOTTOM``"
+" 、 ``XTK_NAV_TRANSITION_DRILL_IN`` 或 ``XTK_NAV_TRANSITION_SUPPRESS`` 。"
+
+#: ../../source/declarative/components/frame.rst:86
+msgid "``is_back``"
+msgstr "``is_back``"
+
+#: ../../source/declarative/components/frame.rst:87
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/frame.rst:88
+msgid "Reverses slide direction or plays drill-out when ``true``."
+msgstr "为 ``true`` 时反转滑动方向或播放下钻返回动画。"
+
+#: ../../source/declarative/components/frame.rst:89
+msgid "``page_key``"
+msgstr "``page_key``"
+
+#: ../../source/declarative/components/frame.rst:90
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/frame.rst:91
+msgid ""
+"Opaque page identifier; changing ``page_key`` triggers the transition to "
+"the new child."
+msgstr "页面标识值； ``page_key`` 发生变化时触发向新子节点的页面过渡动画。"
+
+#: ../../source/declarative/components/frame.rst:93
+msgid ""
+"See :doc:`/declarative/layout_and_motion` and "
+":doc:`/guides/motion_and_transitions` for pairing ``xtk_frame`` with "
+"``xtk_connected`` shared-element animations."
+msgstr ""
+"将 ``xtk_frame`` 与 ``xtk_connected`` 共享元素连贯动画配合使用的做法详见 "
+":doc:`/declarative/layout_and_motion` 与 "
+":doc:`/guides/motion_and_transitions` 。"
+

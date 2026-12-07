@@ -1,0 +1,170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:3
+msgid "Pull to Refresh"
+msgstr "下拉刷新（Pull to Refresh）"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:5
+msgid ""
+"``xtk_refresh_create`` wraps a scrollable list or viewport with an "
+"overscroll spinner gesture and programmatic refresh state. Register "
+"``flux_controls_use(&flux_ctrl_refresh)``."
+msgstr ""
+"``xtk_refresh_create`` 为可滚动列表或视口外包一层越界拖拽刷新手势与受控刷新指示器。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_refresh)`` 注册模块。"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:10
+msgid ""
+"Place a ``xtk_list_create`` or ``xtk_scroll_create`` child inside "
+"``xtk_refresh_create``, subscribe to ``xtk_refresh_onrefresh``, and clear"
+" ``refreshing`` once the reload completes:"
+msgstr ""
+"在 ``xtk_refresh_create`` 内放置 ``xtk_list_create`` 或 ``xtk_scroll_create`` "
+"子节点，订阅 ``xtk_refresh_onrefresh`` ，并在数据重新加载完成后将 ``refreshing`` 清为 "
+"``false`` ："
+
+#: ../../source/imperative/components/pull_to_refresh.rst:37
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:40
+msgid "Triggering refresh from a toolbar button"
+msgstr "从工具栏按钮触发刷新"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:42
+msgid ""
+"Set ``refreshing = true`` with ``xtk_refresh_setrefreshing`` to display "
+"the pull indicator spinner while a button-initiated sync runs:"
+msgstr ""
+"点击按钮发起同步时，调用 ``xtk_refresh_setrefreshing`` 将 ``refreshing`` 设为 ``true`` "
+"即可显式展示刷新转圈指示器："
+
+#: ../../source/imperative/components/pull_to_refresh.rst:49
+msgid "Customizing pull threshold and direction"
+msgstr "自定义拖拽阈值与方向"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:51
+msgid ""
+"Adjust ``visualizer`` (indicator travel size in DIPs), ``threshold`` "
+"(pull ratio required to arm), or ``direction`` for horizontal timelines:"
+msgstr ""
+"可按需调整 ``visualizer`` （指示器行程尺寸，单位 DIP）、 ``threshold`` "
+"（触发所需的拉动比例），或为横向时间轴修改 ``direction`` ："
+
+#: ../../source/imperative/components/pull_to_refresh.rst:64
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:66
+msgid ""
+"``xtk_refresh_create`` accepts ``XtkRefreshProps`` "
+"(``XTK_REFRESH_*_MASK``). For shared layout and accessibility fields, see"
+" :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_refresh_create`` 接收 ``XtkRefreshProps`` （ ``XTK_REFRESH_*_MASK`` "
+"）。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:72
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:73
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:74
+#: ../../source/imperative/components/pull_to_refresh.rst:94
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:75
+msgid "``refreshing`` / ``xtk_refresh_setrefreshing``"
+msgstr "``refreshing`` / ``xtk_refresh_setrefreshing``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:76
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:77
+msgid "Shows or hides the active refresh spinner."
+msgstr "显示或隐藏活动状态的刷新转圈指示器。"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:78
+msgid "``direction`` / ``xtk_refresh_setdirection``"
+msgstr "``direction`` / ``xtk_refresh_setdirection``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:79
+msgid "``XtkPullDirection``"
+msgstr "``XtkPullDirection``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:80
+msgid ""
+"``XTK_PULL_TOP_TO_BOTTOM``, ``LEFT_TO_RIGHT``, ``RIGHT_TO_LEFT``, or "
+"``BOTTOM_TO_TOP``."
+msgstr ""
+"``XTK_PULL_TOP_TO_BOTTOM`` 、 ``LEFT_TO_RIGHT`` 、 ``RIGHT_TO_LEFT`` 或 "
+"``BOTTOM_TO_TOP`` 。"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:81
+msgid "``visualizer`` / ``xtk_refresh_setvisualizer``"
+msgstr "``visualizer`` / ``xtk_refresh_setvisualizer``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:82
+#: ../../source/imperative/components/pull_to_refresh.rst:85
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:83
+msgid "Visualizer container extent in DIPs."
+msgstr "刷新指示器容器的行程范围（单位 DIP）。"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:84
+msgid "``threshold`` / ``xtk_refresh_setthreshold``"
+msgstr "``threshold`` / ``xtk_refresh_setthreshold``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:86
+msgid "Pull distance ratio required before releasing triggers ``onrefresh``."
+msgstr "松手触发 ``onrefresh`` 所需的拉动距离比例。"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:92
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:93
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:95
+msgid "``xtk_refresh_onrefresh``"
+msgstr "``xtk_refresh_onrefresh``"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:96
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` (``u.i32``)"
+
+#: ../../source/imperative/components/pull_to_refresh.rst:97
+msgid "Fires when the user pulls past the threshold and releases."
+msgstr "用户拉过阈值并松手时触发。"
+

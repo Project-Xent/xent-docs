@@ -1,0 +1,286 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/command_bar.rst:2
+msgid "CommandBar"
+msgstr "CommandBar"
+
+#: ../../source/declarative/components/command_bar.rst:4
+msgid ""
+"``xtk_commandbar`` displays primary toolbar actions alongside an overflow"
+" menu (``...``) for secondary or excess commands — register "
+"``flux_controls_use(&flux_ctrl_commandbar)`` plus "
+"``&flux_ctrl_appbarbutton``, ``&flux_ctrl_appbartoggle``, and "
+"``&flux_ctrl_appbarsep`` for the child items you include."
+msgstr ""
+"``xtk_commandbar`` 展示主工具栏操作按钮，并提供溢出菜单（ ``...`` ）收纳次级命令或超出宽度的按钮——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_commandbar)`` ，以及子项所需的 "
+"``&flux_ctrl_appbarbutton`` 、 ``&flux_ctrl_appbartoggle`` 和 "
+"``&flux_ctrl_appbarsep`` 。"
+
+#: ../../source/declarative/components/command_bar.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/command_bar.rst:36
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/command_bar.rst:39
+msgid "Right-Side Labels with Dynamic Overflow"
+msgstr "右侧标签与动态溢出"
+
+#: ../../source/declarative/components/command_bar.rst:41
+msgid ""
+"Set ``.labels = XTK_LABEL_RIGHT`` for always-visible inline labels and "
+"``.dynamic = true`` so primary commands move automatically into the "
+"overflow menu as the bar narrows. Use ``XtkAppBarDesc.order`` to control "
+"which commands spill first:"
+msgstr ""
+"设置 ``.labels = XTK_LABEL_RIGHT`` 可在图标右侧常驻显示文字标签，配合 ``.dynamic = true`` "
+"可在工具栏变窄时自动把放不下的主命令移入溢出菜单。可用 ``XtkAppBarDesc.order`` 控制各命令移入溢出菜单的先后顺序："
+
+#: ../../source/declarative/components/command_bar.rst:52
+msgid "Minimal Closed Mode"
+msgstr "极简折叠模式"
+
+#: ../../source/declarative/components/command_bar.rst:54
+msgid ""
+"Set ``.mode = XTK_APPBAR_MINIMAL`` to collapse the closed bar into a thin"
+" strip showing only the ``...`` button until opened:"
+msgstr "设置 ``.mode = XTK_APPBAR_MINIMAL`` 可在收起状态下将工具栏折叠为窄条，仅保留 ``...`` 按钮，点击后再展开："
+
+#: ../../source/declarative/components/command_bar.rst:65
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/command_bar.rst:68
+msgid "``XtkCommandBarDesc`` (``xtk_commandbar``)"
+msgstr "``XtkCommandBarDesc`` （ ``xtk_commandbar`` ）"
+
+#: ../../source/declarative/components/command_bar.rst:74
+#: ../../source/declarative/components/command_bar.rst:109
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/command_bar.rst:75
+#: ../../source/declarative/components/command_bar.rst:110
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/command_bar.rst:76
+#: ../../source/declarative/components/command_bar.rst:111
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/command_bar.rst:77
+msgid "``open``"
+msgstr "``open``"
+
+#: ../../source/declarative/components/command_bar.rst:78
+#: ../../source/declarative/components/command_bar.rst:81
+#: ../../source/declarative/components/command_bar.rst:84
+#: ../../source/declarative/components/command_bar.rst:87
+#: ../../source/declarative/components/command_bar.rst:119
+#: ../../source/declarative/components/command_bar.rst:122
+#: ../../source/declarative/components/command_bar.rst:125
+#: ../../source/declarative/components/command_bar.rst:128
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/command_bar.rst:79
+msgid "Expands the command bar and opens the overflow menu when ``true``."
+msgstr "为 ``true`` 时展开命令栏并打开溢出菜单。"
+
+#: ../../source/declarative/components/command_bar.rst:80
+msgid "``sticky``"
+msgstr "``sticky``"
+
+#: ../../source/declarative/components/command_bar.rst:82
+msgid "Disables light-dismiss while open when ``true``."
+msgstr "为 ``true`` 时在展开期间关闭点击外部自动收起（light-dismiss）。"
+
+#: ../../source/declarative/components/command_bar.rst:83
+msgid "``dynamic``"
+msgstr "``dynamic``"
+
+#: ../../source/declarative/components/command_bar.rst:85
+msgid ""
+"Moves primary commands that do not fit into the overflow menu "
+"automatically."
+msgstr "宽度不足时自动将装不下的主命令移入溢出菜单。"
+
+#: ../../source/declarative/components/command_bar.rst:86
+#: ../../source/declarative/components/command_bar.rst:118
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/command_bar.rst:88
+msgid "Disables the entire bar when ``true``."
+msgstr "为 ``true`` 时禁用整个命令栏。"
+
+#: ../../source/declarative/components/command_bar.rst:89
+msgid "``mode``"
+msgstr "``mode``"
+
+#: ../../source/declarative/components/command_bar.rst:90
+msgid "``XtkAppBarMode``"
+msgstr "``XtkAppBarMode``"
+
+#: ../../source/declarative/components/command_bar.rst:91
+msgid ""
+"Closed display mode: ``XTK_APPBAR_COMPACT`` (default), "
+"``XTK_APPBAR_MINIMAL``, or ``XTK_APPBAR_HIDDEN``."
+msgstr ""
+"收起时的显示模式： ``XTK_APPBAR_COMPACT`` （默认）、 ``XTK_APPBAR_MINIMAL`` 或 "
+"``XTK_APPBAR_HIDDEN`` 。"
+
+#: ../../source/declarative/components/command_bar.rst:92
+msgid "``labels``"
+msgstr "``labels``"
+
+#: ../../source/declarative/components/command_bar.rst:93
+msgid "``XtkLabelPosition``"
+msgstr "``XtkLabelPosition``"
+
+#: ../../source/declarative/components/command_bar.rst:94
+msgid ""
+"``XTK_LABEL_BOTTOM`` (default), ``XTK_LABEL_RIGHT``, or "
+"``XTK_LABEL_COLLAPSED``."
+msgstr "``XTK_LABEL_BOTTOM`` （默认）、 ``XTK_LABEL_RIGHT`` 或 ``XTK_LABEL_COLLAPSED`` 。"
+
+#: ../../source/declarative/components/command_bar.rst:95
+msgid "``more``"
+msgstr "``more``"
+
+#: ../../source/declarative/components/command_bar.rst:96
+msgid "``XtkOverflowButton``"
+msgstr "``XtkOverflowButton``"
+
+#: ../../source/declarative/components/command_bar.rst:97
+msgid ""
+"Overflow button visibility: ``XTK_OVERFLOW_BUTTON_AUTO`` (default), "
+"``XTK_OVERFLOW_BUTTON_VISIBLE``, or ``XTK_OVERFLOW_BUTTON_COLLAPSED``."
+msgstr ""
+"溢出按钮可见性： ``XTK_OVERFLOW_BUTTON_AUTO`` （默认）、 "
+"``XTK_OVERFLOW_BUTTON_VISIBLE`` 或 ``XTK_OVERFLOW_BUTTON_COLLAPSED`` 。"
+
+#: ../../source/declarative/components/command_bar.rst:98
+#: ../../source/declarative/components/command_bar.rst:136
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/command_bar.rst:99
+#: ../../source/declarative/components/command_bar.rst:134
+#: ../../source/declarative/components/command_bar.rst:137
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/command_bar.rst:100
+msgid "Posted when ``open`` changes; ``msg.b`` holds the new open state."
+msgstr "``open`` 状态改变时投递； ``msg.b`` 为新的展开状态。"
+
+#: ../../source/declarative/components/command_bar.rst:103
+msgid ""
+"``XtkAppBarDesc`` (``xtk_appbarbutton``, ``xtk_appbartoggle``, "
+"``xtk_appbarsep``)"
+msgstr ""
+"``XtkAppBarDesc`` （ ``xtk_appbarbutton`` 、 ``xtk_appbartoggle`` 、 "
+"``xtk_appbarsep`` ）"
+
+#: ../../source/declarative/components/command_bar.rst:112
+msgid "``icon``"
+msgstr "``icon``"
+
+#: ../../source/declarative/components/command_bar.rst:113
+#: ../../source/declarative/components/command_bar.rst:116
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/command_bar.rst:114
+msgid "Fluent icon name or UTF-8 glyph (buttons and toggles)."
+msgstr "Fluent 图标名称或 UTF-8 字形（用于按钮与切换按钮）。"
+
+#: ../../source/declarative/components/command_bar.rst:115
+msgid "``accel``"
+msgstr "``accel``"
+
+#: ../../source/declarative/components/command_bar.rst:117
+msgid ""
+"Keyboard accelerator hint shown in the overflow menu (for example "
+"``\"Ctrl+S\"``)."
+msgstr "溢出菜单中显示的快捷键提示文本（例如 ``\"Ctrl+S\"`` ）。"
+
+#: ../../source/declarative/components/command_bar.rst:120
+msgid "Disables the command when ``true``."
+msgstr "为 ``true`` 时禁用该命令项。"
+
+#: ../../source/declarative/components/command_bar.rst:121
+msgid "``checked``"
+msgstr "``checked``"
+
+#: ../../source/declarative/components/command_bar.rst:123
+msgid "Checked state for ``xtk_appbartoggle``."
+msgstr "``xtk_appbartoggle`` 的选中状态。"
+
+#: ../../source/declarative/components/command_bar.rst:124
+msgid "``secondary``"
+msgstr "``secondary``"
+
+#: ../../source/declarative/components/command_bar.rst:126
+msgid "Places the item directly in the overflow menu when ``true``."
+msgstr "为 ``true`` 时直接将该项放入次级溢出菜单。"
+
+#: ../../source/declarative/components/command_bar.rst:127
+msgid "``label_collapsed``"
+msgstr "``label_collapsed``"
+
+#: ../../source/declarative/components/command_bar.rst:129
+msgid "Hides this button's text label on the primary bar."
+msgstr "在主工具栏上隐藏该按钮的文字标签。"
+
+#: ../../source/declarative/components/command_bar.rst:130
+msgid "``order``"
+msgstr "``order``"
+
+#: ../../source/declarative/components/command_bar.rst:131
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/command_bar.rst:132
+msgid ""
+"Dynamic overflow priority order (higher non-zero orders overflow in "
+"order)."
+msgstr "动态溢出优先级顺序（按非零序号顺序移入溢出菜单）。"
+
+#: ../../source/declarative/components/command_bar.rst:133
+msgid "``click``"
+msgstr "``click``"
+
+#: ../../source/declarative/components/command_bar.rst:135
+msgid "Posted when ``xtk_appbarbutton`` is invoked."
+msgstr "点击 ``xtk_appbarbutton`` 时投递。"
+
+#: ../../source/declarative/components/command_bar.rst:138
+msgid ""
+"Posted when ``xtk_appbartoggle`` toggles; ``msg.b`` holds the new checked"
+" state."
+msgstr "切换 ``xtk_appbartoggle`` 时投递； ``msg.b`` 为新的选中状态。"
+

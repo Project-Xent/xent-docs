@@ -1,0 +1,200 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/combo_box.rst:3
+msgid "ComboBox"
+msgstr "ComboBox"
+
+#: ../../source/imperative/components/combo_box.rst:5
+msgid ""
+"``xtk_combo_create`` presents a compact dropdown selector with optional "
+"free-text editing. Register ``flux_controls_use(&flux_ctrl_combo)``."
+msgstr ""
+"``xtk_combo_create`` 提供紧凑的下拉单选框，并可选开启自由文本输入。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_combo)`` 。"
+
+#: ../../source/imperative/components/combo_box.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/combo_box.rst:10
+msgid ""
+"Populate dropdown options with ``xtk_txn_setitems`` during creation (or "
+"``xtk_ctrl_setitems`` at runtime) and subscribe to "
+"``xtk_combo_onselect``:"
+msgstr ""
+"创建时调用 ``xtk_txn_setitems`` （或运行时调用 ``xtk_ctrl_setitems`` ）填入下拉选项，并订阅 "
+"``xtk_combo_onselect`` ："
+
+#: ../../source/imperative/components/combo_box.rst:33
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/combo_box.rst:36
+msgid "Editable ComboBox"
+msgstr "可编辑的 ComboBox"
+
+#: ../../source/imperative/components/combo_box.rst:38
+msgid ""
+"Set ``editable = true`` so users can either pick a preset from the "
+"dropdown list or type a custom value and press Enter (firing "
+"``xtk_combo_onsubmit``):"
+msgstr ""
+"设置 ``editable = true`` 后，用户既可以从下拉列表中选择预设项，也可以直接输入自定义文本并按回车（触发 "
+"``xtk_combo_onsubmit`` ）："
+
+#: ../../source/imperative/components/combo_box.rst:64
+msgid "Replacing options dynamically"
+msgstr "动态替换选项列表"
+
+#: ../../source/imperative/components/combo_box.rst:66
+msgid ""
+"Call ``xtk_ctrl_setitems`` and reset ``xtk_combo_setsel`` when one "
+"dropdown's options depend on an earlier selection:"
+msgstr ""
+"当某个下拉框的选项取决于前一个选择器的结果时，调用 ``xtk_ctrl_setitems`` 更新列表并用 "
+"``xtk_combo_setsel`` 重置选中项："
+
+#: ../../source/imperative/components/combo_box.rst:74
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/combo_box.rst:76
+msgid ""
+"``xtk_combo_create`` accepts ``XtkComboProps`` (``XTK_COMBO_*_MASK``). "
+"Options are set with ``xtk_txn_setitems`` or ``xtk_ctrl_setitems``. For "
+"shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_combo_create`` 接受 ``XtkComboProps`` （ ``XTK_COMBO_*_MASK`` ）。下拉选项通过"
+" ``xtk_txn_setitems`` 或 ``xtk_ctrl_setitems`` 设置。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/combo_box.rst:82
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/combo_box.rst:83
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/combo_box.rst:84
+#: ../../source/imperative/components/combo_box.rst:107
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/combo_box.rst:85
+msgid "``sel`` / ``xtk_combo_setsel``"
+msgstr "``sel`` / ``xtk_combo_setsel``"
+
+#: ../../source/imperative/components/combo_box.rst:86
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/combo_box.rst:87
+msgid "Zero-based selected option index (``-1`` for no selection)."
+msgstr "从零开始的当前选中项索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/imperative/components/combo_box.rst:88
+msgid "``placeholder`` / ``xtk_combo_setplaceholder``"
+msgstr "``placeholder`` / ``xtk_combo_setplaceholder``"
+
+#: ../../source/imperative/components/combo_box.rst:89
+#: ../../source/imperative/components/combo_box.rst:95
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/combo_box.rst:90
+msgid "Prompt text shown when ``sel < 0`` and ``text`` is empty."
+msgstr "``sel < 0`` 且 ``text`` 为空时显示的占位提示文本。"
+
+#: ../../source/imperative/components/combo_box.rst:91
+msgid "``editable`` / ``xtk_combo_seteditable``"
+msgstr "``editable`` / ``xtk_combo_seteditable``"
+
+#: ../../source/imperative/components/combo_box.rst:92
+#: ../../source/imperative/components/combo_box.rst:98
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/combo_box.rst:93
+msgid "Replaces the static button face with an inline text input."
+msgstr "将静态按钮表面替换为内联文本输入框。"
+
+#: ../../source/imperative/components/combo_box.rst:94
+msgid "``text`` / ``xtk_combo_settext``"
+msgstr "``text`` / ``xtk_combo_settext``"
+
+#: ../../source/imperative/components/combo_box.rst:96
+msgid "Current text in an editable ``ComboBox``."
+msgstr "可编辑 ``ComboBox`` 中的当前文本。"
+
+#: ../../source/imperative/components/combo_box.rst:97
+msgid "``enabled`` / ``xtk_combo_setenabled``"
+msgstr "``enabled`` / ``xtk_combo_setenabled``"
+
+#: ../../source/imperative/components/combo_box.rst:99
+msgid "Enables or disables opening the popup and editing text."
+msgstr "启用或禁用展开弹出列表与编辑文本。"
+
+#: ../../source/imperative/components/combo_box.rst:105
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/combo_box.rst:106
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/combo_box.rst:108
+msgid "``xtk_combo_onselect``"
+msgstr "``xtk_combo_onselect``"
+
+#: ../../source/imperative/components/combo_box.rst:109
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/combo_box.rst:110
+msgid "Fires with the zero-based index of the chosen option."
+msgstr "选中下拉项时触发，携带从零开始的选项索引。"
+
+#: ../../source/imperative/components/combo_box.rst:111
+msgid "``xtk_combo_onsubmit``"
+msgstr "``xtk_combo_onsubmit``"
+
+#: ../../source/imperative/components/combo_box.rst:112
+msgid "``STRING`` (``u.string``)"
+msgstr "``STRING`` （ ``u.string`` ）"
+
+#: ../../source/imperative/components/combo_box.rst:113
+msgid "Fires when Enter is pressed inside an ``editable`` ``ComboBox``."
+msgstr "在 ``editable`` 模式的 ``ComboBox`` 中按回车键时触发。"
+
+#: ../../source/imperative/components/combo_box.rst:114
+msgid "``xtk_combo_oninvoke``"
+msgstr "``xtk_combo_oninvoke``"
+
+#: ../../source/imperative/components/combo_box.rst:115
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/combo_box.rst:116
+msgid "Fires when the dropdown is invoked."
+msgstr "下拉框被激活时触发。"
+

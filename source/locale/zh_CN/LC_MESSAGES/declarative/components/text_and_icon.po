@@ -1,0 +1,253 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/text_and_icon.rst:2
+msgid "Text & FontIcon"
+msgstr "Text 与 FontIcon"
+
+#: ../../source/declarative/components/text_and_icon.rst:4
+msgid ""
+"Render DirectWrite text paragraphs with ``xtk_text`` (register "
+"``flux_controls_use(&flux_ctrl_text)``) and scalable Fluent icon glyphs "
+"with ``xtk_fonticon`` (register "
+"``flux_controls_use(&flux_ctrl_fonticon)``)."
+msgstr ""
+"使用 ``xtk_text`` 渲染 DirectWrite 文本段落（注册 "
+"``flux_controls_use(&flux_ctrl_text)`` ），使用 ``xtk_fonticon`` 渲染可缩放的 "
+"Fluent 字体图标（注册 ``flux_controls_use(&flux_ctrl_fonticon)`` ）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/text_and_icon.rst:21
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/text_and_icon.rst:24
+msgid "Line Clamping, Ellipsis Truncation, and Text Selection"
+msgstr "行数限制、省略号截断与文本选择"
+
+#: ../../source/declarative/components/text_and_icon.rst:26
+msgid ""
+"Text wraps automatically across lines unless ``.nowrap = true``. Combine "
+"``.max_lines`` with ``.trim`` to truncate overflowing paragraphs cleanly,"
+" or set ``.selectable = true`` to allow mouse drag and ``Shift+Arrow`` / "
+"``Ctrl+C`` selection:"
+msgstr ""
+"除非设置 ``.nowrap = true`` ，否则文本会自动折行。结合 ``.max_lines`` 与 ``.trim`` "
+"可干净地截断溢出段落；设置 ``.selectable = true`` 则支持鼠标拖选及 ``Shift+Arrow`` / "
+"``Ctrl+C`` 选择复制："
+
+#: ../../source/declarative/components/text_and_icon.rst:47
+msgid "Named Glyphs, Colors, and RTL Mirroring on ``xtk_fonticon``"
+msgstr "``xtk_fonticon`` 的具名图标、颜色与 RTL 镜像"
+
+#: ../../source/declarative/components/text_and_icon.rst:49
+msgid ""
+"Pass either a named Fluent icon (such as ``\"Search\"``, "
+"``\"Settings\"``, ``\"Heart\"``, ``\"Forward\"``) or a raw UTF-8 glyph "
+"codepoint (such as ``\"\\xEE\\x9C\\xB4\"``). Set ``.mirrored_when_rtl = "
+"true`` on directional icons so they flip automatically inside "
+"``XENT_DIRECTION_RTL`` containers:"
+msgstr ""
+"可直接传入具名 Fluent 图标（如 ``\"Search\"`` 、 ``\"Settings\"`` 、 ``\"Heart\"`` 、 "
+"``\"Forward\"`` ）或原始 UTF-8 字形码位（如 ``\"\\xEE\\x9C\\xB4\"`` ）。为带方向性的图标设置 "
+"``.mirrored_when_rtl = true`` 后，它们会在 ``XENT_DIRECTION_RTL`` 容器内自动水平翻转："
+
+#: ../../source/declarative/components/text_and_icon.rst:63
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/text_and_icon.rst:66
+msgid "``XtkTextDesc`` (``xtk_text(ui, content, desc)``)"
+msgstr "``XtkTextDesc`` （ ``xtk_text(ui, content, desc)`` ）"
+
+#: ../../source/declarative/components/text_and_icon.rst:72
+#: ../../source/declarative/components/text_and_icon.rst:110
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/text_and_icon.rst:73
+#: ../../source/declarative/components/text_and_icon.rst:111
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/text_and_icon.rst:74
+#: ../../source/declarative/components/text_and_icon.rst:112
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/text_and_icon.rst:75
+#: ../../source/declarative/components/text_and_icon.rst:113
+msgid "``font_family``"
+msgstr "``font_family``"
+
+#: ../../source/declarative/components/text_and_icon.rst:76
+#: ../../source/declarative/components/text_and_icon.rst:114
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/text_and_icon.rst:77
+msgid "Optional font family name (defaults to the system UI font when ``NULL``)."
+msgstr "可选字体族名称（为 ``NULL`` 时默认使用系统 UI 字体）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:78
+msgid "``size``"
+msgstr "``size``"
+
+#: ../../source/declarative/components/text_and_icon.rst:79
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/text_and_icon.rst:80
+msgid ""
+"Font size in DIPs (``0.0f`` inherits from ancestor or defaults to ``14`` "
+"DIPs)."
+msgstr "字号，单位为 DIP（ ``0.0f`` 表示继承祖先字号，顶层默认为 ``14`` DIP）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:81
+msgid "``weight``"
+msgstr "``weight``"
+
+#: ../../source/declarative/components/text_and_icon.rst:82
+msgid "``XtkFontWeight``"
+msgstr "``XtkFontWeight``"
+
+#: ../../source/declarative/components/text_and_icon.rst:83
+msgid ""
+"``XTK_FONT_INHERIT`` (``0``), ``THIN`` (``100``) .. ``REGULAR`` "
+"(``400``), ``MEDIUM`` (``500``), ``SEMI_BOLD`` (``600``), ``BOLD`` "
+"(``700``) .. ``BLACK`` (``900``)."
+msgstr ""
+"``XTK_FONT_INHERIT`` （ ``0`` ）、 ``THIN`` （ ``100`` ）至 ``REGULAR`` （ "
+"``400`` ）、 ``MEDIUM`` （ ``500`` ）、 ``SEMI_BOLD`` （ ``600`` ）、 ``BOLD`` （ "
+"``700`` ）至 ``BLACK`` （ ``900`` ）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:84
+msgid "``align``"
+msgstr "``align``"
+
+#: ../../source/declarative/components/text_and_icon.rst:85
+msgid "``XtkTextAlign``"
+msgstr "``XtkTextAlign``"
+
+#: ../../source/declarative/components/text_and_icon.rst:86
+msgid ""
+"``XTK_TEXT_LEFT`` (default), ``XTK_TEXT_CENTER``, ``XTK_TEXT_RIGHT``, or "
+"``XTK_TEXT_JUSTIFY``."
+msgstr ""
+"``XTK_TEXT_LEFT`` （默认）、 ``XTK_TEXT_CENTER`` 、 ``XTK_TEXT_RIGHT`` 或 "
+"``XTK_TEXT_JUSTIFY`` 。"
+
+#: ../../source/declarative/components/text_and_icon.rst:87
+msgid "``color``"
+msgstr "``color``"
+
+#: ../../source/declarative/components/text_and_icon.rst:88
+msgid "``XtkColor``"
+msgstr "``XtkColor``"
+
+#: ../../source/declarative/components/text_and_icon.rst:89
+msgid ""
+"Explicit foreground color (zero uses the current theme primary text "
+"brush)."
+msgstr "显式前景色（留零时使用当前主题的主文本画刷）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:90
+msgid "``max_lines``"
+msgstr "``max_lines``"
+
+#: ../../source/declarative/components/text_and_icon.rst:91
+msgid "``uint32_t``"
+msgstr "``uint32_t``"
+
+#: ../../source/declarative/components/text_and_icon.rst:92
+msgid "Maximum visible lines before clamping (``0`` = unlimited)."
+msgstr "截断前的最大可见行数（ ``0`` 表示不限制）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:93
+msgid "``trim``"
+msgstr "``trim``"
+
+#: ../../source/declarative/components/text_and_icon.rst:94
+msgid "``XtkTextTrim``"
+msgstr "``XtkTextTrim``"
+
+#: ../../source/declarative/components/text_and_icon.rst:95
+msgid ""
+"``XTK_TRIM_NONE`` (default), ``CHAR``, ``CHAR_ELLIPSIS``, ``WORD``, "
+"``WORD_ELLIPSIS``, or ``PATH_ELLIPSIS``."
+msgstr ""
+"``XTK_TRIM_NONE`` （默认）、 ``CHAR`` 、 ``CHAR_ELLIPSIS`` 、 ``WORD`` 、 "
+"``WORD_ELLIPSIS`` 或 ``PATH_ELLIPSIS`` 。"
+
+#: ../../source/declarative/components/text_and_icon.rst:96
+msgid "``nowrap``"
+msgstr "``nowrap``"
+
+#: ../../source/declarative/components/text_and_icon.rst:97
+#: ../../source/declarative/components/text_and_icon.rst:100
+#: ../../source/declarative/components/text_and_icon.rst:120
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/text_and_icon.rst:98
+msgid "Keeps text on a single line without wrapping when ``true``."
+msgstr "为 ``true`` 时强制单行显示、不自动换行。"
+
+#: ../../source/declarative/components/text_and_icon.rst:99
+msgid "``selectable``"
+msgstr "``selectable``"
+
+#: ../../source/declarative/components/text_and_icon.rst:101
+msgid "Enables pointer/keyboard text selection and ``Ctrl+C`` copy when ``true``."
+msgstr "为 ``true`` 时允许鼠标与键盘选中文本并按 ``Ctrl+C`` 复制。"
+
+#: ../../source/declarative/components/text_and_icon.rst:104
+msgid "``XtkFontIconDesc`` (``xtk_fonticon(ui, glyph, desc)``)"
+msgstr "``XtkFontIconDesc`` （ ``xtk_fonticon(ui, glyph, desc)`` ）"
+
+#: ../../source/declarative/components/text_and_icon.rst:115
+msgid ""
+"Optional icon font family override (defaults to Segoe Fluent Icons / "
+"Segoe MDL2 Assets)."
+msgstr "可选图标字体族覆盖值（默认使用 Segoe Fluent Icons / Segoe MDL2 Assets）。"
+
+#: ../../source/declarative/components/text_and_icon.rst:116
+msgid "``size``, ``weight``, ``color``"
+msgstr "``size``, ``weight``, ``color``"
+
+#: ../../source/declarative/components/text_and_icon.rst:117
+msgid "``float``, ``XtkFontWeight``, ``XtkColor``"
+msgstr "``float``, ``XtkFontWeight``, ``XtkColor``"
+
+#: ../../source/declarative/components/text_and_icon.rst:118
+msgid "Glyph size in DIPs (default ``20.0f``), weight, and foreground override."
+msgstr "字形尺寸（单位 DIP，默认 ``20.0f`` ）、字重及前景色覆盖值。"
+
+#: ../../source/declarative/components/text_and_icon.rst:119
+msgid "``mirrored_when_rtl``"
+msgstr "``mirrored_when_rtl``"
+
+#: ../../source/declarative/components/text_and_icon.rst:121
+msgid "Mirrors the glyph horizontally in RTL subtrees when ``true``."
+msgstr "为 ``true`` 时在 RTL 子树中水平镜像翻转该图标。"
+

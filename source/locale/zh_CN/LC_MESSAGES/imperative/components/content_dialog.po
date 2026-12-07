@@ -1,0 +1,206 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/content_dialog.rst:3
+msgid "ContentDialog"
+msgstr "ContentDialog"
+
+#: ../../source/imperative/components/content_dialog.rst:5
+msgid ""
+"``xtk_dialog_create`` presents a modal overlay dialog with a smoke "
+"backdrop, focus trap, title, custom body controls, and up to three "
+"command buttons (Primary, Secondary, Close). Register "
+"``flux_controls_use(&flux_ctrl_dialog)`` (which automatically registers "
+"``dialogbody``, ``card``, ``button``, and ``text``)."
+msgstr ""
+"``xtk_dialog_create`` "
+"显示带半透明烟色遮罩、焦点锁定、标题、自定义内容区以及最多三个操作按钮（主操作、次操作、关闭）的模态遮罩对话框。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_dialog)`` （会自动注册 ``dialogbody`` 、 ``card``"
+" 、 ``button`` 与 ``text`` ）。"
+
+#: ../../source/imperative/components/content_dialog.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/content_dialog.rst:10
+msgid ""
+"Create the dialog once with ``open = false``, parent any body controls "
+"directly under ``xtk_ref_local(dlg)``, and open it later via "
+"``xtk_dialog_setopen``:"
+msgstr ""
+"创建对话框时先设 ``open = false`` ，将内容区控件直接挂在 ``xtk_ref_local(dlg)`` 下，后续再通过 "
+"``xtk_dialog_setopen`` 弹出："
+
+#: ../../source/imperative/components/content_dialog.rst:46
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/content_dialog.rst:49
+msgid "Opening the dialog on button click"
+msgstr "点击按钮弹出对话框"
+
+#: ../../source/imperative/components/content_dialog.rst:51
+msgid ""
+"Resolve the dialog's ``XtkLocalId`` into a persistent ``XtkCtrl`` handle "
+"after commit, then call ``xtk_dialog_setopen`` from any button handler:"
+msgstr ""
+"事务提交后将对话框的 ``XtkLocalId`` 解析为持久 ``XtkCtrl`` 句柄，随后在任意按钮回调中调用 "
+"``xtk_dialog_setopen`` ："
+
+#: ../../source/imperative/components/content_dialog.rst:58
+msgid "Rich form body inside a dialog"
+msgstr "在对话框内构建表单内容"
+
+#: ../../source/imperative/components/content_dialog.rst:60
+msgid ""
+"Children parented to ``xtk_ref_local(dlg)`` are routed directly into the "
+"dialog's body container (``xtk_dialogbody_create`` is also available). "
+"Add inputs such as ``xtk_textbox_create`` or ``xtk_checkbox_create`` just"
+" as you would inside a ``container``:"
+msgstr ""
+"挂在 ``xtk_ref_local(dlg)`` 下的子控件会自动路由到对话框内容容器（也可显式使用 "
+"``xtk_dialogbody_create`` ）。可像在普通 ``container`` 中一样添加 "
+"``xtk_textbox_create`` 或 ``xtk_checkbox_create`` 等输入控件："
+
+#: ../../source/imperative/components/content_dialog.rst:75
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/content_dialog.rst:77
+msgid ""
+"``xtk_dialog_create`` accepts ``XtkDialogProps`` (``XTK_DIALOG_*_MASK``)."
+" Omit ``primary``, ``secondary``, or ``close`` to hide that button in the"
+" footer. For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_dialog_create`` 接受 ``XtkDialogProps`` （ ``XTK_DIALOG_*_MASK`` ）。留空 "
+"``primary`` 、 ``secondary`` 或 ``close`` 即可隐藏底栏中的对应按钮。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/content_dialog.rst:83
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/content_dialog.rst:84
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/content_dialog.rst:85
+#: ../../source/imperative/components/content_dialog.rst:108
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/content_dialog.rst:86
+msgid "``open`` / ``xtk_dialog_setopen``"
+msgstr "``open`` / ``xtk_dialog_setopen``"
+
+#: ../../source/imperative/components/content_dialog.rst:87
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/content_dialog.rst:88
+msgid "Shows or dismisses the modal overlay and smoke backdrop."
+msgstr "显示或关闭模态对话框与烟色遮罩层。"
+
+#: ../../source/imperative/components/content_dialog.rst:89
+msgid "``text`` / ``xtk_dialog_settext``"
+msgstr "``text`` / ``xtk_dialog_settext``"
+
+#: ../../source/imperative/components/content_dialog.rst:90
+#: ../../source/imperative/components/content_dialog.rst:93
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/content_dialog.rst:91
+msgid "Dialog header title."
+msgstr "对话框标题文本。"
+
+#: ../../source/imperative/components/content_dialog.rst:92
+msgid "``primary``, ``secondary``, ``close``"
+msgstr "``primary``, ``secondary``, ``close``"
+
+#: ../../source/imperative/components/content_dialog.rst:94
+msgid "Footer button labels; leave unset or empty to hide a button."
+msgstr "底栏按钮文字；未设置或设为空字符串时隐藏对应按钮。"
+
+#: ../../source/imperative/components/content_dialog.rst:95
+msgid "``default_button`` / ``xtk_dialog_setdefault_button``"
+msgstr "``default_button`` / ``xtk_dialog_setdefault_button``"
+
+#: ../../source/imperative/components/content_dialog.rst:96
+msgid "``XtkDialogButton``"
+msgstr "``XtkDialogButton``"
+
+#: ../../source/imperative/components/content_dialog.rst:97
+msgid ""
+"Accent-styled Enter-key button: ``XTK_DIALOG_BUTTON_NONE``, ``PRIMARY``, "
+"``SECONDARY``, or ``CLOSE``."
+msgstr ""
+"强调色样式并响应回车键的默认按钮： ``XTK_DIALOG_BUTTON_NONE`` 、 ``PRIMARY`` 、 "
+"``SECONDARY`` 或 ``CLOSE`` 。"
+
+#: ../../source/imperative/components/content_dialog.rst:98
+msgid "``w``, ``contenth``"
+msgstr "``w``, ``contenth``"
+
+#: ../../source/imperative/components/content_dialog.rst:99
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/content_dialog.rst:100
+msgid "Optional dialog width and body height overrides in DIPs."
+msgstr "可选的对话框宽度与内容区高度覆盖值（单位 DIP）。"
+
+#: ../../source/imperative/components/content_dialog.rst:106
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/content_dialog.rst:107
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/content_dialog.rst:109
+msgid "``xtk_dialog_onclose``"
+msgstr "``xtk_dialog_onclose``"
+
+#: ../../source/imperative/components/content_dialog.rst:110
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/content_dialog.rst:111
+msgid ""
+"Fires ``XtkDialogResult``: ``XTK_DIALOG_NONE = 0`` (Close / Escape), "
+"``XTK_DIALOG_PRIMARY = 1``, or ``XTK_DIALOG_SECONDARY = 2``."
+msgstr ""
+"触发 ``XtkDialogResult`` ： ``XTK_DIALOG_NONE = 0`` （关闭按钮或按 Escape）、 "
+"``XTK_DIALOG_PRIMARY = 1`` 或 ``XTK_DIALOG_SECONDARY = 2`` 。"
+
+#: ../../source/imperative/components/content_dialog.rst:112
+msgid "``xtk_dialog_oninvoke``"
+msgstr "``xtk_dialog_oninvoke``"
+
+#: ../../source/imperative/components/content_dialog.rst:113
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/content_dialog.rst:114
+msgid "Fires when the primary dialog action is invoked."
+msgstr "对话框主操作按钮被激活时触发。"
+

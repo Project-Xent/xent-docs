@@ -1,0 +1,172 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/title_bar.rst:2
+msgid "TitleBar"
+msgstr "TitleBar"
+
+#: ../../source/declarative/components/title_bar.rst:4
+msgid ""
+"Build a custom window title bar with ``xtk_titlebar`` or embed left, "
+"center, and right header controls with ``xtk_titlebar_slots`` — register "
+"``flux_controls_use(&flux_ctrl_titlebar)`` (plus "
+"``flux_controls_use(&flux_ctrl_navslot)`` when using "
+"``xtk_titlebar_slots``)."
+msgstr ""
+"使用 ``xtk_titlebar`` 构建自定义窗口标题栏，或使用 ``xtk_titlebar_slots`` "
+"在标题栏左、中、右区域嵌入交互控件；使用前需注册 ``flux_controls_use(&flux_ctrl_titlebar)`` （使用 "
+"``xtk_titlebar_slots`` 时还需注册 ``flux_controls_use(&flux_ctrl_navslot)`` ）。"
+
+#: ../../source/declarative/components/title_bar.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/title_bar.rst:27
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/title_bar.rst:30
+msgid "Embedding Search and Action Controls (``xtk_titlebar_slots``)"
+msgstr "嵌入搜索框与操作控件（ ``xtk_titlebar_slots`` ）"
+
+#: ../../source/declarative/components/title_bar.rst:32
+msgid ""
+"``xtk_titlebar_slots(ui, title, desc, left_header, content, "
+"right_header)`` places custom controls into the three interactive regions"
+" of the title-bar band while keeping unoccupied areas draggable when "
+"``.integrate_window = true``. Pass ``NULL`` for any unused slot:"
+msgstr ""
+"``xtk_titlebar_slots(ui, title, desc, left_header, content, "
+"right_header)`` 可将自定义控件放入标题栏的三个交互插槽中；当 ``.integrate_window = true`` "
+"时，未被控件占用的空白区域仍可拖动窗口。未使用的插槽传 ``NULL`` 即可："
+
+#: ../../source/declarative/components/title_bar.rst:63
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/title_bar.rst:65
+msgid ""
+"The ``title`` argument to ``xtk_titlebar`` and ``xtk_titlebar_slots`` "
+"sets the primary title text."
+msgstr "``xtk_titlebar`` 与 ``xtk_titlebar_slots`` 的 ``title`` 参数用于设置主标题文本。"
+
+#: ../../source/declarative/components/title_bar.rst:71
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/title_bar.rst:72
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/title_bar.rst:73
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/title_bar.rst:74
+msgid "``subtitle``"
+msgstr "``subtitle``"
+
+#: ../../source/declarative/components/title_bar.rst:75
+#: ../../source/declarative/components/title_bar.rst:78
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/title_bar.rst:76
+msgid "Optional muted subtitle rendered beside ``title``."
+msgstr "渲染在 ``title`` 旁的可选弱化副标题。"
+
+#: ../../source/declarative/components/title_bar.rst:77
+msgid "``icon``"
+msgstr "``icon``"
+
+#: ../../source/declarative/components/title_bar.rst:79
+msgid "Optional Fluent icon name or UTF-8 glyph before the title."
+msgstr "标题前的可选 Fluent 图标名称或 UTF-8 字形。"
+
+#: ../../source/declarative/components/title_bar.rst:80
+msgid "``show_back``"
+msgstr "``show_back``"
+
+#: ../../source/declarative/components/title_bar.rst:81
+#: ../../source/declarative/components/title_bar.rst:84
+#: ../../source/declarative/components/title_bar.rst:87
+#: ../../source/declarative/components/title_bar.rst:90
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/title_bar.rst:82
+msgid "Reveals the leading Back button when ``true``."
+msgstr "为 ``true`` 时显示前置返回按钮。"
+
+#: ../../source/declarative/components/title_bar.rst:83
+msgid "``back_disabled``"
+msgstr "``back_disabled``"
+
+#: ../../source/declarative/components/title_bar.rst:85
+msgid "Disables the Back button while keeping it visible when ``true``."
+msgstr "为 ``true`` 时保持返回按钮可见但处于禁用状态。"
+
+#: ../../source/declarative/components/title_bar.rst:86
+msgid "``show_pane_toggle``"
+msgstr "``show_pane_toggle``"
+
+#: ../../source/declarative/components/title_bar.rst:88
+msgid "Reveals the hamburger pane-toggle button when ``true``."
+msgstr "为 ``true`` 时显示汉堡样式的窗格切换按钮。"
+
+#: ../../source/declarative/components/title_bar.rst:89
+msgid "``integrate_window``"
+msgstr "``integrate_window``"
+
+#: ../../source/declarative/components/title_bar.rst:91
+msgid ""
+"Extends into the native window caption, handles drag/double-click "
+"maximize, and reserves space for minimize/maximize/close buttons."
+msgstr "延伸接管原生窗口标题栏区域，自动处理拖动与双击最大化，并为最小化、最大化、关闭按钮预留空间。"
+
+#: ../../source/declarative/components/title_bar.rst:92
+msgid "``on_back``"
+msgstr "``on_back``"
+
+#: ../../source/declarative/components/title_bar.rst:93
+#: ../../source/declarative/components/title_bar.rst:96
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/title_bar.rst:94
+msgid "Posted when the Back button is clicked."
+msgstr "点击返回按钮时投递。"
+
+#: ../../source/declarative/components/title_bar.rst:95
+msgid "``on_pane_toggle``"
+msgstr "``on_pane_toggle``"
+
+#: ../../source/declarative/components/title_bar.rst:97
+msgid "Posted when the pane-toggle button is clicked."
+msgstr "点击窗格切换按钮时投递。"
+
+#: ../../source/declarative/components/title_bar.rst:99
+msgid ""
+"See :doc:`navigation_view` when using ``XtkNavDesc.window_title_bar`` "
+"directly on ``xtk_nav``."
+msgstr ""
+"直接在 ``xtk_nav`` 上使用 ``XtkNavDesc.window_title_bar`` 的方式参见 "
+":doc:`navigation_view` 。"
+

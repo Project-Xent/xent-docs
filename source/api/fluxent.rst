@@ -28,3 +28,5 @@ Fluxent
 .. c:autodoc:: fluxent/include/fluxent/flux_tray.h
 
 .. c:autodoc:: fluxent/include/fluxent/flux_toast.h
+
+.. c:autodoc:: fluxent/dev/include/fluxent/flux_hot.h

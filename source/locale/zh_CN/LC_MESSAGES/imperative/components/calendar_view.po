@@ -1,0 +1,176 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/calendar_view.rst:3
+msgid "CalendarView"
+msgstr "CalendarView"
+
+#: ../../source/imperative/components/calendar_view.rst:5
+msgid ""
+"``xtk_calendar_create`` displays an inline month, year, and decade grid "
+"supporting single-date or multi-date selection. Register "
+"``flux_controls_use(&flux_ctrl_calendar)``."
+msgstr ""
+"``xtk_calendar_create`` 显示内联的月、年、十年日历网格，支持单日或多日选择。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_calendar)`` 。"
+
+#: ../../source/imperative/components/calendar_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/calendar_view.rst:10
+msgid "Dates use packed ``YYYYMMDD`` integers (``xtk_date(year, month, day)``):"
+msgstr "日期采用紧凑的 ``YYYYMMDD`` 整数编码（可用 ``xtk_date(year, month, day)`` 构造）："
+
+#: ../../source/imperative/components/calendar_view.rst:31
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/calendar_view.rst:34
+msgid "Multi-date selection with bounded range and Monday start"
+msgstr "限定日期范围并以周一起始的多选日历"
+
+#: ../../source/imperative/components/calendar_view.rst:36
+msgid ""
+"Set ``mode = XTK_CALENDAR_MULTIPLE`` so users can toggle multiple days, "
+"constrain selectable dates with ``mindate`` and ``maxdate``, and set "
+"``firstday = 1`` to start weeks on Monday (``0 = Sunday`` through ``6 = "
+"Saturday``):"
+msgstr ""
+"设 ``mode = XTK_CALENDAR_MULTIPLE`` 允许勾选多个日期，用 ``mindate`` 与 ``maxdate`` "
+"限制可选区间，设 ``firstday = 1`` 将每周起始日改为周一（ ``0 = Sunday`` 至 ``6 = Saturday`` "
+"）："
+
+#: ../../source/imperative/components/calendar_view.rst:51
+msgid "Read-only browsing calendar"
+msgstr "只读浏览日历"
+
+#: ../../source/imperative/components/calendar_view.rst:53
+msgid ""
+"Set ``mode = XTK_CALENDAR_NONE`` to allow month/year/decade navigation "
+"without selecting day cells:"
+msgstr "设 ``mode = XTK_CALENDAR_NONE`` 可保留月/年/十年视图切换，但禁止选中日期单元格："
+
+#: ../../source/imperative/components/calendar_view.rst:60
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/calendar_view.rst:62
+msgid ""
+"``xtk_calendar_create`` accepts ``XtkCalendarProps`` "
+"(``XTK_CALENDAR_*_MASK``). For shared layout and accessibility fields, "
+"see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_calendar_create`` 接受 ``XtkCalendarProps`` （ ``XTK_CALENDAR_*_MASK``"
+" ）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/calendar_view.rst:68
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/calendar_view.rst:69
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/calendar_view.rst:70
+#: ../../source/imperative/components/calendar_view.rst:93
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/calendar_view.rst:71
+msgid "``date`` / ``xtk_calendar_setdate``"
+msgstr "``date`` / ``xtk_calendar_setdate``"
+
+#: ../../source/imperative/components/calendar_view.rst:72
+#: ../../source/imperative/components/calendar_view.rst:78
+#: ../../source/imperative/components/calendar_view.rst:81
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/calendar_view.rst:73
+msgid "Focused or selected ``YYYYMMDD`` date (``0`` defaults to today)."
+msgstr "当前聚焦或选中的 ``YYYYMMDD`` 日期（ ``0`` 默认指向当天）。"
+
+#: ../../source/imperative/components/calendar_view.rst:74
+msgid "``mode`` / ``xtk_calendar_setmode``"
+msgstr "``mode`` / ``xtk_calendar_setmode``"
+
+#: ../../source/imperative/components/calendar_view.rst:75
+msgid "``XtkCalendarMode``"
+msgstr "``XtkCalendarMode``"
+
+#: ../../source/imperative/components/calendar_view.rst:76
+msgid ""
+"``XTK_CALENDAR_SINGLE``, ``XTK_CALENDAR_NONE``, or "
+"``XTK_CALENDAR_MULTIPLE``."
+msgstr ""
+"``XTK_CALENDAR_SINGLE`` 、 ``XTK_CALENDAR_NONE`` 或 "
+"``XTK_CALENDAR_MULTIPLE`` 。"
+
+#: ../../source/imperative/components/calendar_view.rst:77
+msgid "``mindate``, ``maxdate``"
+msgstr "``mindate``, ``maxdate``"
+
+#: ../../source/imperative/components/calendar_view.rst:79
+msgid "Optional earliest and latest selectable ``YYYYMMDD`` dates."
+msgstr "可选的最早与最晚可选 ``YYYYMMDD`` 日期。"
+
+#: ../../source/imperative/components/calendar_view.rst:80
+msgid "``firstday`` / ``xtk_calendar_setfirstday``"
+msgstr "``firstday`` / ``xtk_calendar_setfirstday``"
+
+#: ../../source/imperative/components/calendar_view.rst:82
+msgid "First day of week (``0 = Sunday``, ``1 = Monday``, .. ``6 = Saturday``)."
+msgstr "每周起始日（ ``0 = Sunday`` 、 ``1 = Monday`` .. ``6 = Saturday`` ）。"
+
+#: ../../source/imperative/components/calendar_view.rst:83
+msgid "``enabled`` / ``xtk_calendar_setenabled``"
+msgstr "``enabled`` / ``xtk_calendar_setenabled``"
+
+#: ../../source/imperative/components/calendar_view.rst:84
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/calendar_view.rst:85
+msgid "Enables or disables navigation and day selection."
+msgstr "启用或禁用视图翻页与日期选择。"
+
+#: ../../source/imperative/components/calendar_view.rst:91
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/calendar_view.rst:92
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/calendar_view.rst:94
+msgid "``xtk_calendar_ondate``"
+msgstr "``xtk_calendar_ondate``"
+
+#: ../../source/imperative/components/calendar_view.rst:95
+msgid "``INDEX_BOOL`` (``u.index_bool``)"
+msgstr "``INDEX_BOOL`` （ ``u.index_bool`` ）"
+
+#: ../../source/imperative/components/calendar_view.rst:96
+msgid ""
+"``index`` holds the ``YYYYMMDD`` date and ``value`` indicates whether it "
+"is now selected."
+msgstr "``index`` 为 ``YYYYMMDD`` 日期， ``value`` 表示该日期当前是否被选中。"
+

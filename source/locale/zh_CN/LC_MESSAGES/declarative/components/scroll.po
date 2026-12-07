@@ -1,0 +1,203 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/scroll.rst:2
+msgid "ScrollView & ScrollBar"
+msgstr "ScrollView 与 ScrollBar"
+
+#: ../../source/declarative/components/scroll.rst:4
+msgid ""
+"Wrap overflowing layouts in a scrollable viewport with ``xtk_scroll`` "
+"(register ``flux_controls_use(&flux_ctrl_scroll)``), or place a "
+"standalone range scroll bar with ``xtk_scroll_bar`` (register "
+"``flux_controls_use(&flux_ctrl_scrollbar)``)."
+msgstr ""
+"使用 ``xtk_scroll`` 可将溢出布局包裹在可滚动视口中（注册 "
+"``flux_controls_use(&flux_ctrl_scroll)`` ），或使用 ``xtk_scroll_bar`` "
+"放置独立的范围滚动条（注册 ``flux_controls_use(&flux_ctrl_scrollbar)`` ）。"
+
+#: ../../source/declarative/components/scroll.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/scroll.rst:27
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/scroll.rst:30
+msgid "Observing and Driving Scroll Offset"
+msgstr "监听与驱动滚动偏移量"
+
+#: ../../source/declarative/components/scroll.rst:32
+msgid ""
+"Bind ``.scroll`` on ``XtkScrollDesc`` to receive scroll updates and drive"
+" ``.x`` / ``.y`` from your model. The posted ``XtkMsg`` sets ``msg.f`` to"
+" the current vertical offset ``y``, ``msg.d`` to ``max_y``, and ``msg.b``"
+" to ``true`` when scrolled to the bottom:"
+msgstr ""
+"在 ``XtkScrollDesc`` 上绑定 ``.scroll`` 即可接收滚动通知，并由模型驱动 ``.x`` / ``.y`` 。投递的 "
+"``XtkMsg`` 中， ``msg.f`` 为当前纵向偏移 ``y`` ， ``msg.d`` 为 ``max_y`` ，滚动到底部时 "
+"``msg.b`` 为 ``true`` ："
+
+#: ../../source/declarative/components/scroll.rst:46
+msgid "Standalone ScrollBar"
+msgstr "独立 ScrollBar"
+
+#: ../../source/declarative/components/scroll.rst:48
+msgid ""
+"``xtk_scroll_bar`` reports user scroll requests over a numeric range "
+"without moving any content on its own — use it for custom canvases, hex "
+"viewers, or timeline scrubbers:"
+msgstr "``xtk_scroll_bar`` 只在数值区间上上报用户的滚动请求，本身不移动任何内容，适合配合自定义画布、十六进制查看器或时间轴拖动条使用："
+
+#: ../../source/declarative/components/scroll.rst:70
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/scroll.rst:73
+msgid "``XtkScrollDesc`` (``xtk_scroll``)"
+msgstr "``XtkScrollDesc`` （ ``xtk_scroll`` ）"
+
+#: ../../source/declarative/components/scroll.rst:79
+#: ../../source/declarative/components/scroll.rst:96
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/scroll.rst:80
+#: ../../source/declarative/components/scroll.rst:97
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/scroll.rst:81
+#: ../../source/declarative/components/scroll.rst:98
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/scroll.rst:82
+msgid "``x``, ``y``"
+msgstr "``x``, ``y``"
+
+#: ../../source/declarative/components/scroll.rst:83
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/scroll.rst:84
+msgid ""
+"Requested horizontal and vertical scroll offsets in DIPs (applied when "
+"``scroll`` is bound)."
+msgstr "目标横向与纵向滚动偏移量，单位为 DIP（绑定 ``scroll`` 时生效）。"
+
+#: ../../source/declarative/components/scroll.rst:85
+msgid "``scroll``"
+msgstr "``scroll``"
+
+#: ../../source/declarative/components/scroll.rst:86
+#: ../../source/declarative/components/scroll.rst:118
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/scroll.rst:87
+msgid ""
+"Posted on scroll: ``msg.f`` = ``y``, ``msg.d`` = ``max_y``, ``msg.b`` = "
+"at bottom."
+msgstr "滚动时投递： ``msg.f`` = ``y`` ， ``msg.d`` = ``max_y`` ， ``msg.b`` = 是否到底部。"
+
+#: ../../source/declarative/components/scroll.rst:90
+msgid "``XtkScrollBarDesc`` (``xtk_scroll_bar``)"
+msgstr "``XtkScrollBarDesc`` （ ``xtk_scroll_bar`` ）"
+
+#: ../../source/declarative/components/scroll.rst:99
+msgid "``horizontal``"
+msgstr "``horizontal``"
+
+#: ../../source/declarative/components/scroll.rst:100
+#: ../../source/declarative/components/scroll.rst:115
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/scroll.rst:101
+msgid "``false`` for vertical (default), ``true`` for horizontal."
+msgstr "``false`` 为纵向（默认）， ``true`` 为横向。"
+
+#: ../../source/declarative/components/scroll.rst:102
+msgid "``min``, ``max``"
+msgstr "``min``, ``max``"
+
+#: ../../source/declarative/components/scroll.rst:103
+#: ../../source/declarative/components/scroll.rst:106
+#: ../../source/declarative/components/scroll.rst:109
+#: ../../source/declarative/components/scroll.rst:112
+msgid "``double``"
+msgstr "``double``"
+
+#: ../../source/declarative/components/scroll.rst:104
+msgid ""
+"Scrollable range bounds (defaults to ``0.0``..``100.0`` when both are "
+"``0.0``)."
+msgstr "可滚动数值范围上下界（两者均为 ``0.0`` 时默认为 ``0.0`` 至 ``100.0`` ）。"
+
+#: ../../source/declarative/components/scroll.rst:105
+msgid "``value``"
+msgstr "``value``"
+
+#: ../../source/declarative/components/scroll.rst:107
+msgid "Current thumb position within ``[min, max]``."
+msgstr "滑块在 ``[min, max]`` 区间内的当前位置。"
+
+#: ../../source/declarative/components/scroll.rst:108
+msgid "``viewport``"
+msgstr "``viewport``"
+
+#: ../../source/declarative/components/scroll.rst:110
+msgid ""
+"Visible viewport extent in the same units as ``min``..``max`` (controls "
+"thumb length)."
+msgstr "可见视口跨度，单位与 ``min`` 至 ``max`` 一致（决定滑块长度）。"
+
+#: ../../source/declarative/components/scroll.rst:111
+msgid "``small_change``, ``large_change``"
+msgstr "``small_change``, ``large_change``"
+
+#: ../../source/declarative/components/scroll.rst:113
+msgid "Line-button step (default ``1.0``) and track page step (default ``10.0``)."
+msgstr "两端箭头按钮单步增量（默认 ``1.0`` ）与点击轨道翻页增量（默认 ``10.0`` ）。"
+
+#: ../../source/declarative/components/scroll.rst:114
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/scroll.rst:116
+msgid "Disables interaction when ``true``."
+msgstr "为 ``true`` 时禁用交互。"
+
+#: ../../source/declarative/components/scroll.rst:117
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/scroll.rst:119
+msgid ""
+"Posted when the user drags or steps the bar; ``msg.d`` holds the new "
+"``double`` value."
+msgstr "用户拖动滑块或单步/翻页滚动时投递； ``msg.d`` 为新的 ``double`` 值。"
+
+#: ../../source/declarative/components/scroll.rst:121
+msgid "See :doc:`/declarative/basics` for shared element wrappers."
+msgstr "通用元素包装函数参见 :doc:`/declarative/basics` 。"
+

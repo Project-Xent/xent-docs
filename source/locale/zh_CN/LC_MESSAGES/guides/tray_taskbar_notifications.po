@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:2
+msgid "Tray, Taskbar & Notifications"
+msgstr "系统托盘、任务栏与通知"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:4
+msgid "Integrate your app with the Windows notification area (system tray), taskbar button, and Action Center toast notifications."
+msgstr "把应用接入 Windows 右下角托盘区、任务栏按钮进度与角标，以及系统弹窗通知（Toast）。"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:8
+msgid "System Tray Icon"
+msgstr "系统托盘图标"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:10
+msgid "``<fluxent/flux_tray.h>`` adds an icon with a tooltip and Win32 popup menu to the Windows notification area:"
+msgstr "``<fluxent/flux_tray.h>`` 用于在右下角通知区域添加托盘图标、悬停提示与右键菜单："
+
+#: ../../source/guides/tray_taskbar_notifications.rst:45
+msgid "Call ``flux_tray_update`` to swap the icon or tooltip later, and call ``flux_tray_destroy(tray)`` (plus ``DestroyMenu(menu)``) before closing the app."
+msgstr "后续可用 ``flux_tray_update`` 更换图标或提示文字；退出程序前记得调用 ``flux_tray_destroy(tray)`` （以及 ``DestroyMenu(menu)`` ）。"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:49
+msgid "Taskbar Progress, Overlay & Thumbnail Buttons"
+msgstr "任务栏进度条、角标与缩略图按钮"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:51
+msgid "``<fluxent/flux_taskbar.h>`` updates your app's Windows taskbar button:"
+msgstr "``<fluxent/flux_taskbar.h>`` 用于更新应用在任务栏图标上的状态："
+
+#: ../../source/guides/tray_taskbar_notifications.rst:68
+msgid "**Progress states**: ``NONE``, ``INDETERMINATE``, ``NORMAL``, ``PAUSED`` (yellow), and ``ERROR`` (red)."
+msgstr "**进度状态** ： ``NONE`` （无）、 ``INDETERMINATE`` （循环滚动）、 ``NORMAL`` （正常绿色）、 ``PAUSED`` （暂停黄色）和 ``ERROR`` （出错红色）。"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:70
+msgid "**Thumbnail toolbar buttons**: Add up to ``FLUX_TASKBAR_MAX_BUTTONS`` (7) media or quick-action buttons to the taskbar hover preview with ``flux_taskbar_set_buttons``."
+msgstr "**缩略图快捷按钮** ：用 ``flux_taskbar_set_buttons`` 可以在任务栏悬停预览图下方添加最多 ``FLUX_TASKBAR_MAX_BUTTONS`` （7 个）媒体控制或快捷操作按钮。"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:75
+msgid "Toast Notifications"
+msgstr "桌面弹窗通知（Toast）"
+
+#: ../../source/guides/tray_taskbar_notifications.rst:77
+msgid "``<fluxent/flux_toast.h>`` posts a Windows toast notification using standard toast XML:"
+msgstr "``<fluxent/flux_toast.h>`` 使用标准 Toast XML 发送 Windows 系统通知："
+
+#: ../../source/guides/tray_taskbar_notifications.rst:94
+msgid "Windows requires desktop apps that send toast notifications to have a Start Menu shortcut registered with the exact same ``AppUserModelID`` (such as ``L\"com.example.myapp\"``) in your installer."
+msgstr "Windows 要求发送 Toast 通知的桌面程序必须在开始菜单拥有带相同 ``AppUserModelID`` （如 ``L\"com.example.myapp\"`` ）的快捷方式，一般由安装程序负责创建。"
+

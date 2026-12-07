@@ -1,22 +1,17 @@
-API Reference
-=============
+C API Reference
+===============
 
-The C API reference below is generated from the public C23 headers in the
-sibling repositories by `Hawkmoth <https://hawkmoth.readthedocs.io/>`__.
-Declaration comments specify ownership, ``NULL`` handling, borrowing lifetimes,
-threading rules, and error behavior.
+Public header declarations extracted by `Hawkmoth
+<https://hawkmoth.readthedocs.io/>`__. Comments on declarations note ownership,
+``NULL`` rules, callback lifetimes, and thread requirements.
 
-- :doc:`core` — Headless layout, node tree, intrinsic/text measurement, and
-  display lists (``<xent/xent.h>``), used when building custom hosts or headless
-  layout pipelines.
-- :doc:`kit` — Atomic ``XtkBatch`` protocol, retained ``XtkHost`` ABI, event
-  payloads, and reconciler runtime (``<xtk/...>``). Declarative element builders
-  are declared in ``<xtk/xtk.h>``; generated imperative control wrappers are
-  declared in ``<xtk/xtk_controls.h>``.
-- :doc:`fluxent` — Native Windows application entry points (``flux_run``,
-  ``FluxApp``), ``XtkHost`` attachment, windowing, accelerators, menus, popups,
-  file dialogs, clipboard, drag-and-drop, taskbar, notification-area icons,
-  toast notifications, and UI Automation notifications (``<fluxent/...>``).
+- :doc:`core` — Layout, node tree, text measurement, and display lists
+  (``<xent/...>``).
+- :doc:`kit` — Batch protocol, scene transactions, events, reconciler, and hot
+  reload module contract (``<xtk/...>``).
+- :doc:`fluxent` — Windows app lifecycle, windowing, themes, motion, dialogs,
+  clipboard, drag-and-drop, taskbar, system tray, toast notifications, and hot
+  reload loader (``<fluxent/...>``).
 
 .. toctree::
    :maxdepth: 1

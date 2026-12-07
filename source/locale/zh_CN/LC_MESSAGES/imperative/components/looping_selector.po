@@ -1,0 +1,186 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/looping_selector.rst:3
+msgid "LoopingSelector"
+msgstr "LoopingSelector"
+
+#: ../../source/imperative/components/looping_selector.rst:5
+msgid ""
+"``xtk_looping_create`` renders a vertical drum-wheel selector that wraps "
+"around infinitely or clamps at its ends. Register "
+"``flux_controls_use(&flux_ctrl_looping)``."
+msgstr ""
+"``xtk_looping_create`` 渲染垂直滚筒式选择器，支持无限首尾循环或在两端停住。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_looping)`` 。"
+
+#: ../../source/imperative/components/looping_selector.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/looping_selector.rst:10
+msgid ""
+"Supply wheel labels via ``xtk_txn_setitems`` and set explicit ``w``, "
+"``h``, and ``itemh`` dimensions:"
+msgstr "通过 ``xtk_txn_setitems`` 提供滚轮项文本，并显式指定 ``w`` 、 ``h`` 与 ``itemh`` 尺寸："
+
+#: ../../source/imperative/components/looping_selector.rst:38
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/looping_selector.rst:41
+msgid "Non-wrapping finite wheel"
+msgstr "不循环的有界滚轮"
+
+#: ../../source/imperative/components/looping_selector.rst:43
+msgid ""
+"Set ``loop = false`` when selecting from a bounded sequence (such as "
+"``AM`` / ``PM`` or finite zoom levels) where wrapping around from last to"
+" first is undesirable:"
+msgstr "在有限序列（如 ``AM`` / ``PM`` 或固定缩放档位）中不希望从末项绕回首项时，设置 ``loop = false`` ："
+
+#: ../../source/imperative/components/looping_selector.rst:50
+msgid "Updating items at runtime"
+msgstr "运行时更新选项列表"
+
+#: ../../source/imperative/components/looping_selector.rst:52
+msgid ""
+"Replace the string array with ``xtk_ctrl_setitems`` and update "
+"``xtk_looping_setnitem`` and ``xtk_looping_setsel``:"
+msgstr ""
+"调用 ``xtk_ctrl_setitems`` 替换字符串数组，并同步更新 ``xtk_looping_setnitem`` 与 "
+"``xtk_looping_setsel`` ："
+
+#: ../../source/imperative/components/looping_selector.rst:61
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/looping_selector.rst:63
+msgid ""
+"``xtk_looping_create`` accepts ``XtkLoopingProps`` "
+"(``XTK_LOOPING_*_MASK``). Item labels are populated with "
+"``xtk_txn_setitems`` or ``xtk_ctrl_setitems``. For shared layout and "
+"accessibility fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_looping_create`` 接受 ``XtkLoopingProps`` （ ``XTK_LOOPING_*_MASK`` "
+"）。滚轮项标签通过 ``xtk_txn_setitems`` 或 ``xtk_ctrl_setitems`` 填入。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/looping_selector.rst:69
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/looping_selector.rst:70
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/looping_selector.rst:71
+#: ../../source/imperative/components/looping_selector.rst:94
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/looping_selector.rst:72
+msgid "``nitem`` / ``xtk_looping_setnitem``"
+msgstr "``nitem`` / ``xtk_looping_setnitem``"
+
+#: ../../source/imperative/components/looping_selector.rst:73
+#: ../../source/imperative/components/looping_selector.rst:76
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/looping_selector.rst:74
+msgid "Number of items in the wheel."
+msgstr "滚轮中的总项数。"
+
+#: ../../source/imperative/components/looping_selector.rst:75
+msgid "``sel`` / ``xtk_looping_setsel``"
+msgstr "``sel`` / ``xtk_looping_setsel``"
+
+#: ../../source/imperative/components/looping_selector.rst:77
+msgid "Zero-based centered selection index."
+msgstr "从零开始的居中选中项索引。"
+
+#: ../../source/imperative/components/looping_selector.rst:78
+msgid "``itemh``, ``itemw``"
+msgstr "``itemh``, ``itemw``"
+
+#: ../../source/imperative/components/looping_selector.rst:79
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/looping_selector.rst:80
+msgid "Height and optional width of each wheel slot in DIPs."
+msgstr "每个滚轮槽位的高度与可选宽度（单位 DIP）。"
+
+#: ../../source/imperative/components/looping_selector.rst:81
+msgid "``loop`` / ``xtk_looping_setloop``"
+msgstr "``loop`` / ``xtk_looping_setloop``"
+
+#: ../../source/imperative/components/looping_selector.rst:82
+#: ../../source/imperative/components/looping_selector.rst:85
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/looping_selector.rst:83
+msgid ""
+"Wraps around continuously when ``true``, or stops at ``0`` and ``nitem - "
+"1`` when ``false``."
+msgstr "为 ``true`` 时首尾连续循环滚动；为 ``false`` 时在 ``0`` 与 ``nitem - 1`` 处停住。"
+
+#: ../../source/imperative/components/looping_selector.rst:84
+msgid "``enabled`` / ``xtk_looping_setenabled``"
+msgstr "``enabled`` / ``xtk_looping_setenabled``"
+
+#: ../../source/imperative/components/looping_selector.rst:86
+msgid "Enables or disables scrolling and clicking items."
+msgstr "启用或禁用滚动与点击选定。"
+
+#: ../../source/imperative/components/looping_selector.rst:92
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/looping_selector.rst:93
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/looping_selector.rst:95
+msgid "``xtk_looping_onselect``"
+msgstr "``xtk_looping_onselect``"
+
+#: ../../source/imperative/components/looping_selector.rst:96
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/looping_selector.rst:97
+msgid "Fires with the zero-based index of the newly centered item."
+msgstr "选中项改变时触发，携带新居中项的从零开始索引。"
+
+#: ../../source/imperative/components/looping_selector.rst:98
+msgid "``xtk_looping_oninvoke``"
+msgstr "``xtk_looping_oninvoke``"
+
+#: ../../source/imperative/components/looping_selector.rst:99
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/looping_selector.rst:100
+msgid "Fires when an item on the wheel is activated."
+msgstr "滚轮项被激活时触发。"
+

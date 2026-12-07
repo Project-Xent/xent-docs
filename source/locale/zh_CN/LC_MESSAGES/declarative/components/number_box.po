@@ -1,0 +1,156 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/number_box.rst:2
+msgid "NumberBox"
+msgstr "NumberBox"
+
+#: ../../source/declarative/components/number_box.rst:4
+msgid ""
+"``xtk_number`` provides a numeric text box with range clamping, step "
+"buttons, mouse-wheel stepping, and Up/Down arrow support — register "
+"``flux_controls_use(&flux_ctrl_number)``."
+msgstr ""
+"``xtk_number`` 提供带范围限制、步进微调按钮、鼠标滚轮调节及上下方向键增减的数值输入框——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_number)`` 。"
+
+#: ../../source/declarative/components/number_box.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/number_box.rst:29
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/number_box.rst:32
+msgid "Fractional Step Without Spin Buttons"
+msgstr "隐藏微调按钮的小数步进"
+
+#: ../../source/declarative/components/number_box.rst:34
+msgid ""
+"Set ``.hide_spin = true`` for compact numeric fields where users type "
+"directly or step with the arrow keys:"
+msgstr "在紧凑表单中可设置 ``.hide_spin = true`` 隐藏微调按钮，供用户直接输入或按上下方向键步进："
+
+#: ../../source/declarative/components/number_box.rst:55
+msgid "Unbounded Range"
+msgstr "无上下界范围"
+
+#: ../../source/declarative/components/number_box.rst:57
+msgid ""
+"When both ``.min`` and ``.max`` are left at ``0.0``, ``xtk_number`` "
+"defaults to the full ``double`` range (``-DBL_MAX``..``DBL_MAX``) with "
+"``.step = 1.0``. To clamp between ``0.0`` and a positive ``max``, set "
+"``.max`` explicitly (or set a negative ``.min`` when ``.max`` is "
+"``0.0``)."
+msgstr ""
+"当 ``.min`` 和 ``.max`` 均保持为 ``0.0`` 时， ``xtk_number`` 默认允许完整 ``double`` "
+"范围（ ``-DBL_MAX`` 到 ``DBL_MAX`` ），且默认 ``.step = 1.0`` 。若要限制在 ``0.0`` 到某个正数"
+" ``max`` 之间，请显式设置 ``.max`` （同理，上界为 ``0.0`` 时可显式设置负数 ``.min`` ）。"
+
+#: ../../source/declarative/components/number_box.rst:60
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/number_box.rst:66
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/number_box.rst:67
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/number_box.rst:68
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/number_box.rst:69
+msgid "``min``, ``max``"
+msgstr "``min``, ``max``"
+
+#: ../../source/declarative/components/number_box.rst:70
+#: ../../source/declarative/components/number_box.rst:73
+#: ../../source/declarative/components/number_box.rst:76
+msgid "``double``"
+msgstr "``double``"
+
+#: ../../source/declarative/components/number_box.rst:71
+msgid "Minimum and maximum allowed values (unbounded when both are ``0.0``)."
+msgstr "允许的最小值与最大值（两者均为 ``0.0`` 时不限范围）。"
+
+#: ../../source/declarative/components/number_box.rst:72
+msgid "``step``"
+msgstr "``step``"
+
+#: ../../source/declarative/components/number_box.rst:74
+msgid ""
+"Increment applied by spin buttons, arrow keys, and mouse wheel (defaults "
+"to ``1.0`` when ``0.0``)."
+msgstr "微调按钮、方向键和鼠标滚轮每次增减的步长（为 ``0.0`` 时默认取 ``1.0`` ）。"
+
+#: ../../source/declarative/components/number_box.rst:75
+msgid "``value``"
+msgstr "``value``"
+
+#: ../../source/declarative/components/number_box.rst:77
+msgid "Current numeric value."
+msgstr "当前数值。"
+
+#: ../../source/declarative/components/number_box.rst:78
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/number_box.rst:79
+#: ../../source/declarative/components/number_box.rst:82
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/number_box.rst:80
+msgid "Disables input and spin buttons when ``true``."
+msgstr "为 ``true`` 时禁用输入与微调按钮。"
+
+#: ../../source/declarative/components/number_box.rst:81
+msgid "``hide_spin``"
+msgstr "``hide_spin``"
+
+#: ../../source/declarative/components/number_box.rst:83
+msgid "Hides the inline increment/decrement buttons when ``true``."
+msgstr "为 ``true`` 时隐藏内嵌增减按钮。"
+
+#: ../../source/declarative/components/number_box.rst:84
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/number_box.rst:85
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/number_box.rst:86
+msgid ""
+"Posted when a new value is committed or stepped; ``msg.d`` holds the "
+"``double`` value."
+msgstr "提交新数值或步进调节时投递； ``msg.d`` 为 ``double`` 数值。"
+
+#: ../../source/declarative/components/number_box.rst:88
+msgid ""
+"See :doc:`/declarative/basics` for shared accessibility and layout "
+"wrappers."
+msgstr "通用无障碍与布局包装器详见 :doc:`/declarative/basics` 。"
+

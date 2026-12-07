@@ -1,0 +1,224 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/teaching_tip.rst:2
+msgid "TeachingTip"
+msgstr "TeachingTip"
+
+#: ../../source/declarative/components/teaching_tip.rst:4
+msgid ""
+"``xtk_teachtip`` displays a non-modal contextual callout with a title, "
+"subtitle, optional icon, action and close buttons, and custom body "
+"content — register ``flux_controls_use(&flux_ctrl_teachtip)``."
+msgstr ""
+"``xtk_teachtip`` 显示非模态的上下文提示浮层，支持主标题、副标题、可选图标、操作与关闭按钮以及自定义正文内容；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_teachtip)`` 。"
+
+#: ../../source/declarative/components/teaching_tip.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/teaching_tip.rst:28
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/teaching_tip.rst:31
+msgid "Light-Dismiss Placement and Close Reasons"
+msgstr "轻关闭定位与关闭原因"
+
+#: ../../source/declarative/components/teaching_tip.rst:33
+msgid ""
+"When ``.untargeted`` is ``false``, ``TeachingTip`` positions itself "
+"relative to its anchor region according to ``.placement`` and ``.tail``. "
+"Enable ``.light_dismiss = true`` so clicking outside dismisses the tip "
+"automatically. ``.close`` reports an ``XtkTeachingTipCloseReason`` in "
+"``msg.i``:"
+msgstr ""
+"当 ``.untargeted`` 为 ``false`` 时， ``TeachingTip`` 会根据 ``.placement`` 与 "
+"``.tail`` 相对于锚点区域定位。开启 ``.light_dismiss = true`` 后点击浮层外部即可自动关闭， "
+"``.close`` 会在 ``msg.i`` 中上报 ``XtkTeachingTipCloseReason`` ："
+
+#: ../../source/declarative/components/teaching_tip.rst:63
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/teaching_tip.rst:65
+msgid ""
+"The ``title`` argument to ``xtk_teachtip(ui, title, desc, children)`` "
+"sets the callout heading."
+msgstr "``xtk_teachtip(ui, title, desc, children)`` 的 ``title`` 参数用于设置提示浮层的主标题。"
+
+#: ../../source/declarative/components/teaching_tip.rst:71
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/teaching_tip.rst:72
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/teaching_tip.rst:73
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/teaching_tip.rst:74
+msgid "``open``"
+msgstr "``open``"
+
+#: ../../source/declarative/components/teaching_tip.rst:75
+#: ../../source/declarative/components/teaching_tip.rst:93
+#: ../../source/declarative/components/teaching_tip.rst:96
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/teaching_tip.rst:76
+msgid "Shows the teaching tip while ``true``."
+msgstr "为 ``true`` 时显示提示浮层。"
+
+#: ../../source/declarative/components/teaching_tip.rst:77
+msgid "``subtitle``"
+msgstr "``subtitle``"
+
+#: ../../source/declarative/components/teaching_tip.rst:78
+#: ../../source/declarative/components/teaching_tip.rst:81
+#: ../../source/declarative/components/teaching_tip.rst:87
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/teaching_tip.rst:79
+msgid "Supporting body message below ``title``."
+msgstr "显示在 ``title`` 下方的辅助说明文本。"
+
+#: ../../source/declarative/components/teaching_tip.rst:80
+msgid "``icon``"
+msgstr "``icon``"
+
+#: ../../source/declarative/components/teaching_tip.rst:82
+msgid "Optional leading Fluent icon name or UTF-8 glyph."
+msgstr "前置可选 Fluent 图标名称或 UTF-8 字形。"
+
+#: ../../source/declarative/components/teaching_tip.rst:83
+msgid "``action_text``, ``action_accent``"
+msgstr "``action_text``, ``action_accent``"
+
+#: ../../source/declarative/components/teaching_tip.rst:84
+msgid "``char const *``, ``bool``"
+msgstr "``char const *``, ``bool``"
+
+#: ../../source/declarative/components/teaching_tip.rst:85
+msgid "Optional action button label and whether it uses accent styling."
+msgstr "可选操作按钮文本，以及是否使用强调色（Accent）样式。"
+
+#: ../../source/declarative/components/teaching_tip.rst:86
+msgid "``close_text``"
+msgstr "``close_text``"
+
+#: ../../source/declarative/components/teaching_tip.rst:88
+msgid ""
+"Optional footer close button label (when omitted, a top-right ``X`` close"
+" button is shown)."
+msgstr "底部关闭按钮的可选文本（省略时在右上角显示 ``X`` 关闭按钮）。"
+
+#: ../../source/declarative/components/teaching_tip.rst:89
+msgid "``placement``"
+msgstr "``placement``"
+
+#: ../../source/declarative/components/teaching_tip.rst:90
+msgid "``XtkTeachingTipPlacement``"
+msgstr "``XtkTeachingTipPlacement``"
+
+#: ../../source/declarative/components/teaching_tip.rst:91
+msgid ""
+"``XTK_TIP_PLACE_AUTO`` (default), ``TOP``, ``BOTTOM``, ``LEFT``, "
+"``RIGHT``, corner variants, or ``XTK_TIP_PLACE_CENTER``."
+msgstr ""
+"``XTK_TIP_PLACE_AUTO`` （默认）、 ``TOP`` 、 ``BOTTOM`` 、 ``LEFT`` 、 ``RIGHT`` "
+"、各转角变体或 ``XTK_TIP_PLACE_CENTER`` 。"
+
+#: ../../source/declarative/components/teaching_tip.rst:92
+msgid "``untargeted``"
+msgstr "``untargeted``"
+
+#: ../../source/declarative/components/teaching_tip.rst:94
+msgid "Displays the tip without pointing at a target element when ``true``."
+msgstr "为 ``true`` 时不指向特定目标元素，以无目标模式显示提示浮层。"
+
+#: ../../source/declarative/components/teaching_tip.rst:95
+msgid "``light_dismiss``"
+msgstr "``light_dismiss``"
+
+#: ../../source/declarative/components/teaching_tip.rst:97
+msgid "Closes the tip when clicking outside or pressing ``Escape``."
+msgstr "点击浮层外部或按 ``Escape`` 键时自动关闭提示浮层。"
+
+#: ../../source/declarative/components/teaching_tip.rst:98
+msgid "``tail``"
+msgstr "``tail``"
+
+#: ../../source/declarative/components/teaching_tip.rst:99
+msgid "``int8_t`` (``XtkTeachingTipTail``)"
+msgstr "``int8_t`` (``XtkTeachingTipTail``)"
+
+#: ../../source/declarative/components/teaching_tip.rst:100
+msgid ""
+"``XTK_TIP_TAIL_AUTO`` (default), ``XTK_TIP_TAIL_VISIBLE``, or "
+"``XTK_TIP_TAIL_COLLAPSED``."
+msgstr ""
+"``XTK_TIP_TAIL_AUTO`` （默认）、 ``XTK_TIP_TAIL_VISIBLE`` 或 "
+"``XTK_TIP_TAIL_COLLAPSED`` 。"
+
+#: ../../source/declarative/components/teaching_tip.rst:101
+msgid "``placement_margin``"
+msgstr "``placement_margin``"
+
+#: ../../source/declarative/components/teaching_tip.rst:102
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/teaching_tip.rst:103
+msgid "Extra offset in DIPs from the target or window edge."
+msgstr "距离目标元素或窗口边缘的额外偏移量（单位 DIP）。"
+
+#: ../../source/declarative/components/teaching_tip.rst:104
+msgid "``on_action``"
+msgstr "``on_action``"
+
+#: ../../source/declarative/components/teaching_tip.rst:105
+#: ../../source/declarative/components/teaching_tip.rst:108
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/teaching_tip.rst:106
+msgid "Posted when the action button is clicked."
+msgstr "点击操作按钮时投递。"
+
+#: ../../source/declarative/components/teaching_tip.rst:107
+msgid "``close``"
+msgstr "``close``"
+
+#: ../../source/declarative/components/teaching_tip.rst:109
+msgid ""
+"Posted when closed; ``msg.i`` is ``XTK_TIP_CLOSE_BUTTON`` (``0``), "
+"``XTK_TIP_CLOSE_LIGHT_DISMISS`` (``1``), or "
+"``XTK_TIP_CLOSE_PROGRAMMATIC`` (``2``)."
+msgstr ""
+"关闭时投递； ``msg.i`` 为 ``XTK_TIP_CLOSE_BUTTON`` （ ``0`` ）、 "
+"``XTK_TIP_CLOSE_LIGHT_DISMISS`` （ ``1`` ）或 ``XTK_TIP_CLOSE_PROGRAMMATIC``"
+" （ ``2`` ）。"
+

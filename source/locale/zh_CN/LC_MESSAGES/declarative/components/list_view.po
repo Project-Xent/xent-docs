@@ -1,0 +1,258 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/list_view.rst:2
+msgid "ListView, ListBox & ItemsRepeater"
+msgstr "ListView、ListBox 与 ItemsRepeater"
+
+#: ../../source/declarative/components/list_view.rst:4
+msgid ""
+"Render virtualized vertical lists of any size with ``xtk_list`` "
+"(``flux_controls_use(&flux_ctrl_list)``), bordered selection lists with "
+"``xtk_listbox`` (``flux_controls_use(&flux_ctrl_listbox)``), or "
+"selection-free virtualized item stacks with ``xtk_repeater`` "
+"(``flux_controls_use(&flux_ctrl_repeater)``)."
+msgstr ""
+"用 ``xtk_list`` 渲染任意规模的虚拟化垂直列表（ ``flux_controls_use(&flux_ctrl_list)`` ），用"
+" ``xtk_listbox`` 渲染带边框的选择列表框（ ``flux_controls_use(&flux_ctrl_listbox)`` "
+"），或用 ``xtk_repeater`` 渲染不带选择态的虚拟化条目堆叠列表（ "
+"``flux_controls_use(&flux_ctrl_repeater)`` ）。"
+
+#: ../../source/declarative/components/list_view.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/list_view.rst:40
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/list_view.rst:43
+msgid "Sticky Group Headers, ``xtk_list_row``, and ``XtkModelVer``"
+msgstr "吸顶分组标题、 ``xtk_list_row`` 与 ``XtkModelVer``"
+
+#: ../../source/declarative/components/list_view.rst:45
+#, python-brace-format
+msgid ""
+"Pass ``.groups`` (an array of ``ngroup`` item counts per group) and "
+"``.group_header`` to pin sticky section headers while scrolling. "
+"``xtk_list`` computes ``nitem`` as the sum of ``groups``. Use "
+"``xtk_list_row(groups, ngroup, flat_row)`` to map a combined row index to"
+" ``{group, item}`` (``item == -1`` indicates a group header row), and set"
+" ``.version`` so ``groups`` and ``names`` are not re-copied when "
+"unchanged:"
+msgstr ""
+"传入 ``.groups`` （长度为 ``ngroup`` 的各组项数数组）和 ``.group_header`` "
+"可在滚动时固定吸顶分组标题，此时 ``xtk_list`` 会将 ``groups`` 之和自动计为 ``nitem`` 。可用 "
+"``xtk_list_row(groups, ngroup, flat_row)`` 将合并行号映射为 ``{group, item}`` （ "
+"``item == -1`` 表示分组标题行），并设置 ``.version`` 以避免数据未变化时重复复制 ``groups`` 和 "
+"``names`` ："
+
+#: ../../source/declarative/components/list_view.rst:75
+msgid "Variable-Height Rows and Extended Marquee Selection"
+msgstr "变高行与框选多选"
+
+#: ../../source/declarative/components/list_view.rst:77
+msgid ""
+"Leave ``.itemh = 0.0f`` when rows wrap multiline text — realized rows are"
+" measured dynamically as you scroll. For multi-selection with "
+"``Ctrl+click``, ``Shift+click``, ``Ctrl+A``, and rubber-band drag "
+"selection, set ``.sel_mode = XTK_LIST_SELECT_EXTENDED`` and "
+"``.rect_select = true``:"
+msgstr ""
+"当行内包含自动换行的多行文本时，保持 ``.itemh = 0.0f`` 即可在滚动时动态测量已实例化的行高。如需支持 "
+"``Ctrl+click`` 、 ``Shift+click`` 、 ``Ctrl+A`` 以及鼠标拖拽框选多选，请设置 ``.sel_mode "
+"= XTK_LIST_SELECT_EXTENDED`` 与 ``.rect_select = true`` ："
+
+#: ../../source/declarative/components/list_view.rst:98
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/list_view.rst:100
+msgid ""
+"``xtk_list``, ``xtk_listbox``, and ``xtk_repeater`` all take "
+"``XtkListDesc``:"
+msgstr "``xtk_list`` 、 ``xtk_listbox`` 和 ``xtk_repeater`` 均接收 ``XtkListDesc`` ："
+
+#: ../../source/declarative/components/list_view.rst:106
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/list_view.rst:107
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/list_view.rst:108
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/list_view.rst:109
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/list_view.rst:110
+#: ../../source/declarative/components/list_view.rst:125
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/list_view.rst:111
+msgid ""
+"Total item count (computed automatically from ``groups`` when ``ngroup > "
+"0``)."
+msgstr "总项数（ ``ngroup > 0`` 时自动按 ``groups`` 求和计算）。"
+
+#: ../../source/declarative/components/list_view.rst:112
+msgid "``itemh``"
+msgstr "``itemh``"
+
+#: ../../source/declarative/components/list_view.rst:113
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/list_view.rst:114
+msgid ""
+"Fixed row height in DIPs, or ``0.0f`` to measure variable-height rows on "
+"demand."
+msgstr "固定行高（单位 DIP），设为 ``0.0f`` 则按需动态测量变高行。"
+
+#: ../../source/declarative/components/list_view.rst:115
+msgid "``item``"
+msgstr "``item``"
+
+#: ../../source/declarative/components/list_view.rst:116
+msgid "``XtkEl *(*)(XtkUi *, void *, int)``"
+msgstr "``XtkEl *(*)(XtkUi *, void *, int)``"
+
+#: ../../source/declarative/components/list_view.rst:117
+msgid "Callback invoked only for visible rows in the viewport."
+msgstr "仅对视口内可见行调用的行构造函数。"
+
+#: ../../source/declarative/components/list_view.rst:118
+msgid "``env``"
+msgstr "``env``"
+
+#: ../../source/declarative/components/list_view.rst:119
+msgid "``void *``"
+msgstr "``void *``"
+
+#: ../../source/declarative/components/list_view.rst:120
+msgid "User context pointer forwarded to ``item`` and ``group_header``."
+msgstr "透传给 ``item`` 和 ``group_header`` 的用户上下文指针。"
+
+#: ../../source/declarative/components/list_view.rst:121
+msgid "``sel_mode``"
+msgstr "``sel_mode``"
+
+#: ../../source/declarative/components/list_view.rst:122
+msgid "``XtkListSelMode``"
+msgstr "``XtkListSelMode``"
+
+#: ../../source/declarative/components/list_view.rst:123
+msgid ""
+"``XTK_LIST_SELECT_SINGLE`` (default), ``XTK_LIST_SELECT_NONE``, "
+"``XTK_LIST_SELECT_MULTIPLE``, or ``XTK_LIST_SELECT_EXTENDED``."
+msgstr ""
+"``XTK_LIST_SELECT_SINGLE`` （默认）、 ``XTK_LIST_SELECT_NONE`` 、 "
+"``XTK_LIST_SELECT_MULTIPLE`` 或 ``XTK_LIST_SELECT_EXTENDED`` 。"
+
+#: ../../source/declarative/components/list_view.rst:124
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/list_view.rst:126
+msgid "Zero-based selected item index (``-1`` for none)."
+msgstr "从 0 开始的选中项索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/declarative/components/list_view.rst:127
+msgid "``select``, ``invoke``"
+msgstr "``select``, ``invoke``"
+
+#: ../../source/declarative/components/list_view.rst:128
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/list_view.rst:129
+msgid ""
+"Posted on selection change or item activation; ``msg.i`` is the zero-"
+"based item index."
+msgstr "选中项变化或激活某项时投递； ``msg.i`` 为从 0 开始的项索引。"
+
+#: ../../source/declarative/components/list_view.rst:130
+msgid "``header``"
+msgstr "``header``"
+
+#: ../../source/declarative/components/list_view.rst:131
+msgid "``XtkEl *``"
+msgstr "``XtkEl *``"
+
+#: ../../source/declarative/components/list_view.rst:132
+msgid "Optional pinned header element above the rows (see :doc:`details_header`)."
+msgstr "固定在列表行上方的可选表头元素（详见 :doc:`details_header` ）。"
+
+#: ../../source/declarative/components/list_view.rst:133
+msgid "``groups``, ``ngroup``, ``group_header``"
+msgstr "``groups``, ``ngroup``, ``group_header``"
+
+#: ../../source/declarative/components/list_view.rst:134
+msgid "``int32_t const *``, ``int``, callback"
+msgstr "``int32_t const *``, ``int``, 回调函数"
+
+#: ../../source/declarative/components/list_view.rst:135
+msgid "Per-group item counts and sticky group header builder (``xtk_list``)."
+msgstr "各组项数数组与吸顶分组标题构造函数（仅 ``xtk_list`` ）。"
+
+#: ../../source/declarative/components/list_view.rst:136
+msgid "``rect_select``"
+msgstr "``rect_select``"
+
+#: ../../source/declarative/components/list_view.rst:137
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/list_view.rst:138
+msgid "Enables drag-rectangle selection in ``MULTIPLE`` and ``EXTENDED`` modes."
+msgstr "在 ``MULTIPLE`` 和 ``EXTENDED`` 模式下开启拖拽矩形框选。"
+
+#: ../../source/declarative/components/list_view.rst:139
+msgid "``names``, ``nname``"
+msgstr "``names``, ``nname``"
+
+#: ../../source/declarative/components/list_view.rst:140
+msgid "``char const *const *``, ``int``"
+msgstr "``char const *const *``, ``int``"
+
+#: ../../source/declarative/components/list_view.rst:141
+msgid "Optional accessible names for unrealized rows and keyboard type-ahead."
+msgstr "可选的条目无障碍名称数组，供未实例化行暴露语义及键盘首字母快速定位。"
+
+#: ../../source/declarative/components/list_view.rst:142
+msgid "``version``"
+msgstr "``version``"
+
+#: ../../source/declarative/components/list_view.rst:143
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/list_view.rst:144
+#, python-brace-format
+msgid ""
+"Optional ``{ptr, revision}`` token skipping ``groups`` and ``names`` "
+"copies when unchanged."
+msgstr "可选的 ``{ptr, revision}`` 版本标记，数据未变化时跳过 ``groups`` 与 ``names`` 复制。"
+

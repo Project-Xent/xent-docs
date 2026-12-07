@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/flip_view.rst:2
+msgid "FlipView"
+msgstr "FlipView"
+
+#: ../../source/declarative/components/flip_view.rst:4
+msgid ""
+"``xtk_flip`` displays one child item at a time with hover navigation "
+"arrows, mouse-wheel flipping, and arrow-key paging — register "
+"``flux_controls_use(&flux_ctrl_flip)``."
+msgstr ""
+"``xtk_flip`` 每次展示一个子项，支持鼠标悬停翻页箭头、滚轮翻页和方向键切换——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_flip)`` 。"
+
+#: ../../source/declarative/components/flip_view.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/flip_view.rst:25
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/flip_view.rst:28
+msgid "Pairing FlipView with PipsPager"
+msgstr "搭配 PipsPager 使用"
+
+#: ../../source/declarative/components/flip_view.rst:30
+msgid ""
+"Combine ``xtk_flip`` and :doc:`pager` (``xtk_pips``) over the same model "
+"index and message tag so either the overlay arrows or the dot strip "
+"advances the active slide:"
+msgstr ""
+"让 ``xtk_flip`` 与 :doc:`pager` （ ``xtk_pips`` "
+"）绑定同一个模型索引和消息标签，这样无论是点击浮层翻页箭头还是点击圆点指示条，都能同步切换当前页："
+
+#: ../../source/declarative/components/flip_view.rst:60
+msgid "Vertical FlipView"
+msgstr "垂直方向 FlipView"
+
+#: ../../source/declarative/components/flip_view.rst:62
+msgid ""
+"Set ``.vertical = true`` to flip vertically with Up/Down navigation "
+"buttons and vertical wheel scrolling:"
+msgstr "设置 ``.vertical = true`` 可切换为上下翻页按钮与纵向滚轮翻页："
+
+#: ../../source/declarative/components/flip_view.rst:77
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/flip_view.rst:83
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/flip_view.rst:84
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/flip_view.rst:85
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/flip_view.rst:86
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/flip_view.rst:87
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/flip_view.rst:88
+msgid "Zero-based index of the currently visible child element."
+msgstr "当前显示子元素从 0 开始的索引。"
+
+#: ../../source/declarative/components/flip_view.rst:89
+msgid "``vertical``"
+msgstr "``vertical``"
+
+#: ../../source/declarative/components/flip_view.rst:90
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/flip_view.rst:91
+msgid "Flips top-to-bottom instead of left-to-right when ``true``."
+msgstr "为 ``true`` 时改为上下翻页（默认左右翻页）。"
+
+#: ../../source/declarative/components/flip_view.rst:92
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/flip_view.rst:93
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/flip_view.rst:94
+msgid ""
+"Posted when the user navigates to another page; ``msg.i`` holds the zero-"
+"based child index."
+msgstr "用户切换到其他页时投递； ``msg.i`` 为从 0 开始的子元素索引。"
+
+#: ../../source/declarative/components/flip_view.rst:96
+msgid ""
+"Give ``xtk_flip`` explicit dimensions with ``xtk_sized`` (or ``xtk_grow``"
+" inside a sized container) so each page has a viewport to fill."
+msgstr ""
+"请用 ``xtk_sized`` （或在定高容器内用 ``xtk_grow`` ）为 ``xtk_flip`` "
+"指定明确尺寸，使每一页都有可填充的视口。"
+

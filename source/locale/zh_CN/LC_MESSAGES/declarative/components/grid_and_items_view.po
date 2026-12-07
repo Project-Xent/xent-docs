@@ -1,0 +1,204 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:2
+msgid "GridView & ItemsView"
+msgstr "GridView 与 ItemsView"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:4
+msgid ""
+"Display virtualized 2D tile collections with ``xtk_gridview`` (register "
+"``flux_controls_use(&flux_ctrl_gridview)``) or configurable stack, "
+"uniform-grid, and wrapping flow collections with ``xtk_itemsview`` "
+"(register ``flux_controls_use(&flux_ctrl_itemsview)``)."
+msgstr ""
+"用 ``xtk_gridview`` 展示虚拟化的二维磁贴网格（需注册 "
+"``flux_controls_use(&flux_ctrl_gridview)`` ），或用 ``xtk_itemsview`` "
+"展示可切换堆叠、等宽网格与流式换行布局的集合（需注册 ``flux_controls_use(&flux_ctrl_itemsview)`` ）。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:40
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:43
+msgid "Grouped GridView with Sticky Section Headers"
+msgstr "带吸顶分组标题的分组 GridView"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:45
+msgid ""
+"Like :doc:`list_view`, ``xtk_gridview`` accepts ``.groups``, ``.ngroup``,"
+" and ``.group_header``. Each group starts on a new row beneath its sticky"
+" header, and 2D arrow keys step across rows and columns:"
+msgstr ""
+"与 :doc:`list_view` 一样， ``xtk_gridview`` 也支持 ``.groups`` 、 ``.ngroup`` 和 "
+"``.group_header`` 。每个分组都在吸顶标题下方另起一行排列，并支持方向键跨行跨列二维移动："
+
+#: ../../source/declarative/components/grid_and_items_view.rst:70
+msgid "ItemsView with Flow Layout and Item Invoke"
+msgstr "流式布局与单项激活的 ItemsView"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:72
+msgid ""
+"``xtk_itemsview`` pairs ``XtkItemsViewLayout`` with ``ItemContainer`` "
+"chrome and optional single-tap invocation (``.item_invoked_enabled = "
+"true``):"
+msgstr ""
+"``xtk_itemsview`` 将 ``XtkItemsViewLayout`` 布局与 ``ItemContainer`` "
+"选中外框结合，并支持开启单击激活（ ``.item_invoked_enabled = true`` ）："
+
+#: ../../source/declarative/components/grid_and_items_view.rst:96
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:98
+msgid ""
+"``xtk_gridview`` uses ``XtkListDesc`` (with ``itemw`` and ``ncol`` "
+"controlling column sizing; ``ncol = 0`` auto-fits columns to the viewport"
+" width — see :doc:`list_view`). ``xtk_itemsview`` takes "
+"``XtkItemsViewDesc``:"
+msgstr ""
+"``xtk_gridview`` 复用 ``XtkListDesc`` （通过 ``itemw`` 和 ``ncol`` 控制列宽与列数， "
+"``ncol = 0`` 时按视口宽度自动排满列数——详见 :doc:`list_view` ）。 ``xtk_itemsview`` 使用 "
+"``XtkItemsViewDesc`` ："
+
+#: ../../source/declarative/components/grid_and_items_view.rst:104
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:105
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:106
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:107
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:108
+#: ../../source/declarative/components/grid_and_items_view.rst:114
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:109
+msgid "Total number of items."
+msgstr "总项数。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:110
+msgid "``itemw``, ``itemh``"
+msgstr "``itemw``, ``itemh``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:111
+#: ../../source/declarative/components/grid_and_items_view.rst:117
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:112
+msgid "Cell width and height in DIPs."
+msgstr "单元格宽度与高度（单位 DIP）。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:113
+msgid "``ncol``"
+msgstr "``ncol``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:115
+msgid "Explicit column count, or ``0`` to auto-fit columns by ``itemw``."
+msgstr "显式列数；设为 ``0`` 时按 ``itemw`` 自动适配列数。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:116
+msgid "``gap``"
+msgstr "``gap``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:118
+msgid "Spacing in DIPs between cells."
+msgstr "单元格之间的间距（单位 DIP）。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:119
+msgid "``item``, ``env``"
+msgstr "``item``, ``env``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:120
+msgid "callback, ``void *``"
+msgstr "回调函数, ``void *``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:121
+msgid "Cell builder ``XtkEl *(*)(XtkUi *, void *, int)`` and user pointer."
+msgstr "单元格构造函数 ``XtkEl *(*)(XtkUi *, void *, int)`` 及用户上下文指针。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:122
+msgid "``layout``"
+msgstr "``layout``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:123
+msgid "``XtkItemsViewLayout``"
+msgstr "``XtkItemsViewLayout``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:124
+msgid ""
+"``XTK_ITEMS_LAYOUT_STACK_V`` (default), ``XTK_ITEMS_LAYOUT_STACK_H``, "
+"``XTK_ITEMS_LAYOUT_UNIFORM_GRID``, or ``XTK_ITEMS_LAYOUT_FLOW``."
+msgstr ""
+"``XTK_ITEMS_LAYOUT_STACK_V`` （默认）、 ``XTK_ITEMS_LAYOUT_STACK_H`` 、 "
+"``XTK_ITEMS_LAYOUT_UNIFORM_GRID`` 或 ``XTK_ITEMS_LAYOUT_FLOW`` 。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:125
+msgid "``selection_mode``, ``sel``"
+msgstr "``selection_mode``, ``sel``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:126
+msgid "``XtkListSelMode``, ``int``"
+msgstr "``XtkListSelMode``, ``int``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:127
+msgid "Selection mode and zero-based selected index (``-1`` for none)."
+msgstr "选择模式与从 0 开始的选中索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:128
+msgid "``item_invoked_enabled``"
+msgstr "``item_invoked_enabled``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:129
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:130
+msgid "Fires ``invoke`` on click/tap or ``Enter``."
+msgstr "点击或按 ``Enter`` 时触发 ``invoke`` 。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:131
+msgid "``select``, ``invoke``"
+msgstr "``select``, ``invoke``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:132
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:133
+msgid ""
+"Posted on selection change or invocation; ``msg.i`` is the zero-based "
+"item index."
+msgstr "选中项变化或激活某项时投递； ``msg.i`` 为从 0 开始的项索引。"
+

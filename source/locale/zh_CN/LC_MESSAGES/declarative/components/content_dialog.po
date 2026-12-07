@@ -1,0 +1,182 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/content_dialog.rst:2
+msgid "ContentDialog"
+msgstr "ContentDialog"
+
+#: ../../source/declarative/components/content_dialog.rst:4
+msgid ""
+"``xtk_dialog`` presents a modal dialog overlay with up to three action "
+"buttons (primary, secondary, close) and a focus-trapped body container — "
+"register ``flux_controls_use(&flux_ctrl_dialog)``."
+msgstr ""
+"``xtk_dialog`` 显示模态遮罩对话框，最多支持三个操作按钮（主按钮、次按钮、关闭按钮），并带有锁定焦点循环的内容容器——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_dialog)`` 。"
+
+#: ../../source/declarative/components/content_dialog.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/content_dialog.rst:33
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/content_dialog.rst:36
+msgid "Handling Dialog Results"
+msgstr "处理对话框返回结果"
+
+#: ../../source/declarative/components/content_dialog.rst:38
+msgid ""
+"Place ``xtk_dialog`` anywhere in your ``view()`` tree and drive its "
+"visibility from a boolean flag in ``Model``. Clicking a button or "
+"pressing ``Escape`` posts ``.result`` with an ``XtkDialogResult`` in "
+"``msg.i`` (``XTK_DIALOG_NONE``, ``XTK_DIALOG_PRIMARY``, or "
+"``XTK_DIALOG_SECONDARY``):"
+msgstr ""
+"可将 ``xtk_dialog`` 放在 ``view()`` 树的任意位置，由 ``Model`` 中的布尔字段控制其显隐。点击按钮或按 "
+"``Escape`` 会投递 ``.result`` ，并在 ``msg.i`` 中写入 ``XtkDialogResult`` （ "
+"``XTK_DIALOG_NONE`` 、 ``XTK_DIALOG_PRIMARY`` 或 ``XTK_DIALOG_SECONDARY`` "
+"）："
+
+#: ../../source/declarative/components/content_dialog.rst:53
+msgid "Three-Button Dialog with Interactive Form Content"
+msgstr "带交互表单的三按钮对话框"
+
+#: ../../source/declarative/components/content_dialog.rst:55
+msgid ""
+"Supply ``.secondary`` alongside ``.primary`` and ``.close``, and place "
+"inputs directly inside the dialog's ``children``:"
+msgstr ""
+"可同时设置 ``.primary`` 、 ``.secondary`` 和 ``.close`` ，并将输入控件直接放进对话框的 "
+"``children`` 中："
+
+#: ../../source/declarative/components/content_dialog.rst:82
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/content_dialog.rst:84
+msgid ""
+"The ``title`` argument to ``xtk_dialog(ui, title, desc, children)`` sets "
+"the dialog heading."
+msgstr "``xtk_dialog(ui, title, desc, children)`` 的 ``title`` 参数设置对话框标题。"
+
+#: ../../source/declarative/components/content_dialog.rst:90
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/content_dialog.rst:91
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/content_dialog.rst:92
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/content_dialog.rst:93
+msgid "``open``"
+msgstr "``open``"
+
+#: ../../source/declarative/components/content_dialog.rst:94
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/content_dialog.rst:95
+msgid "Shows the modal overlay and traps keyboard focus while ``true``."
+msgstr "为 ``true`` 时显示模态遮罩并将键盘焦点限制在对话框内。"
+
+#: ../../source/declarative/components/content_dialog.rst:96
+msgid "``primary``"
+msgstr "``primary``"
+
+#: ../../source/declarative/components/content_dialog.rst:97
+#: ../../source/declarative/components/content_dialog.rst:100
+#: ../../source/declarative/components/content_dialog.rst:103
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/content_dialog.rst:98
+msgid "Primary button label (omitted when ``NULL``)."
+msgstr "主按钮文本（为 ``NULL`` 时不显示）。"
+
+#: ../../source/declarative/components/content_dialog.rst:99
+msgid "``secondary``"
+msgstr "``secondary``"
+
+#: ../../source/declarative/components/content_dialog.rst:101
+msgid "Optional secondary button label (omitted when ``NULL``)."
+msgstr "可选的次按钮文本（为 ``NULL`` 时不显示）。"
+
+#: ../../source/declarative/components/content_dialog.rst:102
+msgid "``close``"
+msgstr "``close``"
+
+#: ../../source/declarative/components/content_dialog.rst:104
+msgid "Close/cancel button label (omitted when ``NULL``)."
+msgstr "关闭/取消按钮文本（为 ``NULL`` 时不显示）。"
+
+#: ../../source/declarative/components/content_dialog.rst:105
+msgid "``w``, ``contenth``"
+msgstr "``w``, ``contenth``"
+
+#: ../../source/declarative/components/content_dialog.rst:106
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/content_dialog.rst:107
+msgid ""
+"Dialog width (default ``400.0f``) and body content height (default "
+"``120.0f``) in DIPs."
+msgstr "对话框宽度（默认 ``400.0f`` ）与正文区域高度（默认 ``120.0f`` ），单位 DIP。"
+
+#: ../../source/declarative/components/content_dialog.rst:108
+msgid "``default_button``"
+msgstr "``default_button``"
+
+#: ../../source/declarative/components/content_dialog.rst:109
+msgid "``XtkDialogButton``"
+msgstr "``XtkDialogButton``"
+
+#: ../../source/declarative/components/content_dialog.rst:110
+msgid ""
+"Accent/Enter default button: ``XTK_DIALOG_BUTTON_NONE``, "
+"``XTK_DIALOG_BUTTON_PRIMARY``, ``XTK_DIALOG_BUTTON_SECONDARY``, or "
+"``XTK_DIALOG_BUTTON_CLOSE``."
+msgstr ""
+"强调色高亮且响应 ``Enter`` 的默认按钮： ``XTK_DIALOG_BUTTON_NONE`` 、 "
+"``XTK_DIALOG_BUTTON_PRIMARY`` 、 ``XTK_DIALOG_BUTTON_SECONDARY`` 或 "
+"``XTK_DIALOG_BUTTON_CLOSE`` 。"
+
+#: ../../source/declarative/components/content_dialog.rst:111
+msgid "``result``"
+msgstr "``result``"
+
+#: ../../source/declarative/components/content_dialog.rst:112
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/content_dialog.rst:113
+msgid ""
+"Posted when dismissed; ``msg.i`` is ``XTK_DIALOG_NONE`` (``0``), "
+"``XTK_DIALOG_PRIMARY`` (``1``), or ``XTK_DIALOG_SECONDARY`` (``2``)."
+msgstr ""
+"对话框关闭时投递； ``msg.i`` 为 ``XTK_DIALOG_NONE`` （ ``0`` ）、 "
+"``XTK_DIALOG_PRIMARY`` （ ``1`` ）或 ``XTK_DIALOG_SECONDARY`` （ ``2`` ）。"
+

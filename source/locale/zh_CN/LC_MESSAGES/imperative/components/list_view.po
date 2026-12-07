@@ -1,0 +1,239 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/list_view.rst:3
+msgid "ListView"
+msgstr "ListView"
+
+#: ../../source/imperative/components/list_view.rst:5
+msgid ""
+"``xtk_list_create`` and ``xtk_listbox_create`` render single-selection or"
+" multi-selection scrollable lists with window virtualization and optional"
+" sticky group headers. Register ``flux_controls_use(&flux_ctrl_list)`` or"
+" ``flux_controls_use(&flux_ctrl_listbox)`` (both automatically register "
+"``scroll``, ``listitem``, and ``groupheader``)."
+msgstr ""
+"``xtk_list_create`` 与 ``xtk_listbox_create`` "
+"渲染支持单选或多选的可滚动列表，内建视口窗口虚拟化与可选的吸顶分组标题。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_list)`` 或 "
+"``flux_controls_use(&flux_ctrl_listbox)`` （两者都会自动注册 ``scroll`` 、 "
+"``listitem`` 与 ``groupheader`` ）。"
+
+#: ../../source/imperative/components/list_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/list_view.rst:10
+msgid ""
+"For small static lists, create ``xtk_listitem_create`` children directly "
+"inside ``xtk_list_create``:"
+msgstr "对于小型静态列表，直接在 ``xtk_list_create`` 下创建 ``xtk_listitem_create`` 子节点即可："
+
+#: ../../source/imperative/components/list_view.rst:34
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/list_view.rst:37
+msgid "Virtualizing 100,000 rows with ``onrealize``"
+msgstr "配合 ``onrealize`` 虚拟化 10 万行列表"
+
+#: ../../source/imperative/components/list_view.rst:39
+msgid ""
+"For large datasets, set ``nitem`` and ``itemh``, subscribe to "
+"``xtk_list_onrealize``, keep only child controls inside the visible "
+"``[first..last]`` window, and set ``XTK_PROP_REALIZED_FIRST`` "
+"(``xtk_list_setfirst``) to ``first``:"
+msgstr ""
+"对于大数据集，设置 ``nitem`` 与 ``itemh`` ，订阅 ``xtk_list_onrealize`` ，仅保留可见区间 "
+"``[first..last]`` 内的行子控件，并将 ``XTK_PROP_REALIZED_FIRST`` （ "
+"``xtk_list_setfirst`` ）设为 ``first`` ："
+
+#: ../../source/imperative/components/list_view.rst:84
+msgid "Sticky group headers"
+msgstr "吸顶分组标题"
+
+#: ../../source/imperative/components/list_view.rst:86
+msgid ""
+"Pass an ``int32_t`` array of group sizes via ``XTK_PROP_GROUPS`` "
+"(``XTK_VALUE_BYTES``) and set ``nitem`` to ``total_items + group_count``."
+" Inside ``onrealize``, call ``xtk_list_row(group_sizes, group_count, "
+"row_idx)``: when ``at.item < 0``, create a ``XTK_CTRL_GROUPHEADER`` "
+"(``xtk_groupheader_create``) for ``at.group``; otherwise create a "
+"``XTK_CTRL_LISTITEM`` for ``at.item``."
+msgstr ""
+"通过 ``XTK_PROP_GROUPS`` （ ``XTK_VALUE_BYTES`` ）传入 ``int32_t`` 分组长度数组，并将 "
+"``nitem`` 设为 ``total_items + group_count`` 。在 ``onrealize`` 回调中调用 "
+"``xtk_list_row(group_sizes, group_count, row_idx)`` ：当 ``at.item < 0`` "
+"时，为第 ``at.group`` 组创建 ``XTK_CTRL_GROUPHEADER`` （ "
+"``xtk_groupheader_create`` ）；否则为第 ``at.item`` 项创建 ``XTK_CTRL_LISTITEM`` 。"
+
+#: ../../source/imperative/components/list_view.rst:89
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/list_view.rst:91
+msgid ""
+"``xtk_list_create`` and ``xtk_listbox_create`` accept ``XtkListProps`` "
+"(``XTK_LIST_*_MASK``). Item wrappers use ``xtk_listitem_create`` "
+"(``XtkItemProps``) and ``xtk_groupheader_create`` (``XtkLayoutProps``). "
+"For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_list_create`` 与 ``xtk_listbox_create`` 接受 ``XtkListProps`` （ "
+"``XTK_LIST_*_MASK`` ）。行包装节点使用 ``xtk_listitem_create`` （ ``XtkItemProps`` "
+"）与 ``xtk_groupheader_create`` （ ``XtkLayoutProps`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/list_view.rst:97
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/list_view.rst:98
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/list_view.rst:99
+#: ../../source/imperative/components/list_view.rst:128
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/list_view.rst:100
+msgid "``nitem`` / ``setnitem``"
+msgstr "``nitem`` / ``setnitem``"
+
+#: ../../source/imperative/components/list_view.rst:101
+#: ../../source/imperative/components/list_view.rst:107
+#: ../../source/imperative/components/list_view.rst:113
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/list_view.rst:102
+msgid ""
+"Total logical row count (including group headers when ``XTK_PROP_GROUPS``"
+" is set)."
+msgstr "逻辑总行数（设置了 ``XTK_PROP_GROUPS`` 时包含分组标题行）。"
+
+#: ../../source/imperative/components/list_view.rst:103
+msgid "``itemh`` / ``setitemh``"
+msgstr "``itemh`` / ``setitemh``"
+
+#: ../../source/imperative/components/list_view.rst:104
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/list_view.rst:105
+msgid "Fixed row height in DIPs (omit or ``0`` for variable-height rows)."
+msgstr "固定行高（单位 DIP；省略或设为 ``0`` 表示可变行高）。"
+
+#: ../../source/imperative/components/list_view.rst:106
+msgid "``sel`` / ``setsel``"
+msgstr "``sel`` / ``setsel``"
+
+#: ../../source/imperative/components/list_view.rst:108
+msgid "Zero-based selected item index (``-1`` for none)."
+msgstr "从零开始的选中项索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/imperative/components/list_view.rst:109
+msgid "``mode`` / ``setmode``"
+msgstr "``mode`` / ``setmode``"
+
+#: ../../source/imperative/components/list_view.rst:110
+msgid "``XtkListSelMode``"
+msgstr "``XtkListSelMode``"
+
+#: ../../source/imperative/components/list_view.rst:111
+msgid "``XTK_LIST_SELECT_SINGLE``, ``NONE``, ``MULTIPLE``, or ``EXTENDED``."
+msgstr "``XTK_LIST_SELECT_SINGLE`` 、 ``NONE`` 、 ``MULTIPLE`` 或 ``EXTENDED`` 。"
+
+#: ../../source/imperative/components/list_view.rst:112
+msgid "``first`` / ``setfirst``"
+msgstr "``first`` / ``setfirst``"
+
+#: ../../source/imperative/components/list_view.rst:114
+msgid "Flat index of the first realized row child (``XTK_PROP_REALIZED_FIRST``)."
+msgstr "首个已实例化行子节点对应的扁平索引（ ``XTK_PROP_REALIZED_FIRST`` ）。"
+
+#: ../../source/imperative/components/list_view.rst:115
+msgid "``rectsel`` / ``setrectsel``"
+msgstr "``rectsel`` / ``setrectsel``"
+
+#: ../../source/imperative/components/list_view.rst:116
+#: ../../source/imperative/components/list_view.rst:119
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/list_view.rst:117
+msgid "Enables marquee drag-rectangle multi-selection."
+msgstr "启用鼠标拖拽矩形框选多选。"
+
+#: ../../source/imperative/components/list_view.rst:118
+msgid "``enabled`` / ``setenabled``"
+msgstr "``enabled`` / ``setenabled``"
+
+#: ../../source/imperative/components/list_view.rst:120
+msgid "Enables or disables selection and keyboard navigation."
+msgstr "启用或禁用项选择与键盘导航。"
+
+#: ../../source/imperative/components/list_view.rst:126
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/list_view.rst:127
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/list_view.rst:129
+msgid "``xtk_list_onrealize`` / ``xtk_listbox_onrealize``"
+msgstr "``xtk_list_onrealize`` / ``xtk_listbox_onrealize``"
+
+#: ../../source/imperative/components/list_view.rst:130
+msgid "``WINDOW`` (``u.window``)"
+msgstr "``WINDOW`` （ ``u.window`` ）"
+
+#: ../../source/imperative/components/list_view.rst:131
+msgid ""
+"Fires with ``first`` and ``last`` visible row indices as the viewport "
+"scrolls or resizes."
+msgstr "视口滚动或改变尺寸时触发，携带 ``first`` 与 ``last`` 可见行索引。"
+
+#: ../../source/imperative/components/list_view.rst:132
+msgid "``xtk_list_onselect`` / ``xtk_listbox_onselect``"
+msgstr "``xtk_list_onselect`` / ``xtk_listbox_onselect``"
+
+#: ../../source/imperative/components/list_view.rst:133
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/list_view.rst:134
+msgid "Fires with the newly selected item index."
+msgstr "选中项变化时触发，携带新选中项索引。"
+
+#: ../../source/imperative/components/list_view.rst:135
+msgid "``xtk_list_oninvoke`` / ``xtk_listbox_oninvoke``"
+msgstr "``xtk_list_oninvoke`` / ``xtk_listbox_oninvoke``"
+
+#: ../../source/imperative/components/list_view.rst:136
+msgid "``I32`` / ``NONE``"
+msgstr "``I32`` / ``NONE``"
+
+#: ../../source/imperative/components/list_view.rst:137
+msgid "Fires when an item is activated."
+msgstr "列表项被激活时触发。"
+

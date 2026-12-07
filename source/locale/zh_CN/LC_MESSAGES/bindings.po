@@ -1,0 +1,128 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/bindings.rst:2
+msgid "Other Languages"
+msgstr "其他语言绑定"
+
+#: ../../source/bindings.rst:4
+msgid "In addition to C23, Project Xent maintains five official language bindings built on the same control catalog and Windows host. Each binding supports declarative UI, development-time hot reload, and includes a 49-page Control Gallery example."
+msgstr "除 C23 外，Project Xent 还维护了五个基于同一套控件库和 Windows 宿主的官方语言绑定。每个绑定都支持声明式界面、开发期热重载，并附带完整的 49 页控件示例集（Gallery）。"
+
+#: ../../source/bindings.rst:12
+msgid "Package"
+msgstr "包名"
+
+#: ../../source/bindings.rst:13
+msgid "Language"
+msgstr "语言"
+
+#: ../../source/bindings.rst:14
+msgid "Toolchain"
+msgstr "工具链要求"
+
+#: ../../source/bindings.rst:15
+msgid "Repository"
+msgstr "仓库地址"
+
+#: ../../source/bindings.rst:16
+msgid "``oxent``"
+msgstr "``oxent``"
+
+#: ../../source/bindings.rst:17
+msgid "Rust"
+msgstr "Rust"
+
+#: ../../source/bindings.rst:18
+msgid "Rust 1.92+"
+msgstr "Rust 1.92+"
+
+#: ../../source/bindings.rst:19
+msgid "`Project-Xent/oxent <https://github.com/Project-Xent/oxent>`__"
+msgstr "`Project-Xent/oxent <https://github.com/Project-Xent/oxent>`__"
+
+#: ../../source/bindings.rst:20
+msgid "``zxent``"
+msgstr "``zxent``"
+
+#: ../../source/bindings.rst:21
+msgid "Zig"
+msgstr "Zig"
+
+#: ../../source/bindings.rst:22
+msgid "Zig 0.17.1+"
+msgstr "Zig 0.17.1+"
+
+#: ../../source/bindings.rst:23
+msgid "`Project-Xent/zxent <https://github.com/Project-Xent/zxent>`__"
+msgstr "`Project-Xent/zxent <https://github.com/Project-Xent/zxent>`__"
+
+#: ../../source/bindings.rst:24
+msgid "``xenthon``"
+msgstr "``xenthon``"
+
+#: ../../source/bindings.rst:25
+msgid "Python"
+msgstr "Python"
+
+#: ../../source/bindings.rst:26
+msgid "Python 3.12+"
+msgstr "Python 3.12+"
+
+#: ../../source/bindings.rst:27
+msgid "`Project-Xent/xenthon <https://github.com/Project-Xent/xenthon>`__"
+msgstr "`Project-Xent/xenthon <https://github.com/Project-Xent/xenthon>`__"
+
+#: ../../source/bindings.rst:28
+msgid "``hsxent``"
+msgstr "``hsxent``"
+
+#: ../../source/bindings.rst:29
+msgid "Haskell"
+msgstr "Haskell"
+
+#: ../../source/bindings.rst:30
+msgid "GHC 9.10+"
+msgstr "GHC 9.10+"
+
+#: ../../source/bindings.rst:31
+msgid "`Project-Xent/hsxent <https://github.com/Project-Xent/hsxent>`__"
+msgstr "`Project-Xent/hsxent <https://github.com/Project-Xent/hsxent>`__"
+
+#: ../../source/bindings.rst:32
+msgid "``xent-go``"
+msgstr "``xent-go``"
+
+#: ../../source/bindings.rst:33
+msgid "Go"
+msgstr "Go"
+
+#: ../../source/bindings.rst:34
+msgid "Go 1.26+"
+msgstr "Go 1.26+"
+
+#: ../../source/bindings.rst:35
+msgid "`Project-Xent/xent-go <https://github.com/Project-Xent/xent-go>`__"
+msgstr "`Project-Xent/xent-go <https://github.com/Project-Xent/xent-go>`__"
+
+#: ../../source/bindings.rst:37
+msgid "Language-specific setup, APIs, and examples live in each binding's repository."
+msgstr "各语言的安装说明、接口写法与示例代码请直接查看对应仓库。"
+

@@ -1,0 +1,196 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:3
+msgid "Menus and Flyout"
+msgstr "菜单与弹出层（MenuBar / Flyout）"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:5
+msgid ""
+"``xtk_menubar_create`` renders a horizontal application menu strip "
+"populated with ``xtk_menufly_create`` menus and ``xtk_menuitem_create`` "
+"commands, while ``xtk_flyout_create`` provides a light-dismiss popup "
+"surface. Register ``&flux_ctrl_menubar``, ``&flux_ctrl_menufly``, "
+"``&flux_ctrl_menuitem``, and, when using custom popups, "
+"``&flux_ctrl_flyout``."
+msgstr ""
+"``xtk_menubar_create`` 渲染水平应用菜单栏，内部由 ``xtk_menufly_create`` 下拉菜单与 "
+"``xtk_menuitem_create`` 命令项组成； ``xtk_flyout_create`` "
+"则提供点击外部自动收起的通用弹出层。使用前需注册 ``&flux_ctrl_menubar`` 、 ``&flux_ctrl_menufly`` "
+"、 ``&flux_ctrl_menuitem`` ，若使用自定义弹出层还需注册 ``&flux_ctrl_flyout`` 。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:10
+msgid ""
+"Create each top-level ``MenuBar`` heading with ``xtk_menufly_create`` "
+"(setting ``.text`` on ``XtkOverlayProps``), then add "
+"``xtk_menuitem_create`` commands beneath it:"
+msgstr ""
+"用 ``xtk_menufly_create`` 创建 ``MenuBar`` 的每个顶级菜单分类（在 ``XtkOverlayProps`` "
+"上设置 ``.text`` ），再往其中添加 ``xtk_menuitem_create`` 命令项："
+
+#: ../../source/imperative/components/menus_and_flyout.rst:38
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:41
+msgid "Disabling menu commands dynamically"
+msgstr "动态禁用菜单命令"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:43
+msgid ""
+"Resolve a menu item's ``XtkLocalId`` into an ``XtkCtrl`` after commit and"
+" toggle ``xtk_menuitem_setenabled`` whenever document state changes:"
+msgstr ""
+"事务提交后将菜单项的 ``XtkLocalId`` 解析为 ``XtkCtrl`` 句柄，文档状态变化时随时调用 "
+"``xtk_menuitem_setenabled`` 切换可用状态："
+
+#: ../../source/imperative/components/menus_and_flyout.rst:50
+msgid "Attaching MenuFlyout to buttons"
+msgstr "将 MenuFlyout 挂载到按钮"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:52
+msgid ""
+"Parent ``xtk_menufly_create(txn, xtk_ref_local(btn), NULL)`` directly to "
+"a ``dropdown``, ``split``, or ``togglesplit`` button to bind a popup menu"
+" without a ``MenuBar`` (see :doc:`split_button`)."
+msgstr ""
+"将 ``xtk_menufly_create(txn, xtk_ref_local(btn), NULL)`` 直接作为 ``dropdown``"
+" 、 ``split`` 或 ``togglesplit`` 按钮的子节点，即可脱离 ``MenuBar`` 单独绑定弹出菜单（参见 "
+":doc:`split_button` ）。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:55
+msgid "Custom Flyout surface"
+msgstr "自定义 Flyout 弹出面板"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:57
+msgid ""
+"Create a ``xtk_flyout_create`` container and toggle its visibility with "
+"``xtk_flyout_setopen``:"
+msgstr "创建 ``xtk_flyout_create`` 容器，并通过 ``xtk_flyout_setopen`` 切换显示与收起："
+
+#: ../../source/imperative/components/menus_and_flyout.rst:71
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:73
+msgid ""
+"``xtk_menubar_create`` accepts ``XtkLayoutProps`` "
+"(``XTK_LAYOUT_*_MASK``). ``xtk_menufly_create`` and ``xtk_flyout_create``"
+" accept ``XtkOverlayProps`` (``XTK_OVERLAY_*_MASK``). "
+"``xtk_menuitem_create`` accepts ``XtkItemProps`` (``XTK_ITEM_*_MASK``). "
+"For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_menubar_create`` 接受 ``XtkLayoutProps`` （ ``XTK_LAYOUT_*_MASK`` ）； "
+"``xtk_menufly_create`` 与 ``xtk_flyout_create`` 接受 ``XtkOverlayProps`` （ "
+"``XTK_OVERLAY_*_MASK`` ）； ``xtk_menuitem_create`` 接受 ``XtkItemProps`` （ "
+"``XTK_ITEM_*_MASK`` ）。通用布局与无障碍字段请参见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:79
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:80
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:81
+#: ../../source/imperative/components/menus_and_flyout.rst:104
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:82
+msgid "``text`` / ``xtk_menufly_settext``"
+msgstr "``text`` / ``xtk_menufly_settext``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:83
+#: ../../source/imperative/components/menus_and_flyout.rst:89
+#: ../../source/imperative/components/menus_and_flyout.rst:92
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:84
+msgid "Top-level ``MenuBar`` category title on ``MenuFlyout``."
+msgstr "``MenuFlyout`` 在顶级 ``MenuBar`` 上显示的分类标题。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:85
+msgid "``open`` / ``xtk_flyout_setopen``"
+msgstr "``open`` / ``xtk_flyout_setopen``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:86
+#: ../../source/imperative/components/menus_and_flyout.rst:95
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:87
+msgid "Opens or closes a ``Flyout`` or ``MenuFlyout``."
+msgstr "打开或关闭 ``Flyout`` 或 ``MenuFlyout`` 。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:88
+msgid "``text`` / ``xtk_menuitem_settext``"
+msgstr "``text`` / ``xtk_menuitem_settext``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:90
+msgid ""
+"Command caption on ``MenuItem`` (omit on creation to render a separator "
+"line)."
+msgstr "``MenuItem`` 的命令文字（创建时省略该字段则渲染为菜单分隔线）。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:91
+msgid "``icon`` / ``xtk_menuitem_seticon``"
+msgstr "``icon`` / ``xtk_menuitem_seticon``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:93
+msgid "Leading glyph name on ``MenuItem``."
+msgstr "``MenuItem`` 前导图标名称。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:94
+msgid "``enabled`` / ``xtk_menuitem_setenabled``"
+msgstr "``enabled`` / ``xtk_menuitem_setenabled``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:96
+msgid "Enables or disables a ``MenuItem``."
+msgstr "启用或禁用该 ``MenuItem`` 。"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:102
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:103
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:105
+msgid "``xtk_menuitem_oninvoke``"
+msgstr "``xtk_menuitem_oninvoke``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:106
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/menus_and_flyout.rst:107
+msgid "Fires when the user clicks or activates the menu item."
+msgstr "用户点击或键盘激活该菜单项时触发。"
+

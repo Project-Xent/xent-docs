@@ -1,0 +1,155 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/textbox.rst:2
+msgid "TextBox & PasswordBox"
+msgstr "TextBox 与 PasswordBox"
+
+#: ../../source/declarative/components/textbox.rst:4
+msgid ""
+"Capture single-line or multiline text with ``xtk_textbox`` (register "
+"``flux_controls_use(&flux_ctrl_textbox)``) and masked secrets with "
+"``xtk_password`` (register ``flux_controls_use(&flux_ctrl_password)``)."
+msgstr ""
+"使用 ``xtk_textbox`` 接收单行或多行文本输入（注册 "
+"``flux_controls_use(&flux_ctrl_textbox)`` ），使用 ``xtk_password`` "
+"接收掩码密码输入（注册 ``flux_controls_use(&flux_ctrl_password)`` ）。"
+
+#: ../../source/declarative/components/textbox.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/textbox.rst:31
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/textbox.rst:34
+msgid "Auto-Growing vs. Fixed-Height Multiline"
+msgstr "自适应增高与固定高度的多行输入"
+
+#: ../../source/declarative/components/textbox.rst:36
+msgid ""
+"Set ``.multiline = true`` to allow ``Enter`` newlines and line wrapping. "
+"Leave the height as ``NAN`` so the box grows automatically with its line "
+"count, or pass a pixel height to ``xtk_sized`` to cap the height and "
+"scroll internally:"
+msgstr ""
+"设置 ``.multiline = true`` 可启用自动折行与 ``Enter`` 换行。高度保持为 ``NAN`` "
+"时输入框会随行数自动增高；若通过 ``xtk_sized`` 指定固定高度，超出部分会在框内滚动："
+
+#: ../../source/declarative/components/textbox.rst:63
+msgid "Password Input (``xtk_password``)"
+msgstr "密码输入（ ``xtk_password`` ）"
+
+#: ../../source/declarative/components/textbox.rst:65
+msgid ""
+"``xtk_password`` shares ``XtkTextBoxDesc`` (single-line) and masks typed "
+"characters while providing a press-and-hold reveal button:"
+msgstr "``xtk_password`` 复用 ``XtkTextBoxDesc`` （固定单行），对输入字符进行掩码显示，并提供按住显示明文的按钮："
+
+#: ../../source/declarative/components/textbox.rst:83
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/textbox.rst:85
+msgid ""
+"The ``placeholder`` argument to ``xtk_textbox(ui, placeholder, desc)`` "
+"and ``xtk_password(ui, placeholder, desc)`` is shown whenever ``content``"
+" is empty."
+msgstr ""
+"``xtk_textbox(ui, placeholder, desc)`` 与 ``xtk_password(ui, placeholder, "
+"desc)`` 的 ``placeholder`` 参数会在 ``content`` 为空时作为占位提示显示。"
+
+#: ../../source/declarative/components/textbox.rst:91
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/textbox.rst:92
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/textbox.rst:93
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/textbox.rst:94
+msgid "``content``"
+msgstr "``content``"
+
+#: ../../source/declarative/components/textbox.rst:95
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/textbox.rst:96
+msgid "Current UTF-8 text displayed in the input."
+msgstr "输入框内当前显示的 UTF-8 文本。"
+
+#: ../../source/declarative/components/textbox.rst:97
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/textbox.rst:98
+#: ../../source/declarative/components/textbox.rst:101
+#: ../../source/declarative/components/textbox.rst:104
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/textbox.rst:99
+msgid "Disables editing, selection, and focus when ``true``."
+msgstr "为 ``true`` 时禁用编辑、文本选择与焦点。"
+
+#: ../../source/declarative/components/textbox.rst:100
+msgid "``multiline``"
+msgstr "``multiline``"
+
+#: ../../source/declarative/components/textbox.rst:102
+msgid "Enables multi-line wrapping and ``Enter`` newlines on ``xtk_textbox``."
+msgstr "为 ``xtk_textbox`` 启用多行折行与 ``Enter`` 换行。"
+
+#: ../../source/declarative/components/textbox.rst:103
+msgid "``readonly``"
+msgstr "``readonly``"
+
+#: ../../source/declarative/components/textbox.rst:105
+msgid ""
+"Allows selection and ``Ctrl+C`` copy while blocking text edits on "
+"``xtk_textbox``."
+msgstr "在 ``xtk_textbox`` 上禁止修改文本，但仍允许选中与 ``Ctrl+C`` 复制。"
+
+#: ../../source/declarative/components/textbox.rst:106
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/textbox.rst:107
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/textbox.rst:108
+msgid ""
+"Posted on user edits; ``msg.ptr`` is a temporary ``char const *`` valid "
+"during ``update()``."
+msgstr "用户编辑文本时投递； ``msg.ptr`` 为仅在本次 ``update()`` 调用期间有效的临时 ``char const *`` 字符串。"
+
+#: ../../source/declarative/components/textbox.rst:110
+msgid ""
+"See :doc:`/declarative/basics` for attaching keyboard shortcuts with "
+"``xtk_on_keydown``."
+msgstr "使用 ``xtk_on_keydown`` 绑定键盘快捷键的做法参见 :doc:`/declarative/basics` 。"
+

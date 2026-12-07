@@ -1,0 +1,207 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/tree_view.rst:3
+msgid "TreeView"
+msgstr "树视图（TreeView）"
+
+#: ../../source/imperative/components/tree_view.rst:5
+msgid ""
+"``xtk_tree_create`` renders a collapsible hierarchy of folders and leaf "
+"items with virtualized rows and full keyboard tree navigation. Register "
+"``flux_controls_use(&flux_ctrl_tree)`` (which automatically registers "
+"``list`` and ``treeitem``)."
+msgstr ""
+"``xtk_tree_create`` 以虚拟化行渲染可折叠的文件夹与叶子节点层级树，并提供完整的键盘树导航支持。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_tree)`` 注册模块（会自动一并注册 ``list`` 与 "
+"``treeitem`` ）。"
+
+#: ../../source/imperative/components/tree_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/tree_view.rst:10
+msgid ""
+"Describe the hierarchy with ``XtkTreeNodeDesc`` structs and attach it "
+"inside a transaction using ``xtk_txn_settree``:"
+msgstr "用 ``XtkTreeNodeDesc`` 结构体描述树层级，并在事务内调用 ``xtk_txn_settree`` 挂载到树控件上："
+
+#: ../../source/imperative/components/tree_view.rst:43
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/tree_view.rst:46
+msgid "Handling expand/collapse and selection events"
+msgstr "处理展开/折叠与选中事件"
+
+#: ../../source/imperative/components/tree_view.rst:48
+msgid ""
+"Both ``xtk_tree_onexpand`` and ``xtk_tree_onselect`` deliver an "
+"``INDEX_BOOL`` payload where ``u.index_bool.index`` is the zero-based "
+"flat index among currently visible rows:"
+msgstr ""
+"``xtk_tree_onexpand`` 与 ``xtk_tree_onselect`` 均传递 ``INDEX_BOOL`` 载荷，其中 "
+"``u.index_bool.index`` 是当前所有可见行中从 0 开始的扁平下标："
+
+#: ../../source/imperative/components/tree_view.rst:62
+msgid "Multi-selection checkboxes"
+msgstr "多选复选框"
+
+#: ../../source/imperative/components/tree_view.rst:64
+msgid ""
+"Enable ``XTK_TREE_SELECT_MULTIPLE`` via ``XTK_PROP_SELECTION_MODE`` to "
+"display three-state selection checkboxes on every node:"
+msgstr ""
+"通过 ``XTK_PROP_SELECTION_MODE`` 启用 ``XTK_TREE_SELECT_MULTIPLE`` "
+"，即可在每个节点前显示支持父子联动的三态复选框："
+
+#: ../../source/imperative/components/tree_view.rst:73
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/tree_view.rst:75
+msgid ""
+"``xtk_tree_create`` accepts ``XtkTreeProps`` (``XTK_TREE_*_MASK``). "
+"Update the node hierarchy inside a transaction with ``xtk_txn_settree`` "
+"(``XtkTreeDesc`` / ``XtkTreeNodeDesc``); ``xtk_treeitem_create`` "
+"(``XtkItemProps``) is also available for low-level item construction. For"
+" shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_tree_create`` 接收 ``XtkTreeProps`` （ ``XTK_TREE_*_MASK`` ）。在事务内通过 "
+"``xtk_txn_settree`` （ ``XtkTreeDesc`` / ``XtkTreeNodeDesc`` "
+"）更新节点层级；底层也可使用 ``xtk_treeitem_create`` （ ``XtkItemProps`` "
+"）手动构建行节点。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/tree_view.rst:81
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/tree_view.rst:82
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/tree_view.rst:83
+#: ../../source/imperative/components/tree_view.rst:106
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/tree_view.rst:84
+msgid "``sel`` / ``xtk_tree_setsel``"
+msgstr "``sel`` / ``xtk_tree_setsel``"
+
+#: ../../source/imperative/components/tree_view.rst:85
+#: ../../source/imperative/components/tree_view.rst:91
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/tree_view.rst:86
+msgid "Zero-based flat index of the selected visible row (``-1`` for none)."
+msgstr "当前选中可见行从 0 开始的扁平下标（ ``-1`` 表示未选中）。"
+
+#: ../../source/imperative/components/tree_view.rst:87
+msgid "``itemh`` / ``xtk_tree_setitemh``"
+msgstr "``itemh`` / ``xtk_tree_setitemh``"
+
+#: ../../source/imperative/components/tree_view.rst:88
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/tree_view.rst:89
+msgid "Row height in DIPs."
+msgstr "行高（单位 DIP）。"
+
+#: ../../source/imperative/components/tree_view.rst:90
+msgid "``nitem`` / ``xtk_tree_setnitem``"
+msgstr "``nitem`` / ``xtk_tree_setnitem``"
+
+#: ../../source/imperative/components/tree_view.rst:92
+msgid "Visible row count when managing tree items manually."
+msgstr "手动管理树节点行时的可见行总数。"
+
+#: ../../source/imperative/components/tree_view.rst:93
+msgid "``XTK_PROP_SELECTION_MODE``"
+msgstr "``XTK_PROP_SELECTION_MODE``"
+
+#: ../../source/imperative/components/tree_view.rst:94
+msgid "``XtkTreeSelMode``"
+msgstr "``XtkTreeSelMode``"
+
+#: ../../source/imperative/components/tree_view.rst:95
+msgid "``XTK_TREE_SELECT_SINGLE`` (default), ``NONE``, or ``MULTIPLE``."
+msgstr "``XTK_TREE_SELECT_SINGLE`` （默认）、 ``NONE`` 或 ``MULTIPLE`` 。"
+
+#: ../../source/imperative/components/tree_view.rst:96
+msgid "``enabled`` / ``xtk_tree_setenabled``"
+msgstr "``enabled`` / ``xtk_tree_setenabled``"
+
+#: ../../source/imperative/components/tree_view.rst:97
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/tree_view.rst:98
+msgid "Enables or disables selection and chevron toggling."
+msgstr "启用或禁用节点选中与箭头展开/折叠。"
+
+#: ../../source/imperative/components/tree_view.rst:104
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/tree_view.rst:105
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/tree_view.rst:107
+msgid "``xtk_tree_onselect``"
+msgstr "``xtk_tree_onselect``"
+
+#: ../../source/imperative/components/tree_view.rst:108
+#: ../../source/imperative/components/tree_view.rst:111
+msgid "``INDEX_BOOL`` (``u.index_bool``)"
+msgstr "``INDEX_BOOL`` (``u.index_bool``)"
+
+#: ../../source/imperative/components/tree_view.rst:109
+msgid ""
+"``index`` is the visible row index and ``value`` is its new selected "
+"state."
+msgstr "``index`` 为可见行下标， ``value`` 为更新后的选中状态。"
+
+#: ../../source/imperative/components/tree_view.rst:110
+msgid "``xtk_tree_onexpand``"
+msgstr "``xtk_tree_onexpand``"
+
+#: ../../source/imperative/components/tree_view.rst:112
+msgid ""
+"``index`` is the visible row index and ``value`` is ``true`` when "
+"expanded."
+msgstr "``index`` 为可见行下标，展开时 ``value`` 为 ``true`` 。"
+
+#: ../../source/imperative/components/tree_view.rst:113
+msgid "``xtk_tree_oninvoke``"
+msgstr "``xtk_tree_oninvoke``"
+
+#: ../../source/imperative/components/tree_view.rst:114
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` (``u.i32``)"
+
+#: ../../source/imperative/components/tree_view.rst:115
+msgid "Fires when a tree row is invoked."
+msgstr "某一行节点被激活时触发。"
+

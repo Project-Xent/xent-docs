@@ -1,0 +1,241 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/pager.rst:2
+msgid "Pager & PipsPager"
+msgstr "Pager 与 PipsPager"
+
+#: ../../source/declarative/components/pager.rst:4
+msgid ""
+"Switch between numbered pages with ``xtk_pager`` (register "
+"``flux_controls_use(&flux_ctrl_pager)``) or show a compact dot strip for "
+"carousels with ``xtk_pips`` (register "
+"``flux_controls_use(&flux_ctrl_pips)``)."
+msgstr ""
+"用 ``xtk_pager`` 在编号页码之间切换（需注册 ``flux_controls_use(&flux_ctrl_pager)`` "
+"），或用 ``xtk_pips`` 为轮播视图提供紧凑圆点指示条（需注册 "
+"``flux_controls_use(&flux_ctrl_pips)`` ）。"
+
+#: ../../source/declarative/components/pager.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/pager.rst:24
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/pager.rst:27
+msgid "NumberBox and ComboBox Display Modes"
+msgstr "数值框与下拉框显示模式"
+
+#: ../../source/declarative/components/pager.rst:29
+msgid ""
+"For large page counts, switch ``display_mode`` to "
+"``XTK_PAGER_DISPLAY_NUMBER_BOX`` or ``XTK_PAGER_DISPLAY_COMBO_BOX`` and "
+"customize the surrounding label with ``prefix`` / ``suffix``:"
+msgstr ""
+"总页数较多时，可将 ``display_mode`` 切换为 ``XTK_PAGER_DISPLAY_NUMBER_BOX`` 或 "
+"``XTK_PAGER_DISPLAY_COMBO_BOX`` ，并通过 ``prefix`` / ``suffix`` 自定义前后说明文字："
+
+#: ../../source/declarative/components/pager.rst:46
+msgid "PipsPager Paired with a Carousel"
+msgstr "PipsPager 搭配轮播控件"
+
+#: ../../source/declarative/components/pager.rst:48
+msgid ""
+"``xtk_pips`` renders a row or column of pip dots that scrolls smoothly "
+"when ``nitem`` exceeds ``max_visible``. Bind it to the same selected "
+"index and message tag as :doc:`flip_view`:"
+msgstr ""
+"``xtk_pips`` 绘制一排或一列圆点指示器，当 ``nitem`` 超过 ``max_visible`` 时可平滑滚动。将其与 "
+":doc:`flip_view` 绑定到同一个选中索引和消息标签即可联动："
+
+#: ../../source/declarative/components/pager.rst:64
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/pager.rst:67
+msgid "``XtkPagerDesc`` (``xtk_pager``)"
+msgstr "``XtkPagerDesc`` （ ``xtk_pager`` ）"
+
+#: ../../source/declarative/components/pager.rst:73
+#: ../../source/declarative/components/pager.rst:105
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/pager.rst:74
+#: ../../source/declarative/components/pager.rst:106
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/pager.rst:75
+#: ../../source/declarative/components/pager.rst:107
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/pager.rst:76
+#: ../../source/declarative/components/pager.rst:108
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/pager.rst:77
+#: ../../source/declarative/components/pager.rst:80
+#: ../../source/declarative/components/pager.rst:109
+#: ../../source/declarative/components/pager.rst:112
+#: ../../source/declarative/components/pager.rst:115
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/pager.rst:78
+msgid "Total number of pages (clamped to at least ``1``)."
+msgstr "总页数（至少限制为 ``1`` ）。"
+
+#: ../../source/declarative/components/pager.rst:79
+#: ../../source/declarative/components/pager.rst:111
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/pager.rst:81
+msgid "Zero-based active page index."
+msgstr "从 0 开始的当前页索引。"
+
+#: ../../source/declarative/components/pager.rst:82
+msgid "``display_mode``"
+msgstr "``display_mode``"
+
+#: ../../source/declarative/components/pager.rst:83
+msgid "``XtkPagerDisplayMode``"
+msgstr "``XtkPagerDisplayMode``"
+
+#: ../../source/declarative/components/pager.rst:84
+msgid ""
+"``XTK_PAGER_DISPLAY_AUTO`` (default), ``XTK_PAGER_DISPLAY_COMBO_BOX``, "
+"``XTK_PAGER_DISPLAY_NUMBER_BOX``, or ``XTK_PAGER_DISPLAY_BUTTON_PANEL``."
+msgstr ""
+"``XTK_PAGER_DISPLAY_AUTO`` （默认）、 ``XTK_PAGER_DISPLAY_COMBO_BOX`` 、 "
+"``XTK_PAGER_DISPLAY_NUMBER_BOX`` 或 ``XTK_PAGER_DISPLAY_BUTTON_PANEL`` 。"
+
+#: ../../source/declarative/components/pager.rst:85
+msgid "``first_button``, ``prev_button``, ``next_button``, ``last_button``"
+msgstr "``first_button``, ``prev_button``, ``next_button``, ``last_button``"
+
+#: ../../source/declarative/components/pager.rst:86
+msgid "``XtkPagerButtonVis``"
+msgstr "``XtkPagerButtonVis``"
+
+#: ../../source/declarative/components/pager.rst:87
+msgid ""
+"``XTK_PAGER_BUTTON_VISIBLE`` (default), "
+"``XTK_PAGER_BUTTON_HIDDEN_ON_EDGE``, or ``XTK_PAGER_BUTTON_HIDDEN``."
+msgstr ""
+"``XTK_PAGER_BUTTON_VISIBLE`` （默认）、 ``XTK_PAGER_BUTTON_HIDDEN_ON_EDGE`` 或 "
+"``XTK_PAGER_BUTTON_HIDDEN`` 。"
+
+#: ../../source/declarative/components/pager.rst:88
+msgid "``prefix``, ``suffix``"
+msgstr "``prefix``, ``suffix``"
+
+#: ../../source/declarative/components/pager.rst:89
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/pager.rst:90
+msgid "Optional text labels before and after the page input."
+msgstr "页码输入控件前后的可选文字标签。"
+
+#: ../../source/declarative/components/pager.rst:91
+msgid "``hide_ends``"
+msgstr "``hide_ends``"
+
+#: ../../source/declarative/components/pager.rst:92
+#: ../../source/declarative/components/pager.rst:118
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/pager.rst:93
+msgid "Hides first/last page number buttons in button-panel mode when ``true``."
+msgstr "为 ``true`` 时在按钮面板模式下隐藏首页/末页页码按钮。"
+
+#: ../../source/declarative/components/pager.rst:94
+#: ../../source/declarative/components/pager.rst:123
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/pager.rst:95
+#: ../../source/declarative/components/pager.rst:124
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/pager.rst:96
+msgid "Posted when the page changes; ``msg.i`` is the zero-based page index."
+msgstr "页码变化时投递； ``msg.i`` 为从 0 开始的页索引。"
+
+#: ../../source/declarative/components/pager.rst:99
+msgid "``XtkPipsDesc`` (``xtk_pips``)"
+msgstr "``XtkPipsDesc`` （ ``xtk_pips`` ）"
+
+#: ../../source/declarative/components/pager.rst:110
+msgid "Total number of pips."
+msgstr "圆点总数。"
+
+#: ../../source/declarative/components/pager.rst:113
+msgid "Zero-based selected pip index."
+msgstr "从 0 开始的当前选中圆点索引。"
+
+#: ../../source/declarative/components/pager.rst:114
+msgid "``max_visible``"
+msgstr "``max_visible``"
+
+#: ../../source/declarative/components/pager.rst:116
+msgid ""
+"Maximum pips visible at once before scrolling (defaults to ``5`` when "
+"``<= 0``)."
+msgstr "触发滚动前同时可见的最大圆点数（ ``<= 0`` 时默认为 ``5`` ）。"
+
+#: ../../source/declarative/components/pager.rst:117
+msgid "``vertical``"
+msgstr "``vertical``"
+
+#: ../../source/declarative/components/pager.rst:119
+msgid "Arranges pips vertically when ``true``."
+msgstr "为 ``true`` 时纵向排列圆点。"
+
+#: ../../source/declarative/components/pager.rst:120
+msgid "``nav``"
+msgstr "``nav``"
+
+#: ../../source/declarative/components/pager.rst:121
+msgid "``XtkPipsNavVis``"
+msgstr "``XtkPipsNavVis``"
+
+#: ../../source/declarative/components/pager.rst:122
+msgid ""
+"Previous/Next arrow visibility: ``XTK_PIPS_NAV_COLLAPSED`` (default), "
+"``XTK_PIPS_NAV_VISIBLE``, or ``XTK_PIPS_NAV_ON_HOVER``."
+msgstr ""
+"上一页/下一页箭头可见性： ``XTK_PIPS_NAV_COLLAPSED`` （默认）、 ``XTK_PIPS_NAV_VISIBLE`` 或"
+" ``XTK_PIPS_NAV_ON_HOVER`` 。"
+
+#: ../../source/declarative/components/pager.rst:125
+msgid ""
+"Posted when a pip or nav arrow is clicked; ``msg.i`` is the zero-based "
+"index."
+msgstr "点击圆点或翻页箭头时投递； ``msg.i`` 为从 0 开始的索引。"
+

@@ -1,0 +1,210 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/radio.rst:3
+msgid "Radio"
+msgstr "单选按钮（Radio）"
+
+#: ../../source/imperative/components/radio.rst:5
+msgid ""
+"``xtk_radiogroup_create`` manages mutually exclusive ``xtk_radio_create``"
+" options in one or more columns with built-in arrow-key navigation. "
+"Register ``flux_controls_use(&flux_ctrl_radiogroup)`` and "
+"``flux_controls_use(&flux_ctrl_radio)``."
+msgstr ""
+"``xtk_radiogroup_create`` 以单列或多列排布一组互斥的 ``xtk_radio_create`` "
+"选项，并内置方向键切换支持。使用前需调用 ``flux_controls_use(&flux_ctrl_radiogroup)`` 与 "
+"``flux_controls_use(&flux_ctrl_radio)`` 注册模块。"
+
+#: ../../source/imperative/components/radio.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/radio.rst:10
+msgid ""
+"Add an optional ``xtk_text_create`` header child followed by "
+"``xtk_radio_create`` children inside ``xtk_radiogroup_create``:"
+msgstr ""
+"在 ``xtk_radiogroup_create`` 下可先添加一个可选的 ``xtk_text_create`` 标题子节点，随后依次添加 "
+"``xtk_radio_create`` 选项子节点："
+
+#: ../../source/imperative/components/radio.rst:43
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/radio.rst:46
+msgid "Multi-column RadioButtons grid"
+msgstr "多列单选按钮组"
+
+#: ../../source/imperative/components/radio.rst:48
+msgid ""
+"Set ``ncol`` on ``XtkRadioGroupProps`` to arrange options across multiple"
+" balanced columns:"
+msgstr "在 ``XtkRadioGroupProps`` 上设置 ``ncol`` ，可将各选项均衡排布为多列："
+
+#: ../../source/imperative/components/radio.rst:59
+msgid "Standalone radio buttons in custom layouts"
+msgstr "自定义布局中的独立单选按钮"
+
+#: ../../source/imperative/components/radio.rst:61
+msgid ""
+"When ``xtk_radio_create`` controls live inside separate cards or table "
+"rows outside a ``radiogroup``, subscribe to ``xtk_radio_onchange`` and "
+"uncheck siblings explicitly with ``xtk_radio_setchecked``:"
+msgstr ""
+"当 ``xtk_radio_create`` 分散在不同卡片或表格行中、未放入 ``radiogroup`` 时，可订阅 "
+"``xtk_radio_onchange`` 并通过 ``xtk_radio_setchecked`` 手动取消同组其他按钮的选中状态："
+
+#: ../../source/imperative/components/radio.rst:70
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/radio.rst:72
+msgid ""
+"``xtk_radiogroup_create`` accepts ``XtkRadioGroupProps`` "
+"(``XTK_RADIOGROUP_*_MASK``). ``xtk_radio_create`` accepts "
+"``XtkToggleProps`` (``XTK_TOGGLE_*_MASK``). For shared layout and "
+"accessibility fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_radiogroup_create`` 接收 ``XtkRadioGroupProps`` （ "
+"``XTK_RADIOGROUP_*_MASK`` ）； ``xtk_radio_create`` 接收 ``XtkToggleProps`` （"
+" ``XTK_TOGGLE_*_MASK`` ）。通用布局与无障碍字段见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/radio.rst:78
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/radio.rst:79
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/radio.rst:80
+#: ../../source/imperative/components/radio.rst:106
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/radio.rst:81
+msgid "``sel`` / ``xtk_radiogroup_setsel``"
+msgstr "``sel`` / ``xtk_radiogroup_setsel``"
+
+#: ../../source/imperative/components/radio.rst:82
+#: ../../source/imperative/components/radio.rst:85
+#: ../../source/imperative/components/radio.rst:88
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/radio.rst:83
+msgid "Zero-based selected radio index (``-1`` for no selection)."
+msgstr "从 0 开始的选中项下标（ ``-1`` 表示未选中）。"
+
+#: ../../source/imperative/components/radio.rst:84
+msgid "``ncol`` / ``xtk_radiogroup_setncol``"
+msgstr "``ncol`` / ``xtk_radiogroup_setncol``"
+
+#: ../../source/imperative/components/radio.rst:86
+msgid "Number of columns used to lay out child radio buttons."
+msgstr "排布子单选按钮的列数。"
+
+#: ../../source/imperative/components/radio.rst:87
+msgid "``nitem`` / ``xtk_radiogroup_setnitem``"
+msgstr "``nitem`` / ``xtk_radiogroup_setnitem``"
+
+#: ../../source/imperative/components/radio.rst:89
+msgid "Explicit item count when managed dynamically."
+msgstr "动态管理选项时显式指定的项数。"
+
+#: ../../source/imperative/components/radio.rst:90
+msgid "``text`` / ``xtk_radio_settext``"
+msgstr "``text`` / ``xtk_radio_settext``"
+
+#: ../../source/imperative/components/radio.rst:91
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/radio.rst:92
+msgid "Option caption on an individual ``Radio``."
+msgstr "单个 ``Radio`` 选项的文字标题。"
+
+#: ../../source/imperative/components/radio.rst:93
+msgid "``checked`` / ``xtk_radio_setchecked``"
+msgstr "``checked`` / ``xtk_radio_setchecked``"
+
+#: ../../source/imperative/components/radio.rst:94
+#: ../../source/imperative/components/radio.rst:97
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/radio.rst:95
+msgid "Checked state on a standalone ``Radio``."
+msgstr "独立 ``Radio`` 的选中状态。"
+
+#: ../../source/imperative/components/radio.rst:96
+msgid "``enabled`` / ``setenabled``"
+msgstr "``enabled`` / ``setenabled``"
+
+#: ../../source/imperative/components/radio.rst:98
+msgid "Enables or disables the group or an individual option."
+msgstr "启用或禁用整个单选组或单个选项。"
+
+#: ../../source/imperative/components/radio.rst:104
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/radio.rst:105
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/radio.rst:107
+msgid "``xtk_radiogroup_onselect``"
+msgstr "``xtk_radiogroup_onselect``"
+
+#: ../../source/imperative/components/radio.rst:108
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` (``u.i32``)"
+
+#: ../../source/imperative/components/radio.rst:109
+msgid "Fires with the zero-based index of the newly selected radio option."
+msgstr "选中项变化时触发，携带新选中项从 0 开始的下标。"
+
+#: ../../source/imperative/components/radio.rst:110
+msgid "``xtk_radiogroup_oninvoke``"
+msgstr "``xtk_radiogroup_oninvoke``"
+
+#: ../../source/imperative/components/radio.rst:111
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/radio.rst:112
+msgid "Fires when an option in the group is invoked."
+msgstr "组内某个选项被激活时触发。"
+
+#: ../../source/imperative/components/radio.rst:113
+msgid "``xtk_radio_onchange``"
+msgstr "``xtk_radio_onchange``"
+
+#: ../../source/imperative/components/radio.rst:114
+msgid "``BOOL`` (``u.b``)"
+msgstr "``BOOL`` (``u.b``)"
+
+#: ../../source/imperative/components/radio.rst:115
+msgid "Fires on a standalone ``Radio`` when its checked state changes."
+msgstr "独立 ``Radio`` 的选中状态变化时触发。"
+

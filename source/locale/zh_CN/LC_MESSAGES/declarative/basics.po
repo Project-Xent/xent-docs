@@ -1,0 +1,651 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/basics.rst:2
+msgid "Declarative Basics"
+msgstr "声明式基础"
+
+#: ../../source/declarative/basics.rst:4
+msgid ""
+"Xent's declarative API builds native desktop interfaces from three "
+"pieces: a plain C struct for state (``Model``), a function that applies "
+"events to that state (``update``), and a function that describes the "
+"current UI from that state (``view``)."
+msgstr ""
+"Xent 的声明式 API 由三部分组成原生桌面界面：保存状态的普通 C 结构体 ``Model`` 、根据事件修改状态的 ``update`` "
+"函数，以及由当前状态描述界面的 ``view`` 函数。"
+
+#: ../../source/declarative/basics.rst:6
+msgid ""
+"Include ``<fluxent/fluxent.h>`` (which pulls in ``<xtk/xtk.h>``), "
+"register the control modules your app uses, and pass your model and "
+"functions to ``flux_run``."
+msgstr ""
+"包含 ``<fluxent/fluxent.h>`` （会自动引入 ``<xtk/xtk.h>`` "
+"），注册应用所需的控件模块，再将模型与这两个函数传给 ``flux_run`` 即可。"
+
+#: ../../source/declarative/basics.rst:9
+msgid "A Minimal Counter"
+msgstr "最小计数器示例"
+
+#: ../../source/declarative/basics.rst:81
+msgid "How the Loop Works"
+msgstr "主循环工作原理"
+
+#: ../../source/declarative/basics.rst:83
+msgid ""
+"``flux_run`` creates the window, calls ``view(ui, &model)`` once to mount"
+" the initial control tree, and starts the Win32 message loop."
+msgstr "``flux_run`` 创建窗口，调用一次 ``view(ui, &model)`` 挂载初始控件树，然后启动 Win32 消息循环。"
+
+#: ../../source/declarative/basics.rst:84
+msgid ""
+"When the user interacts with a control, it posts an ``XtkMsg`` to the "
+"runtime queue instead of invoking a callback directly."
+msgstr "用户操作控件时，控件不会直接触发回调，而是向运行时队列投递一条 ``XtkMsg`` 消息。"
+
+#: ../../source/declarative/basics.rst:85
+msgid ""
+"On the next frame, the runtime drains queued messages through "
+"``update(&model, msg)``, calls ``view(ui, &model)`` once, and updates "
+"only the native controls whose descriptors changed."
+msgstr ""
+"到下一帧时，运行时依次取出队列中的消息调用 ``update(&model, msg)`` ，随后调用一次 ``view(ui, "
+"&model)`` ，通过对比更新只修改描述符发生变化的原生控件。"
+
+#: ../../source/declarative/basics.rst:87
+msgid ""
+"Register only the modules you need with "
+"``flux_controls_use(&flux_ctrl_*)`` to keep binaries small, or call "
+"``flux_controls_all()`` during prototyping to register every built-in "
+"control."
+msgstr ""
+"调用 ``flux_controls_use(&flux_ctrl_*)`` 按需注册模块可以减小可执行文件体积；原型开发阶段也可以直接调用 "
+"``flux_controls_all()`` 一次性注册全部内置控件。"
+
+#: ../../source/declarative/basics.rst:90
+msgid "Messages and Payloads"
+msgstr "消息与载荷"
+
+#: ../../source/declarative/basics.rst:92
+msgid "``XtkMsg`` is a small value struct defined in ``<xtk/xtk_msg.h>``:"
+msgstr "``XtkMsg`` 是定义在 ``<xtk/xtk_msg.h>`` 中的轻量值结构体："
+
+#: ../../source/declarative/basics.rst:105
+msgid ""
+"A ``tag`` of ``0`` means \"unbound\" — leaving an ``XtkMsg`` field zero-"
+"initialized on a descriptor disables that event subscription. Always "
+"start your application message enum at ``1``."
+msgstr ""
+"``tag`` 为 ``0`` 表示“未绑定”——将描述符上的 ``XtkMsg`` 字段保持零初始化即可关闭该事件订阅。应用层的消息枚举请始终从"
+" ``1`` 开始。"
+
+#: ../../source/declarative/basics.rst:107
+msgid "Two inline helpers cover the most common cases:"
+msgstr "两个内联辅助函数涵盖了最常见的写法："
+
+#: ../../source/declarative/basics.rst:109
+msgid ""
+"``xtk_msg(MSG_SAVE)`` — sets ``.tag = MSG_SAVE`` with zeroed payload "
+"fields."
+msgstr "``xtk_msg(MSG_SAVE)`` —— 设置 ``.tag = MSG_SAVE`` ，其余载荷字段清零。"
+
+#: ../../source/declarative/basics.rst:110
+msgid "``xtk_msg_i(MSG_REMOVE_ITEM, index)`` — sets ``.tag`` and ``.i = index``."
+msgstr "``xtk_msg_i(MSG_REMOVE_ITEM, index)`` —— 设置 ``.tag`` 并令 ``.i = index`` 。"
+
+#: ../../source/declarative/basics.rst:112
+#, python-brace-format
+msgid ""
+"For any other static payload, write a compound literal such as "
+"``(XtkMsg){.tag = MSG_DET_REORDER, .d = col}``."
+msgstr "需要携带其他静态载荷时，可直接写复合字面量，例如 ``(XtkMsg){.tag = MSG_DET_REORDER, .d = col}`` 。"
+
+#: ../../source/declarative/basics.rst:114
+msgid ""
+"When an event fires, the control copies your bound ``XtkMsg`` and writes "
+"its event value into the matching payload field while preserving any "
+"other fields you pre-filled:"
+msgstr "事件触发时，控件会复制绑定的 ``XtkMsg`` ，把事件值写入对应的载荷字段，同时保留你预先填入的其他字段："
+
+#: ../../source/declarative/basics.rst:120
+msgid "Payload Field"
+msgstr "载荷字段"
+
+#: ../../source/declarative/basics.rst:121
+msgid "C Type"
+msgstr "C 类型"
+
+#: ../../source/declarative/basics.rst:122
+msgid "Controls That Write It"
+msgstr "写入该字段的控件"
+
+#: ../../source/declarative/basics.rst:123
+msgid "``msg.b``"
+msgstr "``msg.b``"
+
+#: ../../source/declarative/basics.rst:124
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/basics.rst:125
+msgid ""
+"``CheckBox`` (2-state), ``RadioButton``, ``ToggleSwitch``, ``Expander``, "
+"``SplitView``, ``CommandBar``, ``AppBarToggleButton``, "
+"``ToggleSplitButton`` (``.toggle``)"
+msgstr ""
+"``CheckBox`` （二态）、 ``RadioButton`` 、 ``ToggleSwitch`` 、 ``Expander`` 、 "
+"``SplitView`` 、 ``CommandBar`` 、 ``AppBarToggleButton`` 、 "
+"``ToggleSplitButton`` （ ``.toggle`` ）"
+
+#: ../../source/declarative/basics.rst:126
+msgid "``msg.i``"
+msgstr "``msg.i``"
+
+#: ../../source/declarative/basics.rst:127
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/basics.rst:128
+msgid ""
+"``ListView``, ``ComboBox`` (``.select``), ``TabView`` (``.select``, "
+"``.close``), ``NavigationView``, ``RadioButtons``, ``BreadcrumbBar``, "
+"``SelectorBar``, ``DatePicker``, ``TimePicker``, ``ColorPicker``, "
+"``ContentDialog``, ``TeachingTip`` (``.close``), ``CheckBox`` (3-state "
+"``.change_state``)"
+msgstr ""
+"``ListView`` 、 ``ComboBox`` （ ``.select`` ）、 ``TabView`` （ ``.select`` 、 "
+"``.close`` ）、 ``NavigationView`` 、 ``RadioButtons`` 、 ``BreadcrumbBar`` 、"
+" ``SelectorBar`` 、 ``DatePicker`` 、 ``TimePicker`` 、 ``ColorPicker`` 、 "
+"``ContentDialog`` 、 ``TeachingTip`` （ ``.close`` ）、 ``CheckBox`` （三态 "
+"``.change_state`` ）"
+
+#: ../../source/declarative/basics.rst:129
+msgid "``msg.f``"
+msgstr "``msg.f``"
+
+#: ../../source/declarative/basics.rst:130
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/basics.rst:131
+msgid "``Slider`` (``.change``), ``ColItem`` (``.resize``)"
+msgstr "``Slider`` （ ``.change`` ）、 ``ColItem`` （ ``.resize`` ）"
+
+#: ../../source/declarative/basics.rst:132
+msgid "``msg.d``"
+msgstr "``msg.d``"
+
+#: ../../source/declarative/basics.rst:133
+msgid "``double``"
+msgstr "``double``"
+
+#: ../../source/declarative/basics.rst:134
+msgid ""
+"``NumberBox``, ``ScrollBar``, ``RatingControl`` (also writes star count "
+"to ``msg.i``)"
+msgstr "``NumberBox`` 、 ``ScrollBar`` 、 ``RatingControl`` （同时把星级整数写入 ``msg.i`` ）"
+
+#: ../../source/declarative/basics.rst:135
+msgid "``msg.ptr``"
+msgstr "``msg.ptr``"
+
+#: ../../source/declarative/basics.rst:136
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/basics.rst:137
+msgid ""
+"``TextBox``, ``PasswordBox``, ``AutoSuggestBox`` (``.on_text``, "
+"``.query``), editable ``ComboBox`` (``.submit``), ``xtk_dragdrop`` "
+"(``.drop_text``, ``.drop_files``)"
+msgstr ""
+"``TextBox`` 、 ``PasswordBox`` 、 ``AutoSuggestBox`` （ ``.on_text`` 、 "
+"``.query`` ）、可编辑 ``ComboBox`` （ ``.submit`` ）、 ``xtk_dragdrop`` （ "
+"``.drop_text`` 、 ``.drop_files`` ）"
+
+#: ../../source/declarative/basics.rst:138
+msgid "Paired fields"
+msgstr "组合字段"
+
+#: ../../source/declarative/basics.rst:139
+msgid "Mixed"
+msgstr "混合类型"
+
+#: ../../source/declarative/basics.rst:140
+msgid ""
+"Range ``Slider`` writes start to ``msg.f`` and end to ``msg.d``; "
+"``TabView`` (``.move``) writes ``from`` to ``msg.i`` and ``to`` to "
+"``msg.d``; ``TreeView`` (``.select``, ``.expand``) and ``CalendarView`` "
+"write index/date to ``msg.i`` and state to ``msg.b``; ``xtk_scroll`` "
+"writes ``y`` to ``msg.f``, ``max_y`` to ``msg.d``, and at-bottom to "
+"``msg.b``."
+msgstr ""
+"区间 ``Slider`` 将起点写入 ``msg.f`` 、终点写入 ``msg.d`` ； ``TabView`` （ ``.move`` "
+"）将 ``from`` 写入 ``msg.i`` 、 ``to`` 写入 ``msg.d`` ； ``TreeView`` （ "
+"``.select`` 、 ``.expand`` ）与 ``CalendarView`` 将索引或日期写入 ``msg.i`` 、状态写入 "
+"``msg.b`` ； ``xtk_scroll`` 将 ``y`` 写入 ``msg.f`` 、 ``max_y`` 写入 ``msg.d`` "
+"、是否触底写入 ``msg.b`` 。"
+
+#: ../../source/declarative/basics.rst:144
+msgid ""
+"String pointers delivered in ``msg.ptr`` live only for the duration of "
+"the ``update()`` call. Copy the string with ``strdup`` or ``snprintf`` "
+"into your ``Model`` if you need to keep it."
+msgstr ""
+"``msg.ptr`` 传入的字符串指针仅在本次 ``update()`` 调用期间有效。如需长期保留，请用 ``strdup`` 或 "
+"``snprintf`` 复制到 ``Model`` 中。"
+
+#: ../../source/declarative/basics.rst:147
+msgid "Per-Frame Strings and Dynamic Children"
+msgstr "帧内字符串与动态子节点"
+
+#: ../../source/declarative/basics.rst:149
+msgid ""
+"``XtkUi`` owns a fast arena that resets at the start of every frame. Use "
+"it to format labels or build variable-length child lists inside "
+"``view()`` without manual ``free()`` calls:"
+msgstr ""
+"``XtkUi`` 自带每帧开始时重置的快速内存池（arena），可在 ``view()`` 内格式化文本或构造变长子节点列表，无需手动 "
+"``free()`` ："
+
+#: ../../source/declarative/basics.rst:151
+#, python-format
+msgid ""
+"``xtk_fmt(ui, \"Items: %d (%.1f%%)\", count, pct)`` — ``printf``-style "
+"string allocated in the frame arena."
+msgstr ""
+"``xtk_fmt(ui, \"Items: %d (%.1f%%)\", count, pct)`` —— 在帧内存池中分配的 "
+"``printf`` 风格格式化字符串。"
+
+#: ../../source/declarative/basics.rst:152
+msgid ""
+"``xtk_strdup(ui, temp_buf)`` — copies a stack or temporary C string into "
+"the frame arena."
+msgstr "``xtk_strdup(ui, temp_buf)`` —— 把栈上或临时的 C 字符串复制到帧内存池。"
+
+#: ../../source/declarative/basics.rst:153
+msgid ""
+"``xtk_kids(a, b, c)`` — builds a sentinel-terminated ``XtkEl *[]`` child "
+"list on the stack. Any ``NULL`` entries are skipped automatically, so "
+"``cond ? xtk_text(...) : NULL`` works directly for conditional UI."
+msgstr ""
+"``xtk_kids(a, b, c)`` —— 在栈上构造以哨兵结尾的 ``XtkEl *[]`` 子节点数组。其中的 ``NULL`` "
+"项会自动跳过，因此可以直接用 ``cond ? xtk_text(...) : NULL`` 编写条件界面。"
+
+#: ../../source/declarative/basics.rst:154
+msgid ""
+"``xtk_children_alloc(ui, count)`` — allocates an array of ``count + 1`` "
+"``XtkEl *`` slots in the frame arena with ``slots[count]`` pre-set to "
+"``XTK_END``:"
+msgstr ""
+"``xtk_children_alloc(ui, count)`` —— 在帧内存池中分配 ``count + 1`` 个 ``XtkEl *``"
+" 槽位，并将 ``slots[count]`` 预先设为 ``XTK_END`` ："
+
+#: ../../source/declarative/basics.rst:168
+msgid "Posting Messages from Background Work"
+msgstr "从后台线程投递消息"
+
+#: ../../source/declarative/basics.rst:170
+msgid ""
+"To push updates from worker threads, timers, or window callbacks when you"
+" hold a ``FluxApp *`` (captured in ``FluxAppCfg.on_start``), use "
+"``flux_app_post(app, msg)`` or ``flux_app_poststring(app, msg, text, "
+"len)``. Both are thread-safe and wake the UI loop to run ``update()`` on "
+"the window thread."
+msgstr ""
+"持有 ``FluxApp *`` （可在 ``FluxAppCfg.on_start`` 中获取）时，可从工作线程、定时器或窗口回调中调用 "
+"``flux_app_post(app, msg)`` 或 ``flux_app_poststring(app, msg, text, "
+"len)`` 推送更新。这两个函数都是线程安全的，会唤醒 UI 循环并在窗口线程上执行 ``update()`` 。"
+
+#: ../../source/declarative/basics.rst:173
+msgid "Element Wrappers"
+msgstr "元素包装器"
+
+#: ../../source/declarative/basics.rst:175
+msgid ""
+"Every ``xtk_*`` control builder returns an ``XtkEl *``. You can wrap any "
+"``XtkEl *`` to attach keys, keyboard filters, tab order, locale, drag-"
+"and-drop, or accessibility metadata."
+msgstr ""
+"所有 ``xtk_*`` 控件构造函数都返回 ``XtkEl *`` 。你可以对任意 ``XtkEl *`` "
+"套一层包装函数，附加键、键盘过滤器、Tab 顺序、语言区域、拖放或无障碍元数据。"
+
+#: ../../source/declarative/basics.rst:178
+msgid "Keys (``xtk_keyed`` and ``xtk_keyed_u64``)"
+msgstr "键（ ``xtk_keyed`` 与 ``xtk_keyed_u64`` ）"
+
+#: ../../source/declarative/basics.rst:180
+msgid ""
+"By default, sibling elements are matched across frames by their position "
+"and control type. When items can be inserted, removed, or reordered, "
+"attach a stable key so controls keep their focus, selection, and "
+"animations:"
+msgstr "默认情况下，同级元素跨帧对比时按位置和控件类型匹配。当列表项可能插入、删除或重排时，请附加稳定的键，使控件保留焦点、选中态和过渡动画："
+
+#: ../../source/declarative/basics.rst:187
+msgid ""
+"All siblings under a given parent must either all have keys or all be "
+"unkeyed, and sibling keys must be unique."
+msgstr "同一父节点下的所有同级元素必须要么全部带键，要么全部不带键，且同级之间的键必须唯一。"
+
+#: ../../source/declarative/basics.rst:190
+msgid "Keyboard Filters (``xtk_on_keydown`` and ``xtk_on_keyup``)"
+msgstr "键盘过滤器（ ``xtk_on_keydown`` 与 ``xtk_on_keyup`` ）"
+
+#: ../../source/declarative/basics.rst:192
+msgid ""
+"Attach a key filter to intercept key presses on a focused control or "
+"anywhere inside a container subtree (events bubble from target to "
+"ancestors):"
+msgstr "附加按键过滤器可拦截焦点控件或容器子树内的按键事件（事件从目标控件向祖先节点冒泡）："
+
+#: ../../source/declarative/basics.rst:215
+msgid ""
+"``ev->code`` is an ``XtkKeyCode`` (``XTK_KEY_CODE_ENTER``, "
+"``XTK_KEY_CODE_ESCAPE``, ``XTK_KEY_CODE_A``–``Z``, "
+"``XTK_KEY_CODE_F1``–``F12``, arrow keys, etc.)."
+msgstr ""
+"``ev->code`` 为 ``XtkKeyCode`` （如 ``XTK_KEY_CODE_ENTER`` 、 "
+"``XTK_KEY_CODE_ESCAPE`` 、 ``XTK_KEY_CODE_A`` – ``Z`` 、 "
+"``XTK_KEY_CODE_F1`` – ``F12`` 、方向键等）。"
+
+#: ../../source/declarative/basics.rst:216
+msgid ""
+"``ev->mods`` is a bitmask of ``XtkKeyMod`` (``XTK_KEY_MOD_SHIFT``, "
+"``XTK_KEY_MOD_CTRL``, ``XTK_KEY_MOD_ALT``, ``XTK_KEY_MOD_META``, "
+"``XTK_KEY_MOD_REPEAT``)."
+msgstr ""
+"``ev->mods`` 为 ``XtkKeyMod`` 位掩码（ ``XTK_KEY_MOD_SHIFT`` 、 "
+"``XTK_KEY_MOD_CTRL`` 、 ``XTK_KEY_MOD_ALT`` 、 ``XTK_KEY_MOD_META`` 、 "
+"``XTK_KEY_MOD_REPEAT`` ）。"
+
+#: ../../source/declarative/basics.rst:217
+msgid "Writing a non-zero ``out_msg->tag`` posts that message to ``update()``."
+msgstr "向 ``out_msg->tag`` 写入非零值会将该消息投递给 ``update()`` 。"
+
+#: ../../source/declarative/basics.rst:218
+msgid ""
+"Returning ``true`` consumes the key, stops bubbling, and suppresses the "
+"control's default key handling."
+msgstr "返回 ``true`` 表示消费该按键，停止继续冒泡，并阻止控件默认的按键处理。"
+
+#: ../../source/declarative/basics.rst:221
+msgid "Tab Focus Order (``xtk_tabstop``, ``xtk_tabindex``, ``xtk_tabnav``)"
+msgstr "Tab 焦点顺序（ ``xtk_tabstop`` 、 ``xtk_tabindex`` 、 ``xtk_tabnav`` ）"
+
+#: ../../source/declarative/basics.rst:223
+msgid "Control keyboard Tab traversal across elements and focus groups:"
+msgstr "控制元素与焦点组之间的键盘 Tab 停靠与遍历顺序："
+
+#: ../../source/declarative/basics.rst:234
+msgid "``XtkTabNav`` accepts three modes on containers:"
+msgstr "容器上的 ``XtkTabNav`` 支持三种模式："
+
+#: ../../source/declarative/basics.rst:236
+msgid ""
+"``XTK_TAB_NAV_LOCAL`` (default) — Tab visits every focusable child in "
+"order, then leaves the container."
+msgstr "``XTK_TAB_NAV_LOCAL`` （默认）—— Tab 按顺序访问容器内每个可聚焦子节点，随后离开容器。"
+
+#: ../../source/declarative/basics.rst:237
+msgid ""
+"``XTK_TAB_NAV_CYCLE`` — Tab wraps around inside the container instead of "
+"leaving it."
+msgstr "``XTK_TAB_NAV_CYCLE`` —— Tab 在容器内部循环跳转，不离开容器。"
+
+#: ../../source/declarative/basics.rst:238
+msgid ""
+"``XTK_TAB_NAV_ONCE`` — Tab enters the container once, and the next Tab "
+"moves past the container."
+msgstr "``XTK_TAB_NAV_ONCE`` —— Tab 只进入容器一次，再按 Tab 直接跳过整个容器。"
+
+#: ../../source/declarative/basics.rst:241
+msgid "Language Tag (``xtk_lang``)"
+msgstr "语言标签（ ``xtk_lang`` ）"
+
+#: ../../source/declarative/basics.rst:243
+msgid ""
+"Set a BCP-47 language tag on an element with ``xtk_lang(ui, el, "
+"\"ja\")``. The tag is inherited down the entire subtree so DirectWrite "
+"selects locale-appropriate CJK/script glyphs and UI Automation reports "
+"the matching culture:"
+msgstr ""
+"用 ``xtk_lang(ui, el, \"ja\")`` 为元素设置 BCP-47 语言标签。该标签会沿整棵子树向下继承，使 "
+"DirectWrite 选用对应语种的 CJK 字形，并让 UI Automation 上报匹配的语言区域："
+
+#: ../../source/declarative/basics.rst:256
+msgid "Drag and Drop (``xtk_dragdrop``)"
+msgstr "拖放（ ``xtk_dragdrop`` ）"
+
+#: ../../source/declarative/basics.rst:258
+msgid ""
+"``xtk_dragdrop`` wraps a single child element in a container (requires "
+"``flux_controls_use(&flux_ctrl_container)``) that acts as an OLE drop "
+"target, a drag source, or both:"
+msgstr ""
+"``xtk_dragdrop`` 将单个子元素包装在一个容器中（需注册 "
+"``flux_controls_use(&flux_ctrl_container)`` ），可作为 OLE 放置目标、拖动源，或同时兼具两者："
+
+#: ../../source/declarative/basics.rst:286
+msgid ""
+"``.drop`` sets the accepted ``XtkDropOperation`` (``XTK_DROP_NONE``, "
+"``XTK_DROP_COPY``, ``XTK_DROP_MOVE``, ``XTK_DROP_LINK``)."
+msgstr ""
+"``.drop`` 设置接受的 ``XtkDropOperation`` （ ``XTK_DROP_NONE`` 、 "
+"``XTK_DROP_COPY`` 、 ``XTK_DROP_MOVE`` 、 ``XTK_DROP_LINK`` ）。"
+
+#: ../../source/declarative/basics.rst:287
+msgid "``.hover`` posts ``msg.b = true`` on drag enter and ``false`` on leave."
+msgstr "``.hover`` 在拖入时投递 ``msg.b = true`` ，拖离时投递 ``false`` 。"
+
+#: ../../source/declarative/basics.rst:288
+msgid ""
+"``.drop_files`` posts newline-separated UTF-8 file paths in ``msg.ptr``; "
+"``.drop_text`` posts UTF-8 text in ``msg.ptr``."
+msgstr ""
+"``.drop_files`` 通过 ``msg.ptr`` 投递以换行分隔的 UTF-8 文件路径； ``.drop_text`` 通过 "
+"``msg.ptr`` 投递 UTF-8 文本。"
+
+#: ../../source/declarative/basics.rst:289
+msgid ""
+"``.drag_text`` / ``.drag_files`` turn the element into a drag source; "
+"``.dragged`` posts the resulting ``XtkDropOperation`` in ``msg.i`` when "
+"the drag finishes."
+msgstr ""
+"``.drag_text`` / ``.drag_files`` 将元素设为拖动源；拖动结束时， ``.dragged`` 会把最终执行的 "
+"``XtkDropOperation`` 写入 ``msg.i`` 投递。"
+
+#: ../../source/declarative/basics.rst:292
+msgid "Accessibility Metadata (``xtk_automation``)"
+msgstr "无障碍元数据（ ``xtk_automation`` ）"
+
+#: ../../source/declarative/basics.rst:294
+msgid ""
+"Standard controls expose their label, role, and state to Windows UI "
+"Automation automatically. Use ``xtk_automation`` when an element has no "
+"visible text (such as an icon-only button) or needs landmarks, live-"
+"region announcements, or validation flags:"
+msgstr ""
+"标准控件会自动向 Windows UI Automation "
+"暴露名称、角色和状态。当元素没有可见文本（例如纯图标按钮），或需要设置地标、实时区域播报及校验状态供屏幕阅读器朗读时，可使用 "
+"``xtk_automation`` ："
+
+#: ../../source/declarative/basics.rst:308
+msgid ""
+"Common ``XtkAutomation`` fields include ``.name``, ``.id``, ``.help``, "
+"``.description``, ``.accelerator``, ``.access_key``, ``.landmark`` "
+"(``XTK_LANDMARK_MAIN``, ``XTK_LANDMARK_NAVIGATION``, "
+"``XTK_LANDMARK_SEARCH``, ``XTK_LANDMARK_FORM``), ``.live`` "
+"(``XTK_LIVE_POLITE``, ``XTK_LIVE_ASSERTIVE``), ``.heading`` "
+"(``XTK_HEADING_LEVEL1``–``9``), ``.required``, and ``.invalid``."
+msgstr ""
+"常用的 ``XtkAutomation`` 字段包括 ``.name`` 、 ``.id`` 、 ``.help`` 、 "
+"``.description`` 、 ``.accelerator`` 、 ``.access_key`` 、 ``.landmark`` （ "
+"``XTK_LANDMARK_MAIN`` 、 ``XTK_LANDMARK_NAVIGATION`` 、 "
+"``XTK_LANDMARK_SEARCH`` 、 ``XTK_LANDMARK_FORM`` ）、 ``.live`` （ "
+"``XTK_LIVE_POLITE`` 、 ``XTK_LIVE_ASSERTIVE`` ）、 ``.heading`` （ "
+"``XTK_HEADING_LEVEL1`` – ``9`` ）、 ``.required`` 和 ``.invalid`` 。"
+
+#: ../../source/declarative/basics.rst:311
+msgid "Skipping Unchanged Subtrees"
+msgstr "跳过未变化的子树"
+
+#: ../../source/declarative/basics.rst:313
+msgid ""
+"On large screens with hundreds of controls, you can skip rebuilding "
+"subtrees whose inputs have not changed. Every region takes a non-zero "
+"``uint64_t id`` that must be unique among active regions in the window:"
+msgstr ""
+"在包含数百个控件的复杂页面中，可以跳过输入未发生变化的子树重建。每个区域都接收一个非零的 ``uint64_t id`` "
+"，且在当前窗口的活动区域内必须唯一："
+
+#: ../../source/declarative/basics.rst:315
+msgid ""
+"``xtk_static_region(ui, id, build_fn, ctx)`` — calls ``build_fn(ui, "
+"ctx)`` on the first frame and reuses the mounted subtree forever."
+msgstr ""
+"``xtk_static_region(ui, id, build_fn, ctx)`` —— 仅在首帧调用 ``build_fn(ui, "
+"ctx)`` ，之后始终复用已挂载的子树。"
+
+#: ../../source/declarative/basics.rst:316
+msgid ""
+"``xtk_memo_region(ui, id, revision, build_fn, ctx)`` — skips ``build_fn``"
+" whenever ``revision`` matches the previous frame's ``revision``. Bump a "
+"counter in ``Model`` when that slice of state changes."
+msgstr ""
+"``xtk_memo_region(ui, id, revision, build_fn, ctx)`` —— 只要 ``revision`` "
+"与上一帧相同就跳过 ``build_fn`` 。对应那部分状态变化时，将 ``Model`` 中的版本号加一即可。"
+
+#: ../../source/declarative/basics.rst:317
+msgid ""
+"``xtk_sub_region(ui, id, build_fn, ctx)`` — skips ``build_fn`` until "
+"explicitly marked dirty with ``xtk_rt_invalidate_region(rt, id)``."
+msgstr ""
+"``xtk_sub_region(ui, id, build_fn, ctx)`` —— 一直跳过 ``build_fn`` ，直到显式调用 "
+"``xtk_rt_invalidate_region(rt, id)`` 标记为失效。"
+
+#: ../../source/declarative/basics.rst:331
+msgid "Custom Reusable Components (``XtkCompType``)"
+msgstr "自定义可复用组件（ ``XtkCompType`` ）"
+
+#: ../../source/declarative/basics.rst:333
+msgid ""
+"When you need a stateful custom widget encapsulated behind typed props "
+"(defined in ``<xtk/xtk_component.h>``), define an ``XtkCompType`` whose "
+"``control->id`` is at least ``XTK_CTRL_ID_COMPONENT_BASE`` "
+"(``0x80000000u``), register it on the host inside "
+"``FluxAppCfg.on_start``, and instantiate it in ``view()`` with "
+"``xtk_component``:"
+msgstr ""
+"需要用强类型属性封装带状态的自定义控件时（定义在 ``<xtk/xtk_component.h>`` ），可定义一个 "
+"``XtkCompType`` ，令其 ``control->id`` 不小于 ``XTK_CTRL_ID_COMPONENT_BASE`` （ "
+"``0x80000000u`` ），在 ``FluxAppCfg.on_start`` 中注册到宿主，并在 ``view()`` 里通过 "
+"``xtk_component`` 实例化："
+
+#: ../../source/declarative/basics.rst:349
+msgid ""
+"``XtkCompOps`` provides transactional lifecycle hooks (``prepare_mount``,"
+" ``commit_mount``, ``prepare_update``, ``commit_update``, ``abort``, "
+"``event``, and ``unmount``) so component state updates atomically "
+"alongside built-in controls."
+msgstr ""
+"``XtkCompOps`` 提供事务式生命周期钩子（ ``prepare_mount`` 、 ``commit_mount`` 、 "
+"``prepare_update`` 、 ``commit_update`` 、 ``abort`` 、 ``event`` 和 "
+"``unmount`` ），让组件状态与内置控件在同一事务中原子更新。"
+
+#: ../../source/declarative/basics.rst:352
+msgid "Declarative Hot Reload"
+msgstr "声明式热重载"
+
+#: ../../source/declarative/basics.rst:354
+msgid ""
+"During development, you can compile ``update`` and ``view`` into a "
+"reloadable DLL while a lightweight host executable keeps your ``Model`` "
+"and window alive across edits."
+msgstr ""
+"开发阶段可以把 ``update`` 和 ``view`` 编译成可重载的 DLL，由轻量宿主可执行文件在代码修改期间保持 ``Model`` "
+"和窗口存活。"
+
+#: ../../source/declarative/basics.rst:356
+msgid ""
+"In your view module (compiled into ``my_app_view.dll``), export the "
+"module descriptor with ``XTK_HOT_MODULE`` from ``<xtk/xtk_hot.h>``:"
+msgstr ""
+"在视图模块（编译为 ``my_app_view.dll`` ）中，使用 ``<xtk/xtk_hot.h>`` 里的 "
+"``XTK_HOT_MODULE`` 导出模块描述符："
+
+#: ../../source/declarative/basics.rst:367
+msgid ""
+"Bump ``MODEL_VERSION`` whenever you change ``Model``'s fields; if "
+"``sizeof(Model)``, ``alignof(Model)``, or ``MODEL_VERSION`` differs from "
+"the running host, the loader prints a console notice and keeps running "
+"the previous DLL instead of corrupting memory."
+msgstr ""
+"每次修改 ``Model`` 字段时请递增 ``MODEL_VERSION`` ；一旦 ``sizeof(Model)`` 、 "
+"``alignof(Model)`` 或 ``MODEL_VERSION`` 与运行中的宿主不一致，加载器会在控制台输出提示并继续运行旧 "
+"DLL，避免破坏内存。"
+
+#: ../../source/declarative/basics.rst:368
+msgid ""
+"Pass ``XTK_HOT_UNLOADABLE`` (or ``0u`` to keep old DLLs mapped) if "
+"``Model`` does not hold function or static-string pointers into the DLL "
+"image."
+msgstr ""
+"如果 ``Model`` 未持有指向 DLL 映像内部的函数指针或静态字符串指针，可传入 ``XTK_HOT_UNLOADABLE`` "
+"卸载旧模块（传 ``0u`` 则保留旧 DLL 映射）。"
+
+#: ../../source/declarative/basics.rst:369
+msgid ""
+"If your module defines custom ``XtkCompType`` types, export them with "
+"``XTK_HOT_MODULE_COMPS(Model, MODEL_VERSION, flags, update, view, comps, "
+"comp_count)`` so live component instances remount automatically on "
+"reload."
+msgstr ""
+"如果模块定义了自定义 ``XtkCompType`` ，请改用 ``XTK_HOT_MODULE_COMPS(Model, "
+"MODEL_VERSION, flags, update, view, comps, comp_count)`` "
+"导出，以便重载时自动重新挂载存活的组件实例。"
+
+#: ../../source/declarative/basics.rst:370
+msgid ""
+"Use ``XTK_HOT_EXPORT_MODULE`` when you also need ``.on_load`` (which "
+"receives ``FluxApp *`` as ``void *host``) or ``.on_unload`` hooks to "
+"rebuild module-local globals."
+msgstr ""
+"若还需要 ``.on_load`` （通过 ``void *host`` 接收 ``FluxApp *`` ）或 ``.on_unload`` "
+"钩子来重建模块级全局变量，请使用 ``XTK_HOT_EXPORT_MODULE`` 。"
+
+#: ../../source/declarative/basics.rst:372
+msgid ""
+"In your host executable, include ``<fluxent/flux_hot.h>`` (available when"
+" linking against ``xent_dev``) and call ``flux_run_hot``:"
+msgstr ""
+"在宿主可执行文件中包含 ``<fluxent/flux_hot.h>`` （链接 ``xent_dev`` 时可用）并调用 "
+"``flux_run_hot`` ："
+
+#: ../../source/declarative/basics.rst:387
+msgid ""
+"You can also trigger a reload programmatically from any thread (for "
+"example, from a keyboard shortcut) by calling ``flux_hot_reload()``. See "
+":doc:`/guides/hot_reload` for the full ``--hot=y`` Xmake target setup."
+msgstr ""
+"也可以在任意线程中通过代码调用 ``flux_hot_reload()`` 手动触发重载（例如绑定到快捷键）。完整的 ``--hot=y`` "
+"Xmake 目标配置见 :doc:`/guides/hot_reload` 。"
+

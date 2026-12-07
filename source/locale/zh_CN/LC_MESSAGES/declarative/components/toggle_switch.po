@@ -1,0 +1,118 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/toggle_switch.rst:2
+msgid "ToggleSwitch"
+msgstr "ToggleSwitch"
+
+#: ../../source/declarative/components/toggle_switch.rst:4
+msgid ""
+"``xtk_switch`` renders a sliding binary switch for settings that take "
+"effect immediately — register ``flux_controls_use(&flux_ctrl_switch)``."
+msgstr ""
+"``xtk_switch`` 渲染滑动式二态开关，适合表示立即生效的设置项；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_switch)`` 。"
+
+#: ../../source/declarative/components/toggle_switch.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/toggle_switch.rst:27
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/toggle_switch.rst:30
+msgid "Settings Card Row with Accessible Label"
+msgstr "带无障碍标签的设置卡片行"
+
+#: ../../source/declarative/components/toggle_switch.rst:32
+msgid ""
+"``xtk_switch`` draws the pill track and thumb without built-in text so "
+"you can place its label on either side. Attach an accessible name via "
+"``xtk_automation`` so screen readers announce the setting title:"
+msgstr ""
+"``xtk_switch`` 只绘制胶囊形轨道和滑块，不内置开关文字，便于将说明标签放在任意一侧。请通过 ``xtk_automation`` "
+"附加无障碍名称，以便读屏软件朗读该设置项标题："
+
+#: ../../source/declarative/components/toggle_switch.rst:61
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/toggle_switch.rst:63
+msgid "``xtk_switch(ui, desc)`` takes ``XtkToggleDesc``:"
+msgstr "``xtk_switch(ui, desc)`` 接收 ``XtkToggleDesc`` ："
+
+#: ../../source/declarative/components/toggle_switch.rst:69
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/toggle_switch.rst:70
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/toggle_switch.rst:71
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/toggle_switch.rst:72
+msgid "``checked``"
+msgstr "``checked``"
+
+#: ../../source/declarative/components/toggle_switch.rst:73
+#: ../../source/declarative/components/toggle_switch.rst:76
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/toggle_switch.rst:74
+msgid "``true`` for the On position, ``false`` for Off."
+msgstr "``true`` 表示开启（On）， ``false`` 表示关闭（Off）。"
+
+#: ../../source/declarative/components/toggle_switch.rst:75
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/toggle_switch.rst:77
+msgid "Disables clicking, dragging, and Space key toggling when ``true``."
+msgstr "为 ``true`` 时禁用点击、拖动与空格键切换。"
+
+#: ../../source/declarative/components/toggle_switch.rst:78
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/toggle_switch.rst:79
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/toggle_switch.rst:80
+msgid ""
+"Posted when the user flips the switch; ``msg.b`` holds the new ``bool`` "
+"state."
+msgstr "用户拨动开关时投递； ``msg.b`` 为新的 ``bool`` 状态。"
+
+#: ../../source/declarative/components/toggle_switch.rst:82
+msgid ""
+"(``indeterminate``, ``three_state``, and ``change_state`` on "
+"``XtkToggleDesc`` apply only to :doc:`checkbox`.) See "
+":doc:`/declarative/basics` for shared wrappers."
+msgstr ""
+"（ ``XtkToggleDesc`` 上的 ``indeterminate`` 、 ``three_state`` 与 "
+"``change_state`` 仅适用于 :doc:`checkbox` 。）通用包装函数参见 "
+":doc:`/declarative/basics` 。"
+

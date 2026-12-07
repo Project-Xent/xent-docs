@@ -1,0 +1,237 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/pager.rst:3
+msgid "Pager"
+msgstr "Pager 与 PipsPager"
+
+#: ../../source/imperative/components/pager.rst:5
+msgid ""
+"``xtk_pager_create`` renders numbered page navigation controls, while "
+"``xtk_pips_create`` renders a compact dot indicator strip for carousels "
+"and onboarding flows. Register ``flux_controls_use(&flux_ctrl_pager)`` or"
+" ``flux_controls_use(&flux_ctrl_pips)``."
+msgstr ""
+"``xtk_pager_create`` 渲染带页码的分页导航控件，而 ``xtk_pips_create`` "
+"渲染适合轮播图与引导页的紧凑圆点指示条。请按需注册 ``flux_controls_use(&flux_ctrl_pager)`` 或 "
+"``flux_controls_use(&flux_ctrl_pips)`` 。"
+
+#: ../../source/imperative/components/pager.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/pager.rst:28
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/pager.rst:31
+msgid "NumberBox or ComboBox pager with edge rules"
+msgstr "带首尾边界隐藏规则的 NumberBox / ComboBox 分页器"
+
+#: ../../source/imperative/components/pager.rst:33
+msgid ""
+"Switch ``display`` for large page counts and hide the First/Previous or "
+"Next/Last buttons automatically on the first and last pages:"
+msgstr "总页数较多时可切换 ``display`` 显示模式，并让首页/上一页或下一页/末页按钮在处于第一页和最后一页时自动隐藏："
+
+#: ../../source/imperative/components/pager.rst:54
+msgid "PipsPager dot strip"
+msgstr "PipsPager 圆点分页条"
+
+#: ../../source/imperative/components/pager.rst:56
+msgid ""
+"Use ``xtk_pips_create`` for a compact dot indicator with optional hover-"
+"only previous/next arrows:"
+msgstr "使用 ``xtk_pips_create`` 渲染紧凑圆点指示器，并可配置仅在鼠标悬停时显示上一页/下一页箭头："
+
+#: ../../source/imperative/components/pager.rst:71
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/pager.rst:73
+msgid ""
+"``xtk_pager_create`` accepts ``XtkPagerProps`` (``XTK_PAGER_*_MASK``); "
+"``xtk_pips_create`` accepts ``XtkPipsProps`` (``XTK_PIPS_*_MASK``). For "
+"shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_pager_create`` 接受 ``XtkPagerProps`` （ ``XTK_PAGER_*_MASK`` ）； "
+"``xtk_pips_create`` 接受 ``XtkPipsProps`` （ ``XTK_PIPS_*_MASK`` "
+"）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/pager.rst:79
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/pager.rst:80
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/pager.rst:81
+#: ../../source/imperative/components/pager.rst:116
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/pager.rst:82
+msgid "``nitem`` / ``setnitem``"
+msgstr "``nitem`` / ``setnitem``"
+
+#: ../../source/imperative/components/pager.rst:83
+#: ../../source/imperative/components/pager.rst:86
+#: ../../source/imperative/components/pager.rst:104
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/pager.rst:84
+msgid "Total number of pages on ``Pager`` or ``PipsPager``."
+msgstr "``Pager`` 或 ``PipsPager`` 的总页数。"
+
+#: ../../source/imperative/components/pager.rst:85
+msgid "``sel`` / ``setsel``"
+msgstr "``sel`` / ``setsel``"
+
+#: ../../source/imperative/components/pager.rst:87
+msgid "Zero-based active page index on ``Pager`` or ``PipsPager``."
+msgstr "``Pager`` 或 ``PipsPager`` 当前页的从零开始索引。"
+
+#: ../../source/imperative/components/pager.rst:88
+msgid "``display`` / ``xtk_pager_setdisplay``"
+msgstr "``display`` / ``xtk_pager_setdisplay``"
+
+#: ../../source/imperative/components/pager.rst:89
+msgid "``XtkPagerDisplayMode``"
+msgstr "``XtkPagerDisplayMode``"
+
+#: ../../source/imperative/components/pager.rst:90
+msgid ""
+"``XTK_PAGER_DISPLAY_AUTO``, ``COMBO_BOX``, ``NUMBER_BOX``, or "
+"``BUTTON_PANEL``."
+msgstr ""
+"``XTK_PAGER_DISPLAY_AUTO`` 、 ``COMBO_BOX`` 、 ``NUMBER_BOX`` 或 "
+"``BUTTON_PANEL`` 。"
+
+#: ../../source/imperative/components/pager.rst:91
+msgid "``first``, ``prev``, ``next``, ``last``"
+msgstr "``first``, ``prev``, ``next``, ``last``"
+
+#: ../../source/imperative/components/pager.rst:92
+msgid "``XtkPagerButtonVis``"
+msgstr "``XtkPagerButtonVis``"
+
+#: ../../source/imperative/components/pager.rst:93
+msgid ""
+"``XTK_PAGER_BUTTON_VISIBLE``, ``HIDDEN_ON_EDGE``, or ``HIDDEN`` on "
+"``Pager``."
+msgstr ""
+"``Pager`` 各翻页按钮的可见性： ``XTK_PAGER_BUTTON_VISIBLE`` 、 ``HIDDEN_ON_EDGE`` 或 "
+"``HIDDEN`` 。"
+
+#: ../../source/imperative/components/pager.rst:94
+msgid "``prefix``, ``suffix``"
+msgstr "``prefix``, ``suffix``"
+
+#: ../../source/imperative/components/pager.rst:95
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/pager.rst:96
+msgid "Text labels before and after the input box on ``Pager``."
+msgstr "``Pager`` 输入框前后的说明文字标签。"
+
+#: ../../source/imperative/components/pager.rst:97
+msgid "``hideends`` / ``xtk_pager_sethideends``"
+msgstr "``hideends`` / ``xtk_pager_sethideends``"
+
+#: ../../source/imperative/components/pager.rst:98
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/pager.rst:99
+msgid "Hide First and Last jump indicators in button-panel mode."
+msgstr "在按钮面板模式下隐藏首尾页跳转指示。"
+
+#: ../../source/imperative/components/pager.rst:100
+msgid "``dir`` / ``xtk_pips_setdir``"
+msgstr "``dir`` / ``xtk_pips_setdir``"
+
+#: ../../source/imperative/components/pager.rst:101
+msgid "``XtkStackDirection``"
+msgstr "``XtkStackDirection``"
+
+#: ../../source/imperative/components/pager.rst:102
+msgid ""
+"``XTK_STACK_ROW`` (horizontal) or ``XTK_STACK_COLUMN`` (vertical) on "
+"``PipsPager``."
+msgstr "``PipsPager`` 的排列方向： ``XTK_STACK_ROW`` （水平）或 ``XTK_STACK_COLUMN`` （垂直）。"
+
+#: ../../source/imperative/components/pager.rst:103
+msgid "``maxvisible`` / ``xtk_pips_setmaxvisible``"
+msgstr "``maxvisible`` / ``xtk_pips_setmaxvisible``"
+
+#: ../../source/imperative/components/pager.rst:105
+msgid "Maximum visible dots before scrolling the pip window."
+msgstr "触发圆点窗口滚动前的最大同时可见圆点数。"
+
+#: ../../source/imperative/components/pager.rst:106
+msgid "``nav`` / ``xtk_pips_setnav``"
+msgstr "``nav`` / ``xtk_pips_setnav``"
+
+#: ../../source/imperative/components/pager.rst:107
+msgid "``XtkPipsNavVis``"
+msgstr "``XtkPipsNavVis``"
+
+#: ../../source/imperative/components/pager.rst:108
+msgid ""
+"``XTK_PIPS_NAV_COLLAPSED``, ``VISIBLE``, or ``ON_HOVER`` for prev/next "
+"buttons."
+msgstr "上一页/下一页按钮的显示策略： ``XTK_PIPS_NAV_COLLAPSED`` 、 ``VISIBLE`` 或 ``ON_HOVER`` 。"
+
+#: ../../source/imperative/components/pager.rst:114
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/pager.rst:115
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/pager.rst:117
+msgid "``xtk_pager_onselect`` / ``xtk_pips_onselect``"
+msgstr "``xtk_pager_onselect`` / ``xtk_pips_onselect``"
+
+#: ../../source/imperative/components/pager.rst:118
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/pager.rst:119
+msgid "Fires with the newly selected zero-based page index."
+msgstr "页码切换后触发，携带新选中页的从零开始索引。"
+
+#: ../../source/imperative/components/pager.rst:120
+msgid "``xtk_pager_oninvoke`` / ``xtk_pips_oninvoke``"
+msgstr "``xtk_pager_oninvoke`` / ``xtk_pips_oninvoke``"
+
+#: ../../source/imperative/components/pager.rst:121
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/pager.rst:122
+msgid "Fires when a page step action is invoked."
+msgstr "翻页步进操作被触发时触发。"
+

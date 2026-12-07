@@ -1,0 +1,164 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/time_picker.rst:2
+msgid "TimePicker"
+msgstr "TimePicker"
+
+#: ../../source/declarative/components/time_picker.rst:4
+msgid ""
+"``xtk_time_picker`` displays a time button that opens a looping-wheel "
+"flyout for hour, minute, and optional AM/PM selection — register "
+"``flux_controls_use(&flux_ctrl_timepicker)``."
+msgstr ""
+"``xtk_time_picker`` 显示一个时间选择按钮，点击后弹出循环滚轮浮层以选择小时、分钟及可选的上/下午（AM/PM）；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_timepicker)`` 。"
+
+#: ../../source/declarative/components/time_picker.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/time_picker.rst:24
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/time_picker.rst:27
+msgid "24-Hour Clock with 15-Minute Increments"
+msgstr "24 小时制与 15 分钟步长"
+
+#: ../../source/declarative/components/time_picker.rst:29
+msgid ""
+"Set ``.clock = XTK_CLOCK_24H`` to hide the AM/PM wheel and ``.step = 15``"
+" to snap the minute wheel to quarter-hour intervals:"
+msgstr "设置 ``.clock = XTK_CLOCK_24H`` 可隐藏上/下午滚轮，设置 ``.step = 15`` 可让分钟滚轮按一刻钟间隔步进："
+
+#: ../../source/declarative/components/time_picker.rst:52
+#, python-format
+msgid ""
+"When ``.has_time`` is ``false``, the button displays placeholder column "
+"labels instead of ``00:00``. Format ``minutes`` as ``%02d:%02d`` using "
+"``minutes / 60`` and ``minutes % 60``."
+msgstr ""
+"当 ``.has_time`` 为 ``false`` 时，按钮显示各列的占位标签而非 ``00:00`` 。可用 ``minutes / "
+"60`` 与 ``minutes % 60`` 按 ``%02d:%02d`` 格式化 ``minutes`` 。"
+
+#: ../../source/declarative/components/time_picker.rst:55
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/time_picker.rst:61
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/time_picker.rst:62
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/time_picker.rst:63
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/time_picker.rst:64
+msgid "``header``"
+msgstr "``header``"
+
+#: ../../source/declarative/components/time_picker.rst:65
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/time_picker.rst:66
+msgid "Optional label rendered above the picker button."
+msgstr "渲染在选择按钮上方的可选标题文本。"
+
+#: ../../source/declarative/components/time_picker.rst:67
+msgid "``has_time``"
+msgstr "``has_time``"
+
+#: ../../source/declarative/components/time_picker.rst:68
+#: ../../source/declarative/components/time_picker.rst:80
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/time_picker.rst:69
+msgid "``true`` to display ``minutes``, ``false`` to show unset placeholder text."
+msgstr "``true`` 时显示 ``minutes`` 对应的时间， ``false`` 时显示未设置占位文本。"
+
+#: ../../source/declarative/components/time_picker.rst:70
+msgid "``minutes``"
+msgstr "``minutes``"
+
+#: ../../source/declarative/components/time_picker.rst:71
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/time_picker.rst:72
+msgid "Time of day in minutes since midnight (``0``..``1439``)."
+msgstr "自午夜零点起算的分钟数（ ``0`` 至 ``1439`` ）。"
+
+#: ../../source/declarative/components/time_picker.rst:73
+msgid "``clock``"
+msgstr "``clock``"
+
+#: ../../source/declarative/components/time_picker.rst:74
+msgid "``XtkClock``"
+msgstr "``XtkClock``"
+
+#: ../../source/declarative/components/time_picker.rst:75
+msgid "``XTK_CLOCK_SYSTEM`` (default), ``XTK_CLOCK_12H``, or ``XTK_CLOCK_24H``."
+msgstr "``XTK_CLOCK_SYSTEM`` （默认）、 ``XTK_CLOCK_12H`` 或 ``XTK_CLOCK_24H`` 。"
+
+#: ../../source/declarative/components/time_picker.rst:76
+msgid "``step``"
+msgstr "``step``"
+
+#: ../../source/declarative/components/time_picker.rst:77
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/time_picker.rst:78
+msgid "Minute wheel increment in minutes (defaults to ``1`` when ``<= 0``)."
+msgstr "分钟滚轮步长，单位为分钟（ ``<= 0`` 时默认为 ``1`` ）。"
+
+#: ../../source/declarative/components/time_picker.rst:79
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/time_picker.rst:81
+msgid "Disables opening the flyout when ``true``."
+msgstr "为 ``true`` 时禁止打开弹出滚轮。"
+
+#: ../../source/declarative/components/time_picker.rst:82
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/time_picker.rst:83
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/time_picker.rst:84
+msgid ""
+"Posted when the user accepts a time; ``msg.i`` holds minutes since "
+"midnight (``0``..``1439``)."
+msgstr "用户确认所选时间后投递； ``msg.i`` 为自午夜起算的分钟数（ ``0`` 至 ``1439`` ）。"
+
+#: ../../source/declarative/components/time_picker.rst:86
+msgid "See :doc:`date_picker` and :doc:`looping_selector` for related pickers."
+msgstr "相关选择器控件参见 :doc:`date_picker` 与 :doc:`looping_selector` 。"
+

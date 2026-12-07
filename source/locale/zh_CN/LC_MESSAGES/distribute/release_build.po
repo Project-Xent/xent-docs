@@ -1,0 +1,80 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/distribute/release_build.rst:2
+msgid "Building for Release"
+msgstr "编译发布版"
+
+#: ../../source/distribute/release_build.rst:4
+msgid "Before distributing your ``.exe`` to users, switch off development-time hot reload, hide the console window, and verify OS fallback behavior."
+msgstr "把 ``.exe`` 发给用户之前，请关掉开发期热重载、隐藏后台控制台黑框，并确认不同 Windows 版本下的兼容表现。"
+
+#: ../../source/distribute/release_build.rst:8
+msgid "1. Turn Off Hot Reload (``--hot=n``)"
+msgstr "1. 关闭热重载（ ``--hot=n`` ）"
+
+#: ../../source/distribute/release_build.rst:10
+msgid "Never distribute ``xent_dev.dll`` or ``*_view.dll`` hot-reload builds. Build in ``release`` mode with ``--hot=n`` (the default):"
+msgstr "不要把开发用的 ``xent_dev.dll`` 或 ``*_view.dll`` 发给用户。发布时请用默认的 ``--hot=n`` 搭配 ``release`` 模式编译："
+
+#: ../../source/distribute/release_build.rst:18
+msgid "``fluxent``, ``xent-kit``, ``xent-core``, and ``cwinrt`` link statically into a single self-contained ``.exe``, and unregistered controls are stripped out by the linker."
+msgstr "这样 ``fluxent`` 、 ``xent-kit`` 、 ``xent-core`` 和 ``cwinrt`` 会全部静态链接进单个独立的 ``.exe`` ，没注册的控件也会被链接器自动裁掉。"
+
+#: ../../source/distribute/release_build.rst:23
+msgid "2. Use the Windows GUI Subsystem"
+msgstr "2. 使用 Windows GUI 子系统"
+
+#: ../../source/distribute/release_build.rst:25
+msgid "To prevent a black console window from flashing behind your app when launched from Explorer:"
+msgstr "避免从资源管理器双击启动时背后弹出黑色命令行窗口："
+
+#: ../../source/distribute/release_build.rst:28
+msgid "Use ``WinMain`` as your entry point (or pass ``/ENTRY:mainCRTStartup`` under MSVC if you keep ``main``)."
+msgstr "用 ``WinMain`` 作为入口函数（如果保留 ``main`` ，在 MSVC 下可加 ``/ENTRY:mainCRTStartup`` ）。"
+
+#: ../../source/distribute/release_build.rst:30
+msgid "In Xmake, add ``add_rules(\"win.sdk.application\")`` or set ``set_kind(\"binary\")`` with ``add_ldflags(\"-mwindows\", {tools = {\"clang\", \"gcc\"}})`` (the ``fluxent.decl`` and ``fluxent.imp`` templates configure this for you)."
+msgstr "在 Xmake 中加上 ``add_rules(\"win.sdk.application\")`` ，或在 ``set_kind(\"binary\")`` 下配置 ``add_ldflags(\"-mwindows\", {tools = {\"clang\", \"gcc\"}})`` （官方的 ``fluxent.decl`` 和 ``fluxent.imp`` 模板已经默认配好）。"
+
+#: ../../source/distribute/release_build.rst:33
+msgid "When compiling directly with ``llvm-mingw`` ``clang``, pass ``-mwindows``."
+msgstr "直接用 ``llvm-mingw`` 的 ``clang`` 编译时，加上 ``-mwindows`` 参数。"
+
+#: ../../source/distribute/release_build.rst:36
+msgid "3. Check Target Windows Compatibility"
+msgstr "3. 确认目标 Windows 系统兼容性"
+
+#: ../../source/distribute/release_build.rst:38
+msgid "**Minimum OS**: Windows 10 version 1903 (Build 18362) or later, on ``x86_64`` or ``arm64``."
+msgstr "**最低系统版本** ：Windows 10 1903（Build 18362）及以上，支持 ``x86_64`` 与 ``arm64`` 。"
+
+#: ../../source/distribute/release_build.rst:40
+msgid "**Backdrops**: ``FLUX_BACKDROP_MICA``, ``MICA_ALT``, and ``ACRYLIC`` activate on Windows 11 Build 22621+ and fall back cleanly to solid theme colors on Windows 10 and high-contrast sessions."
+msgstr "**背景材质** ： ``FLUX_BACKDROP_MICA`` 、 ``MICA_ALT`` 和 ``ACRYLIC`` 在 Windows 11 Build 22621+ 上生效，在 Windows 10 或高对比度主题下会自动退回纯色主题背景。"
+
+#: ../../source/distribute/release_build.rst:43
+msgid "**Toast notifications**: If your app calls ``flux_toast_show``, have your installer (Inno Setup, WiX, MSIX, or NSIS) create a Start Menu shortcut carrying the same ``AppUserModelID``."
+msgstr "**桌面通知（Toast）** ：如果调用了 ``flux_toast_show`` ，请让安装程序（Inno Setup、WiX、MSIX 或 NSIS）在开始菜单创建带有相同 ``AppUserModelID`` 的快捷方式。"
+
+#: ../../source/distribute/release_build.rst:47
+msgid "Next, embed your application icon and high-DPI manifest in :doc:`icon_and_dpi`."
+msgstr "接下来在 :doc:`应用图标与高分屏设置 <icon_and_dpi>` 中嵌入程序图标与高分屏清单。"
+

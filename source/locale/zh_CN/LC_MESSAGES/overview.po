@@ -1,0 +1,164 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/overview.rst:2
+msgid "Overview"
+msgstr "概览"
+
+#: ../../source/overview.rst:4
+msgid "Xent splits a desktop application into three C23 libraries. In day-to-day code you only include headers from ``xent-kit`` and ``fluxent``."
+msgstr "Xent 由三个 C23 库组成。日常写应用时，你只需要包含 ``xent-kit`` 和 ``fluxent`` 的头文件。"
+
+#: ../../source/overview.rst:8
+msgid "Packages"
+msgstr "三个包的职责"
+
+#: ../../source/overview.rst:14
+msgid "Package"
+msgstr "包名"
+
+#: ../../source/overview.rst:15
+msgid "Header"
+msgstr "头文件"
+
+#: ../../source/overview.rst:16
+msgid "What It Does"
+msgstr "作用"
+
+#: ../../source/overview.rst:17
+msgid "``xent-core``"
+msgstr "``xent-core``"
+
+#: ../../source/overview.rst:18
+msgid "Pulled automatically"
+msgstr "作为依赖自动拉取"
+
+#: ../../source/overview.rst:19
+msgid "Computes layout (Flex, Grid, stack, absolute), text sizing, and right-to-left mirroring."
+msgstr "负责布局计算（Flex、Grid、堆叠、绝对定位）、文本尺寸测量以及从右到左（RTL）翻转。"
+
+#: ../../source/overview.rst:21
+msgid "``xent-kit``"
+msgstr "``xent-kit``"
+
+#: ../../source/overview.rst:22
+msgid "``<xtk/xtk.h>`` or ``<xtk/xtk_controls.h>``"
+msgstr "``<xtk/xtk.h>`` 或 ``<xtk/xtk_controls.h>``"
+
+#: ../../source/overview.rst:23
+msgid "Defines the built-in controls, properties, events, and both UI programming styles."
+msgstr "定义内置控件、属性、事件，并提供声明式和命令式两套界面接口。"
+
+#: ../../source/overview.rst:25
+msgid "``fluxent``"
+msgstr "``fluxent``"
+
+#: ../../source/overview.rst:26
+msgid "``<fluxent/fluxent.h>``"
+msgstr "``<fluxent/fluxent.h>``"
+
+#: ../../source/overview.rst:27
+msgid "Runs the Windows 10 1903+ window, Direct2D/DirectWrite rendering, Mica and Acrylic backdrops, input, accessibility, file dialogs, system tray, and the event loop."
+msgstr "提供 Windows 10 1903+ 原生窗口、Direct2D/DirectWrite 绘制、Mica 与 Acrylic 背景材质、输入、无障碍、文件对话框、系统托盘以及主事件循环。"
+
+#: ../../source/overview.rst:32
+msgid "Registering Controls"
+msgstr "按需注册控件"
+
+#: ../../source/overview.rst:34
+msgid "Each built-in control lives in its own module inside ``<fluxent/flux_controls.h>``. At startup, register the controls your app uses so the linker can strip everything else out of your ``.exe``:"
+msgstr "每个内置控件在 ``<fluxent/flux_controls.h>`` 中都是独立的模块。程序启动时注册你用到的控件，没注册的控件会在链接时自动剔除，减小 ``.exe`` 体积："
+
+#: ../../source/overview.rst:46
+msgid "If a control depends on internal helper controls, ``flux_controls_use`` registers them for you. While prototyping—or in large apps that use most of the catalog—you can register every control at once:"
+msgstr "控件内部依赖的子控件会由 ``flux_controls_use`` 自动顺带注册。快速试写原型或大型应用需要用到大部分控件时，也可以一次性全部注册："
+
+#: ../../source/overview.rst:56
+msgid "Register your controls before opening the window. Creating a control whose module was not registered will fail the UI update."
+msgstr "请在打开窗口前完成控件注册。创建未注册的控件会导致界面更新失败。"
+
+#: ../../source/overview.rst:60
+msgid "Choose Your Style: Declarative or Imperative"
+msgstr "选择写法：声明式还是命令式"
+
+#: ../../source/overview.rst:62
+msgid "Xent supports two ways to write your UI on top of the exact same native controls and window features. Pick one at the start of a project:"
+msgstr "Xent 在同一套原生控件和窗口功能之上提供两种写法。开新项目时选定其中一种即可："
+
+#: ../../source/overview.rst:70
+msgid "Declarative (``fluxent.decl``)"
+msgstr "声明式（ ``fluxent.decl`` ）"
+
+#: ../../source/overview.rst:71
+msgid "Imperative (``fluxent.imp``)"
+msgstr "命令式（ ``fluxent.imp`` ）"
+
+#: ../../source/overview.rst:72
+msgid "**How it works**"
+msgstr "**怎么写**"
+
+#: ../../source/overview.rst:73
+msgid "Keep your state in a C ``struct``, handle messages in ``update()``, and return the current UI from ``view()``."
+msgstr "把状态放在一个 C ``struct`` 里，在 ``update()`` 里处理消息，由 ``view()`` 返回当前界面树。"
+
+#: ../../source/overview.rst:75
+msgid "Create controls inside a transaction, store ``XtkCtrl`` handles, and call setters from event callbacks."
+msgstr "在事务里创建控件，自己保存 ``XtkCtrl`` 句柄，在事件回调里直接调 setter 改属性。"
+
+#: ../../source/overview.rst:77
+msgid "**Main header**"
+msgstr "**主要入口**"
+
+#: ../../source/overview.rst:78
+msgid "``<xtk/xtk.h>`` + ``flux_run(...)``"
+msgstr "``<xtk/xtk.h>`` + ``flux_run(...)``"
+
+#: ../../source/overview.rst:79
+msgid "``<xtk/xtk_controls.h>`` + ``XtkScene`` / ``XtkTxn``"
+msgstr "``<xtk/xtk_controls.h>`` + ``XtkScene`` / ``XtkTxn``"
+
+#: ../../source/overview.rst:80
+msgid "**Best for**"
+msgstr "**适合场景**"
+
+#: ../../source/overview.rst:81
+msgid "Most desktop apps, forms, settings panels, and multi-page tools. Less boilerplate and no manual handle tracking."
+msgstr "绝大多数桌面应用、表单、设置面板与多页工具。样板代码少，不用手动管理控件句柄。"
+
+#: ../../source/overview.rst:83
+msgid "Plugging UI into an existing callback- or tick-driven C codebase where you want direct handle control."
+msgstr "把界面接入现有的回调式或逐帧驱动 C 工程，需要直接拿着句柄精细控制每次更新。"
+
+#: ../../source/overview.rst:86
+msgid "If you are not sure which one to pick, start with **Declarative**."
+msgstr "拿不准选哪个的话，直接从 **声明式** 开始。"
+
+#: ../../source/overview.rst:88
+msgid "Set up your compiler and run a project template in :doc:`quickstart` (or use the prebuilt archive in :doc:`sdk`)."
+msgstr "前往 :doc:`快速开始 <quickstart>` 配好编译器并跑通项目模板（或使用 :doc:`预编译 SDK <sdk>` ）。"
+
+#: ../../source/overview.rst:90
+msgid "Go to the **Declarative** track: :doc:`declarative/basics` and :doc:`declarative/components/index`."
+msgstr "进入 **声明式** 路线： :doc:`声明式基础 <declarative/basics>` 与 :doc:`声明式控件 <declarative/components/index>` 。"
+
+#: ../../source/overview.rst:92
+msgid "Go to the **Imperative** track: :doc:`imperative/basics` and :doc:`imperative/components/index`."
+msgstr "进入 **命令式** 路线： :doc:`命令式基础 <imperative/basics>` 与 :doc:`命令式控件 <imperative/components/index>` 。"
+

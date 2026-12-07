@@ -1,0 +1,129 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/tooltip.rst:2
+msgid "ToolTip"
+msgstr "ToolTip"
+
+#: ../../source/declarative/components/tooltip.rst:4
+msgid ""
+"``xtk_tooltip`` attaches a hover and keyboard-focus tooltip string to any"
+" ``XtkEl *`` — no extra module registration is required (register "
+"``flux_controls_use(&flux_ctrl_tooltip)`` if exposing standalone tooltip "
+"UI Automation classes)."
+msgstr ""
+"``xtk_tooltip`` 为任意 ``XtkEl *`` 附加鼠标悬停与键盘焦点提示文本，无需额外注册模块（若需暴露独立的工具提示 UI "
+"Automation 类，可注册 ``flux_controls_use(&flux_ctrl_tooltip)`` ）。"
+
+#: ../../source/declarative/components/tooltip.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/tooltip.rst:18
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/tooltip.rst:21
+msgid "Icon-Only Buttons with Tooltip and Accessible Name"
+msgstr "同时附加工具提示与无障碍名称的纯图标按钮"
+
+#: ../../source/declarative/components/tooltip.rst:23
+msgid ""
+"Icon-only controls have no visible text label. Wrap them with both "
+"``xtk_automation`` (so screen readers announce a concise control name) "
+"and ``xtk_tooltip`` (so sighted pointer/keyboard users see a hover hint):"
+msgstr ""
+"纯图标控件没有可见的文字标签。建议同时用 ``xtk_automation`` （让读屏软件播报简明的控件名称）与 ``xtk_tooltip``"
+" （为使用鼠标或键盘的用户显示悬停提示）进行包裹："
+
+#: ../../source/declarative/components/tooltip.rst:38
+msgid "Conditional or Dynamic Tooltips"
+msgstr "按条件显示或动态格式化提示文本"
+
+#: ../../source/declarative/components/tooltip.rst:40
+msgid ""
+"Pass a dynamic string formatted with ``xtk_fmt``, or pass ``NULL`` when "
+"no tooltip should appear:"
+msgstr "可传入由 ``xtk_fmt`` 动态格式化的字符串；不需要显示提示时传入 ``NULL`` 即可："
+
+#: ../../source/declarative/components/tooltip.rst:51
+msgid "Function Parameters"
+msgstr "函数参数"
+
+#: ../../source/declarative/components/tooltip.rst:53
+msgid "``XtkEl *xtk_tooltip(XtkUi *ui, XtkEl *el, char const *text)``"
+msgstr "``XtkEl *xtk_tooltip(XtkUi *ui, XtkEl *el, char const *text)``"
+
+#: ../../source/declarative/components/tooltip.rst:59
+msgid "Parameter"
+msgstr "参数"
+
+#: ../../source/declarative/components/tooltip.rst:60
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/tooltip.rst:61
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/tooltip.rst:62
+msgid "``ui``"
+msgstr "``ui``"
+
+#: ../../source/declarative/components/tooltip.rst:63
+msgid "``XtkUi *``"
+msgstr "``XtkUi *``"
+
+#: ../../source/declarative/components/tooltip.rst:64
+msgid "Active frame UI builder (copies ``text`` into the per-frame arena)."
+msgstr "当前帧的 UI 构建器（会将 ``text`` 复制到帧内存池中）。"
+
+#: ../../source/declarative/components/tooltip.rst:65
+msgid "``el``"
+msgstr "``el``"
+
+#: ../../source/declarative/components/tooltip.rst:66
+msgid "``XtkEl *``"
+msgstr "``XtkEl *``"
+
+#: ../../source/declarative/components/tooltip.rst:67
+msgid "Target element to decorate; returned unchanged so wrappers compose inline."
+msgstr "要附加提示的目标元素；原样返回该指针，便于多个包装函数内联嵌套调用。"
+
+#: ../../source/declarative/components/tooltip.rst:68
+msgid "``text``"
+msgstr "``text``"
+
+#: ../../source/declarative/components/tooltip.rst:69
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/tooltip.rst:70
+msgid ""
+"UTF-8 tooltip text shown on pointer hover, or ``NULL`` / ``\"\"`` to "
+"clear it."
+msgstr "鼠标悬停时显示的 UTF-8 提示文本；传 ``NULL`` 或 ``\"\"`` 可清除提示。"
+
+#: ../../source/declarative/components/tooltip.rst:72
+msgid ""
+"See :doc:`teaching_tip` when your callout needs interactive buttons or "
+"persistent dismissal."
+msgstr "若提示浮层需要带交互按钮或保持显示直至用户关闭，请参见 :doc:`teaching_tip` 。"
+

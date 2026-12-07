@@ -6,11 +6,6 @@ _workspace = os.path.abspath(os.path.join(_here, "..", ".."))
 
 
 def _compiler():
-    """Prefer a Clang whose default target is the Windows SDK.
-
-    ``clang`` on PATH may be a MinGW build. Its headers do not parse
-    ``<windows.h>``, which the Fluxent reference includes.
-    """
     if os.name == "nt":
         preferred = os.path.join(
             os.environ.get("ProgramFiles", r"C:\Program Files"),
@@ -22,11 +17,12 @@ def _compiler():
             return preferred
     return shutil.which("clang")
 
+
 project = "Xent"
 author = "Project Xent"
 copyright = "2026, Project Xent"
-release = "0.4.0"
-version = "0.4.0"
+release = "0.4.2"
+version = "0.4.2"
 
 extensions = ["hawkmoth"]
 primary_domain = "c"
@@ -34,10 +30,25 @@ templates_path = ["_templates"]
 exclude_patterns = []
 locale_dirs = ["locale/"]
 gettext_compact = False
-html_theme = "library"
+
+html_theme = "alabaster"
 html_theme_options = {
     "description": "Native cross-platform UI in C23.",
-    "show_version": True,
+    "fixed_sidebar": True,
+    "page_width": "1120px",
+    "sidebar_width": "252px",
+    "show_relbars": True,
+    "show_powered_by": False,
+    "github_button": False,
+    "sidebar_collapse": True,
+    "font_family": (
+        'Georgia, "Source Han Serif SC", "Noto Serif CJK SC", '
+        '"Songti SC", "STSong", "SimSun", serif'
+    ),
+    "code_font_family": (
+        'ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, '
+        '"SF Mono", Menlo, "DejaVu Sans Mono", monospace'
+    ),
 }
 html_sidebars = {
     "**": [
@@ -49,6 +60,7 @@ html_sidebars = {
     ]
 }
 html_static_path = ["_static"]
+html_js_files = ["codecopy.js"]
 
 hawkmoth_root = _workspace
 hawkmoth_compiler = _compiler()
@@ -57,6 +69,7 @@ hawkmoth_clang = [
     "-I" + os.path.join(_workspace, "xent-core", "include"),
     "-I" + os.path.join(_workspace, "xent-kit", "include"),
     "-I" + os.path.join(_workspace, "fluxent", "include"),
+    "-I" + os.path.join(_workspace, "fluxent", "dev", "include"),
     "-I" + os.path.join(_workspace, "cwinrt", "include"),
 ]
 if os.name == "nt":

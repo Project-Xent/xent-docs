@@ -1,0 +1,196 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/combo_box.rst:2
+msgid "ComboBox"
+msgstr "ComboBox"
+
+#: ../../source/declarative/components/combo_box.rst:4
+msgid ""
+"``xtk_combo`` presents a compact drop-down button that opens a scrollable"
+" list of options, with optional inline text entry — register "
+"``flux_controls_use(&flux_ctrl_combo)``."
+msgstr ""
+"``xtk_combo`` 提供紧凑的下拉选择按钮，点击后弹出可滚动选项列表，并可选开启内联文本输入——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_combo)`` 。"
+
+#: ../../source/declarative/components/combo_box.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/combo_box.rst:25
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/combo_box.rst:28
+msgid "Editable ComboBox"
+msgstr "可编辑下拉框"
+
+#: ../../source/declarative/components/combo_box.rst:30
+msgid ""
+"Set ``.editable = true`` to let users either pick a predefined item "
+"(posting ``msg.i`` to ``.select``) or type any custom value and press "
+"``Enter`` (posting a temporary ``char const *`` in ``msg.ptr`` to "
+"``.submit``):"
+msgstr ""
+"设 ``.editable = true`` 后，用户既可以从列表中选择预设项（将索引写入 ``msg.i`` 投递给 ``.select`` "
+"），也可以输入自定义内容后按 ``Enter`` 提交（将临时 ``char const *`` 写入 ``msg.ptr`` 投递给 "
+"``.submit`` ）："
+
+#: ../../source/declarative/components/combo_box.rst:51
+msgid "Caching Large Static Option Lists"
+msgstr "缓存大型静态选项列表"
+
+#: ../../source/declarative/components/combo_box.rst:53
+#, python-brace-format
+msgid ""
+"When ``items`` points to a long static or model-owned array (such as "
+"installed font families), attach ``.version = {.ptr = kFonts, .revision ="
+" 1}`` so ``xtk_combo`` skips duplicating and diffing the string array on "
+"subsequent frames."
+msgstr ""
+"当 ``items`` 指向较长的静态数组或模型持久持有的数组（如系统已安装字体名列表）时，可设置 ``.version = {.ptr = "
+"kFonts, .revision = 1}`` ，让 ``xtk_combo`` 在后续帧中跳过字符串数组的复制与对比。"
+
+#: ../../source/declarative/components/combo_box.rst:56
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/combo_box.rst:58
+msgid ""
+"The ``placeholder`` argument to ``xtk_combo(ui, placeholder, desc)`` is "
+"displayed when ``sel < 0`` (and ``content`` is empty in editable mode)."
+msgstr ""
+"``xtk_combo(ui, placeholder, desc)`` 的 ``placeholder`` 参数会在 ``sel < 0`` "
+"时显示（可编辑模式下还要求 ``content`` 为空）。"
+
+#: ../../source/declarative/components/combo_box.rst:64
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/combo_box.rst:65
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/combo_box.rst:66
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/combo_box.rst:67
+msgid "``items``"
+msgstr "``items``"
+
+#: ../../source/declarative/components/combo_box.rst:68
+msgid "``char const *const *``"
+msgstr "``char const *const *``"
+
+#: ../../source/declarative/components/combo_box.rst:69
+msgid "Array of ``nitem`` UTF-8 option strings."
+msgstr "包含 ``nitem`` 个 UTF-8 选项字符串的数组。"
+
+#: ../../source/declarative/components/combo_box.rst:70
+msgid "``nitem``"
+msgstr "``nitem``"
+
+#: ../../source/declarative/components/combo_box.rst:71
+#: ../../source/declarative/components/combo_box.rst:74
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/combo_box.rst:72
+msgid "Number of entries in ``items``."
+msgstr "``items`` 中的条目数。"
+
+#: ../../source/declarative/components/combo_box.rst:73
+msgid "``sel``"
+msgstr "``sel``"
+
+#: ../../source/declarative/components/combo_box.rst:75
+msgid "Zero-based selected item index, or ``-1`` when nothing is selected."
+msgstr "从 0 开始的当前选中项索引；未选中任何项时为 ``-1`` 。"
+
+#: ../../source/declarative/components/combo_box.rst:76
+msgid "``editable``"
+msgstr "``editable``"
+
+#: ../../source/declarative/components/combo_box.rst:77
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/combo_box.rst:78
+msgid "Turns the combo box into a hybrid text box + dropdown list when ``true``."
+msgstr "为 ``true`` 时将下拉框变为文本框加下拉列表的组合模式。"
+
+#: ../../source/declarative/components/combo_box.rst:79
+msgid "``content``"
+msgstr "``content``"
+
+#: ../../source/declarative/components/combo_box.rst:80
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/combo_box.rst:81
+msgid "Optional text displayed in editable mode."
+msgstr "可编辑模式下显示的当前文本。"
+
+#: ../../source/declarative/components/combo_box.rst:82
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/combo_box.rst:83
+#: ../../source/declarative/components/combo_box.rst:86
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/combo_box.rst:84
+msgid ""
+"Posted when an item is chosen from the list; ``msg.i`` is the zero-based "
+"index."
+msgstr "从列表中选中某项时投递； ``msg.i`` 为从 0 开始的索引。"
+
+#: ../../source/declarative/components/combo_box.rst:85
+msgid "``submit``"
+msgstr "``submit``"
+
+#: ../../source/declarative/components/combo_box.rst:87
+msgid ""
+"Posted on ``Enter`` in editable mode; ``msg.ptr`` holds the submitted "
+"``char const *``."
+msgstr "可编辑模式下按 ``Enter`` 时投递； ``msg.ptr`` 为提交的临时 ``char const *`` 。"
+
+#: ../../source/declarative/components/combo_box.rst:88
+msgid "``version``"
+msgstr "``version``"
+
+#: ../../source/declarative/components/combo_box.rst:89
+msgid "``XtkModelVer``"
+msgstr "``XtkModelVer``"
+
+#: ../../source/declarative/components/combo_box.rst:90
+#, python-brace-format
+msgid "Optional ``{ptr, revision}`` token for persistent ``items`` arrays."
+msgstr "持久化 ``items`` 数组可选用的 ``{ptr, revision}`` 版本标记。"
+
+#: ../../source/declarative/components/combo_box.rst:92
+msgid ""
+"See :doc:`/declarative/basics` for shared sizing and accessibility "
+"wrappers."
+msgstr "通用尺寸与无障碍包装器详见 :doc:`/declarative/basics` 。"
+

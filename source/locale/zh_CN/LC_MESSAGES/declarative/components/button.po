@@ -1,0 +1,167 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/button.rst:2
+msgid "Button & RepeatButton"
+msgstr "Button 与 RepeatButton"
+
+#: ../../source/declarative/components/button.rst:4
+msgid ""
+"Trigger immediate actions with ``xtk_button`` (register "
+"``flux_controls_use(&flux_ctrl_button)``) or fire repeated ticks while "
+"held down with ``xtk_repeat`` (register "
+"``flux_controls_use(&flux_ctrl_repeat)``)."
+msgstr ""
+"用 ``xtk_button`` 触发即时操作（需注册 ``flux_controls_use(&flux_ctrl_button)`` ），或用"
+" ``xtk_repeat`` 在按住期间连续触发事件（需注册 ``flux_controls_use(&flux_ctrl_repeat)`` "
+"）。"
+
+#: ../../source/declarative/components/button.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/button.rst:22
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/button.rst:25
+msgid "Button Styles"
+msgstr "按钮样式"
+
+#: ../../source/declarative/components/button.rst:27
+msgid "``XtkButtonDesc.style`` selects one of the four WinUI button appearances:"
+msgstr "``XtkButtonDesc.style`` 用于选择四种 WinUI 按钮外观之一："
+
+#: ../../source/declarative/components/button.rst:43
+msgid "Buttons with Icons and Icon-Only Buttons"
+msgstr "带图标按钮与纯图标按钮"
+
+#: ../../source/declarative/components/button.rst:45
+msgid ""
+"Pass a Fluent icon name (or UTF-8 glyph codepoint) in ``.icon``. For an "
+"icon-only button, pass ``NULL`` as ``label`` and attach an accessible "
+"name with ``xtk_automation``:"
+msgstr ""
+"在 ``.icon`` 中传入 Fluent 图标名称（或 UTF-8 字形码点）。创建纯图标按钮时，将 ``label`` 传为 "
+"``NULL`` ，并用 ``xtk_automation`` 补充无障碍名称供屏幕阅读器朗读："
+
+#: ../../source/declarative/components/button.rst:58
+msgid "Hold-to-Repeat (``xtk_repeat``)"
+msgstr "按住连发（ ``xtk_repeat`` ）"
+
+#: ../../source/declarative/components/button.rst:60
+msgid ""
+"``xtk_repeat`` uses the same ``XtkButtonDesc`` and posts ``.click`` on "
+"initial press and repeatedly on the system auto-repeat interval while "
+"held:"
+msgstr ""
+"``xtk_repeat`` 共用同一个 ``XtkButtonDesc`` ，在初次按下时投递一次 ``.click`` "
+"，按住不放期间按系统连发间隔持续投递："
+
+#: ../../source/declarative/components/button.rst:67
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/button.rst:69
+msgid ""
+"Both ``xtk_button(ui, label, desc)`` and ``xtk_repeat(ui, label, desc)`` "
+"accept ``XtkButtonDesc``:"
+msgstr ""
+"``xtk_button(ui, label, desc)`` 和 ``xtk_repeat(ui, label, desc)`` 均接收 "
+"``XtkButtonDesc`` ："
+
+#: ../../source/declarative/components/button.rst:75
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/button.rst:76
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/button.rst:77
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/button.rst:78
+msgid "``style``"
+msgstr "``style``"
+
+#: ../../source/declarative/components/button.rst:79
+msgid "``XtkButtonStyle``"
+msgstr "``XtkButtonStyle``"
+
+#: ../../source/declarative/components/button.rst:80
+msgid ""
+"``XTK_BUTTON_STANDARD`` (default), ``XTK_BUTTON_SUBTLE``, "
+"``XTK_BUTTON_TEXT``, or ``XTK_BUTTON_ACCENT``."
+msgstr ""
+"``XTK_BUTTON_STANDARD`` （默认）、 ``XTK_BUTTON_SUBTLE`` 、 ``XTK_BUTTON_TEXT``"
+" 或 ``XTK_BUTTON_ACCENT`` 。"
+
+#: ../../source/declarative/components/button.rst:81
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/button.rst:82
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/button.rst:83
+msgid "Disables pointer and keyboard invocation when ``true``."
+msgstr "为 ``true`` 时禁用鼠标点击与键盘触发。"
+
+#: ../../source/declarative/components/button.rst:84
+msgid "``icon``"
+msgstr "``icon``"
+
+#: ../../source/declarative/components/button.rst:85
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/button.rst:86
+msgid ""
+"Optional leading Fluent icon name (such as ``\"Save\"``) or UTF-8 glyph "
+"string."
+msgstr "可选的前置 Fluent 图标名称（如 ``\"Save\"`` ）或 UTF-8 字形字符串。"
+
+#: ../../source/declarative/components/button.rst:87
+msgid "``click``"
+msgstr "``click``"
+
+#: ../../source/declarative/components/button.rst:88
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/button.rst:89
+msgid ""
+"Posted when clicked (or on each repeat tick for ``xtk_repeat``). Pre-"
+"filled payload fields are preserved."
+msgstr "点击时（或 ``xtk_repeat`` 每次连发时）投递，预先填入的载荷字段会原样保留。"
+
+#: ../../source/declarative/components/button.rst:91
+msgid ""
+"For toggleable buttons, see :doc:`split_button` (``xtk_togglesplit``), "
+":doc:`command_bar` (``xtk_appbartoggle``), and :doc:`toggle_switch`. See "
+":doc:`/declarative/basics` for shared wrappers."
+msgstr ""
+"需要可切换选中态的按钮时，请参考 :doc:`split_button` （ ``xtk_togglesplit`` ）、 "
+":doc:`command_bar` （ ``xtk_appbartoggle`` ）与 :doc:`toggle_switch` 。通用包装器见"
+" :doc:`/declarative/basics` 。"
+

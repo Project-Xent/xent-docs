@@ -1,0 +1,181 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/progress.rst:2
+msgid "ProgressBar & ProgressRing"
+msgstr "ProgressBar 与 ProgressRing"
+
+#: ../../source/declarative/components/progress.rst:4
+msgid ""
+"Show determinate completion percentages or indeterminate background "
+"activity with ``xtk_progress`` (register "
+"``flux_controls_use(&flux_ctrl_progress)``) and ``xtk_progressring`` "
+"(register ``flux_controls_use(&flux_ctrl_progressring)``)."
+msgstr ""
+"使用 ``xtk_progress`` （注册 ``flux_controls_use(&flux_ctrl_progress)`` ）与 "
+"``xtk_progressring`` （注册 ``flux_controls_use(&flux_ctrl_progressring)`` "
+"）展示确定进度的完成百分比或不确定时长的后台活动。"
+
+#: ../../source/declarative/components/progress.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/progress.rst:15
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/progress.rst:18
+msgid "Indeterminate Activity and Paused / Error States"
+msgstr "不确定进度与暂停 / 错误状态"
+
+#: ../../source/declarative/components/progress.rst:20
+msgid ""
+"Set ``.indeterminate = true`` when total duration is unknown. "
+"``xtk_progress`` also supports ``XTK_PROGRESS_PAUSED`` and "
+"``XTK_PROGRESS_ERROR`` visual states in both determinate and "
+"indeterminate modes:"
+msgstr ""
+"总耗时未知时可设置 ``.indeterminate = true`` 。无论是确定模式还是不确定模式， ``xtk_progress`` 都支持"
+" ``XTK_PROGRESS_PAUSED`` 与 ``XTK_PROGRESS_ERROR`` 视觉状态："
+
+#: ../../source/declarative/components/progress.rst:35
+msgid "Sizing and Stopping ``ProgressRing``"
+msgstr "调整 ``ProgressRing`` 尺寸与停止旋转"
+
+#: ../../source/declarative/components/progress.rst:37
+msgid ""
+"Resize a ``ProgressRing`` with ``xtk_sized``, and set ``.inactive = "
+"true`` to stop spinning and hide an indeterminate ring without unmounting"
+" its layout slot:"
+msgstr ""
+"使用 ``xtk_sized`` 可调整 ``ProgressRing`` 的尺寸；设置 ``.inactive = true`` "
+"可停止旋转并隐藏不确定模式的进度环，同时保留其布局占位："
+
+#: ../../source/declarative/components/progress.rst:54
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/progress.rst:56
+msgid ""
+"Both ``xtk_progress(ui, desc)`` and ``xtk_progressring(ui, desc)`` accept"
+" ``XtkProgressDesc``:"
+msgstr ""
+"``xtk_progress(ui, desc)`` 与 ``xtk_progressring(ui, desc)`` 均接收 "
+"``XtkProgressDesc`` ："
+
+#: ../../source/declarative/components/progress.rst:62
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/progress.rst:63
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/progress.rst:64
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/progress.rst:65
+msgid "``value``"
+msgstr "``value``"
+
+#: ../../source/declarative/components/progress.rst:66
+#: ../../source/declarative/components/progress.rst:69
+#: ../../source/declarative/components/progress.rst:84
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/declarative/components/progress.rst:67
+msgid "Current progress value within ``[min, max]``."
+msgstr "位于 ``[min, max]`` 区间内的当前进度值。"
+
+#: ../../source/declarative/components/progress.rst:68
+msgid "``min``, ``max``"
+msgstr "``min``, ``max``"
+
+#: ../../source/declarative/components/progress.rst:70
+msgid "Range bounds (``max`` defaults to ``100.0f`` when left at ``0.0f``)."
+msgstr "进度范围上下界（ ``max`` 留为 ``0.0f`` 时默认为 ``100.0f`` ）。"
+
+#: ../../source/declarative/components/progress.rst:71
+msgid "``indeterminate``"
+msgstr "``indeterminate``"
+
+#: ../../source/declarative/components/progress.rst:72
+#: ../../source/declarative/components/progress.rst:78
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/progress.rst:73
+msgid "Plays continuous indeterminate animation instead of a percentage fill."
+msgstr "播放连续的不确定进度动画，而非按百分比填充。"
+
+#: ../../source/declarative/components/progress.rst:74
+msgid "``state``"
+msgstr "``state``"
+
+#: ../../source/declarative/components/progress.rst:75
+msgid "``XtkProgressState``"
+msgstr "``XtkProgressState``"
+
+#: ../../source/declarative/components/progress.rst:76
+msgid ""
+"``XTK_PROGRESS_NORMAL`` (default), ``XTK_PROGRESS_PAUSED``, or "
+"``XTK_PROGRESS_ERROR`` (``xtk_progress``)."
+msgstr ""
+"``XTK_PROGRESS_NORMAL`` （默认）、 ``XTK_PROGRESS_PAUSED`` 或 "
+"``XTK_PROGRESS_ERROR`` （仅 ``xtk_progress`` ）。"
+
+#: ../../source/declarative/components/progress.rst:77
+msgid "``inactive``"
+msgstr "``inactive``"
+
+#: ../../source/declarative/components/progress.rst:79
+msgid "Halts and hides ``xtk_progressring`` when ``true``."
+msgstr "为 ``true`` 时停止动画并隐藏 ``xtk_progressring`` 。"
+
+#: ../../source/declarative/components/progress.rst:80
+msgid "``padding``"
+msgstr "``padding``"
+
+#: ../../source/declarative/components/progress.rst:81
+msgid "``XentInsets``"
+msgstr "``XentInsets``"
+
+#: ../../source/declarative/components/progress.rst:82
+msgid "Optional track padding on ``xtk_progress``."
+msgstr "``xtk_progress`` 轨道的可选内边距。"
+
+#: ../../source/declarative/components/progress.rst:83
+msgid "``border_width``"
+msgstr "``border_width``"
+
+#: ../../source/declarative/components/progress.rst:85
+msgid "Optional track border thickness on ``xtk_progress``."
+msgstr "``xtk_progress`` 轨道的可选边框宽度。"
+
+#: ../../source/declarative/components/progress.rst:87
+msgid ""
+"See :doc:`/declarative/basics` for attaching ``XtkAutomation`` live-"
+"region or status descriptions."
+msgstr ""
+"为进度控件附加 ``XtkAutomation`` 动态区域（live-region）或状态说明的做法参见 "
+":doc:`/declarative/basics` 。"
+

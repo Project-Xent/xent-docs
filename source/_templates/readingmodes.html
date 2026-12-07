@@ -1,8 +1,8 @@
-<h3>{{ _('Reading Mode') }}</h3>
-<button type="button" onclick="toggleMode(null);">{{ _('Auto') }}</button>
-<button type="button" onclick="toggleMode('light');">{{ _('Light') }}</button>
-<button type="button" onclick="toggleMode('sepia');">{{ _('Sepia') }}</button>
-<button type="button" onclick="toggleMode('dark');">{{ _('Dark') }}</button>
-<noscript>
-  <div>{{ _('JavaScript is required to toggle reading modes') }}.</div>
-</noscript>
+<div class="reading-modes">
+  <h3>{{ _('Theme') }}</h3>
+  <div class="mode-switch" role="group" aria-label="{{ _('Theme') }}">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">{{ _('Auto') }}</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">{{ _('Light') }}</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">{{ _('Dark') }}</button>
+  </div>
+</div>

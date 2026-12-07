@@ -1,0 +1,170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/calendar_view.rst:2
+msgid "CalendarView"
+msgstr "CalendarView"
+
+#: ../../source/declarative/components/calendar_view.rst:4
+msgid ""
+"``xtk_calendar_view`` renders an interactive month, year, and decade "
+"calendar grid with single or multiple date selection — register "
+"``flux_controls_use(&flux_ctrl_calendar)`` (and "
+"``flux_controls_use(&flux_ctrl_calday)`` for UI Automation day items)."
+msgstr ""
+"``xtk_calendar_view`` 绘制支持月、年、十年视图切换的可交互日历网格，支持单选或多选日期——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_calendar)`` （以及用于日期单元格 UI Automation 的 "
+"``flux_controls_use(&flux_ctrl_calday)`` ）。"
+
+#: ../../source/declarative/components/calendar_view.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/calendar_view.rst:21
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/calendar_view.rst:24
+msgid "Handling Single vs. Multiple Date Selection"
+msgstr "处理日期单选与多选"
+
+#: ../../source/declarative/components/calendar_view.rst:26
+msgid ""
+"Clicking a day toggles it and posts ``.select`` with the packed "
+"``YYYYMMDD`` date in ``msg.i`` and whether the date is now selected in "
+"``msg.b``:"
+msgstr ""
+"点击某一天会切换其选中状态并投递 ``.select`` ，其中 ``msg.i`` 为打包成 ``YYYYMMDD`` 的日期整数， "
+"``msg.b`` 表示该日期当前是否处于选中状态："
+
+#: ../../source/declarative/components/calendar_view.rst:46
+msgid "Clamping Selectable Dates and First Day of Week"
+msgstr "限制可选日期范围与每周起始日"
+
+#: ../../source/declarative/components/calendar_view.rst:48
+msgid ""
+"Use ``xtk_date(year, month, day)`` to bound ``.mindate`` and "
+"``.maxdate``. Navigation arrows disable automatically at the range "
+"boundaries:"
+msgstr ""
+"用 ``xtk_date(year, month, day)`` 设置 ``.mindate`` 和 ``.maxdate`` "
+"上下界，到达边界时翻页箭头会自动禁用："
+
+#: ../../source/declarative/components/calendar_view.rst:64
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/calendar_view.rst:70
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/calendar_view.rst:71
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/calendar_view.rst:72
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/calendar_view.rst:73
+msgid "``date``"
+msgstr "``date``"
+
+#: ../../source/declarative/components/calendar_view.rst:74
+#: ../../source/declarative/components/calendar_view.rst:80
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/calendar_view.rst:75
+msgid ""
+"Selected ``YYYYMMDD`` date in ``XTK_CALENDAR_SINGLE`` mode (``0`` for "
+"none)."
+msgstr "``XTK_CALENDAR_SINGLE`` 单选模式下当前选中的 ``YYYYMMDD`` 日期（ ``0`` 表示未选中）。"
+
+#: ../../source/declarative/components/calendar_view.rst:76
+msgid "``mode``"
+msgstr "``mode``"
+
+#: ../../source/declarative/components/calendar_view.rst:77
+msgid "``XtkCalendarMode``"
+msgstr "``XtkCalendarMode``"
+
+#: ../../source/declarative/components/calendar_view.rst:78
+msgid ""
+"``XTK_CALENDAR_SINGLE`` (default), ``XTK_CALENDAR_NONE``, or "
+"``XTK_CALENDAR_MULTIPLE``."
+msgstr ""
+"``XTK_CALENDAR_SINGLE`` （默认）、 ``XTK_CALENDAR_NONE`` 或 "
+"``XTK_CALENDAR_MULTIPLE`` 。"
+
+#: ../../source/declarative/components/calendar_view.rst:79
+msgid "``mindate``, ``maxdate``"
+msgstr "``mindate``, ``maxdate``"
+
+#: ../../source/declarative/components/calendar_view.rst:81
+msgid ""
+"Optional earliest and latest selectable ``YYYYMMDD`` dates (``0`` uses "
+"default span)."
+msgstr "可选的最早与最晚可选 ``YYYYMMDD`` 日期（留 ``0`` 使用默认跨度）。"
+
+#: ../../source/declarative/components/calendar_view.rst:82
+msgid "``firstday``"
+msgstr "``firstday``"
+
+#: ../../source/declarative/components/calendar_view.rst:83
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/calendar_view.rst:84
+msgid "First day of week (``0`` = Sunday through ``6`` = Saturday)."
+msgstr "每周起始日（ ``0`` = 周日，依次到 ``6`` = 周六）。"
+
+#: ../../source/declarative/components/calendar_view.rst:85
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/calendar_view.rst:86
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/calendar_view.rst:87
+msgid "Disables navigation and day selection when ``true``."
+msgstr "为 ``true`` 时禁用翻页与日期选择。"
+
+#: ../../source/declarative/components/calendar_view.rst:88
+msgid "``select``"
+msgstr "``select``"
+
+#: ../../source/declarative/components/calendar_view.rst:89
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/calendar_view.rst:90
+msgid ""
+"Posted when a day is clicked; ``msg.i`` is ``YYYYMMDD`` and ``msg.b`` is "
+"``true`` if selected or ``false`` if deselected."
+msgstr ""
+"点击某一天时投递； ``msg.i`` 为 ``YYYYMMDD`` ，选中时 ``msg.b`` 为 ``true`` ，取消选中时为 "
+"``false`` 。"
+
+#: ../../source/declarative/components/calendar_view.rst:92
+msgid "See :doc:`date_picker` for a compact flyout button picker."
+msgstr "如需紧凑的弹出式日期选择按钮，请参阅 :doc:`date_picker` 。"
+

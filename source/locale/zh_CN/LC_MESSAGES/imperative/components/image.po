@@ -1,0 +1,171 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/image.rst:3
+msgid "Image"
+msgstr "Image"
+
+#: ../../source/imperative/components/image.rst:5
+msgid ""
+"``xtk_image_create`` displays raster images (PNG, JPEG, WebP, BMP, ICO), "
+"animated GIFs and APNGs, and vector SVGs loaded through "
+"``flux_image_respath``. Register ``flux_controls_use(&flux_ctrl_image)``."
+msgstr ""
+"``xtk_image_create`` 显示通过 ``flux_image_respath`` "
+"加载的位图（PNG、JPEG、WebP、BMP、ICO）、GIF/APNG 动图以及矢量 SVG。使用前需注册 "
+"``flux_controls_use(&flux_ctrl_image)`` 。"
+
+#: ../../source/imperative/components/image.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/image.rst:10
+msgid ""
+"Register a file path once with ``flux_image_respath`` (from "
+"``<fluxent/flux_host.h>``) to obtain a process-lifetime ``XtkResource`` "
+"handle, then pass it as ``.src``:"
+msgstr ""
+"用 ``<fluxent/flux_host.h>`` 中的 ``flux_image_respath`` "
+"注册一次文件路径，取得进程生命周期内有效的 ``XtkResource`` 句柄，再传给 ``.src`` ："
+
+#: ../../source/imperative/components/image.rst:29
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/image.rst:32
+msgid "9-slice NineGrid stretching"
+msgstr "九宫格（NineGrid）拉伸"
+
+#: ../../source/imperative/components/image.rst:34
+msgid ""
+"Set ``nl``, ``nt``, ``nr``, and ``nb`` corner insets in DIPs to preserve "
+"corner borders while stretching only the center edges of a frame or "
+"bubble texture:"
+msgstr ""
+"设置 ``nl`` 、 ``nt`` 、 ``nr`` 、 ``nb`` 四个角距（单位 "
+"DIP），可在拉伸边框或气泡贴图的中心与四边时保持四角不变形："
+
+#: ../../source/imperative/components/image.rst:50
+msgid "Handling load completion and decode failure"
+msgstr "监听解码完成与加载失败"
+
+#: ../../source/imperative/components/image.rst:52
+msgid ""
+"Subscribe to ``xtk_image_onopened`` and ``xtk_image_onfailed`` to hide a "
+"loading placeholder or swap in a fallback graphic if an asset is missing:"
+msgstr ""
+"订阅 ``xtk_image_onopened`` 与 ``xtk_image_onfailed`` "
+"，可在图片就绪后隐藏加载占位符，或在资源缺失时切换为兜底图标："
+
+#: ../../source/imperative/components/image.rst:60
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/image.rst:62
+msgid ""
+"``xtk_image_create`` accepts ``XtkImageProps`` (``XTK_IMAGE_*_MASK``). "
+"For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_image_create`` 接受 ``XtkImageProps`` （ ``XTK_IMAGE_*_MASK`` "
+"）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/image.rst:68
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/image.rst:69
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/image.rst:70
+#: ../../source/imperative/components/image.rst:87
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/image.rst:71
+msgid "``src`` / ``xtk_image_setsrc``"
+msgstr "``src`` / ``xtk_image_setsrc``"
+
+#: ../../source/imperative/components/image.rst:72
+msgid "``XtkResource``"
+msgstr "``XtkResource``"
+
+#: ../../source/imperative/components/image.rst:73
+msgid "Image resource handle returned by ``flux_image_respath``."
+msgstr "``flux_image_respath`` 返回的图像资源句柄。"
+
+#: ../../source/imperative/components/image.rst:74
+msgid "``fit`` / ``xtk_image_setfit``"
+msgstr "``fit`` / ``xtk_image_setfit``"
+
+#: ../../source/imperative/components/image.rst:75
+msgid "``XtkImageStretch``"
+msgstr "``XtkImageStretch``"
+
+#: ../../source/imperative/components/image.rst:76
+msgid ""
+"``XTK_IMAGE_NONE``, ``XTK_IMAGE_FILL``, ``XTK_IMAGE_UNIFORM``, or "
+"``XTK_IMAGE_UNIFORM_TO_FILL``."
+msgstr ""
+"``XTK_IMAGE_NONE`` 、 ``XTK_IMAGE_FILL`` 、 ``XTK_IMAGE_UNIFORM`` 或 "
+"``XTK_IMAGE_UNIFORM_TO_FILL`` 。"
+
+#: ../../source/imperative/components/image.rst:77
+msgid "``nl``, ``nt``, ``nr``, ``nb``"
+msgstr "``nl``, ``nt``, ``nr``, ``nb``"
+
+#: ../../source/imperative/components/image.rst:78
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/image.rst:79
+msgid "Left, top, right, and bottom 9-slice NineGrid insets in DIPs."
+msgstr "左、上、右、下九宫格 ``NineGrid`` 切分边距（单位 DIP）。"
+
+#: ../../source/imperative/components/image.rst:85
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/image.rst:86
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/image.rst:88
+msgid "``xtk_image_onopened``"
+msgstr "``xtk_image_onopened``"
+
+#: ../../source/imperative/components/image.rst:89
+#: ../../source/imperative/components/image.rst:92
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/image.rst:90
+msgid "Fires once the image source has decoded and is ready to paint."
+msgstr "图像解码完毕并可绘制时触发。"
+
+#: ../../source/imperative/components/image.rst:91
+msgid "``xtk_image_onfailed``"
+msgstr "``xtk_image_onfailed``"
+
+#: ../../source/imperative/components/image.rst:93
+msgid "Fires if opening or decoding ``src`` fails."
+msgstr "打开或解码 ``src`` 失败时触发。"
+

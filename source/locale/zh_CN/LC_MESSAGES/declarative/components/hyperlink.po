@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/hyperlink.rst:2
+msgid "HyperlinkButton"
+msgstr "HyperlinkButton"
+
+#: ../../source/declarative/components/hyperlink.rst:4
+msgid ""
+"``xtk_link`` renders an accent-colored link button that opens a URI "
+"through the OS shell or posts an application message — register "
+"``flux_controls_use(&flux_ctrl_link)``."
+msgstr ""
+"``xtk_link`` 绘制强调色超链接按钮，点击后可通过系统外壳打开 URI 或向应用投递消息——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_link)`` 。"
+
+#: ../../source/declarative/components/hyperlink.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/hyperlink.rst:20
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/hyperlink.rst:23
+msgid "In-App Navigation Link"
+msgstr "应用内跳转链接"
+
+#: ../../source/declarative/components/hyperlink.rst:25
+msgid ""
+"Leave ``.url = NULL`` and bind ``.click`` when you want hyperlink styling"
+" that triggers an internal state change instead of launching an external "
+"browser:"
+msgstr "希望使用超链接外观触发应用内部状态切换、而不打开外部浏览器时，保持 ``.url = NULL`` 并绑定 ``.click`` 即可："
+
+#: ../../source/declarative/components/hyperlink.rst:38
+msgid "Disabled Link"
+msgstr "禁用态链接"
+
+#: ../../source/declarative/components/hyperlink.rst:40
+msgid ""
+"Set ``.disabled = true`` to prevent navigation and render the link in its"
+" disabled theme brush:"
+msgstr "设置 ``.disabled = true`` 可阻止点击跳转，并以禁用态主题画刷绘制链接："
+
+#: ../../source/declarative/components/hyperlink.rst:54
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/hyperlink.rst:56
+msgid ""
+"The ``label`` argument to ``xtk_link(ui, label, desc)`` sets the visible "
+"link text."
+msgstr "``xtk_link(ui, label, desc)`` 的 ``label`` 参数设置链接显示文本。"
+
+#: ../../source/declarative/components/hyperlink.rst:62
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/hyperlink.rst:63
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/hyperlink.rst:64
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/hyperlink.rst:65
+msgid "``url``"
+msgstr "``url``"
+
+#: ../../source/declarative/components/hyperlink.rst:66
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/hyperlink.rst:67
+msgid "Optional URI opened via the system default handler when clicked."
+msgstr "点击时由系统默认处理程序打开的可选 URI。"
+
+#: ../../source/declarative/components/hyperlink.rst:68
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/hyperlink.rst:69
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/hyperlink.rst:70
+msgid "Disables pointer and keyboard activation when ``true``."
+msgstr "为 ``true`` 时禁用鼠标点击与键盘激活。"
+
+#: ../../source/declarative/components/hyperlink.rst:71
+msgid "``click``"
+msgstr "``click``"
+
+#: ../../source/declarative/components/hyperlink.rst:72
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/hyperlink.rst:73
+msgid "Optional message posted to ``update()`` when activated."
+msgstr "激活时投递给 ``update()`` 的可选消息。"
+
+#: ../../source/declarative/components/hyperlink.rst:75
+msgid ""
+"See :doc:`/declarative/basics` for shared accessibility and focus "
+"wrappers."
+msgstr "通用无障碍与焦点包装器详见 :doc:`/declarative/basics` 。"
+

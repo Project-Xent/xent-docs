@@ -1,0 +1,92 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/guides/window_and_themes.rst:2
+msgid "Window & Themes"
+msgstr "窗口与主题材质"
+
+#: ../../source/guides/window_and_themes.rst:4
+msgid "Configure your window's title, initial size, theme mode, and background material at startup through ``FluxAppCfg``, or change them at runtime through ``FluxWindow`` and ``FluxTheme``."
+msgstr "启动时可以通过 ``FluxAppCfg`` 设置窗口标题、初始尺寸、亮暗主题和背景材质；运行过程中也能随时通过 ``FluxWindow`` 与 ``FluxTheme`` 动态修改。"
+
+#: ../../source/guides/window_and_themes.rst:9
+msgid "Startup Configuration"
+msgstr "启动配置"
+
+#: ../../source/guides/window_and_themes.rst:23
+msgid "**Theme modes** (``FluxThemeMode``): ``FLUX_THEME_SYSTEM`` (follows Windows), ``FLUX_THEME_LIGHT``, or ``FLUX_THEME_DARK``."
+msgstr "**主题模式** （ ``FluxThemeMode`` ）： ``FLUX_THEME_SYSTEM`` （跟随系统）、 ``FLUX_THEME_LIGHT`` 或 ``FLUX_THEME_DARK`` 。"
+
+#: ../../source/guides/window_and_themes.rst:25
+msgid "**Backdrops** (``FluxBackdropType``): ``FLUX_BACKDROP_NONE`` (solid theme background), ``FLUX_BACKDROP_MICA``, ``FLUX_BACKDROP_MICA_ALT``, or ``FLUX_BACKDROP_ACRYLIC``."
+msgstr "**背景材质** （ ``FluxBackdropType`` ）： ``FLUX_BACKDROP_NONE`` （纯色主题背景）、 ``FLUX_BACKDROP_MICA`` 、 ``FLUX_BACKDROP_MICA_ALT`` 或 ``FLUX_BACKDROP_ACRYLIC`` 。"
+
+#: ../../source/guides/window_and_themes.rst:31
+msgid "Mica and Acrylic require Windows 11 Build 22621 or newer. On Windows 10—or when a Windows contrast theme is active—Fluxent falls back to a solid theme background automatically."
+msgstr "Mica 和 Acrylic 需要 Windows 11 Build 22621 及以上系统。在 Windows 10 或开启系统高对比度主题时，Fluxent 会自动退回纯色背景。"
+
+#: ../../source/guides/window_and_themes.rst:36
+msgid "Accessing ``FluxApp`` and ``FluxWindow``"
+msgstr "获取 ``FluxApp`` 与 ``FluxWindow``"
+
+#: ../../source/guides/window_and_themes.rst:38
+msgid "In imperative apps you already hold ``FluxApp *`` from ``flux_app_create``. In declarative apps, save ``FluxApp *`` inside ``cfg.on_start``:"
+msgstr "命令式应用在 ``flux_app_create`` 时就已经拿到了 ``FluxApp *`` 。声明式应用可以在 ``cfg.on_start`` 回调里把它存进模型："
+
+#: ../../source/guides/window_and_themes.rst:48
+msgid "From ``FluxApp *`` you can grab the window handle, size, DPI, or close the window:"
+msgstr "拿到 ``FluxApp *`` 后即可读取窗口句柄、尺寸、DPI，改窗口标题或关闭窗口："
+
+#: ../../source/guides/window_and_themes.rst:63
+msgid "Switching Theme and Backdrop at Runtime"
+msgstr "运行时切换主题与材质"
+
+#: ../../source/guides/window_and_themes.rst:65
+msgid "Change between Light, Dark, and System themes on the fly:"
+msgstr "随时切换浅色、深色或跟随系统主题："
+
+#: ../../source/guides/window_and_themes.rst:74
+msgid "Switch the window material without recreating the window:"
+msgstr "无需重建窗口即可切换背景材质："
+
+#: ../../source/guides/window_and_themes.rst:81
+msgid "Testing High-Contrast Mode"
+msgstr "本地测试高对比度模式"
+
+#: ../../source/guides/window_and_themes.rst:83
+msgid "When a user turns on a Windows contrast theme in Settings, controls switch to the system contrast palette and disable translucent backdrops. To test high contrast locally without changing your OS theme, set ``FLUX_HIGH_CONTRAST=1`` before launching your app:"
+msgstr "用户在系统设置里开启对比度主题时，控件会自动切到系统高对比度配色并关掉半透明材质。想在不改动系统主题的情况下本地验证高对比度效果，启动前设置环境变量 ``FLUX_HIGH_CONTRAST=1`` 即可："
+
+#: ../../source/guides/window_and_themes.rst:94
+msgid "Custom TitleBar"
+msgstr "自定义标题栏"
+
+#: ../../source/guides/window_and_themes.rst:96
+msgid "To replace the standard Win32 caption bar with an integrated Fluent title bar (including back button, icon, search slot, and native minimize/maximize/close buttons), add a ``TitleBar`` control to your UI:"
+msgstr "想把传统 Win32 标题栏换成一体化 Fluent 标题栏（带返回键、图标、中间搜索框插槽以及原生最小化/最大化/关闭按钮），在界面里放一个 ``TitleBar`` 控件即可："
+
+#: ../../source/guides/window_and_themes.rst:100
+msgid "**Declarative**: :doc:`/declarative/components/title_bar`"
+msgstr "**声明式** ： :doc:`TitleBar </declarative/components/title_bar>`"
+
+#: ../../source/guides/window_and_themes.rst:101
+msgid "**Imperative**: :doc:`/imperative/components/title_bar`"
+msgstr "**命令式** ： :doc:`TitleBar </imperative/components/title_bar>`"
+

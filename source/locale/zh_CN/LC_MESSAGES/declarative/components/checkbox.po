@@ -1,0 +1,160 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/checkbox.rst:2
+msgid "CheckBox"
+msgstr "CheckBox"
+
+#: ../../source/declarative/components/checkbox.rst:4
+msgid ""
+"``xtk_checkbox`` lets users toggle independent boolean options or cycle "
+"through a three-state indeterminate value — register "
+"``flux_controls_use(&flux_ctrl_checkbox)``."
+msgstr ""
+"``xtk_checkbox`` 用于切换独立的布尔选项，或在含半选态的三态值之间循环——使用前请注册 "
+"``flux_controls_use(&flux_ctrl_checkbox)`` 。"
+
+#: ../../source/declarative/components/checkbox.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/checkbox.rst:21
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/checkbox.rst:24
+msgid "Three-State (Indeterminate) CheckBox"
+msgstr "三态（半选）复选框"
+
+#: ../../source/declarative/components/checkbox.rst:26
+msgid ""
+"Set ``.three_state = true`` and bind ``.change_state`` to receive "
+"``XtkCheckState`` values (``XTK_CHECK_UNCHECKED``, ``XTK_CHECK_CHECKED``,"
+" ``XTK_CHECK_INDETERMINATE``) in ``msg.i``:"
+msgstr ""
+"设置 ``.three_state = true`` 并绑定 ``.change_state`` ，即可在 ``msg.i`` 中接收 "
+"``XtkCheckState`` 枚举值（ ``XTK_CHECK_UNCHECKED`` 、 ``XTK_CHECK_CHECKED`` 、 "
+"``XTK_CHECK_INDETERMINATE`` ）："
+
+#: ../../source/declarative/components/checkbox.rst:47
+msgid ""
+"When ``three_state`` is ``false``, you can still display a computed "
+"indeterminate parent state by setting ``.indeterminate = (selected_count "
+"> 0 && selected_count < total_count)`` while handling clicks as a two-"
+"state ``.change`` (``msg.b``)."
+msgstr ""
+"即使 ``three_state`` 为 ``false`` ，依然可以通过设置 ``.indeterminate = "
+"(selected_count > 0 && selected_count < total_count)`` "
+"来展示计算出的父级半选状态，同时把用户点击作为二态 ``.change`` （ ``msg.b`` ）处理。"
+
+#: ../../source/declarative/components/checkbox.rst:50
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/checkbox.rst:52
+msgid ""
+"The ``label`` argument to ``xtk_checkbox(ui, label, desc)`` renders "
+"beside the check box indicator."
+msgstr "``xtk_checkbox(ui, label, desc)`` 的 ``label`` 参数显示在复选框方框旁。"
+
+#: ../../source/declarative/components/checkbox.rst:58
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/checkbox.rst:59
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/checkbox.rst:60
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/checkbox.rst:61
+msgid "``checked``"
+msgstr "``checked``"
+
+#: ../../source/declarative/components/checkbox.rst:62
+#: ../../source/declarative/components/checkbox.rst:65
+#: ../../source/declarative/components/checkbox.rst:68
+#: ../../source/declarative/components/checkbox.rst:71
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/checkbox.rst:63
+msgid ""
+"``true`` when checked (ignored visually while ``indeterminate`` is "
+"``true``)."
+msgstr "勾选时为 ``true`` （当 ``indeterminate`` 为 ``true`` 时视觉上优先显示半选横线）。"
+
+#: ../../source/declarative/components/checkbox.rst:64
+msgid "``disabled``"
+msgstr "``disabled``"
+
+#: ../../source/declarative/components/checkbox.rst:66
+msgid "Disables pointer and keyboard toggling when ``true``."
+msgstr "为 ``true`` 时禁用鼠标与键盘切换。"
+
+#: ../../source/declarative/components/checkbox.rst:67
+msgid "``indeterminate``"
+msgstr "``indeterminate``"
+
+#: ../../source/declarative/components/checkbox.rst:69
+msgid "Displays the dash indeterminate glyph when ``true``."
+msgstr "为 ``true`` 时显示半选短横线。"
+
+#: ../../source/declarative/components/checkbox.rst:70
+msgid "``three_state``"
+msgstr "``three_state``"
+
+#: ../../source/declarative/components/checkbox.rst:72
+msgid ""
+"Makes user clicks cycle Unchecked -> Checked -> Indeterminate instead of "
+"two states."
+msgstr "让用户点击在“未勾选 -> 已勾选 -> 半选”三态之间循环，而非仅切换二态。"
+
+#: ../../source/declarative/components/checkbox.rst:73
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/checkbox.rst:74
+#: ../../source/declarative/components/checkbox.rst:77
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/checkbox.rst:75
+msgid "Posted on toggle; ``msg.b`` holds the new ``checked`` boolean."
+msgstr "切换时投递； ``msg.b`` 为新的 ``checked`` 布尔值。"
+
+#: ../../source/declarative/components/checkbox.rst:76
+msgid "``change_state``"
+msgstr "``change_state``"
+
+#: ../../source/declarative/components/checkbox.rst:78
+msgid ""
+"Posted on toggle with ``XtkCheckState`` in ``msg.i`` (``0`` unchecked, "
+"``1`` checked, ``2`` indeterminate)."
+msgstr "切换时投递， ``msg.i`` 为 ``XtkCheckState`` （ ``0`` 未勾选、 ``1`` 已勾选、 ``2`` 半选）。"
+
+#: ../../source/declarative/components/checkbox.rst:80
+msgid ""
+"See :doc:`toggle_switch` for immediate on/off settings and "
+":doc:`/declarative/basics` for shared wrappers."
+msgstr "即时生效的开关设置请参阅 :doc:`toggle_switch` ，通用包装器见 :doc:`/declarative/basics` 。"
+

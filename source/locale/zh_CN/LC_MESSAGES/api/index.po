@@ -1,16 +1,17 @@
-# Project Xent API Reference (zh_CN)
+# SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2026, Project Xent
 # This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Xent 0.4.0\n"
+"Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:05+0800\n"
-"PO-Revision-Date: 2026-11-18 01:35+0800\n"
-"Last-Translator: Project Xent\n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
-"Language-Team: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -18,47 +19,22 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: ../../source/api/index.rst:2
-msgid "API Reference"
-msgstr "API 参考"
+msgid "C API Reference"
+msgstr "C API 参考"
 
 #: ../../source/api/index.rst:4
-msgid ""
-"The C API reference below is generated from the public C23 headers in the"
-" sibling repositories by `Hawkmoth <https://hawkmoth.readthedocs.io/>`__."
-" Declaration comments specify ownership, ``NULL`` handling, borrowing "
-"lifetimes, threading rules, and error behavior."
-msgstr ""
-"以下 C API 参考由 `Hawkmoth <https://hawkmoth.readthedocs.io/>`__ 直接从同级源码仓库的公开"
-" C23 头文件生成。声明注释标明了所有权、 ``NULL`` 处理、借用生命周期、线程规则与错误行为。"
+msgid "Public header declarations extracted by `Hawkmoth <https://hawkmoth.readthedocs.io/>`__. Comments on declarations note ownership, ``NULL`` rules, callback lifetimes, and thread requirements."
+msgstr "由 `Hawkmoth <https://hawkmoth.readthedocs.io/>`__ 从公开头文件直接提取的声明参考。声明旁附带的说明记录了内存所有权、 ``NULL`` 传参约定、回调生命周期以及调用线程限制。"
 
-#: ../../source/api/index.rst:9
-msgid ""
-":doc:`core` — Headless layout, node tree, intrinsic/text measurement, and"
-" display lists (``<xent/xent.h>``), used when building custom hosts or "
-"headless layout pipelines."
-msgstr ""
-":doc:`core` —— 无头布局、节点树、固有尺寸/文本测量与显示列表（ ``<xent/xent.h>`` "
-"），用于开发自定义宿主或无头排版管线。"
+#: ../../source/api/index.rst:8
+msgid ":doc:`core` — Layout, node tree, text measurement, and display lists (``<xent/...>``)."
+msgstr ":doc:`core` —— 布局、节点树、文本测量与显示列表（ ``<xent/...>`` ）。"
+
+#: ../../source/api/index.rst:10
+msgid ":doc:`kit` — Batch protocol, scene transactions, events, reconciler, and hot reload module contract (``<xtk/...>``)."
+msgstr ":doc:`kit` —— 批处理更新、场景与事件、声明式运行时与组件注册（ ``<xtk/...>`` ）。"
 
 #: ../../source/api/index.rst:12
-msgid ""
-":doc:`kit` — Atomic ``XtkBatch`` protocol, retained ``XtkHost`` ABI, "
-"event payloads, and reconciler runtime (``<xtk/...>``). Declarative "
-"element builders are declared in ``<xtk/xtk.h>``; generated imperative "
-"control wrappers are declared in ``<xtk/xtk_controls.h>``."
-msgstr ""
-":doc:`kit` —— 原子化 ``XtkBatch`` 协议、保留式 ``XtkHost`` ABI、事件载荷与协调器运行时（ "
-"``<xtk/...>`` ）。声明式元素构建器声明于 ``<xtk/xtk.h>`` ，自动生成的命令式控件包装函数声明于 "
-"``<xtk/xtk_controls.h>`` 。"
-
-#: ../../source/api/index.rst:16
-msgid ""
-":doc:`fluxent` — Native Windows application entry points (``flux_run``, "
-"``FluxApp``), ``XtkHost`` attachment, windowing, accelerators, menus, "
-"popups, file dialogs, clipboard, drag-and-drop, taskbar, notification-"
-"area icons, toast notifications, and UI Automation notifications "
-"(``<fluxent/...>``)."
-msgstr ""
-":doc:`fluxent` —— Windows 原生应用入口（ ``flux_run`` 、 ``FluxApp`` ）、 "
-"``XtkHost`` 挂载、窗口管理、加速键、菜单、弹出层、文件对话框、剪贴板、拖放、任务栏、系统托盘图标、Toast 通知与 UI Automation 通知接口（ ``<fluxent/...>`` ）。"
+msgid ":doc:`fluxent` — Windows app lifecycle, windowing, themes, motion, dialogs, clipboard, drag-and-drop, taskbar, system tray, toast notifications, and hot reload loader (``<fluxent/...>``)."
+msgstr ":doc:`fluxent` —— Windows 应用生命周期、窗口、菜单与浮层、文件对话框、剪贴板与拖放、任务栏、系统托盘、桌面通知以及热重载加载器（ ``<fluxent/...>`` ）。"
 

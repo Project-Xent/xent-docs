@@ -1,16 +1,17 @@
-# Project Xent API Reference — Fluxent (zh_CN)
+# SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2026, Project Xent
 # This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Xent 0.4.0\n"
+"Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:05+0800\n"
-"PO-Revision-Date: 2026-11-18 01:38+0800\n"
-"Last-Translator: Project Xent\n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
-"Language-Team: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -23,97 +24,89 @@ msgstr "Fluxent"
 
 #: ../../../fluxent/include/fluxent/flux_host.h:17
 msgid "`flux_host_destroy` frees the context and store this creates."
-msgstr "调用 `flux_host_destroy` 时会一并释放该函数创建的上下文与存储实例。"
+msgstr "`flux_host_destroy` 会一并释放此函数创建的上下文与存储。"
 
 #: ../../../fluxent/include/fluxent/flux_host.h:19
 msgid "Does not take ownership of `ctx` or `store`."
-msgstr "借用外部传入的 `ctx` 与 `store` （所有权仍归调用方）。"
+msgstr "不接管 `ctx` 或 `store` 的所有权。"
 
 #: ../../../fluxent/include/fluxent/flux_host.h:29
 msgid "Borrows `userdata` until `flux_host_unsubscribe` or `flux_host_destroy`."
-msgstr "借用 `userdata` 直至调用 `flux_host_unsubscribe` 或 `flux_host_destroy` 。"
+msgstr "借用 `userdata` ，直到调用 `flux_host_unsubscribe` 或 `flux_host_destroy` 。"
 
 #: ../../../fluxent/include/fluxent/flux_host.h:41
-msgid ""
-"Copies `path`. The caller may free it. The id remains valid for the rest "
-"of the process."
-msgstr "拷贝 `path` ，调用方随后可释放原字符串；返回的资源 ID 在整个进程生命周期内有效。"
+msgid "Copies `path`. The caller may free it. The id remains valid for the rest of the process."
+msgstr "复制 `path` （调用方可释放原指针），返回的资源 ID 在整个进程生命周期内有效。"
 
 #: ../../../fluxent/include/fluxent/flux_app.h:68
 msgid "Borrows `ctx` until this callback is replaced or the app is destroyed."
-msgstr "借用 `ctx` 直至该回调被替换或应用销毁。"
+msgstr "借用 `ctx` ，直到回调被替换或应用销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_app.h:77
-msgid ""
-"Window thread only. Applied after the next layout; falls back to the "
-"first focusable descendant in tab order."
-msgstr "仅限窗口线程调用。在下一次布局后生效；若目标自身不可聚焦，则回退到按 Tab 顺序排列的首个可聚焦后代节点。"
+msgid "Window thread only. Applied after the next layout; falls back to the first focusable descendant in tab order."
+msgstr "仅限窗口线程调用。在下一次布局完成后生效；若目标自身不可聚焦，则落到按 Tab 顺序排列的第一个可聚焦子孙节点上。"
 
 #: ../../../fluxent/include/fluxent/flux_app.h:79
 msgid "The control that has keyboard focus, or `XTK_CTRL_INVALID`."
-msgstr "返回当前拥有键盘焦点的控件，无焦点时返回 `XTK_CTRL_INVALID` 。"
+msgstr "返回当前持有键盘焦点的控件句柄，无焦点时返回 `XTK_CTRL_INVALID` 。"
 
 #: ../../../fluxent/include/fluxent/flux_app.h:82
 msgid "Borrows `ctx` until `fn` runs on the window thread."
-msgstr "借用 `ctx` 直至 `fn` 在窗口线程上执行完毕。"
+msgstr "借用 `ctx` ，直到 `fn` 在窗口线程执行完毕。"
 
 #: ../../../fluxent/include/fluxent/flux_app.h:85
-msgid ""
-"Copies `data` and delivers it on the window thread. The caller may free "
-"`data`. `len > 0` with NULL `data` is rejected."
-msgstr "拷贝 `data` 并投递到窗口线程，调用方随后可释放 `data` ；当 `len > 0` 且 `data` 为 NULL 时拒绝投递。"
+msgid "Copies `data` and delivers it on the window thread. The caller may free `data`. `len > 0` with NULL `data` is rejected."
+msgstr "复制 `data` 并投递到窗口线程（调用方可立即释放 `data` ）； `len > 0` 但 `data` 为 NULL 时拒绝投递。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:20
 #: ../../../fluxent/include/fluxent/flux_data.h:41
 msgid "Copies `utf8`. The caller may free it."
-msgstr "拷贝 `utf8` 字符串，调用方随后可释放原缓冲区。"
+msgstr "复制 `utf8` ，调用方可释放原指针。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:22
 msgid "Copies `paths`. The caller may free it."
-msgstr "拷贝 `paths` 字符串，调用方随后可释放原缓冲区。"
+msgstr "复制 `paths` ，调用方可释放原指针。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:24
 msgid "Copies `bitmap->pixels`. The caller may free them."
-msgstr "拷贝 `bitmap->pixels` 像素数据，调用方随后可释放原缓冲区。"
+msgstr "复制 `bitmap->pixels` ，调用方可释放原像素缓冲。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:26
 msgid "Copies `bytes`. The caller may free them."
-msgstr "拷贝 `bytes` 字节数据，调用方随后可释放原缓冲区。"
+msgstr "复制 `bytes` ，调用方可释放原缓冲。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:29
 #: ../../../fluxent/include/fluxent/flux_data.h:43
 msgid "malloc'd UTF-8. The caller frees it."
-msgstr "返回由 `malloc` 分配的 UTF-8 字符串，由调用方负责释放。"
+msgstr "返回 `malloc` 分配的 UTF-8 字符串，由调用方 `free` 。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:31
 msgid "malloc'd UTF-8, one path per line. The caller frees it."
-msgstr "返回由 `malloc` 分配的 UTF-8 字符串（每行一个路径），由调用方负责释放。"
+msgstr "返回 `malloc` 分配的 UTF-8 字符串（每行一个路径），由调用方 `free` 。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:33
 msgid "Copies pixels into `out`. The caller frees `out->pixels`."
-msgstr "将像素数据拷贝至 `out` ，由调用方负责释放 `out->pixels` 。"
+msgstr "将像素复制到 `out` ，由调用方释放 `out->pixels` 。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:35
 msgid "malloc'd bytes. The caller frees the pointer. `*len` is the byte count."
-msgstr "返回由 `malloc` 分配的字节缓冲区（ `*len` 为字节数），由调用方负责释放该指针。"
+msgstr "返回 `malloc` 分配的字节缓冲（由调用方释放）， `*len` 为字节数。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:39
 msgid "Owned. The caller destroys it."
-msgstr "返回调用方拥有的实例，使用完毕后由调用方销毁。"
+msgstr "返回调用方拥有的实例，用完需调用销毁函数。"
 
 #: ../../../fluxent/include/fluxent/flux_data.h:46
 msgid "Borrowed, and only while a drag or drop callback is running."
-msgstr "借用引用，仅在拖放回调执行期间有效。"
+msgstr "借用指针，仅在拖放回调执行期间有效。"
 
 #: ../../../fluxent/include/fluxent/flux_filedialog.h:32
 msgid "malloc'd UTF-8, one path per line. NULL if cancelled. The caller frees it."
-msgstr "返回由 `malloc` 分配的 UTF-8 字符串（每行一个路径；用户取消时返回 NULL），由调用方负责释放。"
+msgstr "返回 `malloc` 分配的 UTF-8 字符串（每行一个路径）；用户取消时返回 NULL。由调用方 `free` 。"
 
 #: ../../../fluxent/include/fluxent/flux_filedialog.h:35
-msgid ""
-"Copies the strings in `desc`. The caller may free them. The chosen paths "
-"are posted as one UTF-8 path per line."
-msgstr "拷贝 `desc` 中的各字符串，调用方随后可释放；选中的路径按每行一个 UTF-8 路径投递。"
+msgid "Copies the strings in `desc`. The caller may free them. The chosen paths are posted as one UTF-8 path per line."
+msgstr "复制 `desc` 中的字符串（调用方可释放原字符串）；选中的路径按每行一条 UTF-8 字符串投递回消息队列。"
 
 #: ../../../fluxent/include/fluxent/flux_window.h:46
 #: ../../../fluxent/include/fluxent/flux_window.h:48
@@ -125,100 +118,100 @@ msgstr "拷贝 `desc` 中的各字符串，调用方随后可释放；选中的�
 #: ../../../fluxent/include/fluxent/flux_window.h:63
 #: ../../../fluxent/include/fluxent/flux_window.h:65
 msgid "Borrows `ctx` until this callback is replaced or the window is destroyed."
-msgstr "借用 `ctx` 直至该回调被替换或窗口销毁。"
+msgstr "借用 `ctx` ，直到回调被替换或窗口销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_window.h:50
 msgid "Borrows `ctx` until `flux_window_delresizeobs` or the window is destroyed."
-msgstr "借用 `ctx` 直至调用 `flux_window_delresizeobs` 或窗口销毁。"
+msgstr "借用 `ctx` ，直到调用 `flux_window_delresizeobs` 或窗口销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_window.h:67
-msgid ""
-"Copies the Win32 accelerator table. Borrows ctx until replaced or the "
-"window is destroyed."
-msgstr "拷贝 Win32 加速键表；借用 `ctx` 直至被替换或窗口销毁。"
+msgid "Copies the Win32 accelerator table. Borrows ctx until replaced or the window is destroyed."
+msgstr "复制 Win32 快捷键表；借用 `ctx` 直到快捷键表被替换或窗口销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_window.h:77
 msgid "Copies `passthrough`. The caller may free it."
-msgstr "拷贝 `passthrough` 区域数组，调用方随后可释放。"
+msgstr "复制 `passthrough` 数组，调用方可释放原数组。"
 
 #: ../../../fluxent/include/fluxent/flux_popup.h:40
-msgid ""
-"RTL swaps left and right placements and mirrors recorded content and "
-"pointer x. A zero-size anchor stays the popup's top-left corner."
-msgstr "RTL 会交换左右定位方向，并镜像录制的内容与指针 x 坐标；零尺寸锚点仍保持为弹出层左上角。"
+msgid "RTL swaps left and right placements and mirrors recorded content and pointer x. A zero-size anchor stays the popup's top-left corner."
+msgstr "RTL 模式下交换左右弹出方位并水平镜像绘制内容与指针横坐标；零尺寸锚点仍以左上角定位。"
 
-#: ../../../fluxent/include/fluxent/flux_popup.h:77
-#: ../../../fluxent/include/fluxent/flux_popup.h:81
-#: ../../../fluxent/include/fluxent/flux_popup.h:98
+#: ../../../fluxent/include/fluxent/flux_popup.h:78
+#: ../../../fluxent/include/fluxent/flux_popup.h:82
+#: ../../../fluxent/include/fluxent/flux_popup.h:99
 msgid "Borrows `ctx` until this callback is replaced or the popup is destroyed."
-msgstr "借用 `ctx` 直至该回调被替换或弹出层销毁。"
+msgstr "借用 `ctx` ，直到回调被替换或浮层销毁。"
 
-#: ../../../fluxent/include/fluxent/flux_popup.h:85
-msgid ""
-"Borrows `ctx` and `text` until this callback is replaced or the popup is "
-"destroyed."
-msgstr "借用 `ctx` 与 `text` 直至该回调被替换或弹出层销毁。"
+#: ../../../fluxent/include/fluxent/flux_popup.h:86
+msgid "Borrows `ctx` and `text` until this callback is replaced or the popup is destroyed."
+msgstr "借用 `ctx` 与 `text` ，直到回调被替换或浮层销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_gfx.h:58
-msgid ""
-"Borrows `ctx` until this callback is replaced or the gfx object is "
-"destroyed."
-msgstr "借用 `ctx` 直至该回调被替换或图形对象销毁。"
+msgid "Borrows `ctx` until this callback is replaced or the gfx object is destroyed."
+msgstr "借用 `ctx` ，直到回调被替换或图形对象销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_node_store.h:30
-msgid ""
-"Borrows `userdata` until this callback is replaced or the store is "
-"destroyed."
-msgstr "借用 `userdata` 直至该回调被替换或存储实例销毁。"
+msgid "Borrows `userdata` until this callback is replaced or the store is destroyed."
+msgstr "借用 `userdata` ，直到回调被替换或存储销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_flyout.h:34
 #: ../../../fluxent/include/fluxent/flux_flyout.h:37
-msgid ""
-"Borrows `user_ctx` until this callback is replaced or the flyout is "
-"destroyed."
-msgstr "借用 `user_ctx` 直至该回调被替换或浮出层销毁。"
+msgid "Borrows `user_ctx` until this callback is replaced or the flyout is destroyed."
+msgstr "借用 `user_ctx` ，直到回调被替换或浮出层销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_menu.h:119
 msgid "Borrows `ctx` until this callback is replaced or the menu is destroyed."
-msgstr "借用 `ctx` 直至该回调被替换或菜单销毁。"
+msgstr "借用 `ctx` ，直到回调被替换或菜单销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_input.h:60
-msgid ""
-"Keeps focus already inside `node`; false when nothing in it can take "
-"focus or a modal excludes it. Reads layout."
-msgstr "若焦点已在 `node` 内部则保持不变；当内部无可聚焦节点或被模态层排除时返回 false。该函数会读取布局结果。"
+msgid "Keeps focus already inside `node`; false when nothing in it can take focus or a modal excludes it. Reads layout."
+msgstr "若焦点已在 `node` 内部则保持不变；内部无可聚焦节点或被模态层阻挡时返回 false。会读取当前布局。"
 
 #: ../../../fluxent/include/fluxent/flux_input.h:65
-msgid ""
-"Borrows `ctx` until this callback is replaced or the input object is "
-"destroyed."
-msgstr "借用 `ctx` 直至该回调被替换或输入对象销毁。"
+msgid "Borrows `ctx` until this callback is replaced or the input object is destroyed."
+msgstr "借用 `ctx` ，直到回调被替换或输入对象销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_taskbar.h:25
-msgid ""
-"Returns S_FALSE when the taskbar button is pending. The latest state is "
-"applied when Explorer creates it."
-msgstr "当任务栏按钮尚未就绪时返回 S_FALSE；Explorer 创建该按钮后会自动应用最新状态。"
+msgid "Returns S_FALSE when the taskbar button is pending. The latest state is applied when Explorer creates it."
+msgstr "任务栏按钮尚未就绪时返回 `S_FALSE` ，最新状态会在资源管理器创建按钮后自动补上。"
 
 #: ../../../fluxent/include/fluxent/flux_taskbar.h:27
 msgid "Copies the icon and description. A null icon clears the overlay."
-msgstr "拷贝图标与说明文本；传入 NULL 图标可清除叠加图标。"
+msgstr "复制图标与描述文本；传入空图标可清除角标。"
 
 #: ../../../fluxent/include/fluxent/flux_taskbar.h:29
-msgid ""
-"Copies the buttons, icons and tooltips. Borrows ctx until replaced or the"
-" window is destroyed."
-msgstr "拷贝按钮数组、图标与提示文本；借用 `ctx` 直至被替换或窗口销毁。"
+msgid "Copies the buttons, icons and tooltips. Borrows ctx until replaced or the window is destroyed."
+msgstr "复制按钮定义、图标和提示文本；借用 `ctx` 直到被替换或窗口销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_tray.h:19
-msgid ""
-"Copies icon and tooltip. Borrows menu and ctx until update, removal or "
-"window destruction."
-msgstr "拷贝图标与悬浮提示；借用 `menu` 与 `ctx` 直至更新、移除或窗口销毁。"
+msgid "Copies icon and tooltip. Borrows menu and ctx until update, removal or window destruction."
+msgstr "复制图标和提示文本；借用 `menu` 与 `ctx` 直到更新、移除或窗口销毁。"
 
 #: ../../../fluxent/include/fluxent/flux_toast.h:6
-msgid ""
-"Shows Windows toast XML. Desktop apps supply the AppUserModelID "
-"registered by their installer."
-msgstr "显示 Windows Toast XML 通知。桌面应用需传入由安装程序注册的 AppUserModelID。"
+msgid "Shows Windows toast XML. Desktop apps supply the AppUserModelID registered by their installer."
+msgstr "显示 Windows Toast XML 通知。桌面应用需传入安装程序在开始菜单快捷方式上注册的 `AppUserModelID` 。"
+
+#: ../../../fluxent/dev/include/fluxent/flux_hot.h:59
+msgid "Window thread. Loads the module through `hooks.swap`, then watches as `cfg` describes. `module` is resolved against the executable's directory when relative. With `build`, `watch` and `build_dir` all set, `watch` is watched and `build` runs through cmd.exe in `build_dir`; otherwise the module file itself is watched. Only one loader runs per process."
+msgstr "仅限窗口线程。通过 `hooks.swap` 加载模块并按 `cfg` 启动监听。相对路径的 `module` 相对于可执行文件目录解析；同时设置 `build` 、 `watch` 与 `build_dir` 时监听源码并在 `build_dir` 下执行构建命令，否则直接监听模块 DLL 文件。每个进程只能运行一个加载器。"
+
+#: ../../../fluxent/dev/include/fluxent/flux_hot.h:61
+msgid "Stops watching; call before the app is destroyed."
+msgstr "停止文件监听；请在销毁应用前调用。"
+
+#: ../../../fluxent/dev/include/fluxent/flux_hot.h:63
+msgid "Stops watching and frees every kept module."
+msgstr "停止文件监听并释放所有保留的模块。"
+
+#: ../../../fluxent/dev/include/fluxent/flux_hot.h:66
+msgid "Writes UTF-8 text to the hot reload console, if there is one."
+msgstr "向热重载终端（若存在）输出 UTF-8 文本。"
+
+#: ../../../fluxent/dev/include/fluxent/flux_hot.h:70
+msgid "Window thread. Reloads replace the controls the module creates directly under `slot`; the module must not subscribe outside what it creates. Only one hot session runs per process."
+msgstr "仅限窗口线程。重载时只会替换模块直接在 `slot` 下创建的根控件；模块不得给自身子树以外的宿主控件挂事件订阅。每个进程只能运行一个热重载会话。"
+
+#: ../../../fluxent/dev/include/fluxent/flux_hot.h:74
+msgid "Any thread. Queues a reload of the running hot session; false when none is running."
+msgstr "可在任意线程调用。为当前运行的热重载会话排队触发一次重载；未开启热重载时返回 false。"
 

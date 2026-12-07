@@ -1,0 +1,231 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/slider.rst:3
+msgid "Slider"
+msgstr "滑块（Slider）"
+
+#: ../../source/imperative/components/slider.rst:5
+msgid ""
+"``xtk_slider_create`` selects a single ``float`` value or a two-thumb "
+"``[rangestart, rangeend]`` interval along a horizontal or vertical track."
+" Register ``flux_controls_use(&flux_ctrl_slider)``."
+msgstr ""
+"``xtk_slider_create`` 沿水平或垂直轨道选取单个 ``float`` 数值，或通过双滑块选取 ``[rangestart, "
+"rangeend]`` 区间。使用前需调用 ``flux_controls_use(&flux_ctrl_slider)`` 注册模块。"
+
+#: ../../source/imperative/components/slider.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/slider.rst:31
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/slider.rst:34
+msgid "Tick marks and snapping"
+msgstr "刻度线与吸附"
+
+#: ../../source/imperative/components/slider.rst:36
+msgid ""
+"Configure ``tick``, ``tickplace``, and ``snapsto = "
+"XTK_SLIDER_SNAP_TICKS`` to draw visual graduation marks and snap the "
+"thumb directly to them:"
+msgstr ""
+"配置 ``tick`` 、 ``tickplace`` 以及 ``snapsto = XTK_SLIDER_SNAP_TICKS`` "
+"，即可在轨道上绘制刻度线并让滑块自动吸附到刻度位："
+
+#: ../../source/imperative/components/slider.rst:55
+msgid "Two-thumb range slider"
+msgstr "双滑块区间选择"
+
+#: ../../source/imperative/components/slider.rst:57
+msgid ""
+"Set ``range = true`` with ``rangestart`` and ``rangeend``, and subscribe "
+"to ``xtk_slider_onrange``:"
+msgstr ""
+"设 ``range = true`` 并传入 ``rangestart`` 与 ``rangeend`` ，同时订阅 "
+"``xtk_slider_onrange`` ："
+
+#: ../../source/imperative/components/slider.rst:84
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/slider.rst:86
+msgid ""
+"``xtk_slider_create`` accepts ``XtkSliderProps`` (``XTK_SLIDER_*_MASK``)."
+" For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_slider_create`` 接收 ``XtkSliderProps`` （ ``XTK_SLIDER_*_MASK`` "
+"）。通用布局与无障碍字段见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/slider.rst:92
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/slider.rst:93
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/slider.rst:94
+#: ../../source/imperative/components/slider.rst:129
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/slider.rst:95
+msgid "``min``, ``max``, ``value``"
+msgstr "``min``, ``max``, ``value``"
+
+#: ../../source/imperative/components/slider.rst:96
+#: ../../source/imperative/components/slider.rst:99
+#: ../../source/imperative/components/slider.rst:102
+#: ../../source/imperative/components/slider.rst:111
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/slider.rst:97
+msgid "Track bounds and single-thumb position."
+msgstr "轨道取值范围上下限与单滑块当前值。"
+
+#: ../../source/imperative/components/slider.rst:98
+msgid "``step`` / ``xtk_slider_setstep``"
+msgstr "``step`` / ``xtk_slider_setstep``"
+
+#: ../../source/imperative/components/slider.rst:100
+msgid "Quantization step size when ``snapsto == XTK_SLIDER_SNAP_STEP``."
+msgstr "``snapsto == XTK_SLIDER_SNAP_STEP`` 时的步进量化间隔。"
+
+#: ../../source/imperative/components/slider.rst:101
+msgid "``tick`` / ``xtk_slider_settick``"
+msgstr "``tick`` / ``xtk_slider_settick``"
+
+#: ../../source/imperative/components/slider.rst:103
+msgid "Interval between tick marks along the track."
+msgstr "轨道相邻刻度线之间的数值间隔。"
+
+#: ../../source/imperative/components/slider.rst:104
+msgid "``tickplace`` / ``xtk_slider_settickplace``"
+msgstr "``tickplace`` / ``xtk_slider_settickplace``"
+
+#: ../../source/imperative/components/slider.rst:105
+msgid "``XtkTickPlacement``"
+msgstr "``XtkTickPlacement``"
+
+#: ../../source/imperative/components/slider.rst:106
+msgid ""
+"``XTK_TICK_INLINE``, ``TOP_LEFT``, ``BOTTOM_RIGHT``, ``OUTSIDE``, or "
+"``NONE``."
+msgstr ""
+"``XTK_TICK_INLINE`` 、 ``TOP_LEFT`` 、 ``BOTTOM_RIGHT`` 、 ``OUTSIDE`` 或 "
+"``NONE`` 。"
+
+#: ../../source/imperative/components/slider.rst:107
+msgid "``snapsto`` / ``xtk_slider_setsnapsto``"
+msgstr "``snapsto`` / ``xtk_slider_setsnapsto``"
+
+#: ../../source/imperative/components/slider.rst:108
+msgid "``XtkSliderSnap``"
+msgstr "``XtkSliderSnap``"
+
+#: ../../source/imperative/components/slider.rst:109
+msgid "``XTK_SLIDER_SNAP_STEP`` or ``XTK_SLIDER_SNAP_TICKS``."
+msgstr "``XTK_SLIDER_SNAP_STEP`` 或 ``XTK_SLIDER_SNAP_TICKS`` 。"
+
+#: ../../source/imperative/components/slider.rst:110
+msgid "``smallchange``, ``largechange``"
+msgstr "``smallchange``, ``largechange``"
+
+#: ../../source/imperative/components/slider.rst:112
+msgid "Keyboard arrow and PageUp/PageDown increments."
+msgstr "键盘方向键与 PageUp/PageDown 的调节步长。"
+
+#: ../../source/imperative/components/slider.rst:113
+msgid "``dir`` / ``xtk_slider_setdir``"
+msgstr "``dir`` / ``xtk_slider_setdir``"
+
+#: ../../source/imperative/components/slider.rst:114
+msgid "``XtkStackDirection``"
+msgstr "``XtkStackDirection``"
+
+#: ../../source/imperative/components/slider.rst:115
+msgid "``XTK_STACK_ROW`` (horizontal) or ``XTK_STACK_COLUMN`` (vertical)."
+msgstr "``XTK_STACK_ROW`` （横向）或 ``XTK_STACK_COLUMN`` （纵向）。"
+
+#: ../../source/imperative/components/slider.rst:116
+msgid "``range``, ``rangestart``, ``rangeend``"
+msgstr "``range``, ``rangestart``, ``rangeend``"
+
+#: ../../source/imperative/components/slider.rst:117
+msgid "``bool`` / ``float``"
+msgstr "``bool`` / ``float``"
+
+#: ../../source/imperative/components/slider.rst:118
+msgid ""
+"Enables dual-thumb range mode and sets the lower and upper thumb "
+"positions."
+msgstr "启用双滑块区间模式，并设置起止滑块的位置。"
+
+#: ../../source/imperative/components/slider.rst:119
+msgid "``enabled`` / ``xtk_slider_setenabled``"
+msgstr "``enabled`` / ``xtk_slider_setenabled``"
+
+#: ../../source/imperative/components/slider.rst:120
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/slider.rst:121
+msgid "Enables or disables thumb dragging and keyboard adjustment."
+msgstr "启用或禁用滑块拖拽与键盘调节。"
+
+#: ../../source/imperative/components/slider.rst:127
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/slider.rst:128
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/slider.rst:130
+msgid "``xtk_slider_onchange``"
+msgstr "``xtk_slider_onchange``"
+
+#: ../../source/imperative/components/slider.rst:131
+msgid "``F32`` (``u.f32``)"
+msgstr "``F32`` (``u.f32``)"
+
+#: ../../source/imperative/components/slider.rst:132
+msgid "Fires continuously as a single-thumb slider moves."
+msgstr "单滑块移动过程中连续触发。"
+
+#: ../../source/imperative/components/slider.rst:133
+msgid "``xtk_slider_onrange``"
+msgstr "``xtk_slider_onrange``"
+
+#: ../../source/imperative/components/slider.rst:134
+msgid "``RANGE`` (``u.range``)"
+msgstr "``RANGE`` (``u.range``)"
+
+#: ../../source/imperative/components/slider.rst:135
+msgid ""
+"Fires with ``start`` and ``end`` floats when either thumb of a range "
+"slider moves."
+msgstr "区间滑块的任一滑块移动时触发，携带 ``start`` 与 ``end`` 浮点数。"
+

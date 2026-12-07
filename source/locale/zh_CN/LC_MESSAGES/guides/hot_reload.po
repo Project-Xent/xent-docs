@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/guides/hot_reload.rst:2
+msgid "Hot Reload"
+msgstr "热重载"
+
+#: ../../source/guides/hot_reload.rst:4
+msgid "During development, Xent can watch your C source files, recompile your view into a DLL, and swap the live UI in place while keeping your running window and ``Model`` state intact."
+msgstr "开发阶段，Xent 可以自动监听你的 C 源文件改动，把界面代码重编为 DLL 并原地替换正在运行的界面，同时保留当前窗口和内存里的 ``Model`` 状态不丢失。"
+
+#: ../../source/guides/hot_reload.rst:9
+msgid "How ``--hot=y`` Works"
+msgstr "``--hot=y`` 的工作方式"
+
+#: ../../source/guides/hot_reload.rst:11
+msgid "In normal builds (``--hot=n``), everything links statically into one ``.exe``. When you configure Xmake with ``--hot=y``, your project splits into:"
+msgstr "普通编译（ ``--hot=n`` ）会把所有代码静态打进单个 ``.exe`` 。加上 ``--hot=y`` 后，工程会拆成三部分："
+
+#: ../../source/guides/hot_reload.rst:14
+msgid "``xent_dev.dll`` — A shared development runtime so the host and view DLL talk to the same live window and control tree."
+msgstr "``xent_dev.dll`` —— 开发期共享运行时，保证宿主和视图 DLL 操作同一个窗口和同一棵控件树。"
+
+#: ../../source/guides/hot_reload.rst:16
+msgid "A thin **host executable** that opens the window and starts the watcher."
+msgstr "轻量的 **宿主可执行文件** ，只负责开窗口和启动热重载监听。"
+
+#: ../../source/guides/hot_reload.rst:17
+msgid "A **view DLL** (``*_view.dll``) containing your UI code."
+msgstr "**视图 DLL** （ ``*_view.dll`` ），装有你的界面与状态更新代码。"
+
+#: ../../source/guides/hot_reload.rst:19
+msgid "You can see a complete setup in Fluxent's built-in galleries:"
+msgstr "可以直接在 Fluxent 自带的示例集中体验完整效果："
+
+#: ../../source/guides/hot_reload.rst:27
+msgid "*(Under MSVC, run* ``xmake f -p windows -a x64 -m release --hot=y`` *. Always switch back to* ``--hot=n`` *before shipping—see* :doc:`/distribute/release_build` *.)*"
+msgstr "*（使用 MSVC 时请运行* ``xmake f -p windows -a x64 -m release --hot=y`` *。打包发版前务必切回* ``--hot=n`` *，详见* :doc:`编译发布版 </distribute/release_build>` *。）*"
+
+#: ../../source/guides/hot_reload.rst:31
+msgid "Configuring ``FluxHotCfg``"
+msgstr "配置 ``FluxHotCfg``"
+
+#: ../../source/guides/hot_reload.rst:33
+msgid "In your host executable, include ``<fluxent/flux_hot.h>`` (located in ``fluxent/dev/include``, excluded from release packages) and fill out ``FluxHotCfg``:"
+msgstr "在宿主程序中包含 ``<fluxent/flux_hot.h>`` （位于 ``fluxent/dev/include`` ，不会进入发布包），填好 ``FluxHotCfg`` ："
+
+#: ../../source/guides/hot_reload.rst:49
+msgid "**Source watching**: When ``.build``, ``.watch``, and ``.build_dir`` are all set, saving a file under ``.watch`` runs ``.build`` inside ``.build_dir`` (cancelling any in-flight build if you save again) and reloads the new DLL on success."
+msgstr "**监听源码自动编译** ：同时填好 ``.build`` 、 ``.watch`` 和 ``.build_dir`` 后，只要保存 ``.watch`` 目录下的文件就会在 ``.build_dir`` 中执行构建（构建中途再次保存会自动取消重来），编译成功后立即换上新 DLL。"
+
+#: ../../source/guides/hot_reload.rst:53
+msgid "**Binary watching**: Leave ``.build`` and ``.watch`` empty to watch the ``.module`` DLL file directly and compile from your editor or terminal."
+msgstr "**仅监听 DLL 文件** ：留空 ``.build`` 和 ``.watch`` 时会直接监听 ``.module`` 指定的 DLL 文件，由你在编辑器或命令行手动触发编译。"
+
+#: ../../source/guides/hot_reload.rst:55
+msgid "**Manual trigger**: Set ``.manual = true`` (or bind a shortcut) and call ``flux_hot_reload()`` from any thread whenever you want to reload."
+msgstr "**手动触发** ：设 ``.manual = true`` （或自己绑一个快捷键），需要刷新时从任意线程调 ``flux_hot_reload()`` 即可。"
+
+#: ../../source/guides/hot_reload.rst:59
+msgid "Safety Checks & Module Globals"
+msgstr "兼容性检查与模块静态变量"
+
+#: ../../source/guides/hot_reload.rst:61
+msgid "**Model compatibility**: Before swapping, Xent checks ``sizeof(Model)``, ``alignof(Model)``, and your ``model_version`` number. If you changed ``Model``'s struct layout, Xent prints a notice to ``stderr`` (never altering your window title or drawing debug overlays on your UI) and keeps the previous module running safely until you restart."
+msgstr "**Model 兼容性保护** ：切换前会核对 ``sizeof(Model)`` 、 ``alignof(Model)`` 与 ``model_version`` 版本号。如果你改了 ``Model`` 结构体内存布局，Xent 只会在命令行 ``stderr`` 打印提示（绝不篡改窗口标题或在界面上画调试浮层），并继续安全运行旧模块直到你重启程序。"
+
+#: ../../source/guides/hot_reload.rst:66
+msgid "**Static variables**: Each reloaded DLL gets fresh static variables. If your view module caches a ``FluxWindow *`` pointer or temporary files, reinitialize them in the module's ``on_load(host)`` callback and clean up in ``on_unload()``."
+msgstr "**静态变量重置** ：每次重新加载的 DLL 都拥有全新的静态变量区。如果视图模块里缓存了 ``FluxWindow *`` 指针或临时资源，请在模块的 ``on_load(host)`` 钩子里重新初始化，并在 ``on_unload()`` 里清理。"
+
+#: ../../source/guides/hot_reload.rst:71
+msgid "Exporting Your View Module"
+msgstr "导出视图模块的写法入口"
+
+#: ../../source/guides/hot_reload.rst:73
+msgid "**Declarative** (``XTK_HOT_MODULE`` + ``flux_run_hot``): see :doc:`/declarative/basics`."
+msgstr "**声明式** （ ``XTK_HOT_MODULE`` + ``flux_run_hot`` ）：见 :doc:`声明式基础 </declarative/basics>` 。"
+
+#: ../../source/guides/hot_reload.rst:75
+msgid "**Imperative** (``XTK_HOT_PAGE`` + ``flux_hot_page_open``): see :doc:`/imperative/basics`."
+msgstr "**命令式** （ ``XTK_HOT_PAGE`` + ``flux_hot_page_open`` ）：见 :doc:`命令式基础 </imperative/basics>` 。"
+

@@ -1,0 +1,168 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/selector_bar.rst:3
+msgid "SelectorBar"
+msgstr "选择器栏（SelectorBar）"
+
+#: ../../source/imperative/components/selector_bar.rst:5
+msgid ""
+"``xtk_selector_create`` renders a lightweight horizontal filter or view-"
+"switcher strip with an animated selection indicator pill. Register "
+"``flux_controls_use(&flux_ctrl_selector)`` (which automatically registers"
+" ``selectoritem`` and ``scroll``)."
+msgstr ""
+"``xtk_selector_create`` 绘制带平滑选中指示条的轻量级水平筛选栏或视图切换栏。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_selector)`` 注册模块（会自动一并注册 ``selectoritem`` "
+"与 ``scroll`` ）。"
+
+#: ../../source/imperative/components/selector_bar.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/selector_bar.rst:10
+msgid ""
+"Populate items with ``xtk_txn_setselitems`` using an array of "
+"``XtkSelectorItem`` descriptors:"
+msgstr "使用 ``XtkSelectorItem`` 描述数组配合 ``xtk_txn_setselitems`` 填充各个选项："
+
+#: ../../source/imperative/components/selector_bar.rst:35
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/selector_bar.rst:38
+msgid "Text-only or disabled filter items"
+msgstr "纯文本或禁用的筛选项"
+
+#: ../../source/imperative/components/selector_bar.rst:40
+msgid ""
+"Omit ``.icon`` for compact text-only segments, and set ``.disabled = "
+"true`` on any ``XtkSelectorItem`` that is currently unavailable:"
+msgstr ""
+"省略 ``.icon`` 可得到紧凑的纯文本分段；对暂不可用的 ``XtkSelectorItem`` 设 ``.disabled = "
+"true`` 即可禁用该项："
+
+#: ../../source/imperative/components/selector_bar.rst:52
+msgid "Changing active selection from code"
+msgstr "代码切换当前选中项"
+
+#: ../../source/imperative/components/selector_bar.rst:54
+msgid ""
+"Call ``xtk_selector_setsel`` to animate the indicator bar to another item"
+" index:"
+msgstr "调用 ``xtk_selector_setsel`` 可将选中指示条带动画切换到目标下标："
+
+#: ../../source/imperative/components/selector_bar.rst:61
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/selector_bar.rst:63
+msgid ""
+"``xtk_selector_create`` accepts ``XtkSelectionProps`` "
+"(``XTK_SELECTION_*_MASK``). Items are configured via "
+"``xtk_txn_setselitems`` (``XtkSelectorItem``: ``.text``, ``.icon``, "
+"``.disabled``); ``xtk_selectoritem_create`` (``XtkItemProps``) is also "
+"available. For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_selector_create`` 接收 ``XtkSelectionProps`` （ "
+"``XTK_SELECTION_*_MASK`` ）。选项通常通过 ``xtk_txn_setselitems`` （ "
+"``XtkSelectorItem`` ： ``.text`` 、 ``.icon`` 、 ``.disabled`` ）批量配置，也可手动调用 "
+"``xtk_selectoritem_create`` （ ``XtkItemProps`` ）逐项创建。通用布局与无障碍字段见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/selector_bar.rst:69
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/selector_bar.rst:70
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/selector_bar.rst:71
+#: ../../source/imperative/components/selector_bar.rst:88
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/selector_bar.rst:72
+msgid "``sel`` / ``xtk_selector_setsel``"
+msgstr "``sel`` / ``xtk_selector_setsel``"
+
+#: ../../source/imperative/components/selector_bar.rst:73
+#: ../../source/imperative/components/selector_bar.rst:76
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/selector_bar.rst:74
+msgid "Zero-based selected item index (``-1`` for none)."
+msgstr "从 0 开始的选中项下标（ ``-1`` 表示无选中项）。"
+
+#: ../../source/imperative/components/selector_bar.rst:75
+msgid "``nitem`` / ``xtk_selector_setnitem``"
+msgstr "``nitem`` / ``xtk_selector_setnitem``"
+
+#: ../../source/imperative/components/selector_bar.rst:77
+msgid "Explicit item count when constructing ``selectoritem`` children manually."
+msgstr "手动构建 ``selectoritem`` 子节点时显式指定的项数。"
+
+#: ../../source/imperative/components/selector_bar.rst:78
+msgid "``enabled`` / ``xtk_selector_setenabled``"
+msgstr "``enabled`` / ``xtk_selector_setenabled``"
+
+#: ../../source/imperative/components/selector_bar.rst:79
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/selector_bar.rst:80
+msgid "Enables or disables item selection across the bar."
+msgstr "启用或禁用整条选择器栏的交互。"
+
+#: ../../source/imperative/components/selector_bar.rst:86
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/selector_bar.rst:87
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/selector_bar.rst:89
+msgid "``xtk_selector_onselect``"
+msgstr "``xtk_selector_onselect``"
+
+#: ../../source/imperative/components/selector_bar.rst:90
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` (``u.i32``)"
+
+#: ../../source/imperative/components/selector_bar.rst:91
+msgid "Fires with the zero-based index of the newly selected item."
+msgstr "选中项变化时触发，携带新选中项从 0 开始的下标。"
+
+#: ../../source/imperative/components/selector_bar.rst:92
+msgid "``xtk_selector_oninvoke``"
+msgstr "``xtk_selector_oninvoke``"
+
+#: ../../source/imperative/components/selector_bar.rst:93
+msgid "``NONE``"
+msgstr "``NONE``"
+
+#: ../../source/imperative/components/selector_bar.rst:94
+msgid "Fires when a selector item is activated."
+msgstr "某个选项被激活时触发。"
+

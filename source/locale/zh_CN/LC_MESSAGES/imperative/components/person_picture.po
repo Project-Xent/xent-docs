@@ -1,0 +1,190 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/person_picture.rst:3
+msgid "PersonPicture"
+msgstr "头像（PersonPicture）"
+
+#: ../../source/imperative/components/person_picture.rst:5
+msgid ""
+"``xtk_avatar_create`` renders a circular user or group avatar displaying "
+"a profile photo, explicit or auto-derived initials, or a fallback "
+"silhouette, with an optional corner count or glyph badge. Register "
+"``flux_controls_use(&flux_ctrl_avatar)``."
+msgstr ""
+"``xtk_avatar_create`` "
+"绘制圆形用户或群组头像，可显示头像图片、手动指定或自动提取的首字母，或在缺省时回退为轮廓图标，并支持在角标处叠加数字计数或图标徽章。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_avatar)`` 注册模块。"
+
+#: ../../source/imperative/components/person_picture.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/person_picture.rst:10
+msgid ""
+"Set ``w`` and ``h`` to the avatar diameter in DIPs. When ``src`` and "
+"``initials`` are unset, ``PersonPicture`` automatically derives initials "
+"from ``.text`` (display name):"
+msgstr ""
+"将 ``w`` 与 ``h`` 设为头像直径（单位 DIP）。未设置 ``src`` 与 ``initials`` 时， "
+"``PersonPicture`` 会根据 ``.text`` （显示名称）自动提取首字母："
+
+#: ../../source/imperative/components/person_picture.rst:22
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/person_picture.rst:25
+msgid "Profile photo with notification badge"
+msgstr "带通知角标的头像图片"
+
+#: ../../source/imperative/components/person_picture.rst:27
+msgid ""
+"Pass an ``XtkResource`` from ``flux_image_respath`` as ``.src`` and "
+"attach either ``badgevalue`` (numeric count) or ``badgeglyph`` (status "
+"icon):"
+msgstr ""
+"将 ``flux_image_respath`` 返回的 ``XtkResource`` 传给 ``.src`` ，并配置 "
+"``badgevalue`` （数字计数）或 ``badgeglyph`` （状态图标）："
+
+#: ../../source/imperative/components/person_picture.rst:46
+msgid "Team or group avatar"
+msgstr "团队或群组头像"
+
+#: ../../source/imperative/components/person_picture.rst:48
+msgid ""
+"Set ``group = true`` to render the multi-person group glyph when no photo"
+" or initials are set:"
+msgstr "设置 ``group = true`` 后，在未提供头像图片和首字母时会显示多人轮廓图标："
+
+#: ../../source/imperative/components/person_picture.rst:62
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/person_picture.rst:64
+msgid ""
+"``xtk_avatar_create`` accepts ``XtkAvatarProps`` (``XTK_AVATAR_*_MASK``) "
+"and exposes no custom events. Note that the control token is ``avatar`` "
+"(``xtk_avatar_create`` / ``xtk_avatar_set*`` / ``&flux_ctrl_avatar``). "
+"For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_avatar_create`` 接收 ``XtkAvatarProps`` （ ``XTK_AVATAR_*_MASK`` "
+"），无自定义事件。注意该控件在 C API 中的标识名为 ``avatar`` （对应 ``xtk_avatar_create`` / "
+"``xtk_avatar_set*`` / ``&flux_ctrl_avatar`` ）。通用布局与无障碍字段见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/person_picture.rst:70
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/person_picture.rst:71
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/person_picture.rst:72
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/person_picture.rst:73
+msgid "``text`` / ``xtk_avatar_settext``"
+msgstr "``text`` / ``xtk_avatar_settext``"
+
+#: ../../source/imperative/components/person_picture.rst:74
+#: ../../source/imperative/components/person_picture.rst:77
+#: ../../source/imperative/components/person_picture.rst:89
+#: ../../source/imperative/components/person_picture.rst:95
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/person_picture.rst:75
+msgid "Display name used for accessibility and automatic initials derivation."
+msgstr "显示名称，供无障碍朗读及自动提取首字母使用。"
+
+#: ../../source/imperative/components/person_picture.rst:76
+msgid "``initials`` / ``xtk_avatar_setinitials``"
+msgstr "``initials`` / ``xtk_avatar_setinitials``"
+
+#: ../../source/imperative/components/person_picture.rst:78
+msgid "Explicit 1–3 character initials override when ``src`` is unset."
+msgstr "未设置 ``src`` 时显式覆盖的 1–3 字符首字母。"
+
+#: ../../source/imperative/components/person_picture.rst:79
+msgid "``src`` / ``xtk_avatar_setsrc``"
+msgstr "``src`` / ``xtk_avatar_setsrc``"
+
+#: ../../source/imperative/components/person_picture.rst:80
+#: ../../source/imperative/components/person_picture.rst:92
+msgid "``XtkResource``"
+msgstr "``XtkResource``"
+
+#: ../../source/imperative/components/person_picture.rst:81
+msgid "Circular profile photo resource from ``flux_image_respath``."
+msgstr "由 ``flux_image_respath`` 构造的圆形头像图片资源。"
+
+#: ../../source/imperative/components/person_picture.rst:82
+msgid "``group`` / ``xtk_avatar_setgroup``"
+msgstr "``group`` / ``xtk_avatar_setgroup``"
+
+#: ../../source/imperative/components/person_picture.rst:83
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/person_picture.rst:84
+msgid ""
+"Displays the group silhouette icon when ``src`` and ``initials`` are "
+"unset."
+msgstr "未设置 ``src`` 与 ``initials`` 时显示群组轮廓图标。"
+
+#: ../../source/imperative/components/person_picture.rst:85
+msgid "``badgevalue`` / ``xtk_avatar_setbadgevalue``"
+msgstr "``badgevalue`` / ``xtk_avatar_setbadgevalue``"
+
+#: ../../source/imperative/components/person_picture.rst:86
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/person_picture.rst:87
+msgid "Numeric count rendered in the corner badge (``> 0``)."
+msgstr "角标中显示的数字计数（ ``> 0`` 时生效）。"
+
+#: ../../source/imperative/components/person_picture.rst:88
+msgid "``badgeglyph`` / ``xtk_avatar_setbadgeglyph``"
+msgstr "``badgeglyph`` / ``xtk_avatar_setbadgeglyph``"
+
+#: ../../source/imperative/components/person_picture.rst:90
+msgid "Named glyph rendered in the corner badge when ``badgevalue == 0``."
+msgstr "``badgevalue == 0`` 时在角标中显示的具名图标字形。"
+
+#: ../../source/imperative/components/person_picture.rst:91
+msgid "``badgeimage`` / ``xtk_avatar_setbadgeimage``"
+msgstr "``badgeimage`` / ``xtk_avatar_setbadgeimage``"
+
+#: ../../source/imperative/components/person_picture.rst:93
+msgid "Custom image resource rendered inside the corner badge."
+msgstr "角标内绘制的自定义图像资源。"
+
+#: ../../source/imperative/components/person_picture.rst:94
+msgid "``badgetext`` / ``xtk_avatar_setbadgetext``"
+msgstr "``badgetext`` / ``xtk_avatar_setbadgetext``"
+
+#: ../../source/imperative/components/person_picture.rst:96
+msgid "Screen-reader announcement text describing the corner badge."
+msgstr "供读屏软件播报的角标说明文本。"
+

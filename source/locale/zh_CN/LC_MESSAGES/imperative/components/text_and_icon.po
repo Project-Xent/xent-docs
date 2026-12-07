@@ -1,0 +1,246 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/text_and_icon.rst:3
+msgid "Text and Icon"
+msgstr "文本与图标（Text & Icon）"
+
+#: ../../source/imperative/components/text_and_icon.rst:5
+msgid ""
+"``xtk_text_create`` renders single-line or wrapped typography with "
+"DirectWrite shaping, ellipsis trimming, and optional text selection, "
+"while ``xtk_fonticon_create`` renders scalable Segoe Fluent Icons or "
+"custom icon-font glyphs. Register ``flux_controls_use(&flux_ctrl_text)`` "
+"and ``flux_controls_use(&flux_ctrl_fonticon)``."
+msgstr ""
+"``xtk_text_create`` 基于 DirectWrite 渲染单行或自动换行文本，支持省略号截断与可选的划词复制； "
+"``xtk_fonticon_create`` 则绘制可缩放的 Segoe Fluent Icons 或自定义图标字体字形。使用前需调用 "
+"``flux_controls_use(&flux_ctrl_text)`` 与 "
+"``flux_controls_use(&flux_ctrl_fonticon)`` 注册模块。"
+
+#: ../../source/imperative/components/text_and_icon.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/text_and_icon.rst:33
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/text_and_icon.rst:36
+msgid "Wrapping, line clamping, and selectable copyable text"
+msgstr "自动换行、行数限制与可选中复制文本"
+
+#: ../../source/imperative/components/text_and_icon.rst:38
+msgid ""
+"Combine ``textwrap = true``, ``maxlines``, ``trim = "
+"XTK_TRIM_WORD_ELLIPSIS``, and ``selectable = true`` for multi-line body "
+"paragraphs or copyable diagnostics:"
+msgstr ""
+"将 ``textwrap = true`` 、 ``maxlines`` 、 ``trim = XTK_TRIM_WORD_ELLIPSIS`` "
+"与 ``selectable = true`` 组合使用，适合多行正文段落或允许划词复制的诊断输出："
+
+#: ../../source/imperative/components/text_and_icon.rst:54
+msgid "Named glyphs, raw UTF-8 codepoints, and RTL mirroring"
+msgstr "具名字形、原始 UTF-8 码位与 RTL 镜像"
+
+#: ../../source/imperative/components/text_and_icon.rst:56
+msgid ""
+"``xtk_fonticon_create`` accepts either a named Fluent icon (such as "
+"``\"Home\"``, ``\"Forward\"``, ``\"Heart\"``) or a raw UTF-8 codepoint "
+"string (such as ``\"\\xEE\\x9C\\xAA\"`` for ``U+E72A``). Set ``mirrorrtl "
+"= true`` on directional icons so they flip automatically inside "
+"``XENT_DIRECTION_RTL`` containers:"
+msgstr ""
+"``xtk_fonticon_create`` 既支持具名 Fluent 图标（如 ``\"Home\"`` 、 ``\"Forward\"`` "
+"、 ``\"Heart\"`` ），也支持直接传入原始 UTF-8 码位字符串（如 ``U+E72A`` 对应 "
+"``\"\\xEE\\x9C\\xAA\"`` ）。对带方向性的图标设 ``mirrorrtl = true`` 后，放入 "
+"``XENT_DIRECTION_RTL`` 容器时会自动水平翻转："
+
+#: ../../source/imperative/components/text_and_icon.rst:70
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/text_and_icon.rst:72
+msgid ""
+"``xtk_text_create`` accepts ``XtkTextProps`` (``XTK_TEXT_*_MASK``). "
+"``xtk_fonticon_create`` accepts ``XtkFontIconProps`` "
+"(``XTK_FONTICON_*_MASK``). Neither control exposes custom events. For "
+"shared layout and accessibility fields (such as ``aheading`` and "
+"``alive``), see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_text_create`` 接收 ``XtkTextProps`` （ ``XTK_TEXT_*_MASK`` ）； "
+"``xtk_fonticon_create`` 接收 ``XtkFontIconProps`` （ ``XTK_FONTICON_*_MASK``"
+" ）。两者均无自定义事件。通用布局与无障碍字段（如 ``aheading`` 与 ``alive`` ）见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/text_and_icon.rst:78
+msgid "Field / Setter"
+msgstr "字段 / 设置函数"
+
+#: ../../source/imperative/components/text_and_icon.rst:79
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/text_and_icon.rst:80
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/text_and_icon.rst:81
+msgid "``text`` / ``xtk_text_settext``"
+msgstr "``text`` / ``xtk_text_settext``"
+
+#: ../../source/imperative/components/text_and_icon.rst:82
+#: ../../source/imperative/components/text_and_icon.rst:85
+#: ../../source/imperative/components/text_and_icon.rst:94
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/text_and_icon.rst:83
+msgid "UTF-8 string displayed by ``Text``."
+msgstr "``Text`` 显示的 UTF-8 字符串。"
+
+#: ../../source/imperative/components/text_and_icon.rst:84
+msgid "``glyph`` / ``xtk_fonticon_setglyph``"
+msgstr "``glyph`` / ``xtk_fonticon_setglyph``"
+
+#: ../../source/imperative/components/text_and_icon.rst:86
+msgid "Named Segoe Fluent glyph or UTF-8 codepoint on ``FontIcon``."
+msgstr "``FontIcon`` 的具名 Segoe Fluent 字形或 UTF-8 码位字符串。"
+
+#: ../../source/imperative/components/text_and_icon.rst:87
+msgid "``fontsize`` / ``setfontsize``"
+msgstr "``fontsize`` / ``setfontsize``"
+
+#: ../../source/imperative/components/text_and_icon.rst:88
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/text_and_icon.rst:89
+msgid "Font size in DIPs on ``Text`` or ``FontIcon``."
+msgstr "``Text`` 或 ``FontIcon`` 的字号（单位 DIP）。"
+
+#: ../../source/imperative/components/text_and_icon.rst:90
+msgid "``fontweight`` / ``setfontweight``"
+msgstr "``fontweight`` / ``setfontweight``"
+
+#: ../../source/imperative/components/text_and_icon.rst:91
+msgid "``XtkFontWeight``"
+msgstr "``XtkFontWeight``"
+
+#: ../../source/imperative/components/text_and_icon.rst:92
+msgid ""
+"``XTK_FONT_INHERIT``, ``THIN`` (100) .. ``REGULAR`` (400), ``MEDIUM`` "
+"(500), ``SEMI_BOLD`` (600), ``BOLD`` (700) .. ``BLACK`` (900)."
+msgstr ""
+"``XTK_FONT_INHERIT`` 、 ``THIN`` (100) .. ``REGULAR`` (400) 、 ``MEDIUM`` "
+"(500) 、 ``SEMI_BOLD`` (600) 、 ``BOLD`` (700) .. ``BLACK`` (900) 。"
+
+#: ../../source/imperative/components/text_and_icon.rst:93
+msgid "``fontfamily`` / ``setfontfamily``"
+msgstr "``fontfamily`` / ``setfontfamily``"
+
+#: ../../source/imperative/components/text_and_icon.rst:95
+msgid "Custom font family name (for example ``\"Cascadia Code\"``)."
+msgstr "自定义字体族名称（例如 ``\"Cascadia Code\"`` ）。"
+
+#: ../../source/imperative/components/text_and_icon.rst:96
+msgid "``fg`` / ``setfg``"
+msgstr "``fg`` / ``setfg``"
+
+#: ../../source/imperative/components/text_and_icon.rst:97
+msgid "``XtkColor``"
+msgstr "``XtkColor``"
+
+#: ../../source/imperative/components/text_and_icon.rst:98
+msgid ""
+"Explicit foreground color override (defaults to theme text brush when "
+"unset)."
+msgstr "显式覆盖前景色（未设置时默认使用主题文本画刷）。"
+
+#: ../../source/imperative/components/text_and_icon.rst:99
+msgid "``textalign`` / ``xtk_text_settextalign``"
+msgstr "``textalign`` / ``xtk_text_settextalign``"
+
+#: ../../source/imperative/components/text_and_icon.rst:100
+msgid "``XtkTextAlign``"
+msgstr "``XtkTextAlign``"
+
+#: ../../source/imperative/components/text_and_icon.rst:101
+msgid "``XTK_TEXT_LEFT``, ``CENTER``, ``RIGHT``, or ``JUSTIFY``."
+msgstr "``XTK_TEXT_LEFT`` 、 ``CENTER`` 、 ``RIGHT`` 或 ``JUSTIFY`` 。"
+
+#: ../../source/imperative/components/text_and_icon.rst:102
+msgid "``textwrap`` / ``xtk_text_settextwrap``"
+msgstr "``textwrap`` / ``xtk_text_settextwrap``"
+
+#: ../../source/imperative/components/text_and_icon.rst:103
+#: ../../source/imperative/components/text_and_icon.rst:112
+#: ../../source/imperative/components/text_and_icon.rst:115
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/text_and_icon.rst:104
+msgid "Enables word wrapping across multiple lines."
+msgstr "允许文本跨多行自动折行。"
+
+#: ../../source/imperative/components/text_and_icon.rst:105
+msgid "``maxlines`` / ``xtk_text_setmaxlines``"
+msgstr "``maxlines`` / ``xtk_text_setmaxlines``"
+
+#: ../../source/imperative/components/text_and_icon.rst:106
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/text_and_icon.rst:107
+msgid "Maximum visible lines before trimming (``0`` for unlimited)."
+msgstr "截断前的最大可见行数（ ``0`` 表示不限行数）。"
+
+#: ../../source/imperative/components/text_and_icon.rst:108
+msgid "``trim`` / ``xtk_text_settrim``"
+msgstr "``trim`` / ``xtk_text_settrim``"
+
+#: ../../source/imperative/components/text_and_icon.rst:109
+msgid "``XtkTextTrim``"
+msgstr "``XtkTextTrim``"
+
+#: ../../source/imperative/components/text_and_icon.rst:110
+msgid ""
+"``XTK_TRIM_NONE``, ``CHAR``, ``CHAR_ELLIPSIS``, ``WORD``, "
+"``WORD_ELLIPSIS``, or ``PATH_ELLIPSIS``."
+msgstr ""
+"``XTK_TRIM_NONE`` 、 ``CHAR`` 、 ``CHAR_ELLIPSIS`` 、 ``WORD`` 、 "
+"``WORD_ELLIPSIS`` 或 ``PATH_ELLIPSIS`` 。"
+
+#: ../../source/imperative/components/text_and_icon.rst:111
+msgid "``selectable`` / ``xtk_text_setselectable``"
+msgstr "``selectable`` / ``xtk_text_setselectable``"
+
+#: ../../source/imperative/components/text_and_icon.rst:113
+msgid "Allows pointer drag selection and ``Ctrl+C`` copy on ``Text``."
+msgstr "允许在 ``Text`` 上用鼠标拖拽划选并通过 ``Ctrl+C`` 复制。"
+
+#: ../../source/imperative/components/text_and_icon.rst:114
+msgid "``mirrorrtl`` / ``xtk_fonticon_setmirrorrtl``"
+msgstr "``mirrorrtl`` / ``xtk_fonticon_setmirrorrtl``"
+
+#: ../../source/imperative/components/text_and_icon.rst:116
+msgid "Mirrors ``FontIcon`` horizontally when effective flow direction is RTL."
+msgstr "生效流向为 RTL 时将 ``FontIcon`` 水平镜像翻转。"
+

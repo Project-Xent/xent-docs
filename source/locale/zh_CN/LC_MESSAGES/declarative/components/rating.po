@@ -1,0 +1,180 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: 2026-12-08 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/rating.rst:2
+msgid "RatingControl"
+msgstr "RatingControl"
+
+#: ../../source/declarative/components/rating.rst:4
+msgid ""
+"``xtk_rating`` renders an interactive star rating strip with hover "
+"preview or a read-only fractional star display — register "
+"``flux_controls_use(&flux_ctrl_rating)``."
+msgstr ""
+"``xtk_rating`` 用于渲染带悬停预览的交互式星级评分条，或只读的小数星级展示；使用前需注册 "
+"``flux_controls_use(&flux_ctrl_rating)`` 。"
+
+#: ../../source/declarative/components/rating.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/rating.rst:23
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/rating.rst:26
+msgid "Clearing Back to Unset vs. Placeholder Preview"
+msgstr "清除回未设置状态与占位评分预览"
+
+#: ../../source/declarative/components/rating.rst:28
+msgid ""
+"A negative ``.value`` (such as ``-1.0``) represents an unset rating. You "
+"can show a muted average via ``.placeholder_value`` until the user sets "
+"their own score, and allow re-clicking the current star to clear back to "
+"``-1.0`` when ``.is_clear_enabled = true``:"
+msgstr ""
+"负数的 ``.value`` （如 ``-1.0`` ）表示尚未评分。用户打分前可通过 ``.placeholder_value`` "
+"以弱化样式展示平均分，并在 ``.is_clear_enabled = true`` 时允许再次点击当前星级将评分清回 ``-1.0`` ："
+
+#: ../../source/declarative/components/rating.rst:49
+msgid "Read-Only Fractional Average"
+msgstr "只读小数平均分"
+
+#: ../../source/declarative/components/rating.rst:51
+msgid ""
+"Set ``.is_read_only = true`` to display a non-interactive fractional fill"
+" alongside a summary caption:"
+msgstr "设置 ``.is_read_only = true`` 可展示不可交互的小数星级填充与附带的文字说明："
+
+#: ../../source/declarative/components/rating.rst:65
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/rating.rst:71
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/rating.rst:72
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/rating.rst:73
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/rating.rst:74
+msgid "``value``"
+msgstr "``value``"
+
+#: ../../source/declarative/components/rating.rst:75
+#: ../../source/declarative/components/rating.rst:81
+msgid "``double``"
+msgstr "``double``"
+
+#: ../../source/declarative/components/rating.rst:76
+msgid "Current rating (``1.0``..``max_rating``), or ``-1.0`` when unset."
+msgstr "当前评分（ ``1.0`` 至 ``max_rating`` ），未设置时为 ``-1.0`` 。"
+
+#: ../../source/declarative/components/rating.rst:77
+msgid "``max_rating``"
+msgstr "``max_rating``"
+
+#: ../../source/declarative/components/rating.rst:78
+#: ../../source/declarative/components/rating.rst:84
+msgid "``int``"
+msgstr "``int``"
+
+#: ../../source/declarative/components/rating.rst:79
+msgid "Total number of stars (defaults to ``5`` when ``<= 0``)."
+msgstr "星星总数（ ``<= 0`` 时默认为 ``5`` ）。"
+
+#: ../../source/declarative/components/rating.rst:80
+msgid "``placeholder_value``"
+msgstr "``placeholder_value``"
+
+#: ../../source/declarative/components/rating.rst:82
+msgid "Muted fractional star fill displayed while ``value`` is unset (``< 0``)."
+msgstr "``value`` 未设置（ ``< 0`` ）时以弱化颜色显示的小数星级填充值。"
+
+#: ../../source/declarative/components/rating.rst:83
+msgid "``initial_set_value``"
+msgstr "``initial_set_value``"
+
+#: ../../source/declarative/components/rating.rst:85
+msgid ""
+"Default star value selected when engaging an unset control with keyboard "
+"input."
+msgstr "通过键盘操作未设置的评分控件时默认选中的初始星级。"
+
+#: ../../source/declarative/components/rating.rst:86
+msgid "``is_clear_enabled``"
+msgstr "``is_clear_enabled``"
+
+#: ../../source/declarative/components/rating.rst:87
+#: ../../source/declarative/components/rating.rst:90
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/rating.rst:88
+msgid ""
+"Allows clicking the current rating or swiping left to clear back to "
+"``-1.0``."
+msgstr "允许再次点击当前星级或向左滑动以清回 ``-1.0`` 。"
+
+#: ../../source/declarative/components/rating.rst:89
+msgid "``is_read_only``"
+msgstr "``is_read_only``"
+
+#: ../../source/declarative/components/rating.rst:91
+msgid "Disables hover preview and user changes when ``true``."
+msgstr "为 ``true`` 时禁用悬停预览与用户修改。"
+
+#: ../../source/declarative/components/rating.rst:92
+msgid "``caption``"
+msgstr "``caption``"
+
+#: ../../source/declarative/components/rating.rst:93
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/rating.rst:94
+msgid "Optional trailing caption text rendered beside the stars."
+msgstr "渲染在星级右侧的可选说明文本。"
+
+#: ../../source/declarative/components/rating.rst:95
+msgid "``change``"
+msgstr "``change``"
+
+#: ../../source/declarative/components/rating.rst:96
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/rating.rst:97
+msgid ""
+"Posted when the user commits or clears a rating; ``msg.d`` is the new "
+"rating (or ``-1.0``) and ``msg.i`` is ``max_rating``."
+msgstr "用户提交或清除评分时投递； ``msg.d`` 为新评分（或 ``-1.0`` ）， ``msg.i`` 为 ``max_rating`` 。"
+
+#: ../../source/declarative/components/rating.rst:99
+msgid ""
+"See :doc:`/declarative/basics` for shared accessibility and layout "
+"wrappers."
+msgstr "通用无障碍与布局包装函数参见 :doc:`/declarative/basics` 。"
+

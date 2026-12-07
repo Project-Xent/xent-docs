@@ -1,0 +1,198 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/info_bar.rst:3
+msgid "Info Bar"
+msgstr "InfoBar 与 InfoBadge"
+
+#: ../../source/imperative/components/info_bar.rst:5
+msgid ""
+"``xtk_infobar_create`` displays an inline status banner with severity "
+"coloring, title, message, and an optional dismiss button, while "
+"``xtk_badge_create`` renders a compact dot, numeric count, or glyph "
+"badge. Register ``flux_controls_use(&flux_ctrl_infobar)`` or "
+"``flux_controls_use(&flux_ctrl_badge)``."
+msgstr ""
+"``xtk_infobar_create`` 显示带严重级别配色、标题、正文与可选关闭按钮的内联状态横幅； "
+"``xtk_badge_create`` 则渲染紧凑的圆点、数字计数或图标角标。请按需注册 "
+"``flux_controls_use(&flux_ctrl_infobar)`` 或 "
+"``flux_controls_use(&flux_ctrl_badge)`` 。"
+
+#: ../../source/imperative/components/info_bar.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/info_bar.rst:34
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/info_bar.rst:37
+msgid "Switching banner severity live"
+msgstr "动态切换横幅严重级别"
+
+#: ../../source/imperative/components/info_bar.rst:39
+msgid ""
+"Update an existing ``InfoBar`` in place as an operation transitions from "
+"informational to success or error:"
+msgstr "当后台操作从提示态转为成功或失败时，可直接原地更新已有 ``InfoBar`` 的属性："
+
+#: ../../source/imperative/components/info_bar.rst:48
+msgid "InfoBadge counts, dots, and icons"
+msgstr "InfoBadge 计数、圆点与图标角标"
+
+#: ../../source/imperative/components/info_bar.rst:50
+msgid ""
+"Use ``xtk_badge_create`` next to headings, navigation labels, or toolbar "
+"buttons to display unread counts (``XTK_BADGE_NUMBER``), attention dots "
+"(``XTK_BADGE_DOT``), or status glyphs (``XTK_BADGE_ICON``):"
+msgstr ""
+"在标题、导航项或工具栏按钮旁放置 ``xtk_badge_create`` ，可展示未读计数（ ``XTK_BADGE_NUMBER`` "
+"）、提醒圆点（ ``XTK_BADGE_DOT`` ）或状态图标（ ``XTK_BADGE_ICON`` ）："
+
+#: ../../source/imperative/components/info_bar.rst:69
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/info_bar.rst:71
+msgid ""
+"``xtk_infobar_create`` accepts ``XtkInfoBarProps`` "
+"(``XTK_INFOBAR_*_MASK``). ``xtk_badge_create`` accepts ``XtkBadgeProps`` "
+"(``XTK_BADGE_*_MASK``). For shared layout and accessibility fields, see "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_infobar_create`` 接受 ``XtkInfoBarProps`` （ ``XTK_INFOBAR_*_MASK`` ）；"
+" ``xtk_badge_create`` 接受 ``XtkBadgeProps`` （ ``XTK_BADGE_*_MASK`` "
+"）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/info_bar.rst:77
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/info_bar.rst:78
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/info_bar.rst:79
+#: ../../source/imperative/components/info_bar.rst:108
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/info_bar.rst:80
+msgid "``severity`` / ``xtk_infobar_setseverity``"
+msgstr "``severity`` / ``xtk_infobar_setseverity``"
+
+#: ../../source/imperative/components/info_bar.rst:81
+msgid "``XtkInfoBarSeverity``"
+msgstr "``XtkInfoBarSeverity``"
+
+#: ../../source/imperative/components/info_bar.rst:82
+msgid "``XTK_INFOBAR_INFORMATIONAL``, ``SUCCESS``, ``WARNING``, or ``ERROR``."
+msgstr "``XTK_INFOBAR_INFORMATIONAL`` 、 ``SUCCESS`` 、 ``WARNING`` 或 ``ERROR`` 。"
+
+#: ../../source/imperative/components/info_bar.rst:83
+msgid "``text`` / ``xtk_infobar_settext``"
+msgstr "``text`` / ``xtk_infobar_settext``"
+
+#: ../../source/imperative/components/info_bar.rst:84
+#: ../../source/imperative/components/info_bar.rst:87
+#: ../../source/imperative/components/info_bar.rst:99
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/info_bar.rst:85
+msgid "Bold banner title on ``InfoBar``."
+msgstr "``InfoBar`` 的加粗横幅标题。"
+
+#: ../../source/imperative/components/info_bar.rst:86
+msgid "``message`` / ``xtk_infobar_setmessage``"
+msgstr "``message`` / ``xtk_infobar_setmessage``"
+
+#: ../../source/imperative/components/info_bar.rst:88
+msgid "Secondary message text on ``InfoBar``."
+msgstr "``InfoBar`` 的补充说明正文。"
+
+#: ../../source/imperative/components/info_bar.rst:89
+msgid "``closable`` / ``xtk_infobar_setclosable``"
+msgstr "``closable`` / ``xtk_infobar_setclosable``"
+
+#: ../../source/imperative/components/info_bar.rst:90
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/info_bar.rst:91
+msgid "Shows or hides the trailing ``x`` dismiss button on ``InfoBar``."
+msgstr "显示或隐藏 ``InfoBar`` 末尾的 ``x`` 关闭按钮。"
+
+#: ../../source/imperative/components/info_bar.rst:92
+msgid "``badgemode`` / ``xtk_badge_setbadgemode``"
+msgstr "``badgemode`` / ``xtk_badge_setbadgemode``"
+
+#: ../../source/imperative/components/info_bar.rst:93
+msgid "``XtkBadgeMode``"
+msgstr "``XtkBadgeMode``"
+
+#: ../../source/imperative/components/info_bar.rst:94
+msgid ""
+"``XTK_BADGE_DOT``, ``XTK_BADGE_NUMBER``, or ``XTK_BADGE_ICON`` on "
+"``InfoBadge``."
+msgstr ""
+"``InfoBadge`` 的角标形态： ``XTK_BADGE_DOT`` 、 ``XTK_BADGE_NUMBER`` 或 "
+"``XTK_BADGE_ICON`` 。"
+
+#: ../../source/imperative/components/info_bar.rst:95
+msgid "``value`` / ``xtk_badge_setvalue``"
+msgstr "``value`` / ``xtk_badge_setvalue``"
+
+#: ../../source/imperative/components/info_bar.rst:96
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/info_bar.rst:97
+msgid "Integer count displayed when ``badgemode == XTK_BADGE_NUMBER``."
+msgstr "``badgemode == XTK_BADGE_NUMBER`` 时显示的整数计数值。"
+
+#: ../../source/imperative/components/info_bar.rst:98
+msgid "``icon`` / ``xtk_badge_seticon``"
+msgstr "``icon`` / ``xtk_badge_seticon``"
+
+#: ../../source/imperative/components/info_bar.rst:100
+msgid "Named glyph displayed when ``badgemode == XTK_BADGE_ICON``."
+msgstr "``badgemode == XTK_BADGE_ICON`` 时显示的具名图标。"
+
+#: ../../source/imperative/components/info_bar.rst:106
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/info_bar.rst:107
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/info_bar.rst:109
+msgid "``xtk_infobar_onclose``"
+msgstr "``xtk_infobar_onclose``"
+
+#: ../../source/imperative/components/info_bar.rst:110
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/info_bar.rst:111
+msgid "Fires when the user clicks the ``InfoBar`` close button."
+msgstr "用户点击 ``InfoBar`` 关闭按钮时触发。"
+

@@ -1,0 +1,243 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:3
+msgid "Grid and Items View"
+msgstr "GridView 与 ItemsView"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:5
+msgid ""
+"``xtk_gridview_create`` arranges selectable tiles in a 2D wrapping grid, "
+"``xtk_itemsview_create`` adds gap spacing and explicit item-invocation "
+"toggles, and ``xtk_repeater_create`` virtualizes items without selection "
+"chrome. Register ``&flux_ctrl_gridview``, ``&flux_ctrl_itemsview``, or "
+"``&flux_ctrl_repeater``."
+msgstr ""
+"``xtk_gridview_create`` 在二维换行网格中排列可选磁贴， ``xtk_itemsview_create`` "
+"进一步支持单元格间距与显式项激活开关，而 ``xtk_repeater_create`` 则提供不含选中外框装饰的纯虚拟化布局。请按需注册 "
+"``&flux_ctrl_gridview`` 、 ``&flux_ctrl_itemsview`` 或 "
+"``&flux_ctrl_repeater`` 。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:25
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:28
+msgid "ItemsView with tile gap and item invocation"
+msgstr "带单元格间距与项激活事件的 ItemsView"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:30
+msgid ""
+"Use ``xtk_itemsview_create`` when you want uniform cell ``gap`` spacing "
+"and separate selection vs. Enter / double-click ``oninvoke`` behavior "
+"(``invoked = true``):"
+msgstr ""
+"需要统一的单元格 ``gap`` 间距，并希望将“选中”与“回车/双击激活（ ``oninvoke`` ）”区分开时，使用 "
+"``xtk_itemsview_create`` 并设 ``invoked = true`` ："
+
+#: ../../source/imperative/components/grid_and_items_view.rst:52
+msgid "Chrome-free ItemsRepeater"
+msgstr "无外观装饰的 ItemsRepeater"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:54
+msgid ""
+"``xtk_repeater_create`` uses the same ``onrealize`` window callback as "
+":doc:`list_view` without selection borders, focus rings, or list-item "
+"padding:"
+msgstr ""
+"``xtk_repeater_create`` 采用与 :doc:`list_view` 相同的 ``onrealize`` "
+"视口窗口回调，但不绘制选中边框、焦点环或列表项内边距："
+
+#: ../../source/imperative/components/grid_and_items_view.rst:67
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:69
+msgid ""
+"``xtk_gridview_create`` and ``xtk_repeater_create`` accept "
+"``XtkListProps`` (``XTK_LIST_*_MASK``). ``xtk_itemsview_create`` accepts "
+"``XtkItemsViewProps`` (``XTK_ITEMSVIEW_*_MASK``). Realized slot children "
+"use ``xtk_listitem_create`` (and ``xtk_groupheader_create`` when "
+"``XTK_PROP_GROUPS`` is set on ``GridView``). For shared layout and "
+"accessibility fields, see :doc:`/imperative/transactions_and_events`."
+msgstr ""
+"``xtk_gridview_create`` 与 ``xtk_repeater_create`` 接受 ``XtkListProps`` （ "
+"``XTK_LIST_*_MASK`` ）； ``xtk_itemsview_create`` 接受 ``XtkItemsViewProps`` "
+"（ ``XTK_ITEMSVIEW_*_MASK`` ）。实例化的槽位子节点使用 ``xtk_listitem_create`` （在 "
+"``GridView`` 上设置了 ``XTK_PROP_GROUPS`` 时，分组标题使用 ``xtk_groupheader_create``"
+" ）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:75
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:76
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:77
+#: ../../source/imperative/components/grid_and_items_view.rst:112
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:78
+msgid "``nitem`` / ``setnitem``"
+msgstr "``nitem`` / ``setnitem``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:79
+#: ../../source/imperative/components/grid_and_items_view.rst:85
+#: ../../source/imperative/components/grid_and_items_view.rst:91
+#: ../../source/imperative/components/grid_and_items_view.rst:100
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:80
+msgid "Total logical item count."
+msgstr "逻辑总项数。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:81
+msgid "``itemw``, ``itemh``"
+msgstr "``itemw``, ``itemh``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:82
+#: ../../source/imperative/components/grid_and_items_view.rst:88
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:83
+msgid "Cell width and height in DIPs."
+msgstr "单元格宽度与高度（单位 DIP）。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:84
+msgid "``ncol`` / ``setncol``"
+msgstr "``ncol`` / ``setncol``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:86
+msgid ""
+"Fixed column count (``0`` auto-fits columns from viewport width and "
+"``itemw``)."
+msgstr "固定列数（ ``0`` 表示根据视口宽度与 ``itemw`` 自动计算列数）。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:87
+msgid "``gap`` / ``xtk_itemsview_setgap``"
+msgstr "``gap`` / ``xtk_itemsview_setgap``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:89
+msgid "Spacing between cells in DIPs on ``ItemsView``."
+msgstr "``ItemsView`` 中单元格之间的间距（单位 DIP）。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:90
+msgid "``sel`` / ``setsel``"
+msgstr "``sel`` / ``setsel``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:92
+msgid "Selected item index (``-1`` for none)."
+msgstr "当前选中项索引（ ``-1`` 表示未选中）。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:93
+msgid "``mode`` / ``setmode``"
+msgstr "``mode`` / ``setmode``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:94
+msgid "``XtkListSelMode``"
+msgstr "``XtkListSelMode``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:95
+msgid "``XTK_LIST_SELECT_SINGLE``, ``NONE``, ``MULTIPLE``, or ``EXTENDED``."
+msgstr "``XTK_LIST_SELECT_SINGLE`` 、 ``NONE`` 、 ``MULTIPLE`` 或 ``EXTENDED`` 。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:96
+msgid "``invoked`` / ``xtk_itemsview_setinvoked``"
+msgstr "``invoked`` / ``xtk_itemsview_setinvoked``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:97
+#: ../../source/imperative/components/grid_and_items_view.rst:103
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:98
+msgid "Enables ``xtk_itemsview_oninvoke`` on click / Enter."
+msgstr "允许点击或按回车触发 ``xtk_itemsview_oninvoke`` 。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:99
+msgid "``first`` / ``setfirst``"
+msgstr "``first`` / ``setfirst``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:101
+msgid "Index of the first realized slot child (``XTK_PROP_REALIZED_FIRST``)."
+msgstr "首个已实例化槽位子节点对应的逻辑索引（ ``XTK_PROP_REALIZED_FIRST`` ）。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:102
+msgid "``rectsel`` / ``xtk_gridview_setrectsel``"
+msgstr "``rectsel`` / ``xtk_gridview_setrectsel``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:104
+msgid "Enables drag-rectangle selection on ``GridView``."
+msgstr "在 ``GridView`` 上启用鼠标框选。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:110
+msgid "Event Hook"
+msgstr "事件订阅函数"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:111
+msgid "Payload"
+msgstr "载荷"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:113
+msgid ""
+"``xtk_gridview_onrealize`` / ``xtk_itemsview_onrealize`` / "
+"``xtk_repeater_onrealize``"
+msgstr ""
+"``xtk_gridview_onrealize`` / ``xtk_itemsview_onrealize`` / "
+"``xtk_repeater_onrealize``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:114
+msgid "``WINDOW`` (``u.window``)"
+msgstr "``WINDOW`` （ ``u.window`` ）"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:115
+msgid "Fires with ``first`` and ``last`` visible cell indices."
+msgstr "可见范围变化时触发，携带 ``first`` 与 ``last`` 可见单元格索引。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:116
+msgid "``xtk_gridview_onselect`` / ``xtk_itemsview_onselect``"
+msgstr "``xtk_gridview_onselect`` / ``xtk_itemsview_onselect``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:117
+#: ../../source/imperative/components/grid_and_items_view.rst:120
+msgid "``I32`` (``u.i32``)"
+msgstr "``I32`` （ ``u.i32`` ）"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:118
+msgid "Fires with the newly selected cell index."
+msgstr "选中项变化时触发，携带新选中的单元格索引。"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:119
+msgid "``xtk_gridview_oninvoke`` / ``xtk_itemsview_oninvoke``"
+msgstr "``xtk_gridview_oninvoke`` / ``xtk_itemsview_oninvoke``"
+
+#: ../../source/imperative/components/grid_and_items_view.rst:121
+msgid "Fires when an item is invoked."
+msgstr "项被激活时触发。"
+

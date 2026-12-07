@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/declarative/components/info_bar.rst:2
+msgid "InfoBar & InfoBadge"
+msgstr "InfoBar 与 InfoBadge"
+
+#: ../../source/declarative/components/info_bar.rst:4
+msgid ""
+"Display inline status banners across four severity levels with "
+"``xtk_infobar`` (register ``flux_controls_use(&flux_ctrl_infobar)``) and "
+"compact notification dots, counters, or icon pills with ``xtk_badge`` "
+"(register ``flux_controls_use(&flux_ctrl_badge)``)."
+msgstr ""
+"用 ``xtk_infobar`` 显示四种严重级别的内嵌状态横幅（需注册 "
+"``flux_controls_use(&flux_ctrl_infobar)`` ），用 ``xtk_badge`` "
+"显示紧凑的通知圆点、数字角标或图标胶囊（需注册 ``flux_controls_use(&flux_ctrl_badge)`` ）。"
+
+#: ../../source/declarative/components/info_bar.rst:7
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/declarative/components/info_bar.rst:25
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/declarative/components/info_bar.rst:28
+msgid "Severity Levels on ``xtk_infobar``"
+msgstr "``xtk_infobar`` 的严重级别"
+
+#: ../../source/declarative/components/info_bar.rst:30
+msgid ""
+"``XtkInfoBarDesc.severity`` chooses the status icon and semantic "
+"background tint (``XTK_INFOBAR_INFORMATIONAL``, ``XTK_INFOBAR_SUCCESS``, "
+"``XTK_INFOBAR_WARNING``, ``XTK_INFOBAR_ERROR``). When ``.closable = "
+"true``, clicking the close button posts ``.close`` so ``update()`` can "
+"hide the bar in ``Model``:"
+msgstr ""
+"``XtkInfoBarDesc.severity`` 决定状态图标与语义背景色（ ``XTK_INFOBAR_INFORMATIONAL`` 、"
+" ``XTK_INFOBAR_SUCCESS`` 、 ``XTK_INFOBAR_WARNING`` 、 "
+"``XTK_INFOBAR_ERROR`` ）。当 ``.closable = true`` 时，点击关闭按钮会投递 ``.close`` ，供 "
+"``update()`` 在 ``Model`` 中隐藏横幅："
+
+#: ../../source/declarative/components/info_bar.rst:42
+msgid "Dot, Numeric, and Icon Badges (``xtk_badge``)"
+msgstr "圆点、数字与图标角标（ ``xtk_badge`` ）"
+
+#: ../../source/declarative/components/info_bar.rst:44
+msgid "``xtk_badge`` supports three compact indicator modes via ``XtkBadgeMode``:"
+msgstr "``xtk_badge`` 通过 ``XtkBadgeMode`` 支持三种紧凑指示形态："
+
+#: ../../source/declarative/components/info_bar.rst:59
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/info_bar.rst:62
+msgid "``XtkInfoBarDesc`` (``xtk_infobar(ui, title, message, desc)``)"
+msgstr "``XtkInfoBarDesc`` （ ``xtk_infobar(ui, title, message, desc)`` ）"
+
+#: ../../source/declarative/components/info_bar.rst:68
+#: ../../source/declarative/components/info_bar.rst:90
+msgid "Field"
+msgstr "字段"
+
+#: ../../source/declarative/components/info_bar.rst:69
+#: ../../source/declarative/components/info_bar.rst:91
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/declarative/components/info_bar.rst:70
+#: ../../source/declarative/components/info_bar.rst:92
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/declarative/components/info_bar.rst:71
+msgid "``severity``"
+msgstr "``severity``"
+
+#: ../../source/declarative/components/info_bar.rst:72
+msgid "``XtkInfoBarSeverity``"
+msgstr "``XtkInfoBarSeverity``"
+
+#: ../../source/declarative/components/info_bar.rst:73
+msgid ""
+"``XTK_INFOBAR_INFORMATIONAL`` (default), ``XTK_INFOBAR_SUCCESS``, "
+"``XTK_INFOBAR_WARNING``, or ``XTK_INFOBAR_ERROR``."
+msgstr ""
+"``XTK_INFOBAR_INFORMATIONAL`` （默认）、 ``XTK_INFOBAR_SUCCESS`` 、 "
+"``XTK_INFOBAR_WARNING`` 或 ``XTK_INFOBAR_ERROR`` 。"
+
+#: ../../source/declarative/components/info_bar.rst:74
+msgid "``closable``"
+msgstr "``closable``"
+
+#: ../../source/declarative/components/info_bar.rst:75
+msgid "``bool``"
+msgstr "``bool``"
+
+#: ../../source/declarative/components/info_bar.rst:76
+msgid "Shows the trailing close button when ``true``."
+msgstr "为 ``true`` 时显示尾部的关闭按钮。"
+
+#: ../../source/declarative/components/info_bar.rst:77
+msgid "``close``"
+msgstr "``close``"
+
+#: ../../source/declarative/components/info_bar.rst:78
+msgid "``XtkMsg``"
+msgstr "``XtkMsg``"
+
+#: ../../source/declarative/components/info_bar.rst:79
+msgid "Posted when the close button is activated."
+msgstr "点击关闭按钮时投递。"
+
+#: ../../source/declarative/components/info_bar.rst:81
+msgid ""
+"*(Note: ``xtk_infobar`` copies its ``message`` parameter directly into "
+"``desc.message``.)*"
+msgstr "（注： ``xtk_infobar`` 会将其 ``message`` 参数直接写入 ``desc.message`` 。）"
+
+#: ../../source/declarative/components/info_bar.rst:84
+msgid "``XtkBadgeDesc`` (``xtk_badge(ui, desc)``)"
+msgstr "``XtkBadgeDesc`` （ ``xtk_badge(ui, desc)`` ）"
+
+#: ../../source/declarative/components/info_bar.rst:93
+msgid "``mode``"
+msgstr "``mode``"
+
+#: ../../source/declarative/components/info_bar.rst:94
+msgid "``XtkBadgeMode``"
+msgstr "``XtkBadgeMode``"
+
+#: ../../source/declarative/components/info_bar.rst:95
+msgid "``XTK_BADGE_DOT`` (default), ``XTK_BADGE_NUMBER``, or ``XTK_BADGE_ICON``."
+msgstr "``XTK_BADGE_DOT`` （默认）、 ``XTK_BADGE_NUMBER`` 或 ``XTK_BADGE_ICON`` 。"
+
+#: ../../source/declarative/components/info_bar.rst:96
+msgid "``value``"
+msgstr "``value``"
+
+#: ../../source/declarative/components/info_bar.rst:97
+msgid "``int32_t``"
+msgstr "``int32_t``"
+
+#: ../../source/declarative/components/info_bar.rst:98
+msgid "Integer count displayed in ``XTK_BADGE_NUMBER`` mode."
+msgstr "``XTK_BADGE_NUMBER`` 模式下显示的整数计数。"
+
+#: ../../source/declarative/components/info_bar.rst:99
+msgid "``icon``"
+msgstr "``icon``"
+
+#: ../../source/declarative/components/info_bar.rst:100
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/declarative/components/info_bar.rst:101
+msgid "Fluent icon name or UTF-8 glyph displayed in ``XTK_BADGE_ICON`` mode."
+msgstr "``XTK_BADGE_ICON`` 模式下显示的 Fluent 图标名称或 UTF-8 字形。"
+

@@ -1,0 +1,232 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/index.rst:2
+msgid "Imperative Components"
+msgstr "命令式控件"
+
+#: ../../source/imperative/components/index.rst:4
+msgid "Every control in ``<xtk/xtk_controls.h>`` follows the same pattern: register its ``FluxControlModule`` at startup with ``flux_controls_use``, create it inside an ``XtkTxn`` with ``xtk_*_create`` and ``.set`` bitmasks, subscribe to events with ``xtk_*_on*``, and mutate live handles with ``xtk_*_set*``."
+msgstr "``<xtk/xtk_controls.h>`` 中的所有控件都遵循同一套用法：启动时用 ``flux_controls_use`` 注册对应的 ``FluxControlModule`` ，在 ``XtkTxn`` 事务中通过 ``xtk_*_create`` 配合 ``.set`` 位掩码创建控件，用 ``xtk_*_on*`` 订阅事件，并用 ``xtk_*_set*`` 修改实时句柄。"
+
+#: ../../source/imperative/components/index.rst:7
+msgid "Layout"
+msgstr "布局"
+
+#: ../../source/imperative/components/index.rst:9
+msgid ":doc:`stack_and_card` — Flex row/column stacks, themed cards, horizontal dividers, and free-positioned canvases."
+msgstr ":doc:`stack_and_card` —— Flex 行列堆叠容器、主题卡片、水平分割线与自由定位画布。"
+
+#: ../../source/imperative/components/index.rst:10
+msgid ":doc:`scroll` — Scrollable viewports and standalone range scroll bars."
+msgstr ":doc:`scroll` —— 可滚动视口与独立范围滚动条。"
+
+#: ../../source/imperative/components/index.rst:11
+msgid ":doc:`expander` — Collapsible header-and-body disclosure container."
+msgstr ":doc:`expander` —— 带标题栏与可折叠内容区的展开容器。"
+
+#: ../../source/imperative/components/index.rst:12
+msgid ":doc:`split_view` — Collapsible side pane paired with a main content area in inline or overlay modes."
+msgstr ":doc:`split_view` —— 支持内嵌或叠层模式的可折叠侧栏与主内容区容器。"
+
+#: ../../source/imperative/components/index.rst:13
+msgid ":doc:`pager` — Numeric button/combo/number-box pagers and dot-based ``PipsPager``."
+msgstr ":doc:`pager` —— 数字按钮/下拉框/数字框分页器与圆点式 ``PipsPager`` 。"
+
+#: ../../source/imperative/components/index.rst:16
+msgid "Buttons & Menus"
+msgstr "按钮与菜单"
+
+#: ../../source/imperative/components/index.rst:18
+msgid ":doc:`button` — Standard, accent, subtle, and text push buttons, ``ToggleButton``, and ``RepeatButton``."
+msgstr ":doc:`button` —— 标准、强调色、轻量与纯文本按钮，以及 ``ToggleButton`` 和 ``RepeatButton`` 。"
+
+#: ../../source/imperative/components/index.rst:19
+msgid ":doc:`split_button` — ``DropDownButton``, ``SplitButton``, and ``ToggleSplitButton`` with attached flyout menus."
+msgstr ":doc:`split_button` —— 附带弹出菜单的 ``DropDownButton`` 、 ``SplitButton`` 与 ``ToggleSplitButton`` 。"
+
+#: ../../source/imperative/components/index.rst:20
+msgid ":doc:`command_bar` — Primary action toolbar with secondary overflow menu, toggle commands, and separators."
+msgstr ":doc:`command_bar` —— 带二级溢出菜单、切换命令与分隔线的顶部/底部命令栏。"
+
+#: ../../source/imperative/components/index.rst:21
+msgid ":doc:`menus_and_flyout` — ``MenuBar``, ``MenuFlyout``, ``MenuItem`` rows and separators, and popup ``Flyout`` surfaces."
+msgstr ":doc:`menus_and_flyout` —— ``MenuBar`` 、 ``MenuFlyout`` 、 ``MenuItem`` 菜单项与分隔线，以及通用弹出层 ``Flyout`` 。"
+
+#: ../../source/imperative/components/index.rst:22
+msgid ":doc:`hyperlink` — Styled link button that opens a URI or triggers an invoke callback."
+msgstr ":doc:`hyperlink` —— 打开 URI 或触发点击回调的链接样式按钮。"
+
+#: ../../source/imperative/components/index.rst:25
+msgid "Inputs"
+msgstr "输入"
+
+#: ../../source/imperative/components/index.rst:27
+msgid ":doc:`textbox` — Single-line and multiline UTF-8 text inputs and masked ``PasswordBox``."
+msgstr ":doc:`textbox` —— 单行与多行 UTF-8 文本输入框及掩码密码框 ``PasswordBox`` 。"
+
+#: ../../source/imperative/components/index.rst:28
+msgid ":doc:`number_box` — Numeric editor with spin buttons, step increments, and min/max clamping."
+msgstr ":doc:`number_box` —— 带微调按钮、步进增量与上下限裁剪的数值输入框。"
+
+#: ../../source/imperative/components/index.rst:29
+msgid ":doc:`auto_suggest` — Search input with live suggestion popup and query submission."
+msgstr ":doc:`auto_suggest` —— 带实时候选弹出列表与查询提交事件的搜索框。"
+
+#: ../../source/imperative/components/index.rst:30
+msgid ":doc:`checkbox` — Two-state and three-state checkboxes."
+msgstr ":doc:`checkbox` —— 双态与三态复选框。"
+
+#: ../../source/imperative/components/index.rst:31
+msgid ":doc:`radio` — Individual ``RadioButton`` controls and single-index ``RadioButtons`` groups."
+msgstr ":doc:`radio` —— 独立 ``RadioButton`` 单选按钮与单索引 ``RadioButtons`` 单选组。"
+
+#: ../../source/imperative/components/index.rst:32
+msgid ":doc:`toggle_switch` — Binary on/off switch control."
+msgstr ":doc:`toggle_switch` —— 二元开关控件。"
+
+#: ../../source/imperative/components/index.rst:33
+msgid ":doc:`combo_box` — Drop-down single-item picker with optional free-text editing and submission."
+msgstr ":doc:`combo_box` —— 支持可选自由文本输入与提交的下拉单选框。"
+
+#: ../../source/imperative/components/index.rst:34
+msgid ":doc:`slider` — Horizontal, vertical, tick-snapping, and dual-thumb range sliders."
+msgstr ":doc:`slider` —— 水平、垂直、刻度吸附及双滑块区间滑动条。"
+
+#: ../../source/imperative/components/index.rst:35
+msgid ":doc:`rating` — Interactive and read-only fractional star rating strip."
+msgstr ":doc:`rating` —— 支持交互评分与只读展示的小数星级评分条。"
+
+#: ../../source/imperative/components/index.rst:38
+msgid "Date, Time & Color"
+msgstr "日期、时间与颜色"
+
+#: ../../source/imperative/components/index.rst:40
+msgid ":doc:`date_picker` — Locale-aware date button backed by a looping-wheel picker flyout."
+msgstr ":doc:`date_picker` —— 基于区域格式并弹出滚轮选择器的日期选择按钮。"
+
+#: ../../source/imperative/components/index.rst:41
+msgid ":doc:`time_picker` — 12-hour and 24-hour time picker flyout with configurable minute increments."
+msgstr ":doc:`time_picker` —— 支持 12/24 小时制与分钟步进配置的时间选择器。"
+
+#: ../../source/imperative/components/index.rst:42
+msgid ":doc:`calendar_view` — Month, year, and decade calendar grid supporting single or multiple date selection."
+msgstr ":doc:`calendar_view` —— 支持月、年、十年视图及单选/多选日期的日历网格。"
+
+#: ../../source/imperative/components/index.rst:43
+msgid ":doc:`looping_selector` — Snap-to-item spinning wheel selector with optional wrap-around looping."
+msgstr ":doc:`looping_selector` —— 按项吸附、支持首尾循环滚动的滚轮选择器。"
+
+#: ../../source/imperative/components/index.rst:44
+msgid ":doc:`color_picker` — HSV/RGB color spectrum, hue/alpha sliders, and channel text inputs."
+msgstr ":doc:`color_picker` —— 含 HSV/RGB 色谱、色相/透明度滑块与通道输入框的取色器。"
+
+#: ../../source/imperative/components/index.rst:47
+msgid "Lists & Collections"
+msgstr "列表与集合"
+
+#: ../../source/imperative/components/index.rst:49
+msgid ":doc:`list_view` — Virtualized ``ListView`` and bordered ``ListBox`` with ``XTK_EVENT_REALIZE`` slot recycling and sticky group headers."
+msgstr ":doc:`list_view` —— 基于 ``XTK_EVENT_REALIZE`` 槽位复用并支持吸顶分组标题的虚拟化 ``ListView`` 与带边框 ``ListBox`` 。"
+
+#: ../../source/imperative/components/index.rst:50
+msgid ":doc:`grid_and_items_view` — Virtualized 2D ``GridView``, ``ItemsView``, and chrome-free ``ItemsRepeater``."
+msgstr ":doc:`grid_and_items_view` —— 二维虚拟化 ``GridView`` 、 ``ItemsView`` 与无外观装饰的 ``ItemsRepeater`` 。"
+
+#: ../../source/imperative/components/index.rst:51
+msgid ":doc:`details_header` — Resizable, sortable, and reorderable table column headers above list rows."
+msgstr ":doc:`details_header` —— 置于列表上方、支持拖拽列宽、排序与重排列的表格列头。"
+
+#: ../../source/imperative/components/index.rst:52
+msgid ":doc:`tree_view` — Virtualized hierarchical tree with expand/collapse chevrons and flat-row selection."
+msgstr ":doc:`tree_view` —— 带展开/折叠箭头与扁平行号选择的虚拟化层级树。"
+
+#: ../../source/imperative/components/index.rst:53
+msgid ":doc:`flip_view` — Single-page swipe/arrow gallery carousel often paired with ``PipsPager``."
+msgstr ":doc:`flip_view` —— 常与 ``PipsPager`` 搭配使用的单页滑动/箭头翻页轮播视图。"
+
+#: ../../source/imperative/components/index.rst:54
+msgid ":doc:`pull_to_refresh` — ``RefreshContainer`` wrapper that triggers a refresh callback when pulled past a threshold."
+msgstr ":doc:`pull_to_refresh` —— 下拉超过阈值后触发刷新回调的 ``RefreshContainer`` 容器。"
+
+#: ../../source/imperative/components/index.rst:57
+msgid "Navigation & Chrome"
+msgstr "导航与窗口外框"
+
+#: ../../source/imperative/components/index.rst:59
+msgid ":doc:`navigation_view` — App navigation shell with left/top/minimal panes, search and header slots, Back button, and Settings item."
+msgstr ":doc:`navigation_view` —— 支持左侧/顶部/极简侧栏、搜索与页眉插槽、返回按钮及设置项的应用导航外壳。"
+
+#: ../../source/imperative/components/index.rst:60
+msgid ":doc:`tab_view` — Closable, reorderable document tab strip with an optional add-tab button."
+msgstr ":doc:`tab_view` —— 支持关闭、拖拽重排与新建按钮的文档标签栏。"
+
+#: ../../source/imperative/components/index.rst:61
+msgid ":doc:`breadcrumb_bar` — Hierarchical path trail that collapses leading segments on narrow widths."
+msgstr ":doc:`breadcrumb_bar` —— 窄宽度下自动折叠前导节点的层级面包屑导航栏。"
+
+#: ../../source/imperative/components/index.rst:62
+msgid ":doc:`selector_bar` — Horizontal pill-toggle filter bar with icons and labels."
+msgstr ":doc:`selector_bar` —— 带图标与文字的水平胶囊切换筛选栏。"
+
+#: ../../source/imperative/components/index.rst:63
+msgid ":doc:`frame` — Single-page host that plays WinUI navigation transitions when its ``page_key`` changes."
+msgstr ":doc:`frame` —— ``page_key`` 变化时自动播放 WinUI 导航过渡动画的单页宿主。"
+
+#: ../../source/imperative/components/index.rst:64
+msgid ":doc:`title_bar` — Custom window caption bar with icon, title, subtitle, back/pane buttons, drag integration, and header slots."
+msgstr ":doc:`title_bar` —— 支持图标、主副标题、返回/侧栏按钮、窗口拖拽集成与头部插槽的自定义标题栏。"
+
+#: ../../source/imperative/components/index.rst:67
+msgid "Dialogs, Media & Status"
+msgstr "对话框、媒体与状态反馈"
+
+#: ../../source/imperative/components/index.rst:69
+msgid ":doc:`content_dialog` — Modal overlay dialog with primary, secondary, and close action buttons."
+msgstr ":doc:`content_dialog` —— 带主操作、次操作与关闭按钮的模态遮罩对话框。"
+
+#: ../../source/imperative/components/index.rst:70
+msgid ":doc:`teaching_tip` — Targeted or untargeted callout surface with icon, subtitle, and action button."
+msgstr ":doc:`teaching_tip` —— 可锚定目标控件或独立显示的引导气泡，支持图标、副标题与操作按钮。"
+
+#: ../../source/imperative/components/index.rst:71
+msgid ":doc:`tooltip` — Hover and keyboard-focus tooltips via ``.tip`` or standalone ``Tooltip`` nodes."
+msgstr ":doc:`tooltip` —— 通过 ``.tip`` 属性或独立 ``Tooltip`` 节点配置的悬停与键盘焦点提示。"
+
+#: ../../source/imperative/components/index.rst:72
+msgid ":doc:`info_bar` — Inline severity status banners (``InfoBar``) and compact count/dot/icon indicators (``InfoBadge``)."
+msgstr ":doc:`info_bar` —— 内联状态横幅（ ``InfoBar`` ）与紧凑型计数/圆点/图标角标（ ``InfoBadge`` ）。"
+
+#: ../../source/imperative/components/index.rst:73
+msgid ":doc:`progress` — Determinate and indeterminate ``ProgressBar`` and ``ProgressRing``."
+msgstr ":doc:`progress` —— 确定进度与不确定进度模式的 ``ProgressBar`` 进度条与 ``ProgressRing`` 进度环。"
+
+#: ../../source/imperative/components/index.rst:74
+msgid ":doc:`text_and_icon` — DirectWrite ``Text`` paragraphs and Segoe Fluent ``FontIcon`` glyphs."
+msgstr ":doc:`text_and_icon` —— DirectWrite ``Text`` 文本段落与 Segoe Fluent ``FontIcon`` 字体图标。"
+
+#: ../../source/imperative/components/index.rst:75
+msgid ":doc:`image` — Async WIC/SVG/GIF/APNG ``Image`` decoding with stretch modes and 9-slice ``NineGrid`` borders."
+msgstr ":doc:`image` —— 支持异步 WIC/SVG/GIF/APNG 解码、拉伸模式与九宫格 ``NineGrid`` 边距的图像控件。"
+
+#: ../../source/imperative/components/index.rst:76
+msgid ":doc:`person_picture` — Circular avatar displaying a photo, initials, group glyph, and status badge."
+msgstr ":doc:`person_picture` —— 可显示照片、姓名首字母、群组图标与状态角标的圆形头像控件。"
+
