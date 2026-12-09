@@ -154,8 +154,8 @@ msgstr ""
 "``LEFT_MINIMAL`` 。"
 
 #: ../../source/imperative/components/navigation_view.rst:100
-msgid "``settings_visible`` / ``xtk_nav_setsettings_visible``"
-msgstr "``settings_visible`` / ``xtk_nav_setsettings_visible``"
+msgid "``settings_visible`` / ``xtk_nav_setsettingsvisible``"
+msgstr "``settings_visible`` / ``xtk_nav_setsettingsvisible``"
 
 #: ../../source/imperative/components/navigation_view.rst:101
 #: ../../source/imperative/components/navigation_view.rst:107
@@ -168,8 +168,8 @@ msgid "Shows or hides the built-in Settings gear item."
 msgstr "显示或隐藏内建的设置齿轮项。"
 
 #: ../../source/imperative/components/navigation_view.rst:103
-msgid "``pane_title`` / ``xtk_nav_setpane_title``"
-msgstr "``pane_title`` / ``xtk_nav_setpane_title``"
+msgid "``pane_title`` / ``xtk_nav_setpanetitle``"
+msgstr "``pane_title`` / ``xtk_nav_setpanetitle``"
 
 #: ../../source/imperative/components/navigation_view.rst:104
 msgid "``char const *``"
@@ -180,16 +180,16 @@ msgid "Title text shown next to the pane toggle button."
 msgstr "显示在侧栏折叠按钮旁的标题文字。"
 
 #: ../../source/imperative/components/navigation_view.rst:106
-msgid "``always_show_header`` / ``xtk_nav_setalways_show_header``"
-msgstr "``always_show_header`` / ``xtk_nav_setalways_show_header``"
+msgid "``always_show_header`` / ``xtk_nav_setalwaysshowheader``"
+msgstr "``always_show_header`` / ``xtk_nav_setalwaysshowheader``"
 
 #: ../../source/imperative/components/navigation_view.rst:108
 msgid "Keeps the page header slot visible in minimal/compact modes."
 msgstr "在极简/紧凑模式下仍保持页眉插槽可见。"
 
 #: ../../source/imperative/components/navigation_view.rst:109
-msgid "``back_button`` / ``xtk_nav_setback_button``"
-msgstr "``back_button`` / ``xtk_nav_setback_button``"
+msgid "``back_button`` / ``xtk_nav_setbackbutton``"
+msgstr "``back_button`` / ``xtk_nav_setbackbutton``"
 
 #: ../../source/imperative/components/navigation_view.rst:110
 msgid "``XtkNavBackButton``"
@@ -200,8 +200,8 @@ msgid "``XTK_NAV_BACK_AUTO``, ``VISIBLE``, or ``COLLAPSED``."
 msgstr "``XTK_NAV_BACK_AUTO`` 、 ``VISIBLE`` 或 ``COLLAPSED`` 。"
 
 #: ../../source/imperative/components/navigation_view.rst:112
-msgid "``back_enabled`` / ``xtk_nav_setback_enabled``"
-msgstr "``back_enabled`` / ``xtk_nav_setback_enabled``"
+msgid "``back_enabled`` / ``xtk_nav_setbackenabled``"
+msgstr "``back_enabled`` / ``xtk_nav_setbackenabled``"
 
 #: ../../source/imperative/components/navigation_view.rst:114
 msgid "Enables or disables the shell Back button."

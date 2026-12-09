@@ -55,7 +55,7 @@ smoothly from the source bounds to the destination bounds:
 Respecting System Reduced Motion
 --------------------------------
 
-Fluxent checks the Windows *"Animation effects"* accessibility setting
+``fluxent`` checks the Windows *"Animation effects"* accessibility setting
 automatically. When the user turns OS animations off, transitions skip
 interpolation and snap directly to their target state. You can check or override
 this setting in code via ``<fluxent/flux_theme.h>``:

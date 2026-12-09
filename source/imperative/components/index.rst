@@ -6,7 +6,7 @@ Every control in ``<xtk/xtk_controls.h>`` follows the same pattern: register its
 Layout
 ------
 
-- :doc:`stack_and_card` — Flex row/column stacks, themed cards, horizontal dividers, and free-positioned canvases.
+- :doc:`stack_and_card` — Flex row/column stacks, themed cards, and horizontal dividers.
 - :doc:`scroll` — Scrollable viewports and standalone range scroll bars.
 - :doc:`expander` — Collapsible header-and-body disclosure container.
 - :doc:`split_view` — Collapsible side pane paired with a main content area in inline or overlay modes.
@@ -18,7 +18,7 @@ Buttons & Menus
 - :doc:`button` — Standard, accent, subtle, and text push buttons, ``ToggleButton``, and ``RepeatButton``.
 - :doc:`split_button` — ``DropDownButton``, ``SplitButton``, and ``ToggleSplitButton`` with attached flyout menus.
 - :doc:`command_bar` — Primary action toolbar with secondary overflow menu, toggle commands, and separators.
-- :doc:`menus_and_flyout` — ``MenuBar``, ``MenuFlyout``, ``MenuItem`` rows and separators, and popup ``Flyout`` surfaces.
+- :doc:`menus_and_flyout` — ``MenuBar``, ``MenuFlyout`` dropdown/context menus, ``MenuItem`` rows and separators, and popup ``Flyout`` surfaces.
 - :doc:`hyperlink` — Styled link button that opens a URI or triggers an invoke callback.
 
 Inputs
@@ -48,7 +48,7 @@ Lists & Collections
 
 - :doc:`list_view` — Virtualized ``ListView`` and bordered ``ListBox`` with ``XTK_EVENT_REALIZE`` slot recycling and sticky group headers.
 - :doc:`grid_and_items_view` — Virtualized 2D ``GridView``, ``ItemsView``, and chrome-free ``ItemsRepeater``.
-- :doc:`details_header` — Resizable, sortable, and reorderable table column headers above list rows.
+- :doc:`details_header` — Resizable, sortable, reorderable, and horizontally scroll-synchronized table column headers above list rows.
 - :doc:`tree_view` — Virtualized hierarchical tree with expand/collapse chevrons and flat-row selection.
 - :doc:`flip_view` — Single-page swipe/arrow gallery carousel often paired with ``PipsPager``.
 - :doc:`pull_to_refresh` — ``RefreshContainer`` wrapper that triggers a refresh callback when pulled past a threshold.
@@ -74,6 +74,7 @@ Dialogs, Media & Status
 - :doc:`text_and_icon` — DirectWrite ``Text`` paragraphs and Segoe Fluent ``FontIcon`` glyphs.
 - :doc:`image` — Async WIC/SVG/GIF/APNG ``Image`` decoding with stretch modes and 9-slice ``NineGrid`` borders.
 - :doc:`person_picture` — Circular avatar displaying a photo, initials, group glyph, and status badge.
+- :doc:`shapes_and_canvas` — Vector ``Rectangle``, ``Ellipse``, ``Line``, ``Polyline``, ``Polygon``, and SVG ``Path`` shapes plus ``XentDl`` command-list ``Canvas`` surfaces.
 
 .. toctree::
    :hidden:
@@ -122,3 +123,4 @@ Dialogs, Media & Status
    text_and_icon
    image
    person_picture
+   shapes_and_canvas

@@ -1,4 +1,4 @@
-{%- if display_toc %}
+{%- if display_toc and not pagename.startswith('api/') %}
 <div class="localtoc-box">
   <h3>{{ _('On This Page') }}</h3>
   <div class="localtoc">{{ toc }}</div>

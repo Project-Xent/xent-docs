@@ -1,0 +1,308 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:3
+msgid "Shapes and Canvas"
+msgstr "Shapes 与 Canvas"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:5
+msgid ""
+"Render Direct2D-backed WinUI vector shapes with ``xtk_rectangle_create``,"
+" ``xtk_ellipse_create``, ``xtk_line_create``, ``xtk_polyline_create``, "
+"``xtk_polygon_create``, and ``xtk_path_create``, or draw arbitrary "
+"``XentDl`` vector command streams onto ``xtk_canvas_create``. Register "
+"``flux_controls_use(&flux_ctrl_rectangle)``, ``&flux_ctrl_ellipse``, "
+"``&flux_ctrl_line``, ``&flux_ctrl_polyline``, ``&flux_ctrl_polygon``, "
+"``&flux_ctrl_path``, and ``&flux_ctrl_canvas`` for the modules you "
+"create."
+msgstr ""
+"使用 ``xtk_rectangle_create`` 、 ``xtk_ellipse_create`` 、 "
+"``xtk_line_create`` 、 ``xtk_polyline_create`` 、 ``xtk_polygon_create`` 与 "
+"``xtk_path_create`` 创建基于 Direct2D 的 WinUI 矢量图形，或用 ``xtk_canvas_create`` "
+"绘制任意 ``XentDl`` 矢量指令流。按实际使用的模块调用 "
+"``flux_controls_use(&flux_ctrl_rectangle)`` 、 ``&flux_ctrl_ellipse`` 、 "
+"``&flux_ctrl_line`` 、 ``&flux_ctrl_polyline`` 、 ``&flux_ctrl_polygon`` 、 "
+"``&flux_ctrl_path`` 与 ``&flux_ctrl_canvas`` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:8
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:61
+msgid "Common Patterns"
+msgstr "常见写法"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:64
+msgid "Updating shape stretch, geometry, and buffer properties on live handles"
+msgstr "在实时控件句柄上更新拉伸、几何与缓冲属性"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:66
+msgid ""
+"After resolving ``XtkLocalId`` into ``XtkCtrl``, mutate scalars with "
+"typed setters (such as ``xtk_rectangle_setstretch``, ``xtk_line_setx2``, "
+"or ``xtk_path_setdata``) and update vertex, dash, or gradient byte "
+"buffers via ``xtk_ctrl_setbytes`` (pass ``NULL, 0`` to clear a gradient, "
+"dash array, or point list):"
+msgstr ""
+"将 ``XtkLocalId`` 解析为 ``XtkCtrl`` 后，既可用强类型 setter（如 "
+"``xtk_rectangle_setstretch`` 、 ``xtk_line_setx2`` 或 ``xtk_path_setdata`` "
+"）修改标量与路径文本，也可用 ``xtk_ctrl_setbytes`` 更新顶点、虚线或渐变缓冲属性（传入 ``NULL, 0`` 即可清空）："
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:74
+msgid ""
+"Note the WinUI defaults: ``Rectangle`` and ``Ellipse`` default "
+"``stretch`` to ``XTK_STRETCH_FILL``, while ``Line``, ``Polyline``, "
+"``Polygon``, and ``Path`` default to ``XTK_STRETCH_NONE``."
+msgstr ""
+"注意 WinUI 默认值差异： ``Rectangle`` 与 ``Ellipse`` 的 ``stretch`` 默认为 "
+"``XTK_STRETCH_FILL`` ，而 ``Line`` 、 ``Polyline`` 、 ``Polygon`` 与 ``Path`` "
+"默认为 ``XTK_STRETCH_NONE`` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:77
+msgid "Recording ``XentDl`` command streams onto ``Canvas``"
+msgstr "向 ``Canvas`` 录制上传 ``XentDl`` 指令流"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:79
+msgid ""
+"Record display-list drawing commands with ``<xent/xent_display.h>``, "
+"upload them inside a transaction with ``xtk_txn_setdl`` (or live with "
+"``xtk_ctrl_setdl``), and free your local ``XentDl`` immediately "
+"afterward. Both helpers validate and serialize the display list into the "
+"command batch:"
+msgstr ""
+"通过 ``<xent/xent_display.h>`` 录制显示列表绘制指令后，可在事务内用 ``xtk_txn_setdl`` （或实时句柄用"
+" ``xtk_ctrl_setdl`` ）上传，并随即 ``xent_dl_free`` 释放本地对象；两个辅助函数都会完成校验与序列化："
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:101
+msgid ""
+"For pre-serialized wire buffers encoded with ``xent_dl_encode``, write "
+"directly to ``XTK_PROP_CANVAS_DL`` via ``xtk_txn_setbytes`` or "
+"``xtk_ctrl_setbytes``. ``Canvas`` may also contain ordinary overlaid "
+"child controls created beneath ``xtk_ref_local(canvas)``."
+msgstr ""
+"若已用 ``xent_dl_encode`` 提前编成字节流，可通过 ``xtk_txn_setbytes`` 或 "
+"``xtk_ctrl_setbytes`` 直接写入 ``XTK_PROP_CANVAS_DL`` 。 ``Canvas`` "
+"下也可继续创建普通子控件叠加显示在绘制表面之上。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:104
+msgid "Props & Events"
+msgstr "属性与事件"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:106
+msgid ""
+"Shape controls accept ``XtkRectProps`` (``XTK_RECTANGLE_*_MASK``), "
+"``XtkShapeProps`` (``XTK_SHAPE_*_MASK`` for ``Ellipse``), "
+"``XtkLineProps`` (``XTK_LINE_*_MASK``), ``XtkPolyProps`` "
+"(``XTK_POLY_*_MASK`` for ``Polyline`` / ``Polygon``), and "
+"``XtkPathProps`` (``XTK_PATH_*_MASK``); ``xtk_canvas_create`` accepts "
+"``XtkLayoutProps``. Every control exposes matching ``xtk_<ctrl>_set*`` "
+"scene setters; shared layout and accessibility fields are covered in "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"各图形控件分别接收 ``XtkRectProps`` （ ``XTK_RECTANGLE_*_MASK`` ）、 "
+"``XtkShapeProps`` （ ``XTK_SHAPE_*_MASK`` ，用于 ``Ellipse`` ）、 "
+"``XtkLineProps`` （ ``XTK_LINE_*_MASK`` ）、 ``XtkPolyProps`` （ "
+"``XTK_POLY_*_MASK`` ，用于 ``Polyline`` / ``Polygon`` ）与 ``XtkPathProps`` （ "
+"``XTK_PATH_*_MASK`` ）； ``xtk_canvas_create`` 接收 ``XtkLayoutProps`` "
+"。每个控件都提供对应的 ``xtk_<ctrl>_set*`` setter；通用布局与无障碍字段见 "
+":doc:`/imperative/transactions_and_events` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:112
+msgid "Field / Setter"
+msgstr "字段 / Setter"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:113
+msgid "Type"
+msgstr "类型"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:114
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:115
+msgid "``fill`` / ``setfill``, ``stroke`` / ``setstroke``"
+msgstr "``fill`` / ``setfill`` 、 ``stroke`` / ``setstroke``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:116
+msgid "``XtkColor``"
+msgstr "``XtkColor``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:117
+msgid "Solid fill and outline stroke colors."
+msgstr "纯色内部填充色与轮廓描边色。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:118
+msgid "``strokewidth`` / ``setstrokewidth``"
+msgstr "``strokewidth`` / ``setstrokewidth``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:119
+#: ../../source/imperative/components/shapes_and_canvas.rst:131
+#: ../../source/imperative/components/shapes_and_canvas.rst:134
+#: ../../source/imperative/components/shapes_and_canvas.rst:137
+msgid "``float``"
+msgstr "``float``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:120
+msgid "Stroke thickness in DIPs."
+msgstr "描边线宽（DIP）。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:121
+msgid "``stretch`` / ``setstretch``"
+msgstr "``stretch`` / ``setstretch``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:122
+msgid "``XtkStretch``"
+msgstr "``XtkStretch``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:123
+msgid "``NONE``, ``FILL``, ``UNIFORM``, or ``UNIFORM_TO_FILL``."
+msgstr "``NONE`` 、 ``FILL`` 、 ``UNIFORM`` 或 ``UNIFORM_TO_FILL`` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:124
+msgid "``startcap``, ``endcap``, ``dashcap``"
+msgstr "``startcap`` 、 ``endcap`` 、 ``dashcap``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:125
+msgid "``XtkLineCap``"
+msgstr "``XtkLineCap``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:126
+msgid "``XTK_CAP_FLAT``, ``ROUND``, ``SQUARE``, or ``TRIANGLE``."
+msgstr "``XTK_CAP_FLAT`` 、 ``ROUND`` 、 ``SQUARE`` 或 ``TRIANGLE`` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:127
+msgid "``linejoin`` / ``setlinejoin``"
+msgstr "``linejoin`` / ``setlinejoin``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:128
+msgid "``XtkLineJoin``"
+msgstr "``XtkLineJoin``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:129
+msgid "``XTK_JOIN_MITER``, ``BEVEL``, or ``ROUND``."
+msgstr "``XTK_JOIN_MITER`` 、 ``BEVEL`` 或 ``ROUND`` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:130
+msgid "``miterlimit`` / ``setmiterlimit``, ``dashoffset``"
+msgstr "``miterlimit`` / ``setmiterlimit`` 、 ``dashoffset``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:132
+msgid "Miter ratio limit (``0`` defaults to ``10.0f``) and dash phase offset."
+msgstr "斜接比例上限（ ``0`` 默认取 ``10.0f`` ）与虚线起始相位偏移。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:133
+msgid "``rx``, ``ry`` (``Rectangle``)"
+msgstr "``rx`` 、 ``ry`` （ ``Rectangle`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:135
+msgid ""
+"Corner radii in DIPs via ``XtkRectProps`` / ``xtk_rectangle_setrx`` / "
+"``setry``."
+msgstr ""
+"``Rectangle`` 的圆角半径（DIP），通过 ``XtkRectProps`` 或 ``xtk_rectangle_setrx`` / "
+"``setry`` 设置。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:136
+msgid "``x1``, ``y1``, ``x2``, ``y2`` (``Line``)"
+msgstr "``x1`` 、 ``y1`` 、 ``x2`` 、 ``y2`` （ ``Line`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:138
+msgid "Endpoints in local DIPs via ``XtkLineProps`` / ``xtk_line_set*``."
+msgstr "``Line`` 在局部坐标系中的起止点坐标，通过 ``XtkLineProps`` 或 ``xtk_line_set*`` 设置。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:139
+msgid "``fillrule`` (``Polyline`` / ``Polygon``)"
+msgstr "``fillrule`` （ ``Polyline`` / ``Polygon`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:140
+msgid "``XtkFillRule``"
+msgstr "``XtkFillRule``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:141
+msgid "``XTK_FILL_EVENODD`` (default) or ``XTK_FILL_NONZERO``."
+msgstr "``XTK_FILL_EVENODD`` （默认）或 ``XTK_FILL_NONZERO`` 。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:142
+msgid "``data`` / ``xtk_path_setdata`` (``Path``)"
+msgstr "``data`` / ``xtk_path_setdata`` （ ``Path`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:143
+msgid "``char const *``"
+msgstr "``char const *``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:144
+msgid ""
+"WinUI / SVG path markup string (supports ``F0``/``F1`` prefix and "
+"``M/L/H/V/C/S/Q/T/A/Z``)."
+msgstr "WinUI / SVG 路径标记字符串（支持 ``F0`` / ``F1`` 前缀及 ``M/L/H/V/C/S/Q/T/A/Z`` ）。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:145
+msgid "``XTK_PROP_SHAPE_POINTS`` (``Polyline`` / ``Polygon``)"
+msgstr "``XTK_PROP_SHAPE_POINTS`` （ ``Polyline`` / ``Polygon`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:146
+msgid "``XentPoint[]`` (``BYTES``)"
+msgstr "``XentPoint[]`` （ ``BYTES`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:147
+msgid "Vertex buffer set via ``xtk_txn_setbytes`` or ``xtk_ctrl_setbytes``."
+msgstr "顶点数组，通过 ``xtk_txn_setbytes`` 或 ``xtk_ctrl_setbytes`` 写入。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:148
+msgid "``XTK_PROP_STROKE_DASH_ARRAY``"
+msgstr "``XTK_PROP_STROKE_DASH_ARRAY``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:149
+msgid "``float[]`` (``BYTES``)"
+msgstr "``float[]`` （ ``BYTES`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:150
+msgid ""
+"Custom dash/gap lengths set via ``xtk_txn_setbytes`` or "
+"``xtk_ctrl_setbytes``."
+msgstr "自定义虚线线段/空隙长度数组，通过 ``xtk_txn_setbytes`` 或 ``xtk_ctrl_setbytes`` 写入。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:151
+msgid "``XTK_PROP_SHAPE_FILL_GRAD``, ``XTK_PROP_SHAPE_STROKE_GRAD``"
+msgstr "``XTK_PROP_SHAPE_FILL_GRAD`` 、 ``XTK_PROP_SHAPE_STROKE_GRAD``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:152
+msgid "``XentLinearGrad`` (``BYTES``)"
+msgstr "``XentLinearGrad`` （ ``BYTES`` ）"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:153
+msgid ""
+"Linear gradient fill or stroke brush set via ``xtk_txn_setbytes`` / "
+"``xtk_ctrl_setbytes``."
+msgstr "线性渐变填充或描边画刷，通过 ``xtk_txn_setbytes`` / ``xtk_ctrl_setbytes`` 写入。"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:154
+msgid "``xtk_txn_setdl`` / ``xtk_ctrl_setdl`` / ``XTK_PROP_CANVAS_DL``"
+msgstr "``xtk_txn_setdl`` / ``xtk_ctrl_setdl`` / ``XTK_PROP_CANVAS_DL``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:155
+msgid "``XentDl const *`` / ``BYTES``"
+msgstr "``XentDl const *`` / ``BYTES``"
+
+#: ../../source/imperative/components/shapes_and_canvas.rst:156
+msgid "Serialized ``XentDl`` command stream rendered by ``Canvas``."
+msgstr "序列化后交由 ``Canvas`` 渲染的 ``XentDl`` 指令流。"
+

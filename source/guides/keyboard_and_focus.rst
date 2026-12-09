@@ -80,7 +80,7 @@ focus) on the UI thread:
    XtkCtrl current = flux_app_focus(app);
 
 If you pass a container or composite control (such as an ``AutoSuggestBox``),
-Fluxent focuses its first focusable descendant automatically. Focus requests are
+``fluxent`` focuses its first focusable descendant automatically. Focus requests are
 applied right after the next layout pass, so you can focus a control created in
 the same update.
 

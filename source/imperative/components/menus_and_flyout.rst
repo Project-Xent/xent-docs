@@ -46,10 +46,20 @@ Resolve a menu item's ``XtkLocalId`` into an ``XtkCtrl`` after commit and toggle
 
    xtk_menuitem_setenabled(scene, undo_item_ctrl, can_undo, (XtkChangeStamp){0});
 
-Attaching MenuFlyout to buttons
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Attaching MenuFlyout to Buttons and Context Targets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Parent ``xtk_menufly_create(txn, xtk_ref_local(btn), NULL)`` directly to a ``dropdown``, ``split``, or ``togglesplit`` button to bind a popup menu without a ``MenuBar`` (see :doc:`split_button`).
+Parent ``xtk_menufly_create(txn, xtk_ref_local(target), NULL)`` directly to a ``dropdown``, ``split``, or ``togglesplit`` button to open on press (see :doc:`split_button`), or directly to any container, card, or ``listitem`` row to bind a right-click and keyboard (``Shift+F10`` / Apps key) ``ContextFlyout``. When mounted on a non-``MenuBar`` parent, ``MenuFlyout`` remains collapsed in layout until triggered:
+
+.. code-block:: c
+
+   XtkLocalId ctx_menu = xtk_menufly_create(txn, xtk_ref_local(row_or_card), NULL);
+   XtkLocalId open_item = xtk_menuitem_create(txn, xtk_ref_local(ctx_menu), &(XtkItemProps){
+       .set = XTK_ITEM_TEXT_MASK | XTK_ITEM_ICON_MASK,
+       .text = "Open item",
+       .icon = "OpenInNewWindow",
+   });
+   xtk_menuitem_oninvoke(txn, xtk_ref_local(open_item), on_open_item, ctx);
 
 Custom Flyout surface
 ~~~~~~~~~~~~~~~~~~~~~

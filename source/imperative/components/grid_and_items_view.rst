@@ -45,8 +45,11 @@ Use ``xtk_itemsview_create`` when you want uniform cell ``gap`` spacing and sepa
        .grow = 1.0f,
    });
    xtk_itemsview_onselect(txn, xtk_ref_local(iv), on_item_selected, ctx);
+   xtk_itemsview_onselectranges(txn, xtk_ref_local(iv), on_item_ranges, ctx);
    xtk_itemsview_oninvoke(txn, xtk_ref_local(iv), on_item_invoked, ctx);
    xtk_itemsview_onrealize(txn, xtk_ref_local(iv), on_items_realize, ctx);
+
+Both ``GridView`` and ``ItemsView`` share ``xtk_ctrl_selranges``, ``xtk_ctrl_selected``, and ``xtk_ctrl_setselranges`` with :doc:`list_view`.
 
 Chrome-free ItemsRepeater
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -115,7 +118,13 @@ Props & Events
      - Fires with ``first`` and ``last`` visible cell indices.
    * - ``xtk_gridview_onselect`` / ``xtk_itemsview_onselect``
      - ``I32`` (``u.i32``)
-     - Fires with the newly selected cell index.
+     - Fires with the newly selected lead cell index.
+   * - ``xtk_gridview_onselectranges`` / ``xtk_itemsview_onselectranges``
+     - ``RANGES`` (``u.ranges``)
+     - Fires with sorted ``[first, last]`` selection intervals ``data``, ``count``, and ``lead`` in multi-select modes.
    * - ``xtk_gridview_oninvoke`` / ``xtk_itemsview_oninvoke``
      - ``I32`` (``u.i32``)
      - Fires when an item is invoked.
+   * - ``xtk_gridview_onscroll`` / ``xtk_itemsview_onscroll``
+     - ``SCROLL`` (``u.scroll``)
+     - Fires with ``{x, y, max_x, max_y}`` when the viewport scrolls.

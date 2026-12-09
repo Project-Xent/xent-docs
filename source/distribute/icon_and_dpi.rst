@@ -1,7 +1,7 @@
 App Icon & High-DPI
 ===================
 
-Fluxent draws in device-independent pixels (DIPs). Embedding a Windows
+``fluxent`` draws in device-independent pixels (DIPs). Embedding a Windows
 ``PerMonitorV2`` manifest ensures crisp text and sharp 1-pixel borders on 125%,
 150%, and 200% displays—even when dragging windows between monitors with
 different scale factors.

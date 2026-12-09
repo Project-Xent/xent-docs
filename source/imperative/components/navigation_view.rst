@@ -97,19 +97,19 @@ Props & Events
    * - ``display`` / ``xtk_nav_setdisplay``
      - ``XtkNavPaneMode``
      - ``XTK_NAV_PANE_AUTO``, ``LEFT``, ``TOP``, ``LEFT_COMPACT``, or ``LEFT_MINIMAL``.
-   * - ``settings_visible`` / ``xtk_nav_setsettings_visible``
+   * - ``settings_visible`` / ``xtk_nav_setsettingsvisible``
      - ``bool``
      - Shows or hides the built-in Settings gear item.
-   * - ``pane_title`` / ``xtk_nav_setpane_title``
+   * - ``pane_title`` / ``xtk_nav_setpanetitle``
      - ``char const *``
      - Title text shown next to the pane toggle button.
-   * - ``always_show_header`` / ``xtk_nav_setalways_show_header``
+   * - ``always_show_header`` / ``xtk_nav_setalwaysshowheader``
      - ``bool``
      - Keeps the page header slot visible in minimal/compact modes.
-   * - ``back_button`` / ``xtk_nav_setback_button``
+   * - ``back_button`` / ``xtk_nav_setbackbutton``
      - ``XtkNavBackButton``
      - ``XTK_NAV_BACK_AUTO``, ``VISIBLE``, or ``COLLAPSED``.
-   * - ``back_enabled`` / ``xtk_nav_setback_enabled``
+   * - ``back_enabled`` / ``xtk_nav_setbackenabled``
      - ``bool``
      - Enables or disables the shell Back button.
    * - ``slot`` / ``xtk_navslot_setslot``

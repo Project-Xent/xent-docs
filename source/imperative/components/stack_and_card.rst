@@ -2,7 +2,7 @@
 Stack and Card
 ==============
 
-``xtk_container_create`` and ``xtk_card_create`` arrange child controls in a row or column, while ``xtk_divider_create`` and ``xtk_canvas_create`` provide visual rules and unstyled surfaces. Register ``flux_controls_use(&flux_ctrl_container)``, ``&flux_ctrl_card``, ``&flux_ctrl_divider``, or ``&flux_ctrl_canvas`` for the controls you use.
+``xtk_container_create`` and ``xtk_card_create`` arrange child controls in a row or column, while ``xtk_divider_create`` and ``xtk_canvas_create`` provide visual rules and vector drawing surfaces (see :doc:`shapes_and_canvas` for ``XentDl`` drawing on ``Canvas``). Register ``flux_controls_use(&flux_ctrl_container)``, ``&flux_ctrl_card``, ``&flux_ctrl_divider``, or ``&flux_ctrl_canvas`` for the controls you use.
 
 Basic Usage
 -----------
@@ -90,7 +90,7 @@ Both ``container`` and ``card`` support OLE drag-and-drop:
 Props & Events
 --------------
 
-``xtk_container_create`` and ``xtk_card_create`` accept ``XtkContainerProps`` (``XTK_CONTAINER_*_MASK``). ``xtk_divider_create`` and ``xtk_canvas_create`` accept ``XtkLayoutProps`` (``XTK_LAYOUT_*_MASK``). For shared layout and accessibility fields, see :doc:`/imperative/transactions_and_events`.
+``xtk_container_create`` and ``xtk_card_create`` accept ``XtkContainerProps`` (``XTK_CONTAINER_*_MASK``). ``xtk_divider_create`` and ``xtk_canvas_create`` accept ``XtkLayoutProps`` (``XTK_LAYOUT_*_MASK``; see :doc:`shapes_and_canvas` for ``Canvas`` display lists). For shared layout and accessibility fields, see :doc:`/imperative/transactions_and_events`.
 
 .. list-table::
    :header-rows: 1

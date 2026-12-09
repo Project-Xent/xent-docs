@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -23,7 +23,9 @@ msgid "Motion & Transitions"
 msgstr "动画与页面转场"
 
 #: ../../source/guides/motion_and_transitions.rst:4
-msgid "Xent provides four kinds of native animations so UI state changes and page switches feel smooth without manual frame timers."
+msgid ""
+"Xent provides four kinds of native animations so UI state changes and "
+"page switches feel smooth without manual frame timers."
 msgstr "Xent 内置四种原生动画，不用自己写逐帧定时器就能让状态切换和页面跳转顺滑自然。"
 
 #: ../../source/guides/motion_and_transitions.rst:8
@@ -31,11 +33,17 @@ msgid "1. Implicit Property Transitions"
 msgstr "1. 属性自动过渡（隐式动画）"
 
 #: ../../source/guides/motion_and_transitions.rst:10
-msgid "When you animate a visual property—opacity, translation, scale, rotation, background color, border color, or corner radius—changing that property from one value to another tweens smoothly over the duration you choose instead of jumping in a single frame."
+msgid ""
+"When you animate a visual property—opacity, translation, scale, rotation,"
+" background color, border color, or corner radius—changing that property "
+"from one value to another tweens smoothly over the duration you choose "
+"instead of jumping in a single frame."
 msgstr "开启某个视觉属性（透明度、平移、缩放、旋转、背景色、边框色或圆角）的自动过渡后，每次改这个属性的值，它都会按设定的时长平滑补间过去，而不是一帧硬跳到位。"
 
 #: ../../source/guides/motion_and_transitions.rst:15
-msgid "Good fits: expanding cards, hover/selection highlights, sliding drawers, and toggling visual states."
+msgid ""
+"Good fits: expanding cards, hover/selection highlights, sliding drawers, "
+"and toggling visual states."
 msgstr "适合用在卡片展开、选中高亮、侧边抽屉滑入滑出等状态变化上。"
 
 #: ../../source/guides/motion_and_transitions.rst:19
@@ -43,7 +51,9 @@ msgid "2. Enter & Exit Theme Transitions"
 msgstr "2. 进出场动画"
 
 #: ../../source/guides/motion_and_transitions.rst:21
-msgid "Theme transitions play automatically when an element mounts into or unmounts from the UI tree:"
+msgid ""
+"Theme transitions play automatically when an element mounts into or "
+"unmounts from the UI tree:"
 msgstr "元素挂载进界面树或从树上移除时自动播放的过渡效果："
 
 #: ../../source/guides/motion_and_transitions.rst:24
@@ -51,7 +61,9 @@ msgid "``ENTRANCE`` — Subtle slide-and-fade when a section appears."
 msgstr "``ENTRANCE`` —— 区块出现时的轻微上浮与淡入。"
 
 #: ../../source/guides/motion_and_transitions.rst:25
-msgid "``ADD_DELETE`` / ``REORDER`` — List or grid items entering, leaving, or shifting position."
+msgid ""
+"``ADD_DELETE`` / ``REORDER`` — List or grid items entering, leaving, or "
+"shifting position."
 msgstr "``ADD_DELETE`` / ``REORDER`` —— 列表或网格项增删、换位置时的过渡。"
 
 #: ../../source/guides/motion_and_transitions.rst:27
@@ -67,15 +79,23 @@ msgid "3. Page Transitions (``Frame``)"
 msgstr "3. 页面切换转场（ ``Frame`` ）"
 
 #: ../../source/guides/motion_and_transitions.rst:33
-msgid "Wrap your active route or ``NavigationView`` page inside a ``Frame`` control and give each route an integer ``page_key``. Whenever ``page_key`` changes, ``Frame`` animates between the outgoing and incoming pages:"
-msgstr "把当前路由或 ``NavigationView`` 的页面内容包进 ``Frame`` 控件，给不同页面分配整数 ``page_key`` 。每当 ``page_key`` 变化， ``Frame`` 就会在旧页面和新页面之间播放转场："
+msgid ""
+"Wrap your active route or ``NavigationView`` page inside a ``Frame`` "
+"control and give each route an integer ``page_key``. Whenever "
+"``page_key`` changes, ``Frame`` animates between the outgoing and "
+"incoming pages:"
+msgstr ""
+"把当前路由或 ``NavigationView`` 的页面内容包进 ``Frame`` 控件，给不同页面分配整数 ``page_key`` 。每当"
+" ``page_key`` 变化， ``Frame`` 就会在旧页面和新页面之间播放转场："
 
 #: ../../source/guides/motion_and_transitions.rst:37
 msgid "``ENTRANCE`` — Default fade-and-rise for top-level navigation."
 msgstr "``ENTRANCE`` —— 顶层页面切换常用的淡入上浮。"
 
 #: ../../source/guides/motion_and_transitions.rst:38
-msgid "``SLIDE_RIGHT`` / ``SLIDE_LEFT`` — Lateral slide for sibling tabs or top nav items (reverses automatically when ``is_back`` is true)."
+msgid ""
+"``SLIDE_RIGHT`` / ``SLIDE_LEFT`` — Lateral slide for sibling tabs or top "
+"nav items (reverses automatically when ``is_back`` is true)."
 msgstr "``SLIDE_RIGHT`` / ``SLIDE_LEFT`` —— 同级标签或顶部导航的左右滑动（ ``is_back`` 为真时自动反向）。"
 
 #: ../../source/guides/motion_and_transitions.rst:40
@@ -91,11 +111,19 @@ msgid "4. Connected Animations"
 msgstr "4. 跨页共享元素（连接动画）"
 
 #: ../../source/guides/motion_and_transitions.rst:46
-msgid "Tag an element on Page A (for example, an album thumbnail) and an element on Page B (the full header banner) with the same string key, such as ``\"album-cover\"``. When navigating from Page A to Page B, the visual flies smoothly from the source bounds to the destination bounds:"
-msgstr "给页面 A 上的元素（比如列表缩略图）和页面 B 上的元素（比如详情页头图）标上相同的字符串 key（如 ``\"album-cover\"`` ）。从 A 切到 B 时，这个画面会从原位置一路平滑飞到新位置："
+msgid ""
+"Tag an element on Page A (for example, an album thumbnail) and an element"
+" on Page B (the full header banner) with the same string key, such as "
+"``\"album-cover\"``. When navigating from Page A to Page B, the visual "
+"flies smoothly from the source bounds to the destination bounds:"
+msgstr ""
+"给页面 A 上的元素（比如列表缩略图）和页面 B 上的元素（比如详情页头图）标上相同的字符串 key（如 ``\"album-cover\"`` "
+"）。从 A 切到 B 时，这个画面会从原位置一路平滑飞到新位置："
 
 #: ../../source/guides/motion_and_transitions.rst:51
-msgid "``GRAVITY`` — Natural arc with slight dip (recommended for cards and media)."
+msgid ""
+"``GRAVITY`` — Natural arc with slight dip (recommended for cards and "
+"media)."
 msgstr "``GRAVITY`` —— 带轻微弧线的自然轨迹（推荐用于卡片和图片）。"
 
 #: ../../source/guides/motion_and_transitions.rst:52
@@ -111,18 +139,36 @@ msgid "Respecting System Reduced Motion"
 msgstr "跟随系统“减少动画”设置"
 
 #: ../../source/guides/motion_and_transitions.rst:58
-msgid "Fluxent checks the Windows *\"Animation effects\"* accessibility setting automatically. When the user turns OS animations off, transitions skip interpolation and snap directly to their target state. You can check or override this setting in code via ``<fluxent/flux_theme.h>``:"
-msgstr "Fluxent 会自动读取 Windows 辅助功能里的 *“动画效果”* 开关。用户在系统里关掉动画后，所有过渡都会跳过补间直接到位。你也可以通过 ``<fluxent/flux_theme.h>`` 查询或覆盖这一状态："
+msgid ""
+"``fluxent`` checks the Windows *\"Animation effects\"* accessibility "
+"setting automatically. When the user turns OS animations off, transitions"
+" skip interpolation and snap directly to their target state. You can "
+"check or override this setting in code via ``<fluxent/flux_theme.h>``:"
+msgstr ""
+"``fluxent`` 会自动读取 Windows 辅助功能里的 *“动画效果”* "
+"开关。用户在系统里关掉动画后，所有过渡都会跳过补间直接到位。你也可以通过 ``<fluxent/flux_theme.h>`` "
+"查询或覆盖这一状态："
 
 #: ../../source/guides/motion_and_transitions.rst:70
 msgid "Where to Write It"
 msgstr "具体写法入口"
 
 #: ../../source/guides/motion_and_transitions.rst:72
-msgid "**Declarative**: Attach ``xtk_style``, ``xtk_motion``, and ``xtk_connected`` in :doc:`/declarative/layout_and_motion`, and wrap pages with :doc:`/declarative/components/frame`."
-msgstr "**声明式** ：在 :doc:`布局、样式与动画 </declarative/layout_and_motion>` 中使用 ``xtk_style`` 、 ``xtk_motion`` 与 ``xtk_connected`` ，并用 :doc:`Frame </declarative/components/frame>` 包裹页面。"
+msgid ""
+"**Declarative**: Attach ``xtk_style``, ``xtk_motion``, and "
+"``xtk_connected`` in :doc:`/declarative/layout_and_motion`, and wrap "
+"pages with :doc:`/declarative/components/frame`."
+msgstr ""
+"**声明式** ：在 :doc:`布局、样式与动画 </declarative/layout_and_motion>` 中使用 "
+"``xtk_style`` 、 ``xtk_motion`` 与 ``xtk_connected`` ，并用 :doc:`Frame "
+"</declarative/components/frame>` 包裹页面。"
 
 #: ../../source/guides/motion_and_transitions.rst:75
-msgid "**Imperative**: Configure ``flux_motion_*`` in :doc:`/imperative/transactions_and_events`, and use :doc:`/imperative/components/frame` for page transitions."
-msgstr "**命令式** ：在 :doc:`事务、属性与事件 </imperative/transactions_and_events>` 中调用 ``flux_motion_*`` ，页面切换详见 :doc:`Frame </imperative/components/frame>` 。"
+msgid ""
+"**Imperative**: Configure ``flux_motion_*`` in "
+":doc:`/imperative/transactions_and_events`, and use "
+":doc:`/imperative/components/frame` for page transitions."
+msgstr ""
+"**命令式** ：在 :doc:`事务、属性与事件 </imperative/transactions_and_events>` 中调用 "
+"``flux_motion_*`` ，页面切换详见 :doc:`Frame </imperative/components/frame>` 。"
 

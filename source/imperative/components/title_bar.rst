@@ -15,7 +15,7 @@ Set ``integrate = true`` on a top-level title bar to extend into the native wind
        .set = XTK_TITLEBAR_TEXT_MASK | XTK_TITLEBAR_SUBTITLE_MASK |
               XTK_TITLEBAR_ICON_MASK | XTK_TITLEBAR_SHOWBACK_MASK |
               XTK_TITLEBAR_INTEGRATE_MASK,
-       .text = "Fluxent Studio",
+       .text = "FluXent Studio",
        .subtitle = "Preview",
        .icon = "AppIconDefault",
        .showback = true,

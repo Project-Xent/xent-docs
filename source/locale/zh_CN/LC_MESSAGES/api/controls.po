@@ -1,0 +1,26 @@
+# Chinese (China) translations for api/controls.
+# Copyright (C) 2026, Project Xent
+# This file is distributed under the same license as the Xent package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Xent 0.4.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 00:25+0800\n"
+"PO-Revision-Date: 2026-12-09 00:25+0800\n"
+"Last-Translator: Project Xent\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Project Xent\n"
+
+#: ../../source/api/controls.rst:2
+msgid "xent-kit Controls"
+msgstr "xent-kit 控件"
+
+#: ../../source/api/controls.rst:4
+msgid "Generated typed imperative control constructors, property setters, and event subscriptions from ``<xtk/xtk_controls.h>``."
+msgstr "从 ``<xtk/xtk_controls.h>`` 提取的自动生成强类型命令式控件构造函数、属性 setter 与事件订阅函数。"

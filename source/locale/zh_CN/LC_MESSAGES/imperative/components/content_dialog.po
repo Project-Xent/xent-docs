@@ -141,8 +141,8 @@ msgid "Footer button labels; leave unset or empty to hide a button."
 msgstr "底栏按钮文字；未设置或设为空字符串时隐藏对应按钮。"
 
 #: ../../source/imperative/components/content_dialog.rst:95
-msgid "``default_button`` / ``xtk_dialog_setdefault_button``"
-msgstr "``default_button`` / ``xtk_dialog_setdefault_button``"
+msgid "``default_button`` / ``xtk_dialog_setdefaultbutton``"
+msgstr "``default_button`` / ``xtk_dialog_setdefaultbutton``"
 
 #: ../../source/imperative/components/content_dialog.rst:96
 msgid "``XtkDialogButton``"

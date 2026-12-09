@@ -57,19 +57,19 @@ Taskbar Progress, Overlay & Thumbnail Buttons
    FluxWindow *win = flux_app_window(app);
 
    /* Show 45% progress on the taskbar icon */
-   flux_taskbar_set_progress(win, FLUX_TASKBAR_PROGRESS_NORMAL, 45, 100);
+   flux_taskbar_setprogress(win, FLUX_TASKBAR_PROGRESS_NORMAL, 45, 100);
 
    /* Clear progress when finished */
-   flux_taskbar_set_progress(win, FLUX_TASKBAR_PROGRESS_NONE, 0, 0);
+   flux_taskbar_setprogress(win, FLUX_TASKBAR_PROGRESS_NONE, 0, 0);
 
    /* Badging overlay icon (pass NULL to clear) */
-   flux_taskbar_set_overlay(win, badge_hicon, L"2 unread messages");
+   flux_taskbar_setoverlay(win, badge_hicon, L"2 unread messages");
 
 - **Progress states**: ``NONE``, ``INDETERMINATE``, ``NORMAL``, ``PAUSED``
   (yellow), and ``ERROR`` (red).
 - **Thumbnail toolbar buttons**: Add up to ``FLUX_TASKBAR_MAX_BUTTONS`` (7)
   media or quick-action buttons to the taskbar hover preview with
-  ``flux_taskbar_set_buttons``.
+  ``flux_taskbar_setbuttons``.
 
 Toast Notifications
 -------------------

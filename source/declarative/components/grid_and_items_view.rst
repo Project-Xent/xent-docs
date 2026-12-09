@@ -69,7 +69,7 @@ Like :doc:`list_view`, ``xtk_gridview`` accepts ``.groups``, ``.ngroup``, and ``
 ItemsView with Flow Layout and Item Invoke
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``xtk_itemsview`` pairs ``XtkItemsViewLayout`` with ``ItemContainer`` chrome and optional single-tap invocation (``.item_invoked_enabled = true``):
+``xtk_itemsview`` pairs ``XtkItemsViewLayout`` with ``ItemContainer`` chrome and optional single-tap invocation (``.item_invoked_enabled = true``). Both ``xtk_gridview`` and ``xtk_itemsview`` also share ``.sel_ranges`` / ``.nsel_range`` / ``.select_ranges`` multi-selection with :doc:`list_view`:
 
 .. code-block:: c
 
@@ -131,3 +131,9 @@ Descriptor Fields
    * - ``select``, ``invoke``
      - ``XtkMsg``
      - Posted on selection change or invocation; ``msg.i`` is the zero-based item index.
+   * - ``sel_ranges``, ``nsel_range``, ``select_ranges``
+     - ``XtkSelRange const *``, ``int``, ``XtkMsg``
+     - Controlled sorted ``[first, last]`` multi-selection intervals and interval change notification (see :doc:`list_view`).
+   * - ``contentw``, ``scroll_x``, ``scroll_y``, ``scroll``
+     - ``float``, ``XtkMsg``
+     - Horizontal content width, controlled scroll offsets (``NAN`` leaves an axis uncontrolled), and ``XtkScrollPos`` scroll notification.

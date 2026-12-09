@@ -47,8 +47,8 @@ msgid "Project Xent"
 msgstr "Project Xent"
 
 #: ../../source/index.rst:4
-msgid "Xent is a native Windows desktop UI toolkit written in C23 (release **0.4.2**). You build real desktop interfaces with standard Fluent controls, native text rendering, keyboard navigation, and screen reader support, compiling down to a single small executable without a browser runtime."
-msgstr "Xent 是用 C23 编写的 Windows 原生桌面 UI 工具包（当前版本 **0.4.2** ）。它自带标准 Fluent 控件、原生文字排版、键盘导航与读屏软件支持，直接编译为体积小巧的单个可执行文件，不带浏览器内核。"
+msgid "Xent is a native Windows desktop UI toolkit written in C23 (release **0.4.3**). You build real desktop interfaces with standard Fluent controls, native text rendering, keyboard navigation, and screen reader support, compiling down to a single small executable without a browser runtime."
+msgstr "Xent 是用 C23 编写的 Windows 原生桌面 UI 工具包（当前版本 **0.4.3** ）。它自带标准 Fluent 控件、原生文字排版、键盘导航与读屏软件支持，直接编译为体积小巧的单个可执行文件，不带浏览器内核。"
 
 #: ../../source/index.rst:9
 msgid "Pick a path to get started:"

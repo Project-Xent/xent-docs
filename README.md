@@ -1,6 +1,6 @@
 # xent-docs
 
-Documentation for Project Xent (v0.4.2). Guides and component pages live under
+Documentation for Project Xent (v0.4.3). Guides and component pages live under
 `source/` as reStructuredText. The C API reference is extracted by
 [Hawkmoth](https://hawkmoth.readthedocs.io/) from public headers in the sibling
 repositories.
@@ -38,7 +38,7 @@ under `source/locale/zh_CN/LC_MESSAGES/`:
 ```
 
 On Windows, `source/conf.py` uses `C:\Program Files\LLVM\bin\clang.exe` when
-present so Hawkmoth can parse `<windows.h>` headers referenced by Fluxent.
+present so Hawkmoth can parse ``<windows.h>`` headers referenced by fluxent.
 
 ## License
 

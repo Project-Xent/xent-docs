@@ -1,7 +1,7 @@
 MenuBar & DropDownButton
 ========================
 
-Build top-level menu bars with ``xtk_menubar`` (register ``flux_controls_use(&flux_ctrl_menubar)`` and ``flux_controls_use(&flux_ctrl_menufly)``) and button-anchored menu flyouts with ``xtk_dropdown`` (register ``flux_controls_use(&flux_ctrl_dropdown)``, ``&flux_ctrl_menufly``, and ``&flux_ctrl_menuitem``).
+Build top-level menu bars with ``xtk_menubar`` (register ``flux_controls_use(&flux_ctrl_menubar)`` and ``flux_controls_use(&flux_ctrl_menufly)``), button-anchored menu flyouts with ``xtk_dropdown``, and context menus on arbitrary containers or list rows with ``xtk_context_menu`` / ``xtk_menufly`` (register ``flux_controls_use(&flux_ctrl_menufly)`` and ``flux_controls_use(&flux_ctrl_menuitem)``).
 
 Basic Usage
 -----------
@@ -58,6 +58,26 @@ DropDownButton with Icons and Separators
            },
            .nitem = 3,
        }
+   );
+
+ContextFlyout on Containers and List Rows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``xtk_context_menu`` (or append ``xtk_menufly`` manually) to attach a right-click / keyboard context menu (``Shift+F10`` or the Apps key) to any container, card, or virtualized ``xtk_list`` row. Inside ``xtk_context_menu``, sibling keying is handled automatically if the target container's children use keys:
+
+.. code-block:: c
+
+   XtkMenuItemDesc const row_menu[] = {
+       {.label = "Open item",  .icon = "OpenInNewWindow", .click = xtk_msg_i(MSG_CTX, 0)},
+       {.label = "Copy name",  .icon = "Copy",            .click = xtk_msg_i(MSG_CTX, 1)},
+       {.label = NULL},
+       {.label = "Properties", .icon = "Info",            .click = xtk_msg_i(MSG_CTX, 2)},
+   };
+   XtkEl *row = xtk_context_menu(
+       ui,
+       xtk_row(ui, (XtkStackDesc){.align = XENT_FLEX_ALIGN_CENTER}, cells),
+       row_menu,
+       4
    );
 
 Descriptor Fields
@@ -123,3 +143,9 @@ Descriptor Fields
    * - ``XtkMenuItemDesc.click``
      - ``XtkMsg``
      - Posted when the menu row is selected.
+
+``xtk_menufly`` & ``xtk_context_menu``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``xtk_menufly(ui, items, count)`` builds a context ``MenuFlyout`` node directly from an ``XtkMenuItemDesc`` array (``count`` entries).
+- ``xtk_context_menu(ui, target, items, count)`` wraps or appends that flyout onto ``target`` (any container, card, or virtualized list row) and keeps sibling keys consistent when ``target``'s children are keyed.

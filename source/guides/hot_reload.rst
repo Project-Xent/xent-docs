@@ -16,7 +16,7 @@ When you configure Xmake with ``--hot=y``, your project splits into:
 2. A thin **host executable** that opens the window and starts the watcher.
 3. A **view DLL** (``*_view.dll``) containing your UI code.
 
-You can see a complete setup in Fluxent's built-in galleries:
+You can see a complete setup in ``fluxent``'s built-in galleries:
 
 .. code-block:: powershell
 

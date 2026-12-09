@@ -51,8 +51,8 @@ msgid "**Progress states**: ``NONE``, ``INDETERMINATE``, ``NORMAL``, ``PAUSED`` 
 msgstr "**进度状态** ： ``NONE`` （无）、 ``INDETERMINATE`` （循环滚动）、 ``NORMAL`` （正常绿色）、 ``PAUSED`` （暂停黄色）和 ``ERROR`` （出错红色）。"
 
 #: ../../source/guides/tray_taskbar_notifications.rst:70
-msgid "**Thumbnail toolbar buttons**: Add up to ``FLUX_TASKBAR_MAX_BUTTONS`` (7) media or quick-action buttons to the taskbar hover preview with ``flux_taskbar_set_buttons``."
-msgstr "**缩略图快捷按钮** ：用 ``flux_taskbar_set_buttons`` 可以在任务栏悬停预览图下方添加最多 ``FLUX_TASKBAR_MAX_BUTTONS`` （7 个）媒体控制或快捷操作按钮。"
+msgid "**Thumbnail toolbar buttons**: Add up to ``FLUX_TASKBAR_MAX_BUTTONS`` (7) media or quick-action buttons to the taskbar hover preview with ``flux_taskbar_setbuttons``."
+msgstr "**缩略图快捷按钮** ：用 ``flux_taskbar_setbuttons`` 可以在任务栏悬停预览图下方添加最多 ``FLUX_TASKBAR_MAX_BUTTONS`` （7 个）媒体控制或快捷操作按钮。"
 
 #: ../../source/guides/tray_taskbar_notifications.rst:75
 msgid "Toast Notifications"

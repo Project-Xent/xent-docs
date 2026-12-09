@@ -92,7 +92,7 @@ Props & Events
    * - ``primary``, ``secondary``, ``close``
      - ``char const *``
      - Footer button labels; leave unset or empty to hide a button.
-   * - ``default_button`` / ``xtk_dialog_setdefault_button``
+   * - ``default_button`` / ``xtk_dialog_setdefaultbutton``
      - ``XtkDialogButton``
      - Accent-styled Enter-key button: ``XTK_DIALOG_BUTTON_NONE``, ``PRIMARY``, ``SECONDARY``, or ``CLOSE``.
    * - ``w``, ``contenth``

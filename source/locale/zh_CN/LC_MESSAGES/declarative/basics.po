@@ -537,10 +537,10 @@ msgstr ""
 #: ../../source/declarative/basics.rst:317
 msgid ""
 "``xtk_sub_region(ui, id, build_fn, ctx)`` — skips ``build_fn`` until "
-"explicitly marked dirty with ``xtk_rt_invalidate_region(rt, id)``."
+"explicitly marked dirty with ``xtk_region_invalidate(rt, id)``."
 msgstr ""
 "``xtk_sub_region(ui, id, build_fn, ctx)`` —— 一直跳过 ``build_fn`` ，直到显式调用 "
-"``xtk_rt_invalidate_region(rt, id)`` 标记为失效。"
+"``xtk_region_invalidate(rt, id)`` 标记为失效。"
 
 #: ../../source/declarative/basics.rst:331
 msgid "Custom Reusable Components (``XtkCompType``)"

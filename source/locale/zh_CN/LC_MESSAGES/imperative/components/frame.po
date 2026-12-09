@@ -41,19 +41,19 @@ msgid "Common Patterns"
 msgstr "常见写法"
 
 #: ../../source/imperative/components/frame.rst:28
-msgid "Swapping pages with ``xtk_nav_recommended_transition``"
-msgstr "配合 ``xtk_nav_recommended_transition`` 切换页面"
+msgid "Swapping pages with ``xtk_nav_transition``"
+msgstr "配合 ``xtk_nav_transition`` 切换页面"
 
 #: ../../source/imperative/components/frame.rst:30
 msgid ""
-"Use ``xtk_nav_recommended_transition(prev_index, next_index, pane_mode)``"
+"Use ``xtk_nav_transition(prev_index, next_index, pane_mode)``"
 " from ``<xtk/xtk.h>`` to pick the right transition automatically "
 "(vertical entrance for left-nav panes, left/right horizontal slide for "
 "top-nav panes). Drop the outgoing page root, update ``transition`` and "
 "``page_key``, and create the incoming page root in the **same** "
 "``XtkTxn``:"
 msgstr ""
-"使用 ``<xtk/xtk.h>`` 中的 ``xtk_nav_recommended_transition(prev_index, "
+"使用 ``<xtk/xtk.h>`` 中的 ``xtk_nav_transition(prev_index, "
 "next_index, pane_mode)`` 自动挑选合适的过渡类型（左侧导航栏用垂直入场，顶部导航栏按索引方向左右平推）。在 **同一个**"
 " ``XtkTxn`` 事务内销毁旧页面根节点、更新 ``transition`` 与 ``page_key`` ，并创建新页面根节点："
 
@@ -115,8 +115,8 @@ msgstr ""
 "``SLIDE_BOTTOM`` 、 ``DRILL_IN`` 或 ``SUPPRESS`` 。"
 
 #: ../../source/imperative/components/frame.rst:85
-msgid "``is_back`` / ``xtk_frame_setis_back``"
-msgstr "``is_back`` / ``xtk_frame_setis_back``"
+msgid "``is_back`` / ``xtk_frame_setisback``"
+msgstr "``is_back`` / ``xtk_frame_setisback``"
 
 #: ../../source/imperative/components/frame.rst:86
 msgid "``bool``"
@@ -127,8 +127,8 @@ msgid "Reverses transition direction for back navigation (such as drill-out)."
 msgstr "为返回导航反转过渡方向（例如从详情页钻出）。"
 
 #: ../../source/imperative/components/frame.rst:88
-msgid "``page_key`` / ``xtk_frame_setpage_key``"
-msgstr "``page_key`` / ``xtk_frame_setpage_key``"
+msgid "``page_key`` / ``xtk_frame_setpagekey``"
+msgstr "``page_key`` / ``xtk_frame_setpagekey``"
 
 #: ../../source/imperative/components/frame.rst:89
 msgid "``int32_t``"

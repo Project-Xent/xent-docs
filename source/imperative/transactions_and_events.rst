@@ -271,7 +271,7 @@ When a user edits a control (for example typing in a ``TextBox`` or dragging a `
 Imperative Motion with ``<fluxent/flux_motion.h>``
 --------------------------------------------------
 
-To animate controls directly on the Fluxent host, include ``<fluxent/flux_motion.h>``. Grab ``FluxStore *store = flux_app_store(app)`` and ``XentCtx *ctx = flux_app_ctx(app)``, and cast any committed ``XtkCtrl`` handle to ``(XentNodeId)ctrl``:
+To animate controls directly on the ``fluxent`` host, include ``<fluxent/flux_motion.h>``. Grab ``FluxStore *store = flux_app_store(app)`` and ``XentCtx *ctx = flux_app_ctx(app)``, and cast any committed ``XtkCtrl`` handle to ``(XentNodeId)ctrl``:
 
 .. code-block:: c
 
@@ -282,29 +282,29 @@ To animate controls directly on the Fluxent host, include ``<fluxent/flux_motion
    XentNodeId node  = (XentNodeId)card_ctrl;
 
    // 1. Implicit property animations (animate subsequent opacity, transform, or brush changes)
-   flux_motion_set_implicit(store, node, &(FluxImplicitCfg){
+   flux_motion_setimplicit(store, node, &(FluxImplicitCfg){
        .enabled_mask       = FLUX_MOTION_PROP_OPACITY | FLUX_MOTION_PROP_TRANSLATE_X | FLUX_MOTION_PROP_SCALE_X | FLUX_MOTION_PROP_SCALE_Y,
        .opacity_duration   = 0.16,
        .transform_duration = 0.25,
        .brush_duration     = 0.20,
    });
-   flux_motion_set_translation(store, node, 120.0f, 0.0f);
-   flux_motion_set_scale(store, node, 1.05f, 1.05f);
-   flux_motion_set_opacity(store, node, 0.85f);
+   flux_motion_settranslation(store, node, 120.0f, 0.0f);
+   flux_motion_setscale(store, node, 1.05f, 1.05f);
+   flux_motion_setopacity(store, node, 0.85f);
 
    // 2. Enter / exit / reorder theme transitions on dynamically added, dropped, or moved items
-   flux_motion_set_theme_transition(store, (XentNodeId)item_ctrl, FLUX_THEME_TRANSITION_ADD_DELETE);
+   flux_motion_setthemetransition(store, (XentNodeId)item_ctrl, FLUX_THEME_TRANSITION_ADD_DELETE);
 
    // 3. Connected element transition across view changes
-   flux_motion_connected_prepare(store, ctx, "album-art", (XentNodeId)thumb_ctrl, &(FluxConnectedCfg){
+   flux_conn_prepare(store, ctx, "album-art", (XentNodeId)thumb_ctrl, &(FluxConnectedCfg){
        .kind              = FLUX_CONNECTED_GRAVITY,
        .is_shadow_enabled = true,
    });
    // ... commit transaction creating detail_art_ctrl and optional coordinated detail_panel_ctrl ...
    XentNodeId coords[1] = {(XentNodeId)detail_panel_ctrl};
-   flux_motion_connected_start(store, ctx, "album-art", (XentNodeId)detail_art_ctrl, coords, 1u);
+   flux_conn_start(store, ctx, "album-art", (XentNodeId)detail_art_ctrl, coords, 1u);
 
    // Cancel an unused prepared key if navigation is aborted:
-   flux_motion_connected_cancel(store, "album-art");
+   flux_conn_cancel(store, "album-art");
 
 You can also set ``XTK_PROP_STYLE_*``, ``XTK_PROP_MOTION_IMPLICIT``, ``XTK_PROP_MOTION_ENTER_EXIT``, and ``XTK_PROP_CONNECTED_*`` through ``xtk_txn_set`` when batching visual updates inside an ``XtkTxn``. See :doc:`/guides/motion_and_transitions` for transition curves, reduced-motion respect, and ``Frame`` page transitions.

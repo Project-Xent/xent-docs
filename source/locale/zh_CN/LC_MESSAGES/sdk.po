@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -23,51 +23,74 @@ msgid "Precompiled SDK"
 msgstr "预编译 SDK"
 
 #: ../../source/sdk.rst:4
-msgid "Every Fluxent release publishes prebuilt static SDK archives for ``llvm-mingw`` so you can compile Xent apps directly with ``clang``, ``pkg-config``, Make, or CMake without Xmake."
-msgstr "每次 Fluxent 发版都会附带针对 ``llvm-mingw`` 打包好的静态 SDK 压缩包，不装 Xmake 也能直接用 ``clang`` 、 ``pkg-config`` 、Make 或 CMake 编译 Xent 应用。"
+msgid ""
+"Every ``fluxent`` release publishes prebuilt static SDK archives for "
+"``llvm-mingw`` so you can compile Xent apps directly with ``clang``, "
+"``pkg-config``, Make, or CMake without Xmake."
+msgstr ""
+"每次 ``fluxent`` 发版都会附带针对 ``llvm-mingw`` 打包好的静态 SDK 压缩包，不装 Xmake 也能直接用 "
+"``clang`` 、 ``pkg-config`` 、Make 或 CMake 编译 Xent 应用。"
 
 #: ../../source/sdk.rst:9
 msgid "1. Download the SDK Archive"
 msgstr "1. 下载 SDK 压缩包"
 
 #: ../../source/sdk.rst:11
-msgid "Grab the ``.zip`` matching your target architecture from the `Fluxent Releases <https://github.com/Project-Xent/fluxent/releases>`__ page:"
-msgstr "从 `Fluxent Releases <https://github.com/Project-Xent/fluxent/releases>`__ 页面下载对应架构的 ``.zip`` 包："
+msgid ""
+"Grab the ``.zip`` matching your target architecture from the `fluxent "
+"Releases <https://github.com/Project-Xent/fluxent/releases>`__ page:"
+msgstr ""
+"从 `fluxent Releases <https://github.com/Project-Xent/fluxent/releases>`__"
+" 页面下载对应架构的 ``.zip`` 包："
 
 #: ../../source/sdk.rst:14
-msgid "x64 Windows: ``xent-0.4.2-x86_64-windows-gnu.zip``"
-msgstr "x64 Windows： ``xent-0.4.2-x86_64-windows-gnu.zip``"
+msgid "x64 Windows: ``xent-0.4.3-x86_64-windows-gnu.zip``"
+msgstr "x64 Windows： ``xent-0.4.3-x86_64-windows-gnu.zip``"
 
 #: ../../source/sdk.rst:15
-msgid "ARM64 Windows: ``xent-0.4.2-arm64-windows-gnu.zip``"
-msgstr "ARM64 Windows： ``xent-0.4.2-arm64-windows-gnu.zip``"
+msgid "ARM64 Windows: ``xent-0.4.3-arm64-windows-gnu.zip``"
+msgstr "ARM64 Windows： ``xent-0.4.3-arm64-windows-gnu.zip``"
 
 #: ../../source/sdk.rst:17
-msgid "Extract it anywhere on disk (for example ``C:\\xent-sdk``). Inside you will find:"
+msgid ""
+"Extract it anywhere on disk (for example ``C:\\xent-sdk``). Inside you "
+"will find:"
 msgstr "解压到任意目录（例如 ``C:\\xent-sdk`` ），目录结构如下："
 
 #: ../../source/sdk.rst:35
-msgid "``libxent.a`` bundles ``fluxent``, ``xent-kit``, ``xent-core``, and the required ``cwinrt`` runtime libraries into one archive."
-msgstr "``libxent.a`` 已经把 ``fluxent`` 、 ``xent-kit`` 、 ``xent-core`` 以及所需的 ``cwinrt`` 库合并成了单个静态库。"
+msgid ""
+"``libxent.a`` bundles ``fluxent``, ``xent-kit``, ``xent-core``, and the "
+"required ``cwinrt`` runtime libraries into one archive."
+msgstr ""
+"``libxent.a`` 已经把 ``fluxent`` 、 ``xent-kit`` 、 ``xent-core`` 以及所需的 "
+"``cwinrt`` 库合并成了单个静态库。"
 
 #: ../../source/sdk.rst:39
 msgid "2. Compile with ``pkg-config``"
 msgstr "2. 配合 ``pkg-config`` 编译"
 
 #: ../../source/sdk.rst:41
-msgid "If you have ``pkg-config`` (or ``pkgconf``) installed, point ``PKG_CONFIG_PATH`` at ``lib/pkgconfig`` and pass ``--static``:"
-msgstr "如果装了 ``pkg-config`` （或 ``pkgconf`` ），把 ``PKG_CONFIG_PATH`` 指向 ``lib/pkgconfig`` 并加上 ``--static`` ："
+msgid ""
+"If you have ``pkg-config`` (or ``pkgconf``) installed, point "
+"``PKG_CONFIG_PATH`` at ``lib/pkgconfig`` and pass ``--static``:"
+msgstr ""
+"如果装了 ``pkg-config`` （或 ``pkgconf`` ），把 ``PKG_CONFIG_PATH`` 指向 "
+"``lib/pkgconfig`` 并加上 ``--static`` ："
 
 #: ../../source/sdk.rst:51
 msgid "3. Compile Directly with ``clang``"
 msgstr "3. 直接用 ``clang`` 编译"
 
 #: ../../source/sdk.rst:53
-msgid "Without ``pkg-config``, pass the include path, ``libxent.a``, and the Windows system libraries directly:"
+msgid ""
+"Without ``pkg-config``, pass the include path, ``libxent.a``, and the "
+"Windows system libraries directly:"
 msgstr "不用 ``pkg-config`` 时，直接传头文件目录、 ``libxent.a`` 和 Windows 系统库即可："
 
 #: ../../source/sdk.rst:65
-msgid "*(Drop* ``-mwindows`` *during development if you want* ``stderr`` *output in a terminal.)*"
+msgid ""
+"*(Drop* ``-mwindows`` *during development if you want* ``stderr`` *output"
+" in a terminal.)*"
 msgstr "*（开发调试时如果想在终端看* ``stderr`` *输出，可以先去掉* ``-mwindows`` *。）*"
 
 #: ../../source/sdk.rst:69
@@ -75,6 +98,11 @@ msgid "4. Use from CMake"
 msgstr "4. 在 CMake 中接入"
 
 #: ../../source/sdk.rst:91
-msgid "The release SDK is built for shipping static binaries. If you want :doc:`guides/hot_reload` during development, use an Xmake checkout where ``--hot=y`` builds the shared ``xent_dev.dll`` runtime."
-msgstr "发布版 SDK 专供打包静态单文件程序使用。开发期如果需要 :doc:`热重载 <guides/hot_reload>` ，请使用 Xmake 工程并通过 ``--hot=y`` 构建共享运行时 ``xent_dev.dll`` 。"
+msgid ""
+"The release SDK is built for shipping static binaries. If you want "
+":doc:`guides/hot_reload` during development, use an Xmake checkout where "
+"``--hot=y`` builds the shared ``xent_dev.dll`` runtime."
+msgstr ""
+"发布版 SDK 专供打包静态单文件程序使用。开发期如果需要 :doc:`热重载 <guides/hot_reload>` ，请使用 Xmake "
+"工程并通过 ``--hot=y`` 构建共享运行时 ``xent_dev.dll`` 。"
 

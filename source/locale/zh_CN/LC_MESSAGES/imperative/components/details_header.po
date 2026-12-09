@@ -74,12 +74,12 @@ msgstr "属性与事件"
 
 #: ../../source/imperative/components/details_header.rst:83
 msgid ""
-"``xtk_colheader_create`` accepts ``XtkLayoutProps`` "
-"(``XTK_LAYOUT_*_MASK``). ``xtk_colitem_create`` accepts "
+"``xtk_colheader_create`` accepts ``XtkColHeaderProps`` "
+"(``XTK_COLHEADER_*_MASK``). ``xtk_colitem_create`` accepts "
 "``XtkColumnProps`` (``XTK_COLUMN_*_MASK``). For shared layout and "
 "accessibility fields, see :doc:`/imperative/transactions_and_events`."
 msgstr ""
-"``xtk_colheader_create`` 接受 ``XtkLayoutProps`` （ ``XTK_LAYOUT_*_MASK`` ）；"
+"``xtk_colheader_create`` 接受 ``XtkColHeaderProps`` （ ``XTK_COLHEADER_*_MASK`` ）；"
 " ``xtk_colitem_create`` 接受 ``XtkColumnProps`` （ ``XTK_COLUMN_*_MASK`` "
 "）。通用布局与无障碍字段请参见 :doc:`/imperative/transactions_and_events` 。"
 
@@ -221,4 +221,37 @@ msgstr "``I32`` （ ``u.i32`` ）"
 #: ../../source/imperative/components/details_header.rst:129
 msgid "Fires with the destination column index when dragged to a new position."
 msgstr "将列拖拽至新位置后触发，携带目标列索引。"
+
+msgid "Horizontal Scroll Sync with ListView"
+msgstr "与 ListView 的横向同步滚动"
+
+msgid ""
+"Place ``xtk_colheader_create`` above ``xtk_list_create`` when columns "
+"overflow horizontally, subscribe to ``xtk_colheader_onscroll`` and "
+"``xtk_list_onscroll``, and push ``e->payload.u.scroll.x`` back via "
+"``xtk_colheader_setx`` and ``xtk_list_setx``. Set ``contentw`` on "
+"``xtk_list_create`` (total column widths plus row horizontal padding) so "
+"the list's horizontal scrollbar spans the full table width."
+msgstr ""
+"当列宽总和超出视口时，将 ``xtk_colheader_create`` 放置在 ``xtk_list_create`` 上方，分别订阅 "
+"``xtk_colheader_onscroll`` 与 ``xtk_list_onscroll`` ，并在回调中将 "
+"``e->payload.u.scroll.x`` 回写至 ``xtk_colheader_setx`` 与 ``xtk_list_setx`` ；同时为 "
+"``xtk_list_create`` 设置 ``contentw`` （总列宽加行左右内边距），使水平滚动条覆盖完整表宽。"
+
+msgid "``x`` / ``xtk_colheader_setx``"
+msgstr "``x`` / ``xtk_colheader_setx``"
+
+msgid "Controlled horizontal scroll offset on ``colheader`` in DIPs."
+msgstr "控制 ``colheader`` 水平滚动偏移（单位 DIP）。"
+
+msgid "``xtk_colheader_onscroll``"
+msgstr "``xtk_colheader_onscroll``"
+
+msgid "``SCROLL`` (``u.scroll``)"
+msgstr "``SCROLL`` （ ``u.scroll`` ）"
+
+msgid ""
+"Fires when the column header scrolls horizontally (e.g., via ``Shift + "
+"Wheel`` or edge auto-scroll)."
+msgstr "表头水平滚动（如按住 ``Shift + 滚轮`` 或边缘自动滚动）时触发。"
 

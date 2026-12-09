@@ -1,24 +1,24 @@
 Precompiled SDK
 ===============
 
-Every Fluxent release publishes prebuilt static SDK archives for ``llvm-mingw``
+Every ``fluxent`` release publishes prebuilt static SDK archives for ``llvm-mingw``
 so you can compile Xent apps directly with ``clang``, ``pkg-config``, Make, or
 CMake without Xmake.
 
 1. Download the SDK Archive
 ---------------------------
 
-Grab the ``.zip`` matching your target architecture from the `Fluxent Releases
+Grab the ``.zip`` matching your target architecture from the `fluxent Releases
 <https://github.com/Project-Xent/fluxent/releases>`__ page:
 
-- x64 Windows: ``xent-0.4.2-x86_64-windows-gnu.zip``
-- ARM64 Windows: ``xent-0.4.2-arm64-windows-gnu.zip``
+- x64 Windows: ``xent-0.4.3-x86_64-windows-gnu.zip``
+- ARM64 Windows: ``xent-0.4.3-arm64-windows-gnu.zip``
 
 Extract it anywhere on disk (for example ``C:\xent-sdk``). Inside you will find:
 
 .. code-block:: text
 
-   xent-0.4.2-x86_64-windows-gnu/
+   xent-0.4.3-x86_64-windows-gnu/
      include/
        xent/
        xtk/

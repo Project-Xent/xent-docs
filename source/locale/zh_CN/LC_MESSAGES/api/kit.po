@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -23,27 +23,49 @@ msgid "xent-kit"
 msgstr "xent-kit"
 
 #: ../../../xent-kit/include/xtk/xtk_batch.h:238
-msgid "Copies string and bytes. The caller may free them. `len > 0` with a NULL pointer fails and appends nothing. A resource id is copied; `res_retain` is not called."
-msgstr "复制字符串和字节数据，调用方可释放原缓冲。 `len > 0` 但指针为 NULL 时失败且不写入任何操作。资源 ID 仅复制数值，不会隐式调用 `res_retain` 。"
+msgid ""
+"Copies string and bytes. The caller may free them. `len > 0` with a NULL "
+"pointer fails and appends nothing. A resource id is copied; `res_retain` "
+"is not called."
+msgstr ""
+"复制字符串和字节数据，调用方可释放原缓冲。 `len > 0` 但指针为 NULL 时失败且不写入任何操作。资源 ID 仅复制数值，不会隐式调用 "
+"`res_retain` 。"
 
 #: ../../../xent-kit/include/xtk/xtk_batch.h:243
 msgid "Borrows `arg` until unsubscribe or the host is destroyed."
 msgstr "借用 `arg` ，直到取消订阅或宿主销毁。"
 
 #: ../../../xent-kit/include/xtk/xtk_host.h:13
-msgid "`string` and `bytes` point at the host's stored copy, until that property changes or the host is destroyed."
+msgid ""
+"`string` and `bytes` point at the host's stored copy, until that property"
+" changes or the host is destroyed."
 msgstr "`string` 和 `bytes` 指向宿主内部保存的副本，在该属性下次变更或宿主销毁前有效。"
+
+#: ../../../xent-kit/include/xtk/xtk_host.h:59
+#: ../../../xent-kit/include/xtk/xtk_host.h:61
+msgid "Batch commit copies the id and does not call this."
+msgstr "批处理提交时会复制该 ID，不会调用此释放函数。"
 
 #: ../../../xent-kit/include/xtk/xtk_event.h:56
 msgid "`string` and `query.text` are valid only for the duration of the callback."
 msgstr "`string` 和 `query.text` 仅在当前回调执行期间有效。"
 
+#: ../../../xent-kit/include/xtk/xtk_scene.h:66
+msgid ""
+"Returned slice borrows host storage valid until the next mutation to that"
+" control's selection."
+msgstr "返回的区间切片借用宿主存储，在下一次修改该控件选中状态前有效。"
+
 #: ../../../xent-kit/include/xtk/xtk_reconcile.h:104
-msgid "Old code stays reachable until the next committed full frame; callers must keep it loaded at least that long."
+msgid ""
+"Old code stays reachable until the next committed full frame; callers "
+"must keep it loaded at least that long."
 msgstr "旧模块代码在下一帧完整提交前仍可能被访问，调用方至少要在此之前保持旧模块处于加载状态。"
 
 #: ../../../xent-kit/include/xtk/xtk_reconcile.h:106
-msgid "Nodes of `type` are recreated instead of updated until the next committed full frame."
+msgid ""
+"Nodes of `type` are recreated instead of updated until the next committed"
+" full frame."
 msgstr "在下一帧完整提交前，类型为 `type` 的节点会直接重建而非复用更新。"
 
 #: ../../../xent-kit/include/xtk/xtk_reconcile.h:109
@@ -51,10 +73,15 @@ msgid "Must run on the thread that created `rt`."
 msgstr "必须在创建 `rt` 的同一线程上调用。"
 
 #: ../../../xent-kit/include/xtk/xtk_reconcile.h:111
-msgid "Must run on the thread that created `rt`. Copies `data`; the caller may free it. `len > 0` with NULL `data` is rejected."
+#: ../../../xent-kit/include/xtk/xtk_reconcile.h:113
+msgid ""
+"Must run on the thread that created `rt`. Copies `data`; the caller may "
+"free it. `len > 0` with NULL `data` is rejected."
 msgstr "必须在创建 `rt` 的线程上调用。会复制 `data` （调用方可释放原指针）； `len > 0` 且 `data` 为 NULL 时拒绝执行。"
 
 #: ../../../xent-kit/include/xtk/xtk_comp_rt.h:22
-msgid "Live instances keep the type they were mounted with; remount them to adopt `type`."
+msgid ""
+"Live instances keep the type they were mounted with; remount them to "
+"adopt `type`."
 msgstr "已挂载的存活实例仍保持旧类型定义，需重新挂载才会切到新的 `type` 。"
 

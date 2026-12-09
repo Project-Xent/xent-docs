@@ -1,7 +1,7 @@
 NavigationView
 ==============
 
-``xtk_nav`` provides a responsive top-level application shell with left, compact, minimal, and top-overflow pane modes, hierarchical menu items, a built-in Settings item, and window title-bar integration — register ``flux_controls_use(&flux_ctrl_nav)`` (plus ``flux_controls_use(&flux_ctrl_navslot)`` when using ``xtk_nav_slot`` or ``xtk_nav_header_template``).
+``xtk_nav`` provides a responsive top-level application shell with left, compact, minimal, and top-overflow pane modes, hierarchical menu items, a built-in Settings item, and window title-bar integration — register ``flux_controls_use(&flux_ctrl_nav)`` (plus ``flux_controls_use(&flux_ctrl_navslot)`` when using ``xtk_nav_slot`` or ``xtk_nav_headertemplate``).
 
 Basic Usage
 -----------
@@ -57,7 +57,7 @@ Set ``.pane_mode = XTK_NAV_PANE_TOP`` for a horizontal navigation bar that shrin
 Search Box, Page Header, and Custom Slots (``xtk_nav_slot``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Unwrapped children passed to ``xtk_nav`` populate the main content area. Wrap auxiliary elements with ``xtk_nav_slot`` (or ``xtk_nav_header_template``) to place them into dedicated chrome regions:
+Unwrapped children passed to ``xtk_nav`` populate the main content area. Wrap auxiliary elements with ``xtk_nav_slot`` (or ``xtk_nav_headertemplate``) to place them into dedicated chrome regions:
 
 .. code-block:: c
 
@@ -70,7 +70,7 @@ Unwrapped children passed to ``xtk_nav`` populate the main content area. Wrap au
        nav_desc,
        xtk_kids(
            xtk_nav_slot(ui, XTK_NAV_SLOT_SEARCH, search_suggest_box),
-           xtk_nav_header_template(ui, "Overview", render_page_header),
+           xtk_nav_headertemplate(ui, "Overview", render_page_header),
            xtk_nav_slot(ui, XTK_NAV_SLOT_FOOTER, account_badge),
            page_body
        )

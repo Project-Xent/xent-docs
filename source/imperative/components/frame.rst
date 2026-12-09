@@ -24,14 +24,14 @@ Basic Usage
 Common Patterns
 ---------------
 
-Swapping pages with ``xtk_nav_recommended_transition``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Swapping pages with ``xtk_nav_transition``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use ``xtk_nav_recommended_transition(prev_index, next_index, pane_mode)`` from ``<xtk/xtk.h>`` to pick the right transition automatically (vertical entrance for left-nav panes, left/right horizontal slide for top-nav panes). Drop the outgoing page root, update ``transition`` and ``page_key``, and create the incoming page root in the **same** ``XtkTxn``:
+Use ``xtk_nav_transition(prev_index, next_index, pane_mode)`` from ``<xtk/xtk.h>`` to pick the right transition automatically (vertical entrance for left-nav panes, left/right horizontal slide for top-nav panes). Drop the outgoing page root, update ``transition`` and ``page_key``, and create the incoming page root in the **same** ``XtkTxn``:
 
 .. code-block:: c
 
-   XtkNavTransitionKind tr = xtk_nav_recommended_transition(
+   XtkNavTransitionKind tr = xtk_nav_transition(
        app->prev_page, app->next_page, XTK_NAV_PANE_TOP);
 
    XtkTxn txn;
@@ -82,9 +82,9 @@ Props & Events
    * - ``transition`` / ``xtk_frame_settransition``
      - ``XtkNavTransitionKind``
      - ``XTK_NAV_TRANSITION_ENTRANCE``, ``SLIDE_RIGHT``, ``SLIDE_LEFT``, ``SLIDE_BOTTOM``, ``DRILL_IN``, or ``SUPPRESS``.
-   * - ``is_back`` / ``xtk_frame_setis_back``
+   * - ``is_back`` / ``xtk_frame_setisback``
      - ``bool``
      - Reverses transition direction for back navigation (such as drill-out).
-   * - ``page_key`` / ``xtk_frame_setpage_key``
+   * - ``page_key`` / ``xtk_frame_setpagekey``
      - ``int32_t``
      - Changing this key triggers the configured transition between outgoing and incoming children.

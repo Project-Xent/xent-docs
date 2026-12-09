@@ -1,7 +1,7 @@
 Project Xent
 ============
 
-Xent is a native Windows desktop UI toolkit written in C23 (release **0.4.2**).
+Xent is a native Windows desktop UI toolkit written in C23 (release **0.4.3**).
 You build real desktop interfaces with standard Fluent controls, native text
 rendering, keyboard navigation, and screen reader support, compiling down to a
 single small executable without a browser runtime.

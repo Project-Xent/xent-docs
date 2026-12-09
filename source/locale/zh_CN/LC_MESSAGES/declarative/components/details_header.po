@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -68,59 +68,98 @@ msgstr ""
 "``msg.d`` 不变）。"
 
 #: ../../source/declarative/components/details_header.rst:76
-msgid "Descriptor Fields"
-msgstr "描述符字段"
+msgid "Horizontal Scroll Synchronization with Virtualized Lists"
+msgstr "与虚拟化列表的横向同步滚动"
 
 #: ../../source/declarative/components/details_header.rst:78
 msgid ""
-"The ``label`` argument to ``xtk_colitem(ui, label, desc)`` sets the "
-"column title."
-msgstr "``xtk_colitem(ui, label, desc)`` 的 ``label`` 参数设置列标题。"
+"When total column width exceeds the viewport, place "
+"``xtk_colheader_scroll(xtk_colheader(ui, cols), m->scroll_x, "
+"xtk_msg(MSG_SCROLL))`` above a virtualized ``xtk_list`` inside a vertical"
+" ``xtk_column``. Match the ``16px`` left and ``12px`` right padding of "
+"realized list rows by giving ``colheader`` ``ml = 16, mr = 12`` and "
+"setting ``XtkListDesc.contentw = total_col_width + 28.0f``, ``scroll_x = "
+"m->scroll_x``, and ``scroll_y = NAN`` (so vertical scroll remains "
+"uncontrolled):"
+msgstr ""
+"当总列宽超出视口宽度时，可在垂直 ``xtk_column`` 中将 "
+"``xtk_colheader_scroll(xtk_colheader(ui, cols), m->scroll_x, "
+"xtk_msg(MSG_SCROLL))`` 放在虚拟化 ``xtk_list`` 上方；为匹配 ``listitem`` 默认的左 "
+"``16px``、右 ``12px`` 内边距，需给表头设置 ``ml = 16, mr = 12`` ，并在 ``XtkListDesc`` "
+"中设置 ``contentw = total_col_width + 28.0f`` 、 ``scroll_x = m->scroll_x`` 与"
+" ``scroll_y = NAN`` （使纵向滚动保持非受控）："
 
-#: ../../source/declarative/components/details_header.rst:84
+#: ../../source/declarative/components/details_header.rst:104
+msgid ""
+"Dragging the header, dragging column dividers or headers near edges, and "
+"holding ``Shift + Wheel`` keep ``colheader`` and ``list`` synchronized in"
+" both directions."
+msgstr ""
+"拖动表头区域、将分隔线或列头拖拽到边缘触发自动滚动，以及按住 ``Shift + Wheel`` 横向滚轮时， ``colheader`` 与 "
+"``list`` 会保持双向同步。"
+
+#: ../../source/declarative/components/details_header.rst:107
+msgid "Descriptor Fields"
+msgstr "描述符字段"
+
+#: ../../source/declarative/components/details_header.rst:109
+#, python-brace-format
+msgid ""
+"The ``label`` argument to ``xtk_colitem(ui, label, desc)`` sets the "
+"column title. For synchronized scrolling, wrap ``xtk_colheader(ui, "
+"cols)`` with ``xtk_colheader_scroll(colheader, x, scroll)`` and unpack "
+"scroll events with ``xtk_msg_scrollpos(msg)`` (``XtkScrollPos { x, y, "
+"max_x, max_y }``)."
+msgstr ""
+"传给 ``xtk_colitem(ui, label, desc)`` 的 ``label`` 参数用于设置列标题。如需与列表横向同步滚动，请用 "
+"``xtk_colheader_scroll(colheader, x, scroll)`` 包装 ``xtk_colheader(ui, "
+"cols)`` ，并用 ``xtk_msg_scrollpos(msg)`` 解包滚动事件载荷（ ``XtkScrollPos { x, y, "
+"max_x, max_y }`` ）。"
+
+#: ../../source/declarative/components/details_header.rst:115
 msgid "Field"
 msgstr "字段"
 
-#: ../../source/declarative/components/details_header.rst:85
+#: ../../source/declarative/components/details_header.rst:116
 msgid "Type"
 msgstr "类型"
 
-#: ../../source/declarative/components/details_header.rst:86
+#: ../../source/declarative/components/details_header.rst:117
 msgid "Description"
 msgstr "说明"
 
-#: ../../source/declarative/components/details_header.rst:87
+#: ../../source/declarative/components/details_header.rst:118
 msgid "``width``"
 msgstr "``width``"
 
-#: ../../source/declarative/components/details_header.rst:88
-#: ../../source/declarative/components/details_header.rst:91
+#: ../../source/declarative/components/details_header.rst:119
+#: ../../source/declarative/components/details_header.rst:122
 msgid "``float``"
 msgstr "``float``"
 
-#: ../../source/declarative/components/details_header.rst:89
+#: ../../source/declarative/components/details_header.rst:120
 msgid "Column width in DIPs (defaults to ``200.0f`` when ``<= 0.0f``)."
 msgstr "列宽，单位 DIP（ ``<= 0.0f`` 时默认为 ``200.0f`` ）。"
 
-#: ../../source/declarative/components/details_header.rst:90
+#: ../../source/declarative/components/details_header.rst:121
 msgid "``min_width``, ``max_width``"
 msgstr "``min_width``, ``max_width``"
 
-#: ../../source/declarative/components/details_header.rst:92
+#: ../../source/declarative/components/details_header.rst:123
 msgid ""
 "Drag-resize bounds in DIPs (defaults to ``50.0f`` and ``800.0f`` when "
 "``<= 0.0f``)."
 msgstr "拖拽调宽的上下限，单位 DIP（ ``<= 0.0f`` 时默认分别为 ``50.0f`` 与 ``800.0f`` ）。"
 
-#: ../../source/declarative/components/details_header.rst:93
+#: ../../source/declarative/components/details_header.rst:124
 msgid "``align``"
 msgstr "``align``"
 
-#: ../../source/declarative/components/details_header.rst:94
+#: ../../source/declarative/components/details_header.rst:125
 msgid "``XtkTextAlign``"
 msgstr "``XtkTextAlign``"
 
-#: ../../source/declarative/components/details_header.rst:95
+#: ../../source/declarative/components/details_header.rst:126
 msgid ""
 "Header label alignment: ``XTK_TEXT_LEFT`` (default), ``XTK_TEXT_CENTER``,"
 " ``XTK_TEXT_RIGHT``."
@@ -128,15 +167,15 @@ msgstr ""
 "列标题对齐方式： ``XTK_TEXT_LEFT`` （默认）、 ``XTK_TEXT_CENTER`` 、 ``XTK_TEXT_RIGHT``"
 " 。"
 
-#: ../../source/declarative/components/details_header.rst:96
+#: ../../source/declarative/components/details_header.rst:127
 msgid "``sort``"
 msgstr "``sort``"
 
-#: ../../source/declarative/components/details_header.rst:97
+#: ../../source/declarative/components/details_header.rst:128
 msgid "``XtkSortDirection``"
 msgstr "``XtkSortDirection``"
 
-#: ../../source/declarative/components/details_header.rst:98
+#: ../../source/declarative/components/details_header.rst:129
 msgid ""
 "Sort chevron indicator: ``XTK_SORT_NONE`` (default), "
 "``XTK_SORT_ASCENDING``, or ``XTK_SORT_DESCENDING``."
@@ -144,65 +183,65 @@ msgstr ""
 "排序箭头指示： ``XTK_SORT_NONE`` （默认）、 ``XTK_SORT_ASCENDING`` 或 "
 "``XTK_SORT_DESCENDING`` 。"
 
-#: ../../source/declarative/components/details_header.rst:99
+#: ../../source/declarative/components/details_header.rst:130
 msgid "``unsortable``"
 msgstr "``unsortable``"
 
-#: ../../source/declarative/components/details_header.rst:100
-#: ../../source/declarative/components/details_header.rst:103
+#: ../../source/declarative/components/details_header.rst:131
+#: ../../source/declarative/components/details_header.rst:134
 msgid "``bool``"
 msgstr "``bool``"
 
-#: ../../source/declarative/components/details_header.rst:101
+#: ../../source/declarative/components/details_header.rst:132
 msgid "Disables header click sorting when ``true``."
 msgstr "为 ``true`` 时禁用点击表头排序。"
 
-#: ../../source/declarative/components/details_header.rst:102
+#: ../../source/declarative/components/details_header.rst:133
 msgid "``fixed``"
 msgstr "``fixed``"
 
-#: ../../source/declarative/components/details_header.rst:104
+#: ../../source/declarative/components/details_header.rst:135
 msgid "Disables divider drag resizing when ``true``."
 msgstr "为 ``true`` 时禁用拖动分隔线调整列宽。"
 
-#: ../../source/declarative/components/details_header.rst:105
+#: ../../source/declarative/components/details_header.rst:136
 msgid "``click``"
 msgstr "``click``"
 
-#: ../../source/declarative/components/details_header.rst:106
-#: ../../source/declarative/components/details_header.rst:109
-#: ../../source/declarative/components/details_header.rst:112
-#: ../../source/declarative/components/details_header.rst:115
+#: ../../source/declarative/components/details_header.rst:137
+#: ../../source/declarative/components/details_header.rst:140
+#: ../../source/declarative/components/details_header.rst:143
+#: ../../source/declarative/components/details_header.rst:146
 msgid "``XtkMsg``"
 msgstr "``XtkMsg``"
 
-#: ../../source/declarative/components/details_header.rst:107
+#: ../../source/declarative/components/details_header.rst:138
 msgid "Posted when the column header is clicked to sort."
 msgstr "点击列标题触发排序时投递。"
 
-#: ../../source/declarative/components/details_header.rst:108
+#: ../../source/declarative/components/details_header.rst:139
 msgid "``resize``"
 msgstr "``resize``"
 
-#: ../../source/declarative/components/details_header.rst:110
+#: ../../source/declarative/components/details_header.rst:141
 msgid ""
 "Posted while dragging the column's trailing divider; ``msg.f`` is the new"
 " width in DIPs."
 msgstr "拖动该列右侧分隔线时投递； ``msg.f`` 为新的列宽（单位 DIP）。"
 
-#: ../../source/declarative/components/details_header.rst:111
+#: ../../source/declarative/components/details_header.rst:142
 msgid "``fit``"
 msgstr "``fit``"
 
-#: ../../source/declarative/components/details_header.rst:113
+#: ../../source/declarative/components/details_header.rst:144
 msgid "Posted when double-clicking the trailing divider to auto-fit width."
 msgstr "双击该列右侧分隔线触发自适应列宽时投递。"
 
-#: ../../source/declarative/components/details_header.rst:114
+#: ../../source/declarative/components/details_header.rst:145
 msgid "``reorder``"
 msgstr "``reorder``"
 
-#: ../../source/declarative/components/details_header.rst:116
+#: ../../source/declarative/components/details_header.rst:147
 msgid ""
 "Posted when dropping a dragged column; ``msg.i`` is the new zero-based "
 "visual slot index."

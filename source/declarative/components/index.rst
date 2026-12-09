@@ -49,8 +49,8 @@ Buttons & Menus
      - ``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, ``xtk_appbarsep``
      - Primary command toolbar with automatic or secondary overflow menu.
    * - :doc:`menus_and_flyout`
-     - ``xtk_menubar``, ``xtk_dropdown``
-     - Top-level menu bar and dropdown menu button with icons and separators.
+     - ``xtk_menubar``, ``xtk_dropdown``, ``xtk_menufly``, ``xtk_context_menu``
+     - Top-level menu bars, dropdown menus, and container/list context flyouts with icons and separators.
    * - :doc:`hyperlink`
      - ``xtk_link``
      - Styled link button that opens a URL or posts a click message.
@@ -136,8 +136,8 @@ Lists & Collections
      - ``xtk_gridview``, ``xtk_itemsview``
      - Virtualized 2D tile grid with 2D keyboard navigation and flexible flow/stack ``ItemsView``.
    * - :doc:`details_header`
-     - ``xtk_colheader``, ``xtk_colitem``
-     - Resizable, sortable, reorderable table column header bar for ``ListView``.
+     - ``xtk_colheader``, ``xtk_colheader_scroll``, ``xtk_colitem``
+     - Resizable, sortable, reorderable table column header bar with horizontal sync scrolling for ``ListView``.
    * - :doc:`tree_view`
      - ``xtk_tree``
      - Virtualized hierarchical tree with animated expand/collapse and cascading multi-select checkboxes.
@@ -159,7 +159,7 @@ Navigation & Chrome
      - Builders
      - Summary
    * - :doc:`navigation_view`
-     - ``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_header_template``
+     - ``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_headertemplate``
      - Top-level app navigation shell with left, compact, minimal, and top overflow modes.
    * - :doc:`tab_view`
      - ``xtk_tabs``
@@ -171,7 +171,7 @@ Navigation & Chrome
      - ``xtk_selector``
      - Horizontal strip of mutually exclusive icon/text filter pills.
    * - :doc:`frame`
-     - ``xtk_frame``, ``xtk_nav_recommended_transition``
+     - ``xtk_frame``, ``xtk_nav_transition``
      - Single-child page container that plays directional WinUI navigation transitions on ``page_key`` changes.
    * - :doc:`title_bar`
      - ``xtk_titlebar``, ``xtk_titlebar_slots``
@@ -211,6 +211,9 @@ Dialogs, Media & Status
    * - :doc:`person_picture`
      - ``xtk_avatar``
      - Circular user or group avatar displaying a photo, derived initials, or glyph with an optional badge.
+   * - :doc:`shapes_and_canvas`
+     - ``xtk_rectangle``, ``xtk_ellipse``, ``xtk_line``, ``xtk_polyline``, ``xtk_polygon``, ``xtk_path``, ``xtk_canvas``
+     - WinUI vector shapes with stretch/gradient/dash support and an open ``XentDl`` command-list canvas surface.
 
 .. toctree::
    :hidden:
@@ -259,3 +262,4 @@ Dialogs, Media & Status
    text_and_icon
    image
    person_picture
+   shapes_and_canvas

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -23,43 +23,74 @@ msgid "Keyboard, Focus & Accessibility"
 msgstr "键盘、焦点与无障碍"
 
 #: ../../source/guides/keyboard_and_focus.rst:4
-msgid "Every built-in control supports standard Windows keyboard interaction and UI Automation out of the box. Use the features below when you need custom shortcuts, focus order adjustments, or screen reader announcements."
-msgstr "所有内置控件默认都带齐了标准 Windows 键盘操作和 UI Automation 读屏支持。需要自定义快捷键、调整 Tab 焦点顺序或主动播报状态时，可以使用下面这些接口。"
+msgid ""
+"Every built-in control supports standard Windows keyboard interaction and"
+" UI Automation out of the box. Use the features below when you need "
+"custom shortcuts, focus order adjustments, or screen reader "
+"announcements."
+msgstr ""
+"所有内置控件默认都带齐了标准 Windows 键盘操作和 UI Automation 读屏支持。需要自定义快捷键、调整 Tab "
+"焦点顺序或主动播报状态时，可以使用下面这些接口。"
 
 #: ../../source/guides/keyboard_and_focus.rst:9
 msgid "Window Accelerators"
 msgstr "窗口全局快捷键"
 
 #: ../../source/guides/keyboard_and_focus.rst:11
-msgid "Register window-wide shortcuts (such as ``Ctrl+S`` or ``F5``) on ``FluxWindow`` using a standard Win32 ``ACCEL`` table:"
-msgstr "用标准 Win32 ``ACCEL`` 表在 ``FluxWindow`` 上注册整个窗口生效的快捷键（例如 ``Ctrl+S`` 或 ``F5`` ）："
+msgid ""
+"Register window-wide shortcuts (such as ``Ctrl+S`` or ``F5``) on "
+"``FluxWindow`` using a standard Win32 ``ACCEL`` table:"
+msgstr ""
+"用标准 Win32 ``ACCEL`` 表在 ``FluxWindow`` 上注册整个窗口生效的快捷键（例如 ``Ctrl+S`` 或 "
+"``F5`` ）："
 
 #: ../../source/guides/keyboard_and_focus.rst:36
 msgid "Key Events on Controls"
 msgstr "控件按键事件"
 
 #: ../../source/guides/keyboard_and_focus.rst:38
-msgid "Focused controls (or the window root when nothing is focused) receive ``KEY_DOWN`` and ``KEY_UP`` events before default control handling runs. Each event carries an ``XtkKeyCode`` (``A``–``Z``, ``D0``–``D9``, numpad, ``F1``–``F12``, arrows, ``ENTER``, ``ESCAPE``, punctuation) and ``XtkKeyMod`` flags (``SHIFT``, ``CTRL``, ``ALT``, ``META``, ``REPEAT``)."
-msgstr "当前持有焦点的控件（无焦点时为窗口根节点）会在控件默认按键逻辑之前先收到 ``KEY_DOWN`` 和 ``KEY_UP`` 事件。事件包含按键码 ``XtkKeyCode`` （ ``A`` – ``Z`` 、 ``D0`` – ``D9`` 、小键盘、 ``F1`` – ``F12`` 、方向键、 ``ENTER`` 、 ``ESCAPE`` 与常用标点）以及修饰键标志 ``XtkKeyMod`` （ ``SHIFT`` 、 ``CTRL`` 、 ``ALT`` 、 ``META`` 、 ``REPEAT`` ）。"
+msgid ""
+"Focused controls (or the window root when nothing is focused) receive "
+"``KEY_DOWN`` and ``KEY_UP`` events before default control handling runs. "
+"Each event carries an ``XtkKeyCode`` (``A``–``Z``, ``D0``–``D9``, numpad,"
+" ``F1``–``F12``, arrows, ``ENTER``, ``ESCAPE``, punctuation) and "
+"``XtkKeyMod`` flags (``SHIFT``, ``CTRL``, ``ALT``, ``META``, ``REPEAT``)."
+msgstr ""
+"当前持有焦点的控件（无焦点时为窗口根节点）会在控件默认按键逻辑之前先收到 ``KEY_DOWN`` 和 ``KEY_UP`` 事件。事件包含按键码"
+" ``XtkKeyCode`` （ ``A`` – ``Z`` 、 ``D0`` – ``D9`` 、小键盘、 ``F1`` – ``F12`` "
+"、方向键、 ``ENTER`` 、 ``ESCAPE`` 与常用标点）以及修饰键标志 ``XtkKeyMod`` （ ``SHIFT`` 、 "
+"``CTRL`` 、 ``ALT`` 、 ``META`` 、 ``REPEAT`` ）。"
 
 #: ../../source/guides/keyboard_and_focus.rst:44
-msgid "Consuming ``KEY_DOWN`` suppresses the matching character input (``WM_CHAR``) and default control behavior—useful for ``Ctrl+Enter`` to send a message inside a multiline ``TextBox``, or custom arrow-key handling."
-msgstr "拦截（消费） ``KEY_DOWN`` 会一并阻止后续对应的字符输入（ ``WM_CHAR`` ）和控件默认动作——很适合在多行 ``TextBox`` 里做 ``Ctrl+Enter`` 发送消息，或自定义方向键行为。"
+msgid ""
+"Consuming ``KEY_DOWN`` suppresses the matching character input "
+"(``WM_CHAR``) and default control behavior—useful for ``Ctrl+Enter`` to "
+"send a message inside a multiline ``TextBox``, or custom arrow-key "
+"handling."
+msgstr ""
+"拦截（消费） ``KEY_DOWN`` 会一并阻止后续对应的字符输入（ ``WM_CHAR`` ）和控件默认动作——很适合在多行 "
+"``TextBox`` 里做 ``Ctrl+Enter`` 发送消息，或自定义方向键行为。"
 
 #: ../../source/guides/keyboard_and_focus.rst:49
 msgid "Tab Order and Focus Traps"
 msgstr "Tab 顺序与焦点圈"
 
 #: ../../source/guides/keyboard_and_focus.rst:51
-msgid "Three properties control how ``Tab`` and ``Shift+Tab`` move through a container or control:"
+msgid ""
+"Three properties control how ``Tab`` and ``Shift+Tab`` move through a "
+"container or control:"
 msgstr "三个属性决定按 ``Tab`` 和 ``Shift+Tab`` 时焦点如何在容器与控件间移动："
 
 #: ../../source/guides/keyboard_and_focus.rst:54
-msgid "**Tab Stop** (``tab_stop``): Set to ``false`` to skip a focusable control when tabbing (pointer clicks and programmatic focus still work)."
+msgid ""
+"**Tab Stop** (``tab_stop``): Set to ``false`` to skip a focusable control"
+" when tabbing (pointer clicks and programmatic focus still work)."
 msgstr "**Tab 停靠** （ ``tab_stop`` ）：设为 ``false`` 后按 Tab 会跳过该控件（鼠标点击和代码设焦点不受影响）。"
 
 #: ../../source/guides/keyboard_and_focus.rst:56
-msgid "**Tab Index** (``tab_index``): Orders controls in ascending numeric order within their container before unindexed controls."
+msgid ""
+"**Tab Index** (``tab_index``): Orders controls in ascending numeric order"
+" within their container before unindexed controls."
 msgstr "**Tab 序号** （ ``tab_index`` ）：在同一容器内按数字从小到大排在未设序号的控件之前依次访问。"
 
 #: ../../source/guides/keyboard_and_focus.rst:58
@@ -67,15 +98,22 @@ msgid "**Tab Navigation** (``tab_nav`` / ``XtkTabNav``) on a container:"
 msgstr "**容器 Tab 模式** （ ``tab_nav`` / ``XtkTabNav`` ）："
 
 #: ../../source/guides/keyboard_and_focus.rst:60
-msgid "``XTK_TAB_NAV_LOCAL`` (default): Tab visits each child in order, then leaves the container."
+msgid ""
+"``XTK_TAB_NAV_LOCAL`` (default): Tab visits each child in order, then "
+"leaves the container."
 msgstr "``XTK_TAB_NAV_LOCAL`` （默认）：按顺序走完子控件后离开当前容器。"
 
 #: ../../source/guides/keyboard_and_focus.rst:62
-msgid "``XTK_TAB_NAV_CYCLE``: Tab wraps from the last child back to the first child inside the container (handy for toolbars or custom dialogs)."
+msgid ""
+"``XTK_TAB_NAV_CYCLE``: Tab wraps from the last child back to the first "
+"child inside the container (handy for toolbars or custom dialogs)."
 msgstr "``XTK_TAB_NAV_CYCLE`` ：在容器内部循环，走到最后一个子控件再按 Tab 会回到第一个（适合工具栏或自定义弹窗）。"
 
 #: ../../source/guides/keyboard_and_focus.rst:64
-msgid "``XTK_TAB_NAV_ONCE``: Tab enters the container once; pressing Tab again jumps out to the next control after the container (handy for arrow-navigated button strips)."
+msgid ""
+"``XTK_TAB_NAV_ONCE``: Tab enters the container once; pressing Tab again "
+"jumps out to the next control after the container (handy for arrow-"
+"navigated button strips)."
 msgstr "``XTK_TAB_NAV_ONCE`` ：整个容器只进一次，进去后再按 Tab 直接跳出到容器后面的控件（适合内部用方向键切换的一排按钮）。"
 
 #: ../../source/guides/keyboard_and_focus.rst:69
@@ -83,27 +121,50 @@ msgid "Moving Focus in Code"
 msgstr "用代码切换焦点"
 
 #: ../../source/guides/keyboard_and_focus.rst:71
-msgid "Move keyboard focus to a control handle (or read which control currently holds focus) on the UI thread:"
+msgid ""
+"Move keyboard focus to a control handle (or read which control currently "
+"holds focus) on the UI thread:"
 msgstr "在主线程把键盘焦点移到指定控件句柄（或查询当前焦点在哪个控件上）："
 
 #: ../../source/guides/keyboard_and_focus.rst:82
-msgid "If you pass a container or composite control (such as an ``AutoSuggestBox``), Fluxent focuses its first focusable descendant automatically. Focus requests are applied right after the next layout pass, so you can focus a control created in the same update."
-msgstr "如果传入的是容器或复合控件（如 ``AutoSuggestBox`` ），Fluxent 会自动把焦点落到里面第一个可聚焦的子控件上。焦点请求会在下一次布局完成后立即应用，因此刚在同一次更新里新建出来的控件也能直接聚焦。"
+msgid ""
+"If you pass a container or composite control (such as an "
+"``AutoSuggestBox``), ``fluxent`` focuses its first focusable descendant "
+"automatically. Focus requests are applied right after the next layout "
+"pass, so you can focus a control created in the same update."
+msgstr ""
+"如果传入的是容器或复合控件（如 ``AutoSuggestBox`` ），``fluxent`` "
+"会自动把焦点落到里面第一个可聚焦的子控件上。焦点请求会在下一次布局完成后立即应用，因此刚在同一次更新里新建出来的控件也能直接聚焦。"
 
 #: ../../source/guides/keyboard_and_focus.rst:88
 msgid "Alt Access Keys and Screen Readers"
 msgstr "Alt 提示键与读屏支持"
 
 #: ../../source/guides/keyboard_and_focus.rst:90
-msgid "**Alt KeyTips**: Give any interactive control an ``access_key`` (for example ``\"S\"`` on a *Send* button). Pressing ``Alt`` reveals KeyTip badges, and pressing ``Alt+S`` invokes the control."
-msgstr "**Alt 提示键（KeyTips）** ：给交互控件设好 ``access_key`` （比如给“发送”按钮设 ``\"S\"`` ），按一下 ``Alt`` 就会浮现快捷键角标，按 ``Alt+S`` 直接触发该控件。"
+msgid ""
+"**Alt KeyTips**: Give any interactive control an ``access_key`` (for "
+"example ``\"S\"`` on a *Send* button). Pressing ``Alt`` reveals KeyTip "
+"badges, and pressing ``Alt+S`` invokes the control."
+msgstr ""
+"**Alt 提示键（KeyTips）** ：给交互控件设好 ``access_key`` （比如给“发送”按钮设 ``\"S\"`` ），按一下 "
+"``Alt`` 就会浮现快捷键角标，按 ``Alt+S`` 直接触发该控件。"
 
 #: ../../source/guides/keyboard_and_focus.rst:93
-msgid "**Icon-only controls & landmarks**: Always give icon-only buttons an accessibility ``name`` so Windows Narrator announces their purpose, and mark major regions with ``landmark`` (``MAIN``, ``NAVIGATION``, ``SEARCH``, ``FORM``) or ``live`` (``POLITE``, ``ASSERTIVE``) for status banners."
-msgstr "**纯图标按钮与区域地标** ：没有文字标签的图标按钮请务必设置无障碍 ``name`` ，方便 Windows 讲述人读出用途；主要区块可标记 ``landmark`` （ ``MAIN`` 、 ``NAVIGATION`` 、 ``SEARCH`` 、 ``FORM`` ），状态横幅可设 ``live`` （ ``POLITE`` 、 ``ASSERTIVE`` ）。"
+msgid ""
+"**Icon-only controls & landmarks**: Always give icon-only buttons an "
+"accessibility ``name`` so Windows Narrator announces their purpose, and "
+"mark major regions with ``landmark`` (``MAIN``, ``NAVIGATION``, "
+"``SEARCH``, ``FORM``) or ``live`` (``POLITE``, ``ASSERTIVE``) for status "
+"banners."
+msgstr ""
+"**纯图标按钮与区域地标** ：没有文字标签的图标按钮请务必设置无障碍 ``name`` ，方便 Windows 讲述人读出用途；主要区块可标记 "
+"``landmark`` （ ``MAIN`` 、 ``NAVIGATION`` 、 ``SEARCH`` 、 ``FORM`` ），状态横幅可设"
+" ``live`` （ ``POLITE`` 、 ``ASSERTIVE`` ）。"
 
 #: ../../source/guides/keyboard_and_focus.rst:97
-msgid "**Announcements from code**: Push a spoken screen-reader announcement without changing focus via ``flux_app_raisenotification``:"
+msgid ""
+"**Announcements from code**: Push a spoken screen-reader announcement "
+"without changing focus via ``flux_app_raisenotification``:"
 msgstr "**代码主动播报** ：无需切走焦点，用 ``flux_app_raisenotification`` 即可让读屏软件立刻播报一段状态提示："
 
 #: ../../source/guides/keyboard_and_focus.rst:110
@@ -111,10 +172,22 @@ msgid "Where to Write Per-Element Attributes"
 msgstr "具体写法入口"
 
 #: ../../source/guides/keyboard_and_focus.rst:112
-msgid "**Declarative**: ``xtk_on_keydown``, ``xtk_on_keyup``, ``xtk_tabstop``, ``xtk_tabindex``, ``xtk_tabnav``, and ``xtk_automation`` in :doc:`/declarative/basics`."
-msgstr "**声明式** ：在 :doc:`声明式基础 </declarative/basics>` 中使用 ``xtk_on_keydown`` 、 ``xtk_on_keyup`` 、 ``xtk_tabstop`` 、 ``xtk_tabindex`` 、 ``xtk_tabnav`` 与 ``xtk_automation`` 。"
+msgid ""
+"**Declarative**: ``xtk_on_keydown``, ``xtk_on_keyup``, ``xtk_tabstop``, "
+"``xtk_tabindex``, ``xtk_tabnav``, and ``xtk_automation`` in "
+":doc:`/declarative/basics`."
+msgstr ""
+"**声明式** ：在 :doc:`声明式基础 </declarative/basics>` 中使用 ``xtk_on_keydown`` 、 "
+"``xtk_on_keyup`` 、 ``xtk_tabstop`` 、 ``xtk_tabindex`` 、 ``xtk_tabnav`` 与 "
+"``xtk_automation`` 。"
 
 #: ../../source/guides/keyboard_and_focus.rst:115
-msgid "**Imperative**: ``.tabstop``, ``.tabindex``, ``.tabnav``, ``.aname`` / ``.akey`` property masks and ``xtk_*_onkeydown`` / ``onkeyup`` hooks in :doc:`/imperative/transactions_and_events`."
-msgstr "**命令式** ：在 :doc:`事务、属性与事件 </imperative/transactions_and_events>` 中使用 ``.tabstop`` 、 ``.tabindex`` 、 ``.tabnav`` 、 ``.aname`` / ``.akey`` 属性掩码以及 ``xtk_*_onkeydown`` / ``onkeyup`` 回调。"
+msgid ""
+"**Imperative**: ``.tabstop``, ``.tabindex``, ``.tabnav``, ``.aname`` / "
+"``.akey`` property masks and ``xtk_*_onkeydown`` / ``onkeyup`` hooks in "
+":doc:`/imperative/transactions_and_events`."
+msgstr ""
+"**命令式** ：在 :doc:`事务、属性与事件 </imperative/transactions_and_events>` 中使用 "
+"``.tabstop`` 、 ``.tabindex`` 、 ``.tabnav`` 、 ``.aname`` / ``.akey`` "
+"属性掩码以及 ``xtk_*_onkeydown`` / ``onkeyup`` 回调。"
 

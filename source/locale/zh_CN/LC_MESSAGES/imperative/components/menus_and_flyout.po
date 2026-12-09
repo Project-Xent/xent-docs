@@ -66,18 +66,23 @@ msgstr ""
 "``xtk_menuitem_setenabled`` 切换可用状态："
 
 #: ../../source/imperative/components/menus_and_flyout.rst:50
-msgid "Attaching MenuFlyout to buttons"
-msgstr "将 MenuFlyout 挂载到按钮"
+msgid "Attaching MenuFlyout to Buttons and Context Targets"
+msgstr "将 MenuFlyout 挂载到按钮与上下文菜单目标"
 
 #: ../../source/imperative/components/menus_and_flyout.rst:52
 msgid ""
-"Parent ``xtk_menufly_create(txn, xtk_ref_local(btn), NULL)`` directly to "
-"a ``dropdown``, ``split``, or ``togglesplit`` button to bind a popup menu"
-" without a ``MenuBar`` (see :doc:`split_button`)."
+"Parent ``xtk_menufly_create(txn, xtk_ref_local(target), NULL)`` directly to"
+" a ``dropdown``, ``split``, or ``togglesplit`` button to open on press (see"
+" :doc:`split_button`), or directly to any container, card, or ``listitem``"
+" row to bind a right-click and keyboard (``Shift+F10`` / Apps key) "
+"``ContextFlyout``. When mounted on a non-``MenuBar`` parent, "
+"``MenuFlyout`` remains collapsed in layout until triggered:"
 msgstr ""
-"将 ``xtk_menufly_create(txn, xtk_ref_local(btn), NULL)`` 直接作为 ``dropdown``"
-" 、 ``split`` 或 ``togglesplit`` 按钮的子节点，即可脱离 ``MenuBar`` 单独绑定弹出菜单（参见 "
-":doc:`split_button` ）。"
+"将 ``xtk_menufly_create(txn, xtk_ref_local(target), NULL)`` 直接作为 "
+"``dropdown`` 、 ``split`` 或 ``togglesplit`` 按钮的子节点即可在点击时弹出（参见 "
+":doc:`split_button` ），也可直接挂载到任意容器、卡片或 ``listitem`` 行上，绑定鼠标右键与键盘（ "
+"``Shift+F10`` / 菜单键）触发的 ``ContextFlyout`` 。挂载在非 ``MenuBar`` 父节点下时， "
+"``MenuFlyout`` 在未触发前保持折叠，不参与常规布局："
 
 #: ../../source/imperative/components/menus_and_flyout.rst:55
 msgid "Custom Flyout surface"

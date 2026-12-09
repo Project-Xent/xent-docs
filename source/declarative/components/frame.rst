@@ -35,11 +35,11 @@ Common Patterns
 Recommended Transitions with ``NavigationView``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Call ``xtk_nav_recommended_transition(prev_index, next_index, pane_mode)`` to pick ``XTK_NAV_TRANSITION_ENTRANCE`` in left-pane modes and directional ``SLIDE_RIGHT`` / ``SLIDE_LEFT`` transitions in ``XTK_NAV_PANE_TOP`` mode:
+Call ``xtk_nav_transition(prev_index, next_index, pane_mode)`` to pick ``XTK_NAV_TRANSITION_ENTRANCE`` in left-pane modes and directional ``SLIDE_RIGHT`` / ``SLIDE_LEFT`` transitions in ``XTK_NAV_PANE_TOP`` mode:
 
 .. code-block:: c
 
-   XtkNavTransitionKind tr = xtk_nav_recommended_transition(m->prev_page, m->page, m->pane_mode);
+   XtkNavTransitionKind tr = xtk_nav_transition(m->prev_page, m->page, m->pane_mode);
 
    XtkEl *content = xtk_grow(
        xtk_frame(

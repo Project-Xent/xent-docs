@@ -29,7 +29,7 @@ Startup Configuration
 .. note::
 
    Mica and Acrylic require Windows 11 Build 22621 or newer. On Windows 10—or
-   when a Windows contrast theme is active—Fluxent falls back to a solid theme
+   when a Windows contrast theme is active—``fluxent`` falls back to a solid theme
    background automatically.
 
 Accessing ``FluxApp`` and ``FluxWindow``

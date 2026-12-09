@@ -71,27 +71,60 @@ Pass ``.groups`` (an array of ``ngroup`` item counts per group) and ``.group_hea
        360.0f
    );
 
-Variable-Height Rows and Extended Marquee Selection
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Extended Multi-Selection and Reading ``XtkSelRange`` Intervals
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Leave ``.itemh = 0.0f`` when rows wrap multiline text — realized rows are measured dynamically as you scroll. For multi-selection with ``Ctrl+click``, ``Shift+click``, ``Ctrl+A``, and rubber-band drag selection, set ``.sel_mode = XTK_LIST_SELECT_EXTENDED`` and ``.rect_select = true``:
+For multi-selection with ``Ctrl+click``, ``Shift+click``, ``Ctrl+A``, and rubber-band drag selection, set ``.sel_mode = XTK_LIST_SELECT_EXTENDED`` (or ``MULTIPLE``), ``.rect_select = true``, and bind ``.select_ranges`` to receive an array of sorted, disjoint closed ``XtkSelRange { int32_t first; int32_t last; }`` intervals (avoiding :math:`O(N)` index copies on 100,000-row lists). Pass ``.sel_ranges`` / ``.nsel_range`` when resetting or preselecting ranges from your model:
 
 .. code-block:: c
 
+   // Inside view():
    XtkEl *multi = xtk_sized(
        xtk_list(
            ui,
            (XtkListDesc){
-               .nitem       = m->note_count,
-               .item        = note_row,
-               .env         = (void *)m,
-               .sel_mode    = XTK_LIST_SELECT_EXTENDED,
-               .rect_select = true,
-               .select      = xtk_msg(MSG_LEAD_ROW),
+               .nitem         = m->note_count,
+               .itemh         = 40.0f,
+               .item          = note_row,
+               .env           = (void *)m,
+               .sel_mode      = XTK_LIST_SELECT_EXTENDED,
+               .rect_select   = true,
+               .sel_ranges    = m->sel_nrange > 0 ? m->sel_ranges : NULL,
+               .nsel_range    = m->sel_nrange,
+               .select        = xtk_msg(MSG_LEAD_ROW),
+               .select_ranges = xtk_msg(MSG_SEL_RANGES),
            }
        ),
        NAN,
        400.0f
+   );
+
+   // Inside update():
+   case MSG_SEL_RANGES: {
+       // `msg.ptr` borrows the host slice for the duration of update().
+       XtkSelRange const *ranges = (XtkSelRange const *)msg.ptr;
+       uint32_t           nrange = msg.i > 0 ? (uint32_t)msg.i : 0u;
+       uint32_t           total  = xtk_selranges_count(ranges, nrange);
+       bool               has_row2 = xtk_selranges_has(ranges, nrange, 2);
+       int                lead   = (int)msg.d;
+       m->sel_nrange = nrange > 16u ? 16 : (int)nrange;
+       if (m->sel_nrange > 0) memcpy(m->sel_ranges, ranges, (size_t)m->sel_nrange * sizeof(*ranges));
+       break;
+   }
+
+Use ``xtk_selranges_count`` to total selected items across intervals and ``xtk_selranges_has`` for :math:`O(\log R)` binary-search membership checks.
+
+Variable-Height Rows
+~~~~~~~~~~~~~~~~~~~~
+
+Leave ``.itemh = 0.0f`` when rows wrap multiline text — realized rows are measured dynamically as you scroll:
+
+.. code-block:: c
+
+   XtkEl *notes = xtk_sized(
+       xtk_list(ui, (XtkListDesc){.nitem = m->note_count, .item = note_row, .sel = -1}),
+       NAN,
+       360.0f
    );
 
 Descriptor Fields
@@ -127,6 +160,12 @@ Descriptor Fields
    * - ``select``, ``invoke``
      - ``XtkMsg``
      - Posted on selection change or item activation; ``msg.i`` is the zero-based item index.
+   * - ``sel_ranges``, ``nsel_range``
+     - ``XtkSelRange const *``, ``int``
+     - Controlled sorted closed ``[first, last]`` selection intervals in ``MULTIPLE`` / ``EXTENDED`` modes.
+   * - ``select_ranges``
+     - ``XtkMsg``
+     - Posted on multi-selection or marquee changes; ``msg.ptr`` borrows ``XtkSelRange const *``, ``msg.i`` is interval count, and ``(int)msg.d`` is the lead index.
    * - ``header``
      - ``XtkEl *``
      - Optional pinned header element above the rows (see :doc:`details_header`).
@@ -136,6 +175,9 @@ Descriptor Fields
    * - ``rect_select``
      - ``bool``
      - Enables drag-rectangle selection in ``MULTIPLE`` and ``EXTENDED`` modes.
+   * - ``contentw``, ``scroll_x``, ``scroll_y``, ``scroll``
+     - ``float``, ``XtkMsg``
+     - Horizontal content width, controlled scroll offsets (``NAN`` leaves an axis uncontrolled), and ``XtkScrollPos`` scroll notification (see :doc:`details_header`).
    * - ``names``, ``nname``
      - ``char const *const *``, ``int``
      - Optional accessible names for unrealized rows and keyboard type-ahead.

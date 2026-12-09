@@ -569,11 +569,11 @@ div.admonition p:last-child {
   font-size: 0.85rem;
   line-height: 1.55;
   background: var(--code-bg);
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 4px;
   border-left: 3px solid var(--border);
   display: block;
-  margin: 12px 0 6px 0;
+  margin: 6px 0 4px 0;
 }
 
 .sig-name { font-weight: bold; color: var(--fg-strong); }
@@ -581,7 +581,9 @@ div.admonition p:last-child {
 .sig.c .k, .sig.c .kt { color: var(--pyg-kw); }
 .sig.c .m { color: var(--pyg-num); }
 .sig.c .s, .sig.c .sc { color: var(--pyg-str); }
-dl.c > dd { margin-left: 16px; margin-bottom: 16px; }
+dl.c { margin: 0 0 6px 0; }
+dl.c > dd { margin-left: 16px; margin-bottom: 14px; }
+dl.c > dd:empty { display: none; margin: 0; }
 
 /* Keep two-column fixed sidebar between 861px and 1120px (overriding alabaster's max-width: 1120px rule) */
 @media screen and (min-width: 861px) and (max-width: 1120px) {

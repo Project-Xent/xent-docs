@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -65,105 +65,129 @@ msgstr ""
 "``names`` ："
 
 #: ../../source/declarative/components/list_view.rst:75
-msgid "Variable-Height Rows and Extended Marquee Selection"
-msgstr "变高行与框选多选"
+msgid "Extended Multi-Selection and Reading ``XtkSelRange`` Intervals"
+msgstr "框选多选与读取 ``XtkSelRange`` 选中区间"
 
 #: ../../source/declarative/components/list_view.rst:77
+#, python-brace-format
+msgid ""
+"For multi-selection with ``Ctrl+click``, ``Shift+click``, ``Ctrl+A``, and"
+" rubber-band drag selection, set ``.sel_mode = XTK_LIST_SELECT_EXTENDED``"
+" (or ``MULTIPLE``), ``.rect_select = true``, and bind ``.select_ranges`` "
+"to receive an array of sorted, disjoint closed ``XtkSelRange { int32_t "
+"first; int32_t last; }`` intervals (avoiding :math:`O(N)` index copies on"
+" 100,000-row lists). Pass ``.sel_ranges`` / ``.nsel_range`` when "
+"resetting or preselecting ranges from your model:"
+msgstr ""
+"如需支持 ``Ctrl+click`` 、 ``Shift+click`` 、 ``Ctrl+A`` 与鼠标拖拽框选多选，请设置 "
+"``.sel_mode = XTK_LIST_SELECT_EXTENDED`` （或 ``MULTIPLE`` ）与 "
+"``.rect_select = true`` ，并绑定 ``.select_ranges`` 接收有序不交闭区间数组 ``XtkSelRange"
+" { int32_t first; int32_t last; }`` （从而在 10 万行虚拟列表下避免 :math:`O(N)` "
+"索引拷贝）。从 Model 预设或清空选区时传入 ``.sel_ranges`` / ``.nsel_range`` ："
+
+#: ../../source/declarative/components/list_view.rst:115
+msgid ""
+"Use ``xtk_selranges_count`` to total selected items across intervals and "
+"``xtk_selranges_has`` for :math:`O(\\log R)` binary-search membership "
+"checks."
+msgstr ""
+"使用 ``xtk_selranges_count`` 汇总多选总项数，使用 ``xtk_selranges_has`` 以 "
+":math:`O(\\log R)` 二分查找判定单项是否选中。"
+
+#: ../../source/declarative/components/list_view.rst:118
+msgid "Variable-Height Rows"
+msgstr "动态变高行"
+
+#: ../../source/declarative/components/list_view.rst:120
 msgid ""
 "Leave ``.itemh = 0.0f`` when rows wrap multiline text — realized rows are"
-" measured dynamically as you scroll. For multi-selection with "
-"``Ctrl+click``, ``Shift+click``, ``Ctrl+A``, and rubber-band drag "
-"selection, set ``.sel_mode = XTK_LIST_SELECT_EXTENDED`` and "
-"``.rect_select = true``:"
-msgstr ""
-"当行内包含自动换行的多行文本时，保持 ``.itemh = 0.0f`` 即可在滚动时动态测量已实例化的行高。如需支持 "
-"``Ctrl+click`` 、 ``Shift+click`` 、 ``Ctrl+A`` 以及鼠标拖拽框选多选，请设置 ``.sel_mode "
-"= XTK_LIST_SELECT_EXTENDED`` 与 ``.rect_select = true`` ："
+" measured dynamically as you scroll:"
+msgstr "当行内包含自动换行的多行文本时，保持 ``.itemh = 0.0f`` 即可在滚动时按已实例化行动态测量高度："
 
-#: ../../source/declarative/components/list_view.rst:98
+#: ../../source/declarative/components/list_view.rst:131
 msgid "Descriptor Fields"
 msgstr "描述符字段"
 
-#: ../../source/declarative/components/list_view.rst:100
+#: ../../source/declarative/components/list_view.rst:133
 msgid ""
 "``xtk_list``, ``xtk_listbox``, and ``xtk_repeater`` all take "
 "``XtkListDesc``:"
 msgstr "``xtk_list`` 、 ``xtk_listbox`` 和 ``xtk_repeater`` 均接收 ``XtkListDesc`` ："
 
-#: ../../source/declarative/components/list_view.rst:106
+#: ../../source/declarative/components/list_view.rst:139
 msgid "Field"
 msgstr "字段"
 
-#: ../../source/declarative/components/list_view.rst:107
+#: ../../source/declarative/components/list_view.rst:140
 msgid "Type"
 msgstr "类型"
 
-#: ../../source/declarative/components/list_view.rst:108
+#: ../../source/declarative/components/list_view.rst:141
 msgid "Description"
 msgstr "说明"
 
-#: ../../source/declarative/components/list_view.rst:109
+#: ../../source/declarative/components/list_view.rst:142
 msgid "``nitem``"
 msgstr "``nitem``"
 
-#: ../../source/declarative/components/list_view.rst:110
-#: ../../source/declarative/components/list_view.rst:125
+#: ../../source/declarative/components/list_view.rst:143
+#: ../../source/declarative/components/list_view.rst:158
 msgid "``int``"
 msgstr "``int``"
 
-#: ../../source/declarative/components/list_view.rst:111
+#: ../../source/declarative/components/list_view.rst:144
 msgid ""
 "Total item count (computed automatically from ``groups`` when ``ngroup > "
 "0``)."
 msgstr "总项数（ ``ngroup > 0`` 时自动按 ``groups`` 求和计算）。"
 
-#: ../../source/declarative/components/list_view.rst:112
+#: ../../source/declarative/components/list_view.rst:145
 msgid "``itemh``"
 msgstr "``itemh``"
 
-#: ../../source/declarative/components/list_view.rst:113
+#: ../../source/declarative/components/list_view.rst:146
 msgid "``float``"
 msgstr "``float``"
 
-#: ../../source/declarative/components/list_view.rst:114
+#: ../../source/declarative/components/list_view.rst:147
 msgid ""
 "Fixed row height in DIPs, or ``0.0f`` to measure variable-height rows on "
 "demand."
 msgstr "固定行高（单位 DIP），设为 ``0.0f`` 则按需动态测量变高行。"
 
-#: ../../source/declarative/components/list_view.rst:115
+#: ../../source/declarative/components/list_view.rst:148
 msgid "``item``"
 msgstr "``item``"
 
-#: ../../source/declarative/components/list_view.rst:116
+#: ../../source/declarative/components/list_view.rst:149
 msgid "``XtkEl *(*)(XtkUi *, void *, int)``"
 msgstr "``XtkEl *(*)(XtkUi *, void *, int)``"
 
-#: ../../source/declarative/components/list_view.rst:117
+#: ../../source/declarative/components/list_view.rst:150
 msgid "Callback invoked only for visible rows in the viewport."
 msgstr "仅对视口内可见行调用的行构造函数。"
 
-#: ../../source/declarative/components/list_view.rst:118
+#: ../../source/declarative/components/list_view.rst:151
 msgid "``env``"
 msgstr "``env``"
 
-#: ../../source/declarative/components/list_view.rst:119
+#: ../../source/declarative/components/list_view.rst:152
 msgid "``void *``"
 msgstr "``void *``"
 
-#: ../../source/declarative/components/list_view.rst:120
+#: ../../source/declarative/components/list_view.rst:153
 msgid "User context pointer forwarded to ``item`` and ``group_header``."
 msgstr "透传给 ``item`` 和 ``group_header`` 的用户上下文指针。"
 
-#: ../../source/declarative/components/list_view.rst:121
+#: ../../source/declarative/components/list_view.rst:154
 msgid "``sel_mode``"
 msgstr "``sel_mode``"
 
-#: ../../source/declarative/components/list_view.rst:122
+#: ../../source/declarative/components/list_view.rst:155
 msgid "``XtkListSelMode``"
 msgstr "``XtkListSelMode``"
 
-#: ../../source/declarative/components/list_view.rst:123
+#: ../../source/declarative/components/list_view.rst:156
 msgid ""
 "``XTK_LIST_SELECT_SINGLE`` (default), ``XTK_LIST_SELECT_NONE``, "
 "``XTK_LIST_SELECT_MULTIPLE``, or ``XTK_LIST_SELECT_EXTENDED``."
@@ -171,85 +195,130 @@ msgstr ""
 "``XTK_LIST_SELECT_SINGLE`` （默认）、 ``XTK_LIST_SELECT_NONE`` 、 "
 "``XTK_LIST_SELECT_MULTIPLE`` 或 ``XTK_LIST_SELECT_EXTENDED`` 。"
 
-#: ../../source/declarative/components/list_view.rst:124
+#: ../../source/declarative/components/list_view.rst:157
 msgid "``sel``"
 msgstr "``sel``"
 
-#: ../../source/declarative/components/list_view.rst:126
+#: ../../source/declarative/components/list_view.rst:159
 msgid "Zero-based selected item index (``-1`` for none)."
 msgstr "从 0 开始的选中项索引（ ``-1`` 表示未选中）。"
 
-#: ../../source/declarative/components/list_view.rst:127
+#: ../../source/declarative/components/list_view.rst:160
 msgid "``select``, ``invoke``"
 msgstr "``select``, ``invoke``"
 
-#: ../../source/declarative/components/list_view.rst:128
+#: ../../source/declarative/components/list_view.rst:161
+#: ../../source/declarative/components/list_view.rst:167
 msgid "``XtkMsg``"
 msgstr "``XtkMsg``"
 
-#: ../../source/declarative/components/list_view.rst:129
+#: ../../source/declarative/components/list_view.rst:162
 msgid ""
 "Posted on selection change or item activation; ``msg.i`` is the zero-"
 "based item index."
 msgstr "选中项变化或激活某项时投递； ``msg.i`` 为从 0 开始的项索引。"
 
-#: ../../source/declarative/components/list_view.rst:130
+#: ../../source/declarative/components/list_view.rst:163
+msgid "``sel_ranges``, ``nsel_range``"
+msgstr "``sel_ranges`` 、 ``nsel_range``"
+
+#: ../../source/declarative/components/list_view.rst:164
+msgid "``XtkSelRange const *``, ``int``"
+msgstr "``XtkSelRange const *`` 、 ``int``"
+
+#: ../../source/declarative/components/list_view.rst:165
+msgid ""
+"Controlled sorted closed ``[first, last]`` selection intervals in "
+"``MULTIPLE`` / ``EXTENDED`` modes."
+msgstr "``MULTIPLE`` / ``EXTENDED`` 模式下的受控有序闭区间 ``[first, last]`` 选区数组及长度。"
+
+#: ../../source/declarative/components/list_view.rst:166
+msgid "``select_ranges``"
+msgstr "``select_ranges``"
+
+#: ../../source/declarative/components/list_view.rst:168
+msgid ""
+"Posted on multi-selection or marquee changes; ``msg.ptr`` borrows "
+"``XtkSelRange const *``, ``msg.i`` is interval count, and ``(int)msg.d`` "
+"is the lead index."
+msgstr ""
+"多选或框选变化时发送； ``msg.ptr`` 借用 ``XtkSelRange const *`` 切片， ``msg.i`` 为区间个数， "
+"``(int)msg.d`` 为主导索引。"
+
+#: ../../source/declarative/components/list_view.rst:169
 msgid "``header``"
 msgstr "``header``"
 
-#: ../../source/declarative/components/list_view.rst:131
+#: ../../source/declarative/components/list_view.rst:170
 msgid "``XtkEl *``"
 msgstr "``XtkEl *``"
 
-#: ../../source/declarative/components/list_view.rst:132
+#: ../../source/declarative/components/list_view.rst:171
 msgid "Optional pinned header element above the rows (see :doc:`details_header`)."
 msgstr "固定在列表行上方的可选表头元素（详见 :doc:`details_header` ）。"
 
-#: ../../source/declarative/components/list_view.rst:133
+#: ../../source/declarative/components/list_view.rst:172
 msgid "``groups``, ``ngroup``, ``group_header``"
 msgstr "``groups``, ``ngroup``, ``group_header``"
 
-#: ../../source/declarative/components/list_view.rst:134
+#: ../../source/declarative/components/list_view.rst:173
 msgid "``int32_t const *``, ``int``, callback"
 msgstr "``int32_t const *``, ``int``, 回调函数"
 
-#: ../../source/declarative/components/list_view.rst:135
+#: ../../source/declarative/components/list_view.rst:174
 msgid "Per-group item counts and sticky group header builder (``xtk_list``)."
 msgstr "各组项数数组与吸顶分组标题构造函数（仅 ``xtk_list`` ）。"
 
-#: ../../source/declarative/components/list_view.rst:136
+#: ../../source/declarative/components/list_view.rst:175
 msgid "``rect_select``"
 msgstr "``rect_select``"
 
-#: ../../source/declarative/components/list_view.rst:137
+#: ../../source/declarative/components/list_view.rst:176
 msgid "``bool``"
 msgstr "``bool``"
 
-#: ../../source/declarative/components/list_view.rst:138
+#: ../../source/declarative/components/list_view.rst:177
 msgid "Enables drag-rectangle selection in ``MULTIPLE`` and ``EXTENDED`` modes."
 msgstr "在 ``MULTIPLE`` 和 ``EXTENDED`` 模式下开启拖拽矩形框选。"
 
-#: ../../source/declarative/components/list_view.rst:139
+#: ../../source/declarative/components/list_view.rst:178
+msgid "``contentw``, ``scroll_x``, ``scroll_y``, ``scroll``"
+msgstr "``contentw`` 、 ``scroll_x`` 、 ``scroll_y`` 、 ``scroll``"
+
+#: ../../source/declarative/components/list_view.rst:179
+msgid "``float``, ``XtkMsg``"
+msgstr "``float`` 、 ``XtkMsg``"
+
+#: ../../source/declarative/components/list_view.rst:180
+msgid ""
+"Horizontal content width, controlled scroll offsets (``NAN`` leaves an "
+"axis uncontrolled), and ``XtkScrollPos`` scroll notification (see "
+":doc:`details_header`)."
+msgstr ""
+"横向内容宽度、受控滚动偏移（ ``NAN`` 表示该轴不受控）以及 ``XtkScrollPos`` 滚动通知（见 "
+":doc:`details_header` ）。"
+
+#: ../../source/declarative/components/list_view.rst:181
 msgid "``names``, ``nname``"
 msgstr "``names``, ``nname``"
 
-#: ../../source/declarative/components/list_view.rst:140
+#: ../../source/declarative/components/list_view.rst:182
 msgid "``char const *const *``, ``int``"
 msgstr "``char const *const *``, ``int``"
 
-#: ../../source/declarative/components/list_view.rst:141
+#: ../../source/declarative/components/list_view.rst:183
 msgid "Optional accessible names for unrealized rows and keyboard type-ahead."
 msgstr "可选的条目无障碍名称数组，供未实例化行暴露语义及键盘首字母快速定位。"
 
-#: ../../source/declarative/components/list_view.rst:142
+#: ../../source/declarative/components/list_view.rst:184
 msgid "``version``"
 msgstr "``version``"
 
-#: ../../source/declarative/components/list_view.rst:143
+#: ../../source/declarative/components/list_view.rst:185
 msgid "``XtkModelVer``"
 msgstr "``XtkModelVer``"
 
-#: ../../source/declarative/components/list_view.rst:144
+#: ../../source/declarative/components/list_view.rst:186
 #, python-brace-format
 msgid ""
 "Optional ``{ptr, revision}`` token skipping ``groups`` and ``names`` "

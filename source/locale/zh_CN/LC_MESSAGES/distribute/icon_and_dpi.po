@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -24,8 +24,14 @@ msgstr "应用图标与高分屏设置"
 
 #: ../../source/distribute/icon_and_dpi.rst:4
 #, python-format
-msgid "Fluxent draws in device-independent pixels (DIPs). Embedding a Windows ``PerMonitorV2`` manifest ensures crisp text and sharp 1-pixel borders on 125%, 150%, and 200% displays—even when dragging windows between monitors with different scale factors."
-msgstr "Fluxent 使用与设备无关像素（DIP）绘制界面。嵌入 ``PerMonitorV2`` 清单后，无论在 125%、150% 还是 200% 缩放的屏幕上，或者在不同缩放比例的多显示器之间拖动窗口，文字和 1 像素边框都能保持清晰锐利。"
+msgid ""
+"``fluxent`` draws in device-independent pixels (DIPs). Embedding a "
+"Windows ``PerMonitorV2`` manifest ensures crisp text and sharp 1-pixel "
+"borders on 125%, 150%, and 200% displays—even when dragging windows "
+"between monitors with different scale factors."
+msgstr ""
+"``fluxent`` 使用与设备无关像素（DIP）绘制界面。嵌入 ``PerMonitorV2`` 清单后，无论在 125%、150% 还是 200% "
+"缩放的屏幕上，或者在不同缩放比例的多显示器之间拖动窗口，文字和 1 像素边框都能保持清晰锐利。"
 
 #: ../../source/distribute/icon_and_dpi.rst:10
 msgid "1. Create ``app.manifest``"
@@ -36,20 +42,32 @@ msgid "Save the following XML as ``app.manifest`` in your project:"
 msgstr "在项目目录中把下面这段 XML 保存为 ``app.manifest`` ："
 
 #: ../../source/distribute/icon_and_dpi.rst:27
-msgid "Without ``PerMonitorV2`` in the executable manifest, Windows stretches the window as a bitmap on high-DPI monitors, making text blurry and shifting UI Automation screen-reader bounds."
-msgstr "如果可执行文件没带 ``PerMonitorV2`` 清单，Windows 会在高分屏上把整个窗口当成位图放大，导致文字发虚、读屏软件识别的控件框偏移。"
+msgid ""
+"Without ``PerMonitorV2`` in the executable manifest, Windows stretches "
+"the window as a bitmap on high-DPI monitors, making text blurry and "
+"shifting UI Automation screen-reader bounds."
+msgstr ""
+"如果可执行文件没带 ``PerMonitorV2`` 清单，Windows "
+"会在高分屏上把整个窗口当成位图放大，导致文字发虚、读屏软件识别的控件框偏移。"
 
 #: ../../source/distribute/icon_and_dpi.rst:32
 msgid "2. Add ``app.rc`` with Your Icon"
 msgstr "2. 编写 ``app.rc`` 关联图标与清单"
 
 #: ../../source/distribute/icon_and_dpi.rst:34
-msgid "Create a Windows resource script ``app.rc`` next to ``app.manifest`` referencing both the manifest and your multi-size ``app.ico`` file:"
+msgid ""
+"Create a Windows resource script ``app.rc`` next to ``app.manifest`` "
+"referencing both the manifest and your multi-size ``app.ico`` file:"
 msgstr "在 ``app.manifest`` 旁边新建资源脚本 ``app.rc`` ，同时写入清单和你的多尺寸 ``app.ico`` 图标："
 
 #: ../../source/distribute/icon_and_dpi.rst:42
-msgid "*(Include 16×16, 24×24, 32×32, 48×48, and 256×256 PNG-compressed frames inside* ``app.ico`` *so Explorer, the title bar, Alt+Tab, and the taskbar all pick a sharp icon.)*"
-msgstr "*（建议在* ``app.ico`` *里包含 16×16、24×24、32×32、48×48 和 256×256 尺寸图层，这样资源管理器、标题栏、Alt+Tab 和任务栏都能选到清晰图标。）*"
+msgid ""
+"*(Include 16×16, 24×24, 32×32, 48×48, and 256×256 PNG-compressed frames "
+"inside* ``app.ico`` *so Explorer, the title bar, Alt+Tab, and the taskbar"
+" all pick a sharp icon.)*"
+msgstr ""
+"*（建议在* ``app.ico`` *里包含 16×16、24×24、32×32、48×48 和 256×256 "
+"尺寸图层，这样资源管理器、标题栏、Alt+Tab 和任务栏都能选到清晰图标。）*"
 
 #: ../../source/distribute/icon_and_dpi.rst:47
 msgid "3. Compile the Resource into Your Executable"
@@ -68,6 +86,11 @@ msgid "With ``llvm-mingw`` on the Command Line"
 msgstr "在命令行使用 ``llvm-mingw``"
 
 #: ../../source/distribute/icon_and_dpi.rst:63
-msgid "Compile ``app.rc`` to an object file with ``llvm-windres`` (or ``x86_64-w64-mingw32-windres``) and link ``app_res.o`` alongside your C files:"
-msgstr "先用 ``llvm-windres`` （或 ``x86_64-w64-mingw32-windres`` ）把 ``app.rc`` 编成目标文件 ``app_res.o`` ，再跟 C 源文件一起链接："
+msgid ""
+"Compile ``app.rc`` to an object file with ``llvm-windres`` (or "
+"``x86_64-w64-mingw32-windres``) and link ``app_res.o`` alongside your C "
+"files:"
+msgstr ""
+"先用 ``llvm-windres`` （或 ``x86_64-w64-mingw32-windres`` ）把 ``app.rc`` "
+"编成目标文件 ``app_res.o`` ，再跟 C 源文件一起链接："
 

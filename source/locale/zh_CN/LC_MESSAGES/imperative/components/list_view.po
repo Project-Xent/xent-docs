@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -66,10 +66,30 @@ msgstr ""
 "``xtk_list_setfirst`` ）设为 ``first`` ："
 
 #: ../../source/imperative/components/list_view.rst:84
+msgid "Multi-selection intervals and marquee selection"
+msgstr "多选区间集合与框选多选"
+
+#: ../../source/imperative/components/list_view.rst:86
+msgid ""
+"Set ``.mode = XTK_LIST_SELECT_EXTENDED`` (or ``MULTIPLE``) and ``.rectsel"
+" = true``, then subscribe to ``xtk_list_onselectranges`` to receive the "
+"sorted disjoint closed ``XtkSelRange`` intervals on every click, keyboard"
+" shortcut (``Ctrl+A``), or drag-box selection. You can also query, test, "
+"or overwrite the selection intervals at any time via "
+"``xtk_ctrl_selranges``, ``xtk_ctrl_selected``, and "
+"``xtk_ctrl_setselranges`` (or ``xtk_txn_setselranges``):"
+msgstr ""
+"设置 ``.mode = XTK_LIST_SELECT_EXTENDED`` （或 ``MULTIPLE`` ）与 ``.rectsel = "
+"true`` 并订阅 ``xtk_list_onselectranges`` ，即可在点击、快捷键（ ``Ctrl+A`` "
+"）或拖拽框选变更时获得有序不交闭区间 ``XtkSelRange`` 。你也可以随时调用 ``xtk_ctrl_selranges`` 、 "
+"``xtk_ctrl_selected`` 与 ``xtk_ctrl_setselranges`` （或 "
+"``xtk_txn_setselranges`` ）读写与查询当前选中集合："
+
+#: ../../source/imperative/components/list_view.rst:112
 msgid "Sticky group headers"
 msgstr "吸顶分组标题"
 
-#: ../../source/imperative/components/list_view.rst:86
+#: ../../source/imperative/components/list_view.rst:114
 msgid ""
 "Pass an ``int32_t`` array of group sizes via ``XTK_PROP_GROUPS`` "
 "(``XTK_VALUE_BYTES``) and set ``nitem`` to ``total_items + group_count``."
@@ -84,11 +104,11 @@ msgstr ""
 "时，为第 ``at.group`` 组创建 ``XTK_CTRL_GROUPHEADER`` （ "
 "``xtk_groupheader_create`` ）；否则为第 ``at.item`` 项创建 ``XTK_CTRL_LISTITEM`` 。"
 
-#: ../../source/imperative/components/list_view.rst:89
+#: ../../source/imperative/components/list_view.rst:117
 msgid "Props & Events"
 msgstr "属性与事件"
 
-#: ../../source/imperative/components/list_view.rst:91
+#: ../../source/imperative/components/list_view.rst:119
 msgid ""
 "``xtk_list_create`` and ``xtk_listbox_create`` accept ``XtkListProps`` "
 "(``XTK_LIST_*_MASK``). Item wrappers use ``xtk_listitem_create`` "
@@ -101,139 +121,208 @@ msgstr ""
 "）与 ``xtk_groupheader_create`` （ ``XtkLayoutProps`` ）。通用布局与无障碍字段请参见 "
 ":doc:`/imperative/transactions_and_events` 。"
 
-#: ../../source/imperative/components/list_view.rst:97
+#: ../../source/imperative/components/list_view.rst:125
 msgid "Field / Setter"
 msgstr "字段 / Setter"
 
-#: ../../source/imperative/components/list_view.rst:98
+#: ../../source/imperative/components/list_view.rst:126
 msgid "Type"
 msgstr "类型"
 
-#: ../../source/imperative/components/list_view.rst:99
-#: ../../source/imperative/components/list_view.rst:128
+#: ../../source/imperative/components/list_view.rst:127
+#: ../../source/imperative/components/list_view.rst:165
 msgid "Description"
 msgstr "说明"
 
-#: ../../source/imperative/components/list_view.rst:100
+#: ../../source/imperative/components/list_view.rst:128
 msgid "``nitem`` / ``setnitem``"
 msgstr "``nitem`` / ``setnitem``"
 
-#: ../../source/imperative/components/list_view.rst:101
-#: ../../source/imperative/components/list_view.rst:107
-#: ../../source/imperative/components/list_view.rst:113
+#: ../../source/imperative/components/list_view.rst:129
+#: ../../source/imperative/components/list_view.rst:135
+#: ../../source/imperative/components/list_view.rst:141
 msgid "``int32_t``"
 msgstr "``int32_t``"
 
-#: ../../source/imperative/components/list_view.rst:102
+#: ../../source/imperative/components/list_view.rst:130
 msgid ""
 "Total logical row count (including group headers when ``XTK_PROP_GROUPS``"
 " is set)."
 msgstr "逻辑总行数（设置了 ``XTK_PROP_GROUPS`` 时包含分组标题行）。"
 
-#: ../../source/imperative/components/list_view.rst:103
+#: ../../source/imperative/components/list_view.rst:131
 msgid "``itemh`` / ``setitemh``"
 msgstr "``itemh`` / ``setitemh``"
 
-#: ../../source/imperative/components/list_view.rst:104
+#: ../../source/imperative/components/list_view.rst:132
+#: ../../source/imperative/components/list_view.rst:150
+#: ../../source/imperative/components/list_view.rst:153
 msgid "``float``"
 msgstr "``float``"
 
-#: ../../source/imperative/components/list_view.rst:105
+#: ../../source/imperative/components/list_view.rst:133
 msgid "Fixed row height in DIPs (omit or ``0`` for variable-height rows)."
 msgstr "固定行高（单位 DIP；省略或设为 ``0`` 表示可变行高）。"
 
-#: ../../source/imperative/components/list_view.rst:106
+#: ../../source/imperative/components/list_view.rst:134
 msgid "``sel`` / ``setsel``"
 msgstr "``sel`` / ``setsel``"
 
-#: ../../source/imperative/components/list_view.rst:108
+#: ../../source/imperative/components/list_view.rst:136
 msgid "Zero-based selected item index (``-1`` for none)."
 msgstr "从零开始的选中项索引（ ``-1`` 表示未选中）。"
 
-#: ../../source/imperative/components/list_view.rst:109
+#: ../../source/imperative/components/list_view.rst:137
 msgid "``mode`` / ``setmode``"
 msgstr "``mode`` / ``setmode``"
 
-#: ../../source/imperative/components/list_view.rst:110
+#: ../../source/imperative/components/list_view.rst:138
 msgid "``XtkListSelMode``"
 msgstr "``XtkListSelMode``"
 
-#: ../../source/imperative/components/list_view.rst:111
+#: ../../source/imperative/components/list_view.rst:139
 msgid "``XTK_LIST_SELECT_SINGLE``, ``NONE``, ``MULTIPLE``, or ``EXTENDED``."
 msgstr "``XTK_LIST_SELECT_SINGLE`` 、 ``NONE`` 、 ``MULTIPLE`` 或 ``EXTENDED`` 。"
 
-#: ../../source/imperative/components/list_view.rst:112
+#: ../../source/imperative/components/list_view.rst:140
 msgid "``first`` / ``setfirst``"
 msgstr "``first`` / ``setfirst``"
 
-#: ../../source/imperative/components/list_view.rst:114
+#: ../../source/imperative/components/list_view.rst:142
 msgid "Flat index of the first realized row child (``XTK_PROP_REALIZED_FIRST``)."
 msgstr "首个已实例化行子节点对应的扁平索引（ ``XTK_PROP_REALIZED_FIRST`` ）。"
 
-#: ../../source/imperative/components/list_view.rst:115
+#: ../../source/imperative/components/list_view.rst:143
 msgid "``rectsel`` / ``setrectsel``"
 msgstr "``rectsel`` / ``setrectsel``"
 
-#: ../../source/imperative/components/list_view.rst:116
-#: ../../source/imperative/components/list_view.rst:119
+#: ../../source/imperative/components/list_view.rst:144
+#: ../../source/imperative/components/list_view.rst:156
 msgid "``bool``"
 msgstr "``bool``"
 
-#: ../../source/imperative/components/list_view.rst:117
+#: ../../source/imperative/components/list_view.rst:145
 msgid "Enables marquee drag-rectangle multi-selection."
 msgstr "启用鼠标拖拽矩形框选多选。"
 
-#: ../../source/imperative/components/list_view.rst:118
+#: ../../source/imperative/components/list_view.rst:146
+msgid ""
+"``XTK_PROP_SELECTED_RANGES`` (``selranges`` / ``setselranges`` / "
+"``selected``)"
+msgstr ""
+"``XTK_PROP_SELECTED_RANGES`` （ ``selranges`` / ``setselranges`` / "
+"``selected`` ）"
+
+#: ../../source/imperative/components/list_view.rst:147
+msgid "``XtkSelRange[]``"
+msgstr "``XtkSelRange[]``"
+
+#: ../../source/imperative/components/list_view.rst:148
+msgid ""
+"Read via ``xtk_ctrl_selranges`` / ``xtk_ctrl_selected``; write via "
+"``xtk_txn_setselranges`` / ``xtk_ctrl_setselranges``."
+msgstr ""
+"通过 ``xtk_ctrl_selranges`` / ``xtk_ctrl_selected`` 读取或判定；通过 "
+"``xtk_txn_setselranges`` / ``xtk_ctrl_setselranges`` 批量写入或清空。"
+
+#: ../../source/imperative/components/list_view.rst:149
+msgid "``contentw`` / ``setcontentw``"
+msgstr "``contentw`` / ``setcontentw``"
+
+#: ../../source/imperative/components/list_view.rst:151
+msgid ""
+"Explicit horizontal content width in DIPs (e.g., to align scrolling with "
+":doc:`details_header`)."
+msgstr "显式横向内容宽度（DIP），例如与 :doc:`details_header` 横向同步对齐时使用。"
+
+#: ../../source/imperative/components/list_view.rst:152
+msgid "``x``, ``y`` / ``setx``, ``sety``"
+msgstr "``x`` 、 ``y`` / ``setx`` 、 ``sety``"
+
+#: ../../source/imperative/components/list_view.rst:154
+msgid "Horizontal and vertical scroll offsets in DIPs."
+msgstr "横向与纵向滚动偏移量（DIP）。"
+
+#: ../../source/imperative/components/list_view.rst:155
 msgid "``enabled`` / ``setenabled``"
 msgstr "``enabled`` / ``setenabled``"
 
-#: ../../source/imperative/components/list_view.rst:120
+#: ../../source/imperative/components/list_view.rst:157
 msgid "Enables or disables selection and keyboard navigation."
 msgstr "启用或禁用项选择与键盘导航。"
 
-#: ../../source/imperative/components/list_view.rst:126
+#: ../../source/imperative/components/list_view.rst:163
 msgid "Event Hook"
 msgstr "事件订阅函数"
 
-#: ../../source/imperative/components/list_view.rst:127
+#: ../../source/imperative/components/list_view.rst:164
 msgid "Payload"
 msgstr "载荷"
 
-#: ../../source/imperative/components/list_view.rst:129
+#: ../../source/imperative/components/list_view.rst:166
 msgid "``xtk_list_onrealize`` / ``xtk_listbox_onrealize``"
 msgstr "``xtk_list_onrealize`` / ``xtk_listbox_onrealize``"
 
-#: ../../source/imperative/components/list_view.rst:130
+#: ../../source/imperative/components/list_view.rst:167
 msgid "``WINDOW`` (``u.window``)"
 msgstr "``WINDOW`` （ ``u.window`` ）"
 
-#: ../../source/imperative/components/list_view.rst:131
+#: ../../source/imperative/components/list_view.rst:168
 msgid ""
 "Fires with ``first`` and ``last`` visible row indices as the viewport "
 "scrolls or resizes."
 msgstr "视口滚动或改变尺寸时触发，携带 ``first`` 与 ``last`` 可见行索引。"
 
-#: ../../source/imperative/components/list_view.rst:132
+#: ../../source/imperative/components/list_view.rst:169
 msgid "``xtk_list_onselect`` / ``xtk_listbox_onselect``"
 msgstr "``xtk_list_onselect`` / ``xtk_listbox_onselect``"
 
-#: ../../source/imperative/components/list_view.rst:133
+#: ../../source/imperative/components/list_view.rst:170
 msgid "``I32`` (``u.i32``)"
 msgstr "``I32`` （ ``u.i32`` ）"
 
-#: ../../source/imperative/components/list_view.rst:134
-msgid "Fires with the newly selected item index."
-msgstr "选中项变化时触发，携带新选中项索引。"
+#: ../../source/imperative/components/list_view.rst:171
+msgid "Fires with the newly selected lead item index."
+msgstr "选中项变化时触发，携带新选中的主导项索引。"
 
-#: ../../source/imperative/components/list_view.rst:135
+#: ../../source/imperative/components/list_view.rst:172
+msgid "``xtk_list_onselectranges`` / ``xtk_listbox_onselectranges``"
+msgstr "``xtk_list_onselectranges`` / ``xtk_listbox_onselectranges``"
+
+#: ../../source/imperative/components/list_view.rst:173
+msgid "``RANGES`` (``u.ranges``)"
+msgstr "``RANGES`` （ ``u.ranges`` ）"
+
+#: ../../source/imperative/components/list_view.rst:174
+msgid ""
+"Fires with sorted ``[first, last]`` selection intervals ``data``, "
+"``count``, and ``lead`` in multi-select modes."
+msgstr ""
+"多选或框选变化时触发，携带按序排列的 ``[first, last]`` 闭区间切片 ``data`` 、 ``count`` 与主导索引 "
+"``lead`` 。"
+
+#: ../../source/imperative/components/list_view.rst:175
 msgid "``xtk_list_oninvoke`` / ``xtk_listbox_oninvoke``"
 msgstr "``xtk_list_oninvoke`` / ``xtk_listbox_oninvoke``"
 
-#: ../../source/imperative/components/list_view.rst:136
+#: ../../source/imperative/components/list_view.rst:176
 msgid "``I32`` / ``NONE``"
 msgstr "``I32`` / ``NONE``"
 
-#: ../../source/imperative/components/list_view.rst:137
+#: ../../source/imperative/components/list_view.rst:177
 msgid "Fires when an item is activated."
 msgstr "列表项被激活时触发。"
+
+#: ../../source/imperative/components/list_view.rst:178
+msgid "``xtk_list_onscroll`` / ``xtk_listbox_onscroll``"
+msgstr "``xtk_list_onscroll`` / ``xtk_listbox_onscroll``"
+
+#: ../../source/imperative/components/list_view.rst:179
+msgid "``SCROLL`` (``u.scroll``)"
+msgstr "``SCROLL`` （ ``u.scroll`` ）"
+
+#: ../../source/imperative/components/list_view.rst:180
+#, python-brace-format
+msgid "Fires with ``{x, y, max_x, max_y}`` when the viewport scrolls."
+msgstr "视口滚动时触发，携带 ``{x, y, max_x, max_y}`` 。"
 

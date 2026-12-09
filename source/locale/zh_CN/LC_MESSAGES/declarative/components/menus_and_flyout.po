@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -26,15 +26,17 @@ msgstr "MenuBar 与 DropDownButton"
 msgid ""
 "Build top-level menu bars with ``xtk_menubar`` (register "
 "``flux_controls_use(&flux_ctrl_menubar)`` and "
-"``flux_controls_use(&flux_ctrl_menufly)``) and button-anchored menu "
-"flyouts with ``xtk_dropdown`` (register "
-"``flux_controls_use(&flux_ctrl_dropdown)``, ``&flux_ctrl_menufly``, and "
-"``&flux_ctrl_menuitem``)."
+"``flux_controls_use(&flux_ctrl_menufly)``), button-anchored menu flyouts "
+"with ``xtk_dropdown``, and context menus on arbitrary containers or list "
+"rows with ``xtk_context_menu`` / ``xtk_menufly`` (register "
+"``flux_controls_use(&flux_ctrl_menufly)`` and "
+"``flux_controls_use(&flux_ctrl_menuitem)``)."
 msgstr ""
 "用 ``xtk_menubar`` 构建顶部菜单栏（需注册 ``flux_controls_use(&flux_ctrl_menubar)`` 与"
 " ``flux_controls_use(&flux_ctrl_menufly)`` ），用 ``xtk_dropdown`` "
-"构建点击按钮弹出的下拉菜单（需注册 ``flux_controls_use(&flux_ctrl_dropdown)`` 、 "
-"``&flux_ctrl_menufly`` 与 ``&flux_ctrl_menuitem`` ）。"
+"构建按钮下拉菜单，并用 ``xtk_context_menu`` / ``xtk_menufly`` 为任意容器或列表行绑定右键菜单（需注册 "
+"``flux_controls_use(&flux_ctrl_menufly)`` 与 "
+"``flux_controls_use(&flux_ctrl_menuitem)`` ）。"
 
 #: ../../source/declarative/components/menus_and_flyout.rst:7
 msgid "Basic Usage"
@@ -58,101 +60,117 @@ msgstr ""
 "``XtkMenuItemDesc`` 的 ``.label`` 设为 ``NULL`` 即可插入一条菜单分隔线："
 
 #: ../../source/declarative/components/menus_and_flyout.rst:64
+msgid "ContextFlyout on Containers and List Rows"
+msgstr "在容器与列表行上挂载 ContextFlyout"
+
+#: ../../source/declarative/components/menus_and_flyout.rst:66
+msgid ""
+"Use ``xtk_context_menu`` (or append ``xtk_menufly`` manually) to attach a"
+" right-click / keyboard context menu (``Shift+F10`` or the Apps key) to "
+"any container, card, or virtualized ``xtk_list`` row. Inside "
+"``xtk_context_menu``, sibling keying is handled automatically if the "
+"target container's children use keys:"
+msgstr ""
+"使用 ``xtk_context_menu`` （或手动挂载 ``xtk_menufly`` ）即可为任意容器、卡片或虚拟化 "
+"``xtk_list`` 行绑定鼠标右键与键盘（ ``Shift+F10`` 或菜单键）上下文菜单；若目标容器的子节点已启用 "
+"key，``xtk_context_menu`` 会自动补全兄弟 key："
+
+#: ../../source/declarative/components/menus_and_flyout.rst:84
 msgid "Descriptor Fields"
 msgstr "描述符字段"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:67
+#: ../../source/declarative/components/menus_and_flyout.rst:87
 msgid "``XtkMenuBarDesc`` & ``XtkMenuDesc`` (``xtk_menubar``)"
 msgstr "``XtkMenuBarDesc`` 与 ``XtkMenuDesc`` （ ``xtk_menubar`` ）"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:73
-#: ../../source/declarative/components/menus_and_flyout.rst:99
+#: ../../source/declarative/components/menus_and_flyout.rst:93
+#: ../../source/declarative/components/menus_and_flyout.rst:119
 msgid "Field"
 msgstr "字段"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:74
-#: ../../source/declarative/components/menus_and_flyout.rst:100
+#: ../../source/declarative/components/menus_and_flyout.rst:94
+#: ../../source/declarative/components/menus_and_flyout.rst:120
 msgid "Type"
 msgstr "类型"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:75
-#: ../../source/declarative/components/menus_and_flyout.rst:101
+#: ../../source/declarative/components/menus_and_flyout.rst:95
+#: ../../source/declarative/components/menus_and_flyout.rst:121
 msgid "Description"
 msgstr "说明"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:76
+#: ../../source/declarative/components/menus_and_flyout.rst:96
 msgid "``XtkMenuBarDesc.menus``"
 msgstr "``XtkMenuBarDesc.menus``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:77
+#: ../../source/declarative/components/menus_and_flyout.rst:97
 msgid "``XtkMenuDesc const *``"
 msgstr "``XtkMenuDesc const *``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:78
+#: ../../source/declarative/components/menus_and_flyout.rst:98
 msgid "Array of ``nmenu`` top-level menus."
 msgstr "包含 ``nmenu`` 个顶层菜单的数组。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:79
+#: ../../source/declarative/components/menus_and_flyout.rst:99
 msgid "``XtkMenuBarDesc.nmenu``"
 msgstr "``XtkMenuBarDesc.nmenu``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:80
-#: ../../source/declarative/components/menus_and_flyout.rst:89
+#: ../../source/declarative/components/menus_and_flyout.rst:100
+#: ../../source/declarative/components/menus_and_flyout.rst:109
 msgid "``int``"
 msgstr "``int``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:81
+#: ../../source/declarative/components/menus_and_flyout.rst:101
 msgid "Number of top-level menus."
 msgstr "顶层菜单数量。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:82
+#: ../../source/declarative/components/menus_and_flyout.rst:102
 msgid "``XtkMenuDesc.title``"
 msgstr "``XtkMenuDesc.title``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:83
-#: ../../source/declarative/components/menus_and_flyout.rst:109
-#: ../../source/declarative/components/menus_and_flyout.rst:115
-#: ../../source/declarative/components/menus_and_flyout.rst:118
+#: ../../source/declarative/components/menus_and_flyout.rst:103
+#: ../../source/declarative/components/menus_and_flyout.rst:129
+#: ../../source/declarative/components/menus_and_flyout.rst:135
+#: ../../source/declarative/components/menus_and_flyout.rst:138
 msgid "``char const *``"
 msgstr "``char const *``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:84
+#: ../../source/declarative/components/menus_and_flyout.rst:104
 msgid "Top-level menu bar item label (such as ``\"File\"``)."
 msgstr "顶层菜单栏项的标题（例如 ``\"File\"`` ）。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:85
+#: ../../source/declarative/components/menus_and_flyout.rst:105
 msgid "``XtkMenuDesc.items``"
 msgstr "``XtkMenuDesc.items``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:86
+#: ../../source/declarative/components/menus_and_flyout.rst:106
 msgid "``XtkMenuItemDesc const *``"
 msgstr "``XtkMenuItemDesc const *``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:87
+#: ../../source/declarative/components/menus_and_flyout.rst:107
 msgid "Array of ``nitem`` flyout entries."
 msgstr "包含 ``nitem`` 个弹出菜单项的数组。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:88
+#: ../../source/declarative/components/menus_and_flyout.rst:108
 msgid "``XtkMenuDesc.nitem``"
 msgstr "``XtkMenuDesc.nitem``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:90
+#: ../../source/declarative/components/menus_and_flyout.rst:110
 msgid "Number of items in ``items``."
 msgstr "``items`` 中的菜单项数量。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:93
+#: ../../source/declarative/components/menus_and_flyout.rst:113
 msgid "``XtkDropdownDesc`` & ``XtkMenuItemDesc`` (``xtk_dropdown``)"
 msgstr "``XtkDropdownDesc`` 与 ``XtkMenuItemDesc`` （ ``xtk_dropdown`` ）"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:102
+#: ../../source/declarative/components/menus_and_flyout.rst:122
 msgid "``XtkDropdownDesc.style``"
 msgstr "``XtkDropdownDesc.style``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:103
+#: ../../source/declarative/components/menus_and_flyout.rst:123
 msgid "``XtkButtonStyle``"
 msgstr "``XtkButtonStyle``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:104
+#: ../../source/declarative/components/menus_and_flyout.rst:124
 msgid ""
 "``XTK_BUTTON_STANDARD`` (default), ``XTK_BUTTON_SUBTLE``, "
 "``XTK_BUTTON_TEXT``, or ``XTK_BUTTON_ACCENT``."
@@ -160,72 +178,93 @@ msgstr ""
 "``XTK_BUTTON_STANDARD`` （默认）、 ``XTK_BUTTON_SUBTLE`` 、 ``XTK_BUTTON_TEXT``"
 " 或 ``XTK_BUTTON_ACCENT`` 。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:105
+#: ../../source/declarative/components/menus_and_flyout.rst:125
 msgid "``XtkDropdownDesc.disabled``"
 msgstr "``XtkDropdownDesc.disabled``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:106
-#: ../../source/declarative/components/menus_and_flyout.rst:121
+#: ../../source/declarative/components/menus_and_flyout.rst:126
+#: ../../source/declarative/components/menus_and_flyout.rst:141
 msgid "``bool``"
 msgstr "``bool``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:107
+#: ../../source/declarative/components/menus_and_flyout.rst:127
 msgid "Disables the dropdown button when ``true``."
 msgstr "为 ``true`` 时禁用下拉按钮。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:108
+#: ../../source/declarative/components/menus_and_flyout.rst:128
 msgid "``XtkDropdownDesc.icon``"
 msgstr "``XtkDropdownDesc.icon``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:110
+#: ../../source/declarative/components/menus_and_flyout.rst:130
 msgid "Optional leading Fluent icon name or glyph on the button."
 msgstr "按钮上可选的前置 Fluent 图标名称或字形。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:111
+#: ../../source/declarative/components/menus_and_flyout.rst:131
 msgid "``XtkDropdownDesc.items``, ``nitem``"
 msgstr "``XtkDropdownDesc.items``, ``nitem``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:112
+#: ../../source/declarative/components/menus_and_flyout.rst:132
 msgid "``XtkMenuItemDesc const *``, ``int``"
 msgstr "``XtkMenuItemDesc const *``, ``int``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:113
+#: ../../source/declarative/components/menus_and_flyout.rst:133
 msgid "Flyout menu items and count."
 msgstr "弹出菜单项数组与数量。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:114
+#: ../../source/declarative/components/menus_and_flyout.rst:134
 msgid "``XtkMenuItemDesc.label``"
 msgstr "``XtkMenuItemDesc.label``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:116
+#: ../../source/declarative/components/menus_and_flyout.rst:136
 msgid "Menu row text, or ``NULL`` to draw a separator line."
 msgstr "菜单项文本；传 ``NULL`` 则绘制分隔线。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:117
+#: ../../source/declarative/components/menus_and_flyout.rst:137
 msgid "``XtkMenuItemDesc.icon``"
 msgstr "``XtkMenuItemDesc.icon``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:119
+#: ../../source/declarative/components/menus_and_flyout.rst:139
 msgid "Optional leading Fluent icon name or glyph on the menu row."
 msgstr "菜单项上可选的前置 Fluent 图标名称或字形。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:120
+#: ../../source/declarative/components/menus_and_flyout.rst:140
 msgid "``XtkMenuItemDesc.disabled``"
 msgstr "``XtkMenuItemDesc.disabled``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:122
+#: ../../source/declarative/components/menus_and_flyout.rst:142
 msgid "Disables the menu row when ``true``."
 msgstr "为 ``true`` 时禁用该菜单项。"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:123
+#: ../../source/declarative/components/menus_and_flyout.rst:143
 msgid "``XtkMenuItemDesc.click``"
 msgstr "``XtkMenuItemDesc.click``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:124
+#: ../../source/declarative/components/menus_and_flyout.rst:144
 msgid "``XtkMsg``"
 msgstr "``XtkMsg``"
 
-#: ../../source/declarative/components/menus_and_flyout.rst:125
+#: ../../source/declarative/components/menus_and_flyout.rst:145
 msgid "Posted when the menu row is selected."
 msgstr "点击该菜单项时投递。"
+
+#: ../../source/declarative/components/menus_and_flyout.rst:148
+msgid "``xtk_menufly`` & ``xtk_context_menu``"
+msgstr "``xtk_menufly`` 与 ``xtk_context_menu``"
+
+#: ../../source/declarative/components/menus_and_flyout.rst:150
+msgid ""
+"``xtk_menufly(ui, items, count)`` builds a context ``MenuFlyout`` node "
+"directly from an ``XtkMenuItemDesc`` array (``count`` entries)."
+msgstr ""
+"``xtk_menufly(ui, items, count)`` 直接根据 ``XtkMenuItemDesc`` 数组（共 ``count``"
+" 项）构建上下文 ``MenuFlyout`` 节点。"
+
+#: ../../source/declarative/components/menus_and_flyout.rst:151
+msgid ""
+"``xtk_context_menu(ui, target, items, count)`` wraps or appends that "
+"flyout onto ``target`` (any container, card, or virtualized list row) and"
+" keeps sibling keys consistent when ``target``'s children are keyed."
+msgstr ""
+"``xtk_context_menu(ui, target, items, count)`` 将该浮层菜单挂载到 ``target`` "
+"（任意容器、卡片或虚拟列表行）上，并在 ``target`` 子节点带 key 时自动保持兄弟节点的 key 一致性。"
 

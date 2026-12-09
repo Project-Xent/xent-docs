@@ -54,12 +54,12 @@ msgstr "配合 ``NavigationView`` 使用推荐过渡动画"
 
 #: ../../source/declarative/components/frame.rst:38
 msgid ""
-"Call ``xtk_nav_recommended_transition(prev_index, next_index, "
+"Call ``xtk_nav_transition(prev_index, next_index, "
 "pane_mode)`` to pick ``XTK_NAV_TRANSITION_ENTRANCE`` in left-pane modes "
 "and directional ``SLIDE_RIGHT`` / ``SLIDE_LEFT`` transitions in "
 "``XTK_NAV_PANE_TOP`` mode:"
 msgstr ""
-"调用 ``xtk_nav_recommended_transition(prev_index, next_index, pane_mode)`` "
+"调用 ``xtk_nav_transition(prev_index, next_index, pane_mode)`` "
 "可在左侧栏模式下自动选用 ``XTK_NAV_TRANSITION_ENTRANCE`` ，并在顶部栏 ``XTK_NAV_PANE_TOP`` "
 "模式下按索引先后选用 ``SLIDE_RIGHT`` / ``SLIDE_LEFT`` 左右滑动过渡："
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -38,8 +38,8 @@ msgid "App, Host & Scene Lifecycle"
 msgstr "App、Host 与 Scene 生命周期"
 
 #: ../../source/imperative/basics.rst:9
-msgid "An imperative Fluxent application connects three objects:"
-msgstr "命令式 Fluxent 应用由三部分串联而成："
+msgid "An imperative ``fluxent`` application connects three objects:"
+msgstr "命令式 ``fluxent`` 应用由三部分串联而成："
 
 #: ../../source/imperative/basics.rst:11
 msgid ""

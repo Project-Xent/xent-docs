@@ -35,6 +35,10 @@ msgid ":doc:`kit` — Batch protocol, scene transactions, events, reconciler, an
 msgstr ":doc:`kit` —— 批处理更新、场景与事件、声明式运行时与组件注册（ ``<xtk/...>`` ）。"
 
 #: ../../source/api/index.rst:12
+msgid ":doc:`controls` — Generated typed imperative control APIs (``<xtk/xtk_controls.h>``)."
+msgstr ":doc:`controls` —— 自动生成的强类型命令式控件构造函数、属性 setter 与事件订阅 API（ ``<xtk/xtk_controls.h>`` ）。"
+
+#: ../../source/api/index.rst:12
 msgid ":doc:`fluxent` — Windows app lifecycle, windowing, themes, motion, dialogs, clipboard, drag-and-drop, taskbar, system tray, toast notifications, and hot reload loader (``<fluxent/...>``)."
 msgstr ":doc:`fluxent` —— Windows 应用生命周期、窗口、菜单与浮层、文件对话框、剪贴板与拖放、任务栏、系统托盘、桌面通知以及热重载加载器（ ``<fluxent/...>`` ）。"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -62,10 +62,14 @@ msgstr "流式布局与单项激活的 ItemsView"
 msgid ""
 "``xtk_itemsview`` pairs ``XtkItemsViewLayout`` with ``ItemContainer`` "
 "chrome and optional single-tap invocation (``.item_invoked_enabled = "
-"true``):"
+"true``). Both ``xtk_gridview`` and ``xtk_itemsview`` also share "
+"``.sel_ranges`` / ``.nsel_range`` / ``.select_ranges`` multi-selection "
+"with :doc:`list_view`:"
 msgstr ""
 "``xtk_itemsview`` 将 ``XtkItemsViewLayout`` 布局与 ``ItemContainer`` "
-"选中外框结合，并支持开启单击激活（ ``.item_invoked_enabled = true`` ）："
+"选中外框结合，并支持开启单击激活（ ``.item_invoked_enabled = true`` ）； ``xtk_gridview`` 与 "
+"``xtk_itemsview`` 同样支持与 :doc:`list_view` 一致的 ``.sel_ranges`` / "
+"``.nsel_range`` / ``.select_ranges`` 多选区间："
 
 #: ../../source/declarative/components/grid_and_items_view.rst:96
 msgid "Descriptor Fields"
@@ -201,4 +205,32 @@ msgid ""
 "Posted on selection change or invocation; ``msg.i`` is the zero-based "
 "item index."
 msgstr "选中项变化或激活某项时投递； ``msg.i`` 为从 0 开始的项索引。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:134
+msgid "``sel_ranges``, ``nsel_range``, ``select_ranges``"
+msgstr "``sel_ranges`` 、 ``nsel_range`` 、 ``select_ranges``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:135
+msgid "``XtkSelRange const *``, ``int``, ``XtkMsg``"
+msgstr "``XtkSelRange const *`` 、 ``int`` 、 ``XtkMsg``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:136
+msgid ""
+"Controlled sorted ``[first, last]`` multi-selection intervals and "
+"interval change notification (see :doc:`list_view`)."
+msgstr "受控的有序闭区间 ``[first, last]`` 多选集合及变更消息（见 :doc:`list_view` ）。"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:137
+msgid "``contentw``, ``scroll_x``, ``scroll_y``, ``scroll``"
+msgstr "``contentw`` 、 ``scroll_x`` 、 ``scroll_y`` 、 ``scroll``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:138
+msgid "``float``, ``XtkMsg``"
+msgstr "``float`` 、 ``XtkMsg``"
+
+#: ../../source/declarative/components/grid_and_items_view.rst:139
+msgid ""
+"Horizontal content width, controlled scroll offsets (``NAN`` leaves an "
+"axis uncontrolled), and ``XtkScrollPos`` scroll notification."
+msgstr "内容横向总宽度、受控滚动偏移（ ``NAN`` 表示该轴不受控）以及 ``XtkScrollPos`` 滚动通知。"
 

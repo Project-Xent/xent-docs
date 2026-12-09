@@ -6,7 +6,7 @@ The imperative C API builds and mutates retained native controls directly throug
 App, Host & Scene Lifecycle
 ---------------------------
 
-An imperative Fluxent application connects three objects:
+An imperative ``fluxent`` application connects three objects:
 
 1. **Control modules** — Register only the controls your binary uses with ``flux_controls_use(&flux_ctrl_*)`` (or call ``flux_controls_all()`` while prototyping). Composite modules pull in their required sub-controls automatically. Exclude unused modules to keep your executable small.
 2. ``FluxApp`` — Owns the native Win32 window, Direct2D/DirectWrite/DirectComposition swap chain, input router, and message loop. Create it with ``flux_app_create`` and start the event loop with ``flux_app_run``.

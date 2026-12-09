@@ -80,6 +80,34 @@ For large datasets, set ``nitem`` and ``itemh``, subscribe to ``xtk_list_onreali
        return XTK_EVENT_HANDLED;
    }
 
+Multi-selection intervals and marquee selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Set ``.mode = XTK_LIST_SELECT_EXTENDED`` (or ``MULTIPLE``) and ``.rectsel = true``, then subscribe to ``xtk_list_onselectranges`` to receive the sorted disjoint closed ``XtkSelRange`` intervals on every click, keyboard shortcut (``Ctrl+A``), or drag-box selection. You can also query, test, or overwrite the selection intervals at any time via ``xtk_ctrl_selranges``, ``xtk_ctrl_selected``, and ``xtk_ctrl_setselranges`` (or ``xtk_txn_setselranges``):
+
+.. code-block:: c
+
+   static uint32_t on_ranges_changed(void *user, XtkEvent const *e) {
+       // `e->payload.u.ranges.data` borrows host storage for this callback only.
+       XtkSelRange const *ranges = e->payload.u.ranges.data;
+       uint32_t           count  = e->payload.u.ranges.count;
+       uint32_t           total  = xtk_selranges_count(ranges, count);
+       int32_t            lead   = e->payload.u.ranges.lead;
+       (void)user;
+       (void)total;
+       (void)lead;
+       return XTK_EVENT_HANDLED;
+   }
+
+   // Query live intervals from the scene (borrows storage until the next selection mutation):
+   XtkSelRange const *cur = NULL;
+   uint32_t ncur = xtk_ctrl_selranges(scene, list_ctrl, &cur);
+   bool has_row2 = xtk_ctrl_selected(scene, list_ctrl, 2);
+
+   // Replace selection with [1..3, 6..7] programmatically (or pass NULL, 0 to clear):
+   static XtkSelRange const kPreset[] = {{1, 3}, {6, 7}};
+   xtk_ctrl_setselranges(scene, list_ctrl, kPreset, 2u, (XtkChangeStamp){0});
+
 Sticky group headers
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -115,6 +143,15 @@ Props & Events
    * - ``rectsel`` / ``setrectsel``
      - ``bool``
      - Enables marquee drag-rectangle multi-selection.
+   * - ``XTK_PROP_SELECTED_RANGES`` (``selranges`` / ``setselranges`` / ``selected``)
+     - ``XtkSelRange[]``
+     - Read via ``xtk_ctrl_selranges`` / ``xtk_ctrl_selected``; write via ``xtk_txn_setselranges`` / ``xtk_ctrl_setselranges``.
+   * - ``contentw`` / ``setcontentw``
+     - ``float``
+     - Explicit horizontal content width in DIPs (e.g., to align scrolling with :doc:`details_header`).
+   * - ``x``, ``y`` / ``setx``, ``sety``
+     - ``float``
+     - Horizontal and vertical scroll offsets in DIPs.
    * - ``enabled`` / ``setenabled``
      - ``bool``
      - Enables or disables selection and keyboard navigation.
@@ -131,7 +168,13 @@ Props & Events
      - Fires with ``first`` and ``last`` visible row indices as the viewport scrolls or resizes.
    * - ``xtk_list_onselect`` / ``xtk_listbox_onselect``
      - ``I32`` (``u.i32``)
-     - Fires with the newly selected item index.
+     - Fires with the newly selected lead item index.
+   * - ``xtk_list_onselectranges`` / ``xtk_listbox_onselectranges``
+     - ``RANGES`` (``u.ranges``)
+     - Fires with sorted ``[first, last]`` selection intervals ``data``, ``count``, and ``lead`` in multi-select modes.
    * - ``xtk_list_oninvoke`` / ``xtk_listbox_oninvoke``
      - ``I32`` / ``NONE``
      - Fires when an item is activated.
+   * - ``xtk_list_onscroll`` / ``xtk_listbox_onscroll``
+     - ``SCROLL`` (``u.scroll``)
+     - Fires with ``{x, y, max_x, max_y}`` when the viewport scrolls.

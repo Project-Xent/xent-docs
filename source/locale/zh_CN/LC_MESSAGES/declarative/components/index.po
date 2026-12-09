@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xent 0.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:18+0800\n"
+"POT-Creation-Date: 2026-12-09 02:22+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -23,8 +23,17 @@ msgid "Declarative Components"
 msgstr "声明式控件"
 
 #: ../../source/declarative/components/index.rst:4
-msgid "Every built-in control has a typed ``xtk_*`` builder in ``<xtk/xtk.h>`` and a matching ``flux_ctrl_*`` module in ``<fluxent/flux_controls.h>``. Call ``flux_controls_use(&flux_ctrl_*)`` before ``flux_run`` to link only the controls your app uses, or ``flux_controls_all()`` to enable the entire catalog."
-msgstr "每个内置控件在 ``<xtk/xtk.h>`` 中都有强类型的 ``xtk_*`` 构造函数，并在 ``<fluxent/flux_controls.h>`` 中配有对应的 ``flux_ctrl_*`` 模块。在 ``flux_run`` 之前调用 ``flux_controls_use(&flux_ctrl_*)`` 可只链接应用实际用到的控件；调用 ``flux_controls_all()`` 则启用全部内置控件。"
+msgid ""
+"Every built-in control has a typed ``xtk_*`` builder in ``<xtk/xtk.h>`` "
+"and a matching ``flux_ctrl_*`` module in ``<fluxent/flux_controls.h>``. "
+"Call ``flux_controls_use(&flux_ctrl_*)`` before ``flux_run`` to link only"
+" the controls your app uses, or ``flux_controls_all()`` to enable the "
+"entire catalog."
+msgstr ""
+"每个内置控件在 ``<xtk/xtk.h>`` 中都有强类型的 ``xtk_*`` 构造函数，并在 "
+"``<fluxent/flux_controls.h>`` 中配有对应的 ``flux_ctrl_*`` 模块。在 ``flux_run`` "
+"之前调用 ``flux_controls_use(&flux_ctrl_*)`` 可只链接应用实际用到的控件；调用 "
+"``flux_controls_all()`` 则启用全部内置控件。"
 
 #: ../../source/declarative/components/index.rst:7
 msgid "Layout"
@@ -69,7 +78,9 @@ msgid "``xtk_row``, ``xtk_column``, ``xtk_card``, ``xtk_divider``, ``xtk_spacer`
 msgstr "``xtk_row``, ``xtk_column``, ``xtk_card``, ``xtk_divider``, ``xtk_spacer``"
 
 #: ../../source/declarative/components/index.rst:18
-msgid "Horizontal and vertical flex stacks, themed card surfaces, dividers, and flexible spacers."
+msgid ""
+"Horizontal and vertical flex stacks, themed card surfaces, dividers, and "
+"flexible spacers."
 msgstr "水平与垂直弹性堆叠容器、主题卡片容器、分隔线与弹性占位符。"
 
 #: ../../source/declarative/components/index.rst:19
@@ -105,7 +116,9 @@ msgid "``xtk_splitview``"
 msgstr "``xtk_splitview``"
 
 #: ../../source/declarative/components/index.rst:27
-msgid "Collapsible side pane alongside main content in inline, compact, or overlay modes."
+msgid ""
+"Collapsible side pane alongside main content in inline, compact, or "
+"overlay modes."
 msgstr "主内容旁的可折叠侧栏，支持内嵌、紧凑和覆盖三种模式。"
 
 #: ../../source/declarative/components/index.rst:28
@@ -133,7 +146,9 @@ msgid "``xtk_button``, ``xtk_repeat``"
 msgstr "``xtk_button``, ``xtk_repeat``"
 
 #: ../../source/declarative/components/index.rst:44
-msgid "Push buttons in standard, accent, subtle, or text styles, plus hold-to-repeat buttons."
+msgid ""
+"Push buttons in standard, accent, subtle, or text styles, plus hold-to-"
+"repeat buttons."
 msgstr "支持标准、强调色、轻量与纯文本样式的按钮，以及按住连发按钮。"
 
 #: ../../source/declarative/components/index.rst:45
@@ -145,7 +160,9 @@ msgid "``xtk_split``, ``xtk_togglesplit``"
 msgstr "``xtk_split``, ``xtk_togglesplit``"
 
 #: ../../source/declarative/components/index.rst:47
-msgid "Primary action or toggle button paired with a chevron flyout menu of alternatives."
+msgid ""
+"Primary action or toggle button paired with a chevron flyout menu of "
+"alternatives."
 msgstr "主操作按钮或切换按钮，右侧带展开箭头以弹出备选菜单。"
 
 #: ../../source/declarative/components/index.rst:48
@@ -153,8 +170,12 @@ msgid ":doc:`command_bar`"
 msgstr ":doc:`command_bar`"
 
 #: ../../source/declarative/components/index.rst:49
-msgid "``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, ``xtk_appbarsep``"
-msgstr "``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, ``xtk_appbarsep``"
+msgid ""
+"``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, "
+"``xtk_appbarsep``"
+msgstr ""
+"``xtk_commandbar``, ``xtk_appbarbutton``, ``xtk_appbartoggle``, "
+"``xtk_appbarsep``"
 
 #: ../../source/declarative/components/index.rst:50
 msgid "Primary command toolbar with automatic or secondary overflow menu."
@@ -165,12 +186,16 @@ msgid ":doc:`menus_and_flyout`"
 msgstr ":doc:`menus_and_flyout`"
 
 #: ../../source/declarative/components/index.rst:52
-msgid "``xtk_menubar``, ``xtk_dropdown``"
-msgstr "``xtk_menubar``, ``xtk_dropdown``"
+msgid "``xtk_menubar``, ``xtk_dropdown``, ``xtk_menufly``, ``xtk_context_menu``"
+msgstr ""
+"``xtk_menubar`` 、 ``xtk_dropdown`` 、 ``xtk_menufly`` 、 "
+"``xtk_context_menu``"
 
 #: ../../source/declarative/components/index.rst:53
-msgid "Top-level menu bar and dropdown menu button with icons and separators."
-msgstr "顶部菜单栏与下拉菜单按钮，支持图标与分隔线。"
+msgid ""
+"Top-level menu bars, dropdown menus, and container/list context flyouts "
+"with icons and separators."
+msgstr "顶部菜单栏、下拉菜单按钮以及可挂载到任意容器与列表行的上下文浮层菜单，支持图标与分隔线。"
 
 #: ../../source/declarative/components/index.rst:54
 msgid ":doc:`hyperlink`"
@@ -197,7 +222,9 @@ msgid "``xtk_textbox``, ``xtk_password``"
 msgstr "``xtk_textbox``, ``xtk_password``"
 
 #: ../../source/declarative/components/index.rst:70
-msgid "Single-line, auto-growing or scrollable multiline text input, and masked password input."
+msgid ""
+"Single-line, auto-growing or scrollable multiline text input, and masked "
+"password input."
 msgstr "单行输入框、自动增高或可滚动多行文本框，以及掩码密码框。"
 
 #: ../../source/declarative/components/index.rst:71
@@ -209,7 +236,9 @@ msgid "``xtk_number``"
 msgstr "``xtk_number``"
 
 #: ../../source/declarative/components/index.rst:73
-msgid "Numeric entry field with optional spin buttons, step increments, and wheel stepping."
+msgid ""
+"Numeric entry field with optional spin buttons, step increments, and "
+"wheel stepping."
 msgstr "数值输入框，支持微调按钮、步长增减与滚轮调节。"
 
 #: ../../source/declarative/components/index.rst:74
@@ -221,7 +250,9 @@ msgid "``xtk_suggest``"
 msgstr "``xtk_suggest``"
 
 #: ../../source/declarative/components/index.rst:76
-msgid "Search and autocomplete text box with live suggestion popup and query button."
+msgid ""
+"Search and autocomplete text box with live suggestion popup and query "
+"button."
 msgstr "搜索与自动补全输入框，带实时候选浮层与查询按钮。"
 
 #: ../../source/declarative/components/index.rst:77
@@ -245,7 +276,9 @@ msgid "``xtk_radio``, ``xtk_radiogroup``"
 msgstr "``xtk_radio``, ``xtk_radiogroup``"
 
 #: ../../source/declarative/components/index.rst:82
-msgid "Individual radio buttons and multi-column grouped ``RadioButtons`` controls."
+msgid ""
+"Individual radio buttons and multi-column grouped ``RadioButtons`` "
+"controls."
 msgstr "独立单选按钮与支持多列排布的 ``RadioButtons`` 单选组。"
 
 #: ../../source/declarative/components/index.rst:83
@@ -333,7 +366,9 @@ msgid "``xtk_calendar_view``"
 msgstr "``xtk_calendar_view``"
 
 #: ../../source/declarative/components/index.rst:114
-msgid "Month, year, and decade calendar grid with single or multiple date selection."
+msgid ""
+"Month, year, and decade calendar grid with single or multiple date "
+"selection."
 msgstr "支持月、年、十年视图切换及单选/多选日期的日历网格。"
 
 #: ../../source/declarative/components/index.rst:115
@@ -357,7 +392,9 @@ msgid "``xtk_color_picker``"
 msgstr "``xtk_color_picker``"
 
 #: ../../source/declarative/components/index.rst:120
-msgid "2D color spectrum, hue/value slider, alpha channel, and RGB/hex text fields."
+msgid ""
+"2D color spectrum, hue/value slider, alpha channel, and RGB/hex text "
+"fields."
 msgstr "包含二维色谱、色相/明度滑块、Alpha 通道及 RGB/十六进制输入框的取色器。"
 
 #: ../../source/declarative/components/index.rst:123
@@ -373,7 +410,9 @@ msgid "``xtk_list``, ``xtk_listbox``, ``xtk_repeater``"
 msgstr "``xtk_list``, ``xtk_listbox``, ``xtk_repeater``"
 
 #: ../../source/declarative/components/index.rst:134
-msgid "Virtualized single/multi-select list, bordered list box, sticky group headers, and raw repeater."
+msgid ""
+"Virtualized single/multi-select list, bordered list box, sticky group "
+"headers, and raw repeater."
 msgstr "虚拟化单选/多选列表、带边框列表框、吸顶分组标题与基础重复器。"
 
 #: ../../source/declarative/components/index.rst:135
@@ -385,7 +424,9 @@ msgid "``xtk_gridview``, ``xtk_itemsview``"
 msgstr "``xtk_gridview``, ``xtk_itemsview``"
 
 #: ../../source/declarative/components/index.rst:137
-msgid "Virtualized 2D tile grid with 2D keyboard navigation and flexible flow/stack ``ItemsView``."
+msgid ""
+"Virtualized 2D tile grid with 2D keyboard navigation and flexible "
+"flow/stack ``ItemsView``."
 msgstr "支持二维方向键导航的虚拟化二维磁贴网格，以及支持流式/堆叠布局的 ``ItemsView`` 。"
 
 #: ../../source/declarative/components/index.rst:138
@@ -393,12 +434,14 @@ msgid ":doc:`details_header`"
 msgstr ":doc:`details_header`"
 
 #: ../../source/declarative/components/index.rst:139
-msgid "``xtk_colheader``, ``xtk_colitem``"
-msgstr "``xtk_colheader``, ``xtk_colitem``"
+msgid "``xtk_colheader``, ``xtk_colheader_scroll``, ``xtk_colitem``"
+msgstr "``xtk_colheader`` 、 ``xtk_colheader_scroll`` 、 ``xtk_colitem``"
 
 #: ../../source/declarative/components/index.rst:140
-msgid "Resizable, sortable, reorderable table column header bar for ``ListView``."
-msgstr "搭配 ``ListView`` 使用的表格列头栏，支持拖拽列宽、排序与拖动调序。"
+msgid ""
+"Resizable, sortable, reorderable table column header bar with horizontal "
+"sync scrolling for ``ListView``."
+msgstr "搭配 ``ListView`` 使用的表格列头栏，支持拖拽列宽、排序、拖动调序以及与列表横向同步滚动。"
 
 #: ../../source/declarative/components/index.rst:141
 msgid ":doc:`tree_view`"
@@ -409,7 +452,9 @@ msgid "``xtk_tree``"
 msgstr "``xtk_tree``"
 
 #: ../../source/declarative/components/index.rst:143
-msgid "Virtualized hierarchical tree with animated expand/collapse and cascading multi-select checkboxes."
+msgid ""
+"Virtualized hierarchical tree with animated expand/collapse and cascading"
+" multi-select checkboxes."
 msgstr "虚拟化层级树，支持展开/折叠动画与级联多选复选框。"
 
 #: ../../source/declarative/components/index.rst:144
@@ -421,7 +466,9 @@ msgid "``xtk_flip``"
 msgstr "``xtk_flip``"
 
 #: ../../source/declarative/components/index.rst:146
-msgid "Single-item carousel with hover arrows, wheel/arrow navigation, and horizontal or vertical orientation."
+msgid ""
+"Single-item carousel with hover arrows, wheel/arrow navigation, and "
+"horizontal or vertical orientation."
 msgstr "单项轮播视图，支持悬停翻页箭头、滚轮与方向键翻页，以及水平或垂直方向。"
 
 #: ../../source/declarative/components/index.rst:147
@@ -445,11 +492,13 @@ msgid ":doc:`navigation_view`"
 msgstr ":doc:`navigation_view`"
 
 #: ../../source/declarative/components/index.rst:162
-msgid "``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_header_template``"
-msgstr "``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_header_template``"
+msgid "``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_headertemplate``"
+msgstr "``xtk_nav``, ``xtk_nav_slot``, ``xtk_nav_headertemplate``"
 
 #: ../../source/declarative/components/index.rst:163
-msgid "Top-level app navigation shell with left, compact, minimal, and top overflow modes."
+msgid ""
+"Top-level app navigation shell with left, compact, minimal, and top "
+"overflow modes."
 msgstr "顶层应用导航外壳，支持左侧展开、紧凑、极简及顶部溢出四种模式。"
 
 #: ../../source/declarative/components/index.rst:164
@@ -461,7 +510,9 @@ msgid "``xtk_tabs``"
 msgstr "``xtk_tabs``"
 
 #: ../../source/declarative/components/index.rst:166
-msgid "Document tab strip with selection, close buttons, add button, and drag-to-reorder."
+msgid ""
+"Document tab strip with selection, close buttons, add button, and drag-"
+"to-reorder."
 msgstr "文档标签栏，支持切换选中、关闭按钮、新建按钮与拖拽重排。"
 
 #: ../../source/declarative/components/index.rst:167
@@ -473,7 +524,9 @@ msgid "``xtk_breadcrumb``"
 msgstr "``xtk_breadcrumb``"
 
 #: ../../source/declarative/components/index.rst:169
-msgid "Hierarchical path bar that collapses leading segments into an ellipsis overflow menu."
+msgid ""
+"Hierarchical path bar that collapses leading segments into an ellipsis "
+"overflow menu."
 msgstr "层级路径面包屑栏，空间不足时自动将前段折叠进省略号溢出菜单。"
 
 #: ../../source/declarative/components/index.rst:170
@@ -493,11 +546,13 @@ msgid ":doc:`frame`"
 msgstr ":doc:`frame`"
 
 #: ../../source/declarative/components/index.rst:174
-msgid "``xtk_frame``, ``xtk_nav_recommended_transition``"
-msgstr "``xtk_frame``, ``xtk_nav_recommended_transition``"
+msgid "``xtk_frame``, ``xtk_nav_transition``"
+msgstr "``xtk_frame``, ``xtk_nav_transition``"
 
 #: ../../source/declarative/components/index.rst:175
-msgid "Single-child page container that plays directional WinUI navigation transitions on ``page_key`` changes."
+msgid ""
+"Single-child page container that plays directional WinUI navigation "
+"transitions on ``page_key`` changes."
 msgstr "单子节点页面容器，在 ``page_key`` 变化时播放带方向感的 WinUI 页面切换动画。"
 
 #: ../../source/declarative/components/index.rst:176
@@ -509,7 +564,9 @@ msgid "``xtk_titlebar``, ``xtk_titlebar_slots``"
 msgstr "``xtk_titlebar``, ``xtk_titlebar_slots``"
 
 #: ../../source/declarative/components/index.rst:178
-msgid "Custom window title bar with icon, subtitle, back/pane buttons, drag caption integration, and header slots."
+msgid ""
+"Custom window title bar with icon, subtitle, back/pane buttons, drag "
+"caption integration, and header slots."
 msgstr "自定义窗口标题栏，集成图标、副标题、返回/侧栏按钮、拖拽标题区命中及头部插槽。"
 
 #: ../../source/declarative/components/index.rst:181
@@ -537,7 +594,9 @@ msgid "``xtk_teachtip``"
 msgstr "``xtk_teachtip``"
 
 #: ../../source/declarative/components/index.rst:195
-msgid "Non-modal callout surface with icon, subtitle, action button, and close reason reporting."
+msgid ""
+"Non-modal callout surface with icon, subtitle, action button, and close "
+"reason reporting."
 msgstr "非模态引导气泡，支持图标、副标题、操作按钮与关闭原因回报。"
 
 #: ../../source/declarative/components/index.rst:196
@@ -561,7 +620,9 @@ msgid "``xtk_infobar``, ``xtk_badge``"
 msgstr "``xtk_infobar``, ``xtk_badge``"
 
 #: ../../source/declarative/components/index.rst:201
-msgid "Inline status banner across four severities and compact dot/number/icon notification badges."
+msgid ""
+"Inline status banner across four severities and compact dot/number/icon "
+"notification badges."
 msgstr "支持四种严重级别的内嵌状态横幅，以及圆点/数字/图标通知角标。"
 
 #: ../../source/declarative/components/index.rst:202
@@ -573,7 +634,9 @@ msgid "``xtk_progress``, ``xtk_progressring``"
 msgstr "``xtk_progress``, ``xtk_progressring``"
 
 #: ../../source/declarative/components/index.rst:204
-msgid "Determinate and indeterminate linear progress bars and circular progress rings."
+msgid ""
+"Determinate and indeterminate linear progress bars and circular progress "
+"rings."
 msgstr "支持确定进度与不确定循环动画的条形进度条和环形进度圈。"
 
 #: ../../source/declarative/components/index.rst:205
@@ -585,7 +648,9 @@ msgid "``xtk_text``, ``xtk_fonticon``"
 msgstr "``xtk_text``, ``xtk_fonticon``"
 
 #: ../../source/declarative/components/index.rst:207
-msgid "DirectWrite text blocks with wrapping/truncation/selection and named or Unicode Fluent glyphs."
+msgid ""
+"DirectWrite text blocks with wrapping/truncation/selection and named or "
+"Unicode Fluent glyphs."
 msgstr "支持换行、截断与文本选择的 DirectWrite 文本块，以及具名或 Unicode 码点 Fluent 字体图标。"
 
 #: ../../source/declarative/components/index.rst:208
@@ -597,7 +662,9 @@ msgid "``xtk_image``"
 msgstr "``xtk_image``"
 
 #: ../../source/declarative/components/index.rst:210
-msgid "Async WIC/SVG/animated GIF/APNG image control with stretch modes and 9-slice scaling."
+msgid ""
+"Async WIC/SVG/animated GIF/APNG image control with stretch modes and "
+"9-slice scaling."
 msgstr "支持 WIC 位图、SVG、GIF/APNG 动图异步加载的图像控件，提供多种拉伸模式与九宫格缩放。"
 
 #: ../../source/declarative/components/index.rst:211
@@ -609,6 +676,26 @@ msgid "``xtk_avatar``"
 msgstr "``xtk_avatar``"
 
 #: ../../source/declarative/components/index.rst:213
-msgid "Circular user or group avatar displaying a photo, derived initials, or glyph with an optional badge."
+msgid ""
+"Circular user or group avatar displaying a photo, derived initials, or "
+"glyph with an optional badge."
 msgstr "圆形用户或群组头像控件，可显示照片、自动提取的首字母或图标，并支持附加角标。"
+
+#: ../../source/declarative/components/index.rst:214
+msgid ":doc:`shapes_and_canvas`"
+msgstr ":doc:`shapes_and_canvas`"
+
+#: ../../source/declarative/components/index.rst:215
+msgid ""
+"``xtk_rectangle``, ``xtk_ellipse``, ``xtk_line``, ``xtk_polyline``, "
+"``xtk_polygon``, ``xtk_path``, ``xtk_canvas``"
+msgstr ""
+"``xtk_rectangle`` 、 ``xtk_ellipse`` 、 ``xtk_line`` 、 ``xtk_polyline`` 、 "
+"``xtk_polygon`` 、 ``xtk_path`` 、 ``xtk_canvas``"
+
+#: ../../source/declarative/components/index.rst:216
+msgid ""
+"WinUI vector shapes with stretch/gradient/dash support and an open "
+"``XentDl`` command-list canvas surface."
+msgstr "支持拉伸模式、线性渐变与虚线的 WinUI 矢量图形控件，以及可录制 ``XentDl`` 指令流的自绘画布容器。"
 

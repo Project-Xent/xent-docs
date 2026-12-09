@@ -1,8 +1,10 @@
 import os
 import shutil
+import sys
 
 _here = os.path.dirname(__file__)
 _workspace = os.path.abspath(os.path.join(_here, "..", ".."))
+sys.path.insert(0, os.path.abspath(os.path.join(_here, "_ext")))
 
 
 def _compiler():
@@ -21,10 +23,10 @@ def _compiler():
 project = "Xent"
 author = "Project Xent"
 copyright = "2026, Project Xent"
-release = "0.4.2"
-version = "0.4.2"
+release = "0.4.3"
+version = "0.4.3"
 
-extensions = ["hawkmoth"]
+extensions = ["hawkmoth", "xent_autodoc"]
 primary_domain = "c"
 templates_path = ["_templates"]
 exclude_patterns = []

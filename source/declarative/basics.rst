@@ -314,7 +314,7 @@ On large screens with hundreds of controls, you can skip rebuilding subtrees who
 
 - ``xtk_static_region(ui, id, build_fn, ctx)`` — calls ``build_fn(ui, ctx)`` on the first frame and reuses the mounted subtree forever.
 - ``xtk_memo_region(ui, id, revision, build_fn, ctx)`` — skips ``build_fn`` whenever ``revision`` matches the previous frame's ``revision``. Bump a counter in ``Model`` when that slice of state changes.
-- ``xtk_sub_region(ui, id, build_fn, ctx)`` — skips ``build_fn`` until explicitly marked dirty with ``xtk_rt_invalidate_region(rt, id)``.
+- ``xtk_sub_region(ui, id, build_fn, ctx)`` — skips ``build_fn`` until explicitly marked dirty with ``xtk_region_invalidate(rt, id)``.
 
 .. code-block:: c
 

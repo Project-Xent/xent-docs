@@ -77,10 +77,15 @@ Update matching cell widths inside realized rows when ``onresize`` or ``onfit`` 
        return XTK_EVENT_HANDLED;
    }
 
+Horizontal Scroll Sync with ListView
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Place ``xtk_colheader_create`` above ``xtk_list_create`` when columns overflow horizontally, subscribe to ``xtk_colheader_onscroll`` and ``xtk_list_onscroll``, and push ``e->payload.u.scroll.x`` back via ``xtk_colheader_setx`` and ``xtk_list_setx``. Set ``contentw`` on ``xtk_list_create`` (total column widths plus row horizontal padding) so the list's horizontal scrollbar spans the full table width.
+
 Props & Events
 --------------
 
-``xtk_colheader_create`` accepts ``XtkLayoutProps`` (``XTK_LAYOUT_*_MASK``). ``xtk_colitem_create`` accepts ``XtkColumnProps`` (``XTK_COLUMN_*_MASK``). For shared layout and accessibility fields, see :doc:`/imperative/transactions_and_events`.
+``xtk_colheader_create`` accepts ``XtkColHeaderProps`` (``XTK_COLHEADER_*_MASK``). ``xtk_colitem_create`` accepts ``XtkColumnProps`` (``XTK_COLUMN_*_MASK``). For shared layout and accessibility fields, see :doc:`/imperative/transactions_and_events`.
 
 .. list-table::
    :header-rows: 1
@@ -107,6 +112,9 @@ Props & Events
    * - ``enabled`` / ``xtk_colitem_setenabled``
      - ``bool``
      - Controls whether clicking the column header triggers sorting (``false`` makes it unsortable).
+   * - ``x`` / ``xtk_colheader_setx``
+     - ``float``
+     - Controlled horizontal scroll offset on ``colheader`` in DIPs.
 
 .. list-table::
    :header-rows: 1
@@ -115,6 +123,9 @@ Props & Events
    * - Event Hook
      - Payload
      - Description
+   * - ``xtk_colheader_onscroll``
+     - ``SCROLL`` (``u.scroll``)
+     - Fires when the column header scrolls horizontally (e.g., via ``Shift + Wheel`` or edge auto-scroll).
    * - ``xtk_colitem_oninvoke``
      - ``NONE``
      - Fires when the column header button is clicked to toggle sort order.
