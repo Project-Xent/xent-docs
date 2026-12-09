@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Frame &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/xent.css?v=670118c6" />
+    <script src="../../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="TitleBar" href="title_bar.html" />
+    <link rel="prev" title="SelectorBar" href="selector_bar.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/basics.html">Declarative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/layout_and_motion.html">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/components/index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../basics.html">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/motion_and_transitions.html">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/background_threads.html">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">Frame</a><ul>
+<li><a class="reference internal" href="#basic-usage">Basic Usage</a></li>
+<li><a class="reference internal" href="#common-patterns">Common Patterns</a><ul>
+<li><a class="reference internal" href="#swapping-pages-with-xtk-nav-transition">Swapping pages with <code class="docutils literal notranslate"><span class="pre">xtk_nav_transition</span></code></a></li>
+<li><a class="reference internal" href="#drill-in-and-back-navigation">Drill-in and back navigation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#props-events">Props &amp; Events</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="selector_bar.html" title="Previous document">SelectorBar</a>
+        </li>
+        <li>
+          <a href="title_bar.html" title="Next document">TitleBar</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="frame">
+<h1>Frame<a class="headerlink" href="#frame" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">xtk_frame_create</span></code> hosts a single active page subtree and plays Fluent entrance, slide, or drill transitions whenever you swap its child page and increment <code class="docutils literal notranslate"><span class="pre">page_key</span></code>. Register <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_frame)</span></code>.</p>
+<section id="basic-usage">
+<h2>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_frame_create</span><span class="p">(</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkFrameProps</span><span class="p">){</span>
+<span class="w">    </span><span class="p">.</span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_FRAME_TRANSITION_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_FRAME_PAGE_KEY_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_FRAME_GROW_MASK</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">transition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_NAV_TRANSITION_ENTRANCE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">page_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">grow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="n">XtkLocalId</span><span class="w"> </span><span class="n">page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_container_create</span><span class="p">(</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_local</span><span class="p">(</span><span class="n">frame</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkContainerProps</span><span class="p">){</span>
+<span class="w">    </span><span class="p">.</span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_CONTAINER_FILL_MASK</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="common-patterns">
+<h2>Common Patterns<a class="headerlink" href="#common-patterns" title="Link to this heading">¶</a></h2>
+<section id="swapping-pages-with-xtk-nav-transition">
+<h3>Swapping pages with <code class="docutils literal notranslate"><span class="pre">xtk_nav_transition</span></code><a class="headerlink" href="#swapping-pages-with-xtk-nav-transition" title="Link to this heading">¶</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">xtk_nav_transition(prev_index,</span> <span class="pre">next_index,</span> <span class="pre">pane_mode)</span></code> from <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk.h&gt;</span></code> to pick the right transition automatically (vertical entrance for left-nav panes, left/right horizontal slide for top-nav panes). Drop the outgoing page root, update <code class="docutils literal notranslate"><span class="pre">transition</span></code> and <code class="docutils literal notranslate"><span class="pre">page_key</span></code>, and create the incoming page root in the <strong>same</strong> <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkNavTransitionKind</span><span class="w"> </span><span class="n">tr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_nav_transition</span><span class="p">(</span>
+<span class="w">    </span><span class="n">app</span><span class="o">-&gt;</span><span class="n">prev_page</span><span class="p">,</span><span class="w"> </span><span class="n">app</span><span class="o">-&gt;</span><span class="n">next_page</span><span class="p">,</span><span class="w"> </span><span class="n">XTK_NAV_PANE_TOP</span><span class="p">);</span>
+
+<span class="n">XtkTxn</span><span class="w"> </span><span class="n">txn</span><span class="p">;</span>
+<span class="n">xtk_txn_begin</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">scene</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">page_root</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">XTK_CTRL_INVALID</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">xtk_txn_drop</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">page_root</span><span class="p">));</span>
+<span class="p">}</span>
+<span class="n">xtk_txn_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">frame</span><span class="p">),</span><span class="w"> </span><span class="n">XTK_PROP_FRAME_TRANSITION</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkValue</span><span class="p">){.</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_VALUE_ENUM</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">u</span><span class="p">.</span><span class="n">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">tr</span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="n">XtkChangeStamp</span><span class="p">){</span><span class="mi">0</span><span class="p">});</span>
+<span class="n">xtk_txn_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">frame</span><span class="p">),</span><span class="w"> </span><span class="n">XTK_PROP_FRAME_PAGE_KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkValue</span><span class="p">){.</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_VALUE_I32</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">u</span><span class="p">.</span><span class="n">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">++</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">nav_seq</span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="n">XtkChangeStamp</span><span class="p">){</span><span class="mi">0</span><span class="p">});</span>
+
+<span class="n">XtkLocalId</span><span class="w"> </span><span class="n">next_root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">build_next_page</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">frame</span><span class="p">));</span>
+
+<span class="n">XtkBatchResult</span><span class="w"> </span><span class="o">*</span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_txn_commit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">res</span><span class="o">-&gt;</span><span class="n">control_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">res</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">local</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">next_root</span><span class="p">)</span><span class="w"> </span><span class="n">app</span><span class="o">-&gt;</span><span class="n">page_root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">control</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">xtk_batchresult_destroy</span><span class="p">(</span><span class="n">res</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="drill-in-and-back-navigation">
+<h3>Drill-in and back navigation<a class="headerlink" href="#drill-in-and-back-navigation" title="Link to this heading">¶</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">XTK_NAV_TRANSITION_DRILL_IN</span></code> with <code class="docutils literal notranslate"><span class="pre">is_back</span> <span class="pre">=</span> <span class="pre">false</span></code> when navigating deeper into a detail page, and <code class="docutils literal notranslate"><span class="pre">is_back</span> <span class="pre">=</span> <span class="pre">true</span></code> when returning to the parent list so the zoom direction reverses:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">xtk_txn_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">frame_ctrl</span><span class="p">),</span><span class="w"> </span><span class="n">XTK_PROP_FRAME_TRANSITION</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkValue</span><span class="p">){.</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_VALUE_ENUM</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">u</span><span class="p">.</span><span class="n">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_NAV_TRANSITION_DRILL_IN</span><span class="p">},</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkChangeStamp</span><span class="p">){</span><span class="mi">0</span><span class="p">});</span>
+<span class="n">xtk_txn_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">frame_ctrl</span><span class="p">),</span><span class="w"> </span><span class="n">XTK_PROP_FRAME_BACK</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkValue</span><span class="p">){.</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_VALUE_BOOL</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">u</span><span class="p">.</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">going_back</span><span class="p">},</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkChangeStamp</span><span class="p">){</span><span class="mi">0</span><span class="p">});</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="props-events">
+<h2>Props &amp; Events<a class="headerlink" href="#props-events" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">xtk_frame_create</span></code> accepts <code class="docutils literal notranslate"><span class="pre">XtkFrameProps</span></code> (<code class="docutils literal notranslate"><span class="pre">XTK_FRAME_*_MASK</span></code>) and exposes no custom events beyond shared keyboard hooks. For shared layout fields and motion APIs, see <a class="reference internal" href="../transactions_and_events.html"><span class="doc">Transactions, Props &amp; Events</span></a> and <a class="reference internal" href="../../guides/motion_and_transitions.html"><span class="doc">Motion &amp; Transitions</span></a>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 24.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field / Setter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transition</span></code> / <code class="docutils literal notranslate"><span class="pre">xtk_frame_settransition</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkNavTransitionKind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_NAV_TRANSITION_ENTRANCE</span></code>, <code class="docutils literal notranslate"><span class="pre">SLIDE_RIGHT</span></code>, <code class="docutils literal notranslate"><span class="pre">SLIDE_LEFT</span></code>, <code class="docutils literal notranslate"><span class="pre">SLIDE_BOTTOM</span></code>, <code class="docutils literal notranslate"><span class="pre">DRILL_IN</span></code>, or <code class="docutils literal notranslate"><span class="pre">SUPPRESS</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_back</span></code> / <code class="docutils literal notranslate"><span class="pre">xtk_frame_setisback</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Reverses transition direction for back navigation (such as drill-out).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">page_key</span></code> / <code class="docutils literal notranslate"><span class="pre">xtk_frame_setpagekey</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span></code></p></td>
+<td><p>Changing this key triggers the configured transition between outgoing and incoming children.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="selector_bar.html" title="Previous document">SelectorBar</a>
+        </li>
+        <li>
+          <a href="title_bar.html" title="Next document">TitleBar</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../../_sources/imperative/components/frame.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

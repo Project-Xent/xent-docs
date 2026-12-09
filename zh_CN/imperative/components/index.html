@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>命令式控件 &#8212; Xent 0.4.3 文档</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/xent.css?v=670118c6" />
+    <script src="../../_static/documentation_options.js?v=6f173343"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="堆栈与卡片（Stack &amp; Card）" href="stack_and_card.html" />
+    <link rel="prev" title="事务、属性与事件" href="../transactions_and_events.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">用 C23 编写的原生跨平台 UI。</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">快速搜索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="提交" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>目录</h3>
+<p class="caption" role="heading"><span class="caption-text">开始上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sdk.html">预编译 SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">声明式</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/basics.html">声明式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/layout_and_motion.html">布局、样式与动效</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/components/index.html">声明式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">命令式</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../basics.html">命令式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transactions_and_events.html">事务、属性与事件</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">命令式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/window_and_themes.html">窗口与主题材质</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/motion_and_transitions.html">动画与页面转场</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/keyboard_and_focus.html">键盘、焦点与无障碍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/localization_and_rtl.html">多语言与从右到左（RTL）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/files_clipboard_dnd.html">文件对话框、剪贴板与拖放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/tray_taskbar_notifications.html">系统托盘、任务栏与通知</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/background_threads.html">后台线程与异步回传</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/hot_reload.html">热重载</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">打包发布</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/release_build.html">编译发布版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/icon_and_dpi.html">应用图标与高分屏设置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考资料</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">C API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../bindings.html">其他语言绑定</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>本页内容</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">命令式控件</a><ul>
+<li><a class="reference internal" href="#layout">布局</a></li>
+<li><a class="reference internal" href="#buttons-menus">按钮与菜单</a></li>
+<li><a class="reference internal" href="#inputs">输入</a></li>
+<li><a class="reference internal" href="#date-time-color">日期、时间与颜色</a></li>
+<li><a class="reference internal" href="#lists-collections">列表与集合</a></li>
+<li><a class="reference internal" href="#navigation-chrome">导航与窗口外框</a></li>
+<li><a class="reference internal" href="#dialogs-media-status">对话框、媒体与状态反馈</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>主题外观</h3>
+  <div class="mode-switch" role="group" aria-label="主题外观">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">自动</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">浅色</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">深色</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../transactions_and_events.html" title="Previous document">事务、属性与事件</a>
+        </li>
+        <li>
+          <a href="stack_and_card.html" title="Next document">堆栈与卡片（Stack &amp; Card）</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="imperative-components">
+<h1>命令式控件<a class="headerlink" href="#imperative-components" title="链接到此标题。">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_controls.h&gt;</span></code> 中的所有控件都遵循同一套用法：启动时用 <code class="docutils literal notranslate"><span class="pre">flux_controls_use</span></code> 注册对应的 <code class="docutils literal notranslate"><span class="pre">FluxControlModule</span></code> ，在 <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code> 事务中通过 <code class="docutils literal notranslate"><span class="pre">xtk_*_create</span></code> 配合 <code class="docutils literal notranslate"><span class="pre">.set</span></code> 位掩码创建控件，用 <code class="docutils literal notranslate"><span class="pre">xtk_*_on*</span></code> 订阅事件，并用 <code class="docutils literal notranslate"><span class="pre">xtk_*_set*</span></code> 修改实时句柄。</p>
+<section id="layout">
+<h2>布局<a class="headerlink" href="#layout" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="stack_and_card.html"><span class="doc">堆栈与卡片（Stack &amp; Card）</span></a> —— Flex 行/列堆叠容器、主题卡片与水平分隔线。</p></li>
+<li><p><a class="reference internal" href="scroll.html"><span class="doc">滚动视图（Scroll）</span></a> —— 可滚动视口与独立范围滚动条。</p></li>
+<li><p><a class="reference internal" href="expander.html"><span class="doc">Expander</span></a> —— 带标题栏与可折叠内容区的展开容器。</p></li>
+<li><p><a class="reference internal" href="split_view.html"><span class="doc">分栏视图（SplitView）</span></a> —— 支持内嵌或叠层模式的可折叠侧栏与主内容区容器。</p></li>
+<li><p><a class="reference internal" href="pager.html"><span class="doc">Pager 与 PipsPager</span></a> —— 数字按钮/下拉框/数字框分页器与圆点式 <code class="docutils literal notranslate"><span class="pre">PipsPager</span></code> 。</p></li>
+</ul>
+</section>
+<section id="buttons-menus">
+<h2>按钮与菜单<a class="headerlink" href="#buttons-menus" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="button.html"><span class="doc">Button</span></a> —— 标准、强调色、轻量与纯文本按钮，以及 <code class="docutils literal notranslate"><span class="pre">ToggleButton</span></code> 和 <code class="docutils literal notranslate"><span class="pre">RepeatButton</span></code> 。</p></li>
+<li><p><a class="reference internal" href="split_button.html"><span class="doc">拆分按钮（SplitButton）</span></a> —— 附带弹出菜单的 <code class="docutils literal notranslate"><span class="pre">DropDownButton</span></code> 、 <code class="docutils literal notranslate"><span class="pre">SplitButton</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ToggleSplitButton</span></code> 。</p></li>
+<li><p><a class="reference internal" href="command_bar.html"><span class="doc">CommandBar</span></a> —— 带二级溢出菜单、切换命令与分隔线的顶部/底部命令栏。</p></li>
+<li><p><a class="reference internal" href="menus_and_flyout.html"><span class="doc">菜单与弹出层（MenuBar / Flyout）</span></a> —— <code class="docutils literal notranslate"><span class="pre">MenuBar</span></code> 、 <code class="docutils literal notranslate"><span class="pre">MenuFlyout</span></code> 下拉/右键上下文菜单、 <code class="docutils literal notranslate"><span class="pre">MenuItem</span></code> 菜单项与分隔线以及 <code class="docutils literal notranslate"><span class="pre">Flyout</span></code> 浮层。</p></li>
+<li><p><a class="reference internal" href="hyperlink.html"><span class="doc">HyperlinkButton</span></a> —— 打开 URI 或触发点击回调的链接样式按钮。</p></li>
+</ul>
+</section>
+<section id="inputs">
+<h2>输入<a class="headerlink" href="#inputs" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="textbox.html"><span class="doc">文本框（TextBox）</span></a> —— 单行与多行 UTF-8 文本输入框及掩码密码框 <code class="docutils literal notranslate"><span class="pre">PasswordBox</span></code> 。</p></li>
+<li><p><a class="reference internal" href="number_box.html"><span class="doc">NumberBox</span></a> —— 带微调按钮、步进增量与上下限裁剪的数值输入框。</p></li>
+<li><p><a class="reference internal" href="auto_suggest.html"><span class="doc">AutoSuggestBox</span></a> —— 带实时候选弹出列表与查询提交事件的搜索框。</p></li>
+<li><p><a class="reference internal" href="checkbox.html"><span class="doc">CheckBox</span></a> —— 双态与三态复选框。</p></li>
+<li><p><a class="reference internal" href="radio.html"><span class="doc">单选按钮（Radio）</span></a> —— 独立 <code class="docutils literal notranslate"><span class="pre">RadioButton</span></code> 单选按钮与单索引 <code class="docutils literal notranslate"><span class="pre">RadioButtons</span></code> 单选组。</p></li>
+<li><p><a class="reference internal" href="toggle_switch.html"><span class="doc">开关（ToggleSwitch）</span></a> —— 二元开关控件。</p></li>
+<li><p><a class="reference internal" href="combo_box.html"><span class="doc">ComboBox</span></a> —— 支持可选自由文本输入与提交的下拉单选框。</p></li>
+<li><p><a class="reference internal" href="slider.html"><span class="doc">滑块（Slider）</span></a> —— 水平、垂直、刻度吸附及双滑块区间滑动条。</p></li>
+<li><p><a class="reference internal" href="rating.html"><span class="doc">评分（Rating）</span></a> —— 支持交互评分与只读展示的小数星级评分条。</p></li>
+</ul>
+</section>
+<section id="date-time-color">
+<h2>日期、时间与颜色<a class="headerlink" href="#date-time-color" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="date_picker.html"><span class="doc">DatePicker</span></a> —— 基于区域格式并弹出滚轮选择器的日期选择按钮。</p></li>
+<li><p><a class="reference internal" href="time_picker.html"><span class="doc">时间选择器（TimePicker）</span></a> —— 支持 12/24 小时制与分钟步进配置的时间选择器。</p></li>
+<li><p><a class="reference internal" href="calendar_view.html"><span class="doc">CalendarView</span></a> —— 支持月、年、十年视图及单选/多选日期的日历网格。</p></li>
+<li><p><a class="reference internal" href="looping_selector.html"><span class="doc">LoopingSelector</span></a> —— 按项吸附、支持首尾循环滚动的滚轮选择器。</p></li>
+<li><p><a class="reference internal" href="color_picker.html"><span class="doc">ColorPicker</span></a> —— 含 HSV/RGB 色谱、色相/透明度滑块与通道输入框的取色器。</p></li>
+</ul>
+</section>
+<section id="lists-collections">
+<h2>列表与集合<a class="headerlink" href="#lists-collections" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="list_view.html"><span class="doc">ListView</span></a> —— 基于 <code class="docutils literal notranslate"><span class="pre">XTK_EVENT_REALIZE</span></code> 槽位复用并支持吸顶分组标题的虚拟化 <code class="docutils literal notranslate"><span class="pre">ListView</span></code> 与带边框 <code class="docutils literal notranslate"><span class="pre">ListBox</span></code> 。</p></li>
+<li><p><a class="reference internal" href="grid_and_items_view.html"><span class="doc">GridView 与 ItemsView</span></a> —— 二维虚拟化 <code class="docutils literal notranslate"><span class="pre">GridView</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ItemsView</span></code> 与无外观装饰的 <code class="docutils literal notranslate"><span class="pre">ItemsRepeater</span></code> 。</p></li>
+<li><p><a class="reference internal" href="details_header.html"><span class="doc">表格列头（DetailsHeader）</span></a> —— 位于列表行上方的表格列头栏，支持列宽拖拽、排序、拖动调序与横向同步滚动。</p></li>
+<li><p><a class="reference internal" href="tree_view.html"><span class="doc">树视图（TreeView）</span></a> —— 带展开/折叠箭头与扁平行号选择的虚拟化层级树。</p></li>
+<li><p><a class="reference internal" href="flip_view.html"><span class="doc">FlipView</span></a> —— 常与 <code class="docutils literal notranslate"><span class="pre">PipsPager</span></code> 搭配使用的单页滑动/箭头翻页轮播视图。</p></li>
+<li><p><a class="reference internal" href="pull_to_refresh.html"><span class="doc">下拉刷新（Pull to Refresh）</span></a> —— 下拉超过阈值后触发刷新回调的 <code class="docutils literal notranslate"><span class="pre">RefreshContainer</span></code> 容器。</p></li>
+</ul>
+</section>
+<section id="navigation-chrome">
+<h2>导航与窗口外框<a class="headerlink" href="#navigation-chrome" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="navigation_view.html"><span class="doc">NavigationView</span></a> —— 支持左侧/顶部/极简侧栏、搜索与页眉插槽、返回按钮及设置项的应用导航外壳。</p></li>
+<li><p><a class="reference internal" href="tab_view.html"><span class="doc">标签页（TabView）</span></a> —— 支持关闭、拖拽重排与新建按钮的文档标签栏。</p></li>
+<li><p><a class="reference internal" href="breadcrumb_bar.html"><span class="doc">BreadcrumbBar</span></a> —— 窄宽度下自动折叠前导节点的层级面包屑导航栏。</p></li>
+<li><p><a class="reference internal" href="selector_bar.html"><span class="doc">选择器栏（SelectorBar）</span></a> —— 带图标与文字的水平胶囊切换筛选栏。</p></li>
+<li><p><a class="reference internal" href="frame.html"><span class="doc">Frame</span></a> —— <code class="docutils literal notranslate"><span class="pre">page_key</span></code> 变化时自动播放 WinUI 导航过渡动画的单页宿主。</p></li>
+<li><p><a class="reference internal" href="title_bar.html"><span class="doc">标题栏（TitleBar）</span></a> —— 支持图标、主副标题、返回/侧栏按钮、窗口拖拽集成与头部插槽的自定义标题栏。</p></li>
+</ul>
+</section>
+<section id="dialogs-media-status">
+<h2>对话框、媒体与状态反馈<a class="headerlink" href="#dialogs-media-status" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="content_dialog.html"><span class="doc">ContentDialog</span></a> —— 带主操作、次操作与关闭按钮的模态遮罩对话框。</p></li>
+<li><p><a class="reference internal" href="teaching_tip.html"><span class="doc">教学提示（TeachingTip）</span></a> —— 可锚定目标控件或独立显示的引导气泡，支持图标、副标题与操作按钮。</p></li>
+<li><p><a class="reference internal" href="tooltip.html"><span class="doc">工具提示（Tooltip）</span></a> —— 通过 <code class="docutils literal notranslate"><span class="pre">.tip</span></code> 属性或独立 <code class="docutils literal notranslate"><span class="pre">Tooltip</span></code> 节点配置的悬停与键盘焦点提示。</p></li>
+<li><p><a class="reference internal" href="info_bar.html"><span class="doc">InfoBar 与 InfoBadge</span></a> —— 内联状态横幅（ <code class="docutils literal notranslate"><span class="pre">InfoBar</span></code> ）与紧凑型计数/圆点/图标角标（ <code class="docutils literal notranslate"><span class="pre">InfoBadge</span></code> ）。</p></li>
+<li><p><a class="reference internal" href="progress.html"><span class="doc">进度条与进度环（Progress）</span></a> —— 确定进度与不确定进度模式的 <code class="docutils literal notranslate"><span class="pre">ProgressBar</span></code> 进度条与 <code class="docutils literal notranslate"><span class="pre">ProgressRing</span></code> 进度环。</p></li>
+<li><p><a class="reference internal" href="text_and_icon.html"><span class="doc">文本与图标（Text &amp; Icon）</span></a> —— DirectWrite <code class="docutils literal notranslate"><span class="pre">Text</span></code> 文本段落与 Segoe Fluent <code class="docutils literal notranslate"><span class="pre">FontIcon</span></code> 字体图标。</p></li>
+<li><p><a class="reference internal" href="image.html"><span class="doc">Image</span></a> —— 支持异步 WIC/SVG/GIF/APNG 解码、拉伸模式与九宫格 <code class="docutils literal notranslate"><span class="pre">NineGrid</span></code> 边距的图像控件。</p></li>
+<li><p><a class="reference internal" href="person_picture.html"><span class="doc">头像（PersonPicture）</span></a> —— 可显示照片、姓名首字母、群组图标与状态角标的圆形头像控件。</p></li>
+<li><p><a class="reference internal" href="shapes_and_canvas.html"><span class="doc">Shapes 与 Canvas</span></a> —— 矢量 <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Ellipse</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Line</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Polyline</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Polygon</span></code> 与 SVG <code class="docutils literal notranslate"><span class="pre">Path</span></code> 图形，以及可录制 <code class="docutils literal notranslate"><span class="pre">XentDl</span></code> 指令流的 <code class="docutils literal notranslate"><span class="pre">Canvas</span></code> 画布。</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../transactions_and_events.html" title="Previous document">事务、属性与事件</a>
+        </li>
+        <li>
+          <a href="stack_and_card.html" title="Next document">堆栈与卡片（Stack &amp; Card）</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../../_sources/imperative/components/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

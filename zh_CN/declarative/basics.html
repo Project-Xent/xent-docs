@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>声明式基础 &#8212; Xent 0.4.3 文档</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../_static/xent.css?v=670118c6" />
+    <script src="../_static/documentation_options.js?v=6f173343"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script src="../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="布局、样式与动效" href="layout_and_motion.html" />
+    <link rel="prev" title="预编译 SDK" href="../sdk.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">用 C23 编写的原生跨平台 UI。</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">快速搜索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="提交" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>目录</h3>
+<p class="caption" role="heading"><span class="caption-text">开始上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk.html">预编译 SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">声明式</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">声明式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layout_and_motion.html">布局、样式与动效</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components/index.html">声明式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">命令式</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/basics.html">命令式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/transactions_and_events.html">事务、属性与事件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/components/index.html">命令式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/window_and_themes.html">窗口与主题材质</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/motion_and_transitions.html">动画与页面转场</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/keyboard_and_focus.html">键盘、焦点与无障碍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/localization_and_rtl.html">多语言与从右到左（RTL）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/files_clipboard_dnd.html">文件对话框、剪贴板与拖放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tray_taskbar_notifications.html">系统托盘、任务栏与通知</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/background_threads.html">后台线程与异步回传</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/hot_reload.html">热重载</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">打包发布</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/release_build.html">编译发布版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/icon_and_dpi.html">应用图标与高分屏设置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考资料</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">C API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bindings.html">其他语言绑定</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>本页内容</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">声明式基础</a><ul>
+<li><a class="reference internal" href="#a-minimal-counter">最小计数器示例</a><ul>
+<li><a class="reference internal" href="#how-the-loop-works">主循环工作原理</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#messages-and-payloads">消息与载荷</a></li>
+<li><a class="reference internal" href="#per-frame-strings-and-dynamic-children">帧内字符串与动态子节点</a><ul>
+<li><a class="reference internal" href="#posting-messages-from-background-work">从后台线程投递消息</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#element-wrappers">元素包装器</a><ul>
+<li><a class="reference internal" href="#keys-xtk-keyed-and-xtk-keyed-u64">键（ <code class="docutils literal notranslate"><span class="pre">xtk_keyed</span></code> 与 <code class="docutils literal notranslate"><span class="pre">xtk_keyed_u64</span></code> ）</a></li>
+<li><a class="reference internal" href="#keyboard-filters-xtk-on-keydown-and-xtk-on-keyup">键盘过滤器（ <code class="docutils literal notranslate"><span class="pre">xtk_on_keydown</span></code> 与 <code class="docutils literal notranslate"><span class="pre">xtk_on_keyup</span></code> ）</a></li>
+<li><a class="reference internal" href="#tab-focus-order-xtk-tabstop-xtk-tabindex-xtk-tabnav">Tab 焦点顺序（ <code class="docutils literal notranslate"><span class="pre">xtk_tabstop</span></code> 、 <code class="docutils literal notranslate"><span class="pre">xtk_tabindex</span></code> 、 <code class="docutils literal notranslate"><span class="pre">xtk_tabnav</span></code> ）</a></li>
+<li><a class="reference internal" href="#language-tag-xtk-lang">语言标签（ <code class="docutils literal notranslate"><span class="pre">xtk_lang</span></code> ）</a></li>
+<li><a class="reference internal" href="#drag-and-drop-xtk-dragdrop">拖放（ <code class="docutils literal notranslate"><span class="pre">xtk_dragdrop</span></code> ）</a></li>
+<li><a class="reference internal" href="#accessibility-metadata-xtk-automation">无障碍元数据（ <code class="docutils literal notranslate"><span class="pre">xtk_automation</span></code> ）</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#skipping-unchanged-subtrees">跳过未变化的子树</a><ul>
+<li><a class="reference internal" href="#custom-reusable-components-xtkcomptype">自定义可复用组件（ <code class="docutils literal notranslate"><span class="pre">XtkCompType</span></code> ）</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#declarative-hot-reload">声明式热重载</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>主题外观</h3>
+  <div class="mode-switch" role="group" aria-label="主题外观">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">自动</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">浅色</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">深色</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../sdk.html" title="Previous document">预编译 SDK</a>
+        </li>
+        <li>
+          <a href="layout_and_motion.html" title="Next document">布局、样式与动效</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="declarative-basics">
+<h1>声明式基础<a class="headerlink" href="#declarative-basics" title="链接到此标题。">¶</a></h1>
+<p>Xent 的声明式 API 由三部分组成原生桌面界面：保存状态的普通 C 结构体 <code class="docutils literal notranslate"><span class="pre">Model</span></code> 、根据事件修改状态的 <code class="docutils literal notranslate"><span class="pre">update</span></code> 函数，以及由当前状态描述界面的 <code class="docutils literal notranslate"><span class="pre">view</span></code> 函数。</p>
+<p>包含 <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/fluxent.h&gt;</span></code> （会自动引入 <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk.h&gt;</span></code> ），注册应用所需的控件模块，再将模型与这两个函数传给 <code class="docutils literal notranslate"><span class="pre">flux_run</span></code> 即可。</p>
+<section id="a-minimal-counter">
+<h2>最小计数器示例<a class="headerlink" href="#a-minimal-counter" title="链接到此标题。">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/fluxent.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MSG_INC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MSG_DEC</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MSG_RESET</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Model</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">Model</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">XtkMsg</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Model</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MSG_INC</span><span class="p">:</span><span class="w">   </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MSG_DEC</span><span class="p">:</span><span class="w">   </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">--</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MSG_RESET</span><span class="p">:</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="nf">view</span><span class="p">(</span><span class="n">XtkUi</span><span class="w"> </span><span class="o">*</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Model</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">xtk_column</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">        </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">padding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">}},</span>
+<span class="w">        </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">            </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Counter"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_FONT_SEMI_BOLD</span><span class="p">}),</span>
+<span class="w">            </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_fmt</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Value: %d"</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">}),</span>
+<span class="w">            </span><span class="n">xtk_row</span><span class="p">(</span>
+<span class="w">                </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">                </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">align</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XENT_FLEX_ALIGN_CENTER</span><span class="p">},</span>
+<span class="w">                </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">                    </span><span class="n">xtk_sized</span><span class="p">(</span><span class="n">xtk_button</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"-"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkButtonDesc</span><span class="p">){.</span><span class="n">click</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_DEC</span><span class="p">)}),</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="n">NAN</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">xtk_sized</span><span class="p">(</span><span class="n">xtk_button</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"+"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkButtonDesc</span><span class="p">){</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_ACCENT</span><span class="p">,</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">click</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_INC</span><span class="p">),</span>
+<span class="w">                    </span><span class="p">}),</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="n">NAN</span><span class="p">),</span>
+<span class="w">                    </span><span class="n">xtk_button</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Reset"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkButtonDesc</span><span class="p">){</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_SUBTLE</span><span class="p">,</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">click</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_RESET</span><span class="p">),</span>
+<span class="w">                    </span><span class="p">})</span>
+<span class="w">                </span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">WINAPI</span><span class="w"> </span><span class="nf">WinMain</span><span class="p">(</span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hInst</span><span class="p">,</span><span class="w"> </span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hPrev</span><span class="p">,</span><span class="w"> </span><span class="n">LPSTR</span><span class="w"> </span><span class="n">cmdLine</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">showCmd</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hInst</span><span class="p">;</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hPrev</span><span class="p">;</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">cmdLine</span><span class="p">;</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">showCmd</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">flux_controls_use</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flux_ctrl_container</span><span class="p">);</span>
+<span class="w">    </span><span class="n">flux_controls_use</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flux_ctrl_text</span><span class="p">);</span>
+<span class="w">    </span><span class="n">flux_controls_use</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flux_ctrl_button</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">FluxAppCfg</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">.</span><span class="n">title</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"Counter"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">width</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">height</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">320</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">backdrop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FLUX_BACKDROP_MICA</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">flux_run</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">update</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="how-the-loop-works">
+<h3>主循环工作原理<a class="headerlink" href="#how-the-loop-works" title="链接到此标题。">¶</a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">flux_run</span></code> 创建窗口，调用一次 <code class="docutils literal notranslate"><span class="pre">view(ui,</span> <span class="pre">&amp;model)</span></code> 挂载初始控件树，然后启动 Win32 消息循环。</p></li>
+<li><p>用户操作控件时，控件不会直接触发回调，而是向运行时队列投递一条 <code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code> 消息。</p></li>
+<li><p>到下一帧时，运行时依次取出队列中的消息调用 <code class="docutils literal notranslate"><span class="pre">update(&amp;model,</span> <span class="pre">msg)</span></code> ，随后调用一次 <code class="docutils literal notranslate"><span class="pre">view(ui,</span> <span class="pre">&amp;model)</span></code> ，通过对比更新只修改描述符发生变化的原生控件。</p></li>
+</ol>
+<p>调用 <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_*)</span></code> 按需注册模块可以减小可执行文件体积；原型开发阶段也可以直接调用 <code class="docutils literal notranslate"><span class="pre">flux_controls_all()</span></code> 一次性注册全部内置控件。</p>
+</section>
+</section>
+<section id="messages-and-payloads">
+<h2>消息与载荷<a class="headerlink" href="#messages-and-payloads" title="链接到此标题。">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code> 是定义在 <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_msg.h&gt;</span></code> 中的轻量值结构体：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">XtkMsg</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">tag</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w">  </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">    </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">   </span><span class="o">*</span><span class="n">ptr</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">XtkMsg</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tag</span></code> 为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 表示“未绑定”——将描述符上的 <code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code> 字段保持零初始化即可关闭该事件订阅。应用层的消息枚举请始终从 <code class="docutils literal notranslate"><span class="pre">1</span></code> 开始。</p>
+<p>两个内联辅助函数涵盖了最常见的写法：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_msg(MSG_SAVE)</span></code> —— 设置 <code class="docutils literal notranslate"><span class="pre">.tag</span> <span class="pre">=</span> <span class="pre">MSG_SAVE</span></code> ，其余载荷字段清零。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_msg_i(MSG_REMOVE_ITEM,</span> <span class="pre">index)</span></code> —— 设置 <code class="docutils literal notranslate"><span class="pre">.tag</span></code> 并令 <code class="docutils literal notranslate"><span class="pre">.i</span> <span class="pre">=</span> <span class="pre">index</span></code> 。</p></li>
+</ul>
+<p>需要携带其他静态载荷时，可直接写复合字面量，例如 <code class="docutils literal notranslate"><span class="pre">(XtkMsg){.tag</span> <span class="pre">=</span> <span class="pre">MSG_DET_REORDER,</span> <span class="pre">.d</span> <span class="pre">=</span> <span class="pre">col}</span></code> 。</p>
+<p>事件触发时，控件会复制绑定的 <code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code> ，把事件值写入对应的载荷字段，同时保留你预先填入的其他字段：</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 54.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>载荷字段</p></th>
+<th class="head"><p>C 类型</p></th>
+<th class="head"><p>写入该字段的控件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msg.b</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CheckBox</span></code> （二态）、 <code class="docutils literal notranslate"><span class="pre">RadioButton</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ToggleSwitch</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Expander</span></code> 、 <code class="docutils literal notranslate"><span class="pre">SplitView</span></code> 、 <code class="docutils literal notranslate"><span class="pre">CommandBar</span></code> 、 <code class="docutils literal notranslate"><span class="pre">AppBarToggleButton</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ToggleSplitButton</span></code> （ <code class="docutils literal notranslate"><span class="pre">.toggle</span></code> ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msg.i</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ListView</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ComboBox</span></code> （ <code class="docutils literal notranslate"><span class="pre">.select</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">TabView</span></code> （ <code class="docutils literal notranslate"><span class="pre">.select</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.close</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">NavigationView</span></code> 、 <code class="docutils literal notranslate"><span class="pre">RadioButtons</span></code> 、 <code class="docutils literal notranslate"><span class="pre">BreadcrumbBar</span></code> 、 <code class="docutils literal notranslate"><span class="pre">SelectorBar</span></code> 、 <code class="docutils literal notranslate"><span class="pre">DatePicker</span></code> 、 <code class="docutils literal notranslate"><span class="pre">TimePicker</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ContentDialog</span></code> 、 <code class="docutils literal notranslate"><span class="pre">TeachingTip</span></code> （ <code class="docutils literal notranslate"><span class="pre">.close</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">CheckBox</span></code> （三态 <code class="docutils literal notranslate"><span class="pre">.change_state</span></code> ）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msg.f</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Slider</span></code> （ <code class="docutils literal notranslate"><span class="pre">.change</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">ColItem</span></code> （ <code class="docutils literal notranslate"><span class="pre">.resize</span></code> ）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msg.d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NumberBox</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ScrollBar</span></code> 、 <code class="docutils literal notranslate"><span class="pre">RatingControl</span></code> （同时把星级整数写入 <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> ）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msg.ptr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">const</span> <span class="pre">*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TextBox</span></code> 、 <code class="docutils literal notranslate"><span class="pre">PasswordBox</span></code> 、 <code class="docutils literal notranslate"><span class="pre">AutoSuggestBox</span></code> （ <code class="docutils literal notranslate"><span class="pre">.on_text</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.query</span></code> ）、可编辑 <code class="docutils literal notranslate"><span class="pre">ComboBox</span></code> （ <code class="docutils literal notranslate"><span class="pre">.submit</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">xtk_dragdrop</span></code> （ <code class="docutils literal notranslate"><span class="pre">.drop_text</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.drop_files</span></code> ）</p></td>
+</tr>
+<tr class="row-odd"><td><p>组合字段</p></td>
+<td><p>混合类型</p></td>
+<td><p>区间 <code class="docutils literal notranslate"><span class="pre">Slider</span></code> 将起点写入 <code class="docutils literal notranslate"><span class="pre">msg.f</span></code> 、终点写入 <code class="docutils literal notranslate"><span class="pre">msg.d</span></code> ； <code class="docutils literal notranslate"><span class="pre">TabView</span></code> （ <code class="docutils literal notranslate"><span class="pre">.move</span></code> ）将 <code class="docutils literal notranslate"><span class="pre">from</span></code> 写入 <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> 、 <code class="docutils literal notranslate"><span class="pre">to</span></code> 写入 <code class="docutils literal notranslate"><span class="pre">msg.d</span></code> ； <code class="docutils literal notranslate"><span class="pre">TreeView</span></code> （ <code class="docutils literal notranslate"><span class="pre">.select</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.expand</span></code> ）与 <code class="docutils literal notranslate"><span class="pre">CalendarView</span></code> 将索引或日期写入 <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> 、状态写入 <code class="docutils literal notranslate"><span class="pre">msg.b</span></code> ； <code class="docutils literal notranslate"><span class="pre">xtk_scroll</span></code> 将 <code class="docutils literal notranslate"><span class="pre">y</span></code> 写入 <code class="docutils literal notranslate"><span class="pre">msg.f</span></code> 、 <code class="docutils literal notranslate"><span class="pre">max_y</span></code> 写入 <code class="docutils literal notranslate"><span class="pre">msg.d</span></code> 、是否触底写入 <code class="docutils literal notranslate"><span class="pre">msg.b</span></code> 。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><code class="docutils literal notranslate"><span class="pre">msg.ptr</span></code> 传入的字符串指针仅在本次 <code class="docutils literal notranslate"><span class="pre">update()</span></code> 调用期间有效。如需长期保留，请用 <code class="docutils literal notranslate"><span class="pre">strdup</span></code> 或 <code class="docutils literal notranslate"><span class="pre">snprintf</span></code> 复制到 <code class="docutils literal notranslate"><span class="pre">Model</span></code> 中。</p>
+</div>
+</section>
+<section id="per-frame-strings-and-dynamic-children">
+<h2>帧内字符串与动态子节点<a class="headerlink" href="#per-frame-strings-and-dynamic-children" title="链接到此标题。">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">XtkUi</span></code> 自带每帧开始时重置的快速内存池（arena），可在 <code class="docutils literal notranslate"><span class="pre">view()</span></code> 内格式化文本或构造变长子节点列表，无需手动 <code class="docutils literal notranslate"><span class="pre">free()</span></code> ：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_fmt(ui,</span> <span class="pre">&quot;Items:</span> <span class="pre">%d</span> <span class="pre">(%.1f%%)&quot;,</span> <span class="pre">count,</span> <span class="pre">pct)</span></code> —— 在帧内存池中分配的 <code class="docutils literal notranslate"><span class="pre">printf</span></code> 风格格式化字符串。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_strdup(ui,</span> <span class="pre">temp_buf)</span></code> —— 把栈上或临时的 C 字符串复制到帧内存池。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_kids(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> —— 在栈上构造以哨兵结尾的 <code class="docutils literal notranslate"><span class="pre">XtkEl</span> <span class="pre">*[]</span></code> 子节点数组。其中的 <code class="docutils literal notranslate"><span class="pre">NULL</span></code> 项会自动跳过，因此可以直接用 <code class="docutils literal notranslate"><span class="pre">cond</span> <span class="pre">?</span> <span class="pre">xtk_text(...)</span> <span class="pre">:</span> <span class="pre">NULL</span></code> 编写条件界面。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_children_alloc(ui,</span> <span class="pre">count)</span></code> —— 在帧内存池中分配 <code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">+</span> <span class="pre">1</span></code> 个 <code class="docutils literal notranslate"><span class="pre">XtkEl</span> <span class="pre">*</span></code> 槽位，并将 <code class="docutils literal notranslate"><span class="pre">slots[count]</span></code> 预先设为 <code class="docutils literal notranslate"><span class="pre">XTK_END</span></code> ：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">**</span><span class="n">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_children_alloc</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">item_count</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">item_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_keyed_u64</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">}),</span>
+<span class="w">        </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">id</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">return</span><span class="w"> </span><span class="n">xtk_column</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">},</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
+</pre></div>
+</div>
+<section id="posting-messages-from-background-work">
+<h3>从后台线程投递消息<a class="headerlink" href="#posting-messages-from-background-work" title="链接到此标题。">¶</a></h3>
+<p>持有 <code class="docutils literal notranslate"><span class="pre">FluxApp</span> <span class="pre">*</span></code> （可在 <code class="docutils literal notranslate"><span class="pre">FluxAppCfg.on_start</span></code> 中获取）时，可从工作线程、定时器或窗口回调中调用 <code class="docutils literal notranslate"><span class="pre">flux_app_post(app,</span> <span class="pre">msg)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">flux_app_poststring(app,</span> <span class="pre">msg,</span> <span class="pre">text,</span> <span class="pre">len)</span></code> 推送更新。这两个函数都是线程安全的，会唤醒 UI 循环并在窗口线程上执行 <code class="docutils literal notranslate"><span class="pre">update()</span></code> 。</p>
+</section>
+</section>
+<section id="element-wrappers">
+<h2>元素包装器<a class="headerlink" href="#element-wrappers" title="链接到此标题。">¶</a></h2>
+<p>所有 <code class="docutils literal notranslate"><span class="pre">xtk_*</span></code> 控件构造函数都返回 <code class="docutils literal notranslate"><span class="pre">XtkEl</span> <span class="pre">*</span></code> 。你可以对任意 <code class="docutils literal notranslate"><span class="pre">XtkEl</span> <span class="pre">*</span></code> 套一层包装函数，附加键、键盘过滤器、Tab 顺序、语言区域、拖放或无障碍元数据。</p>
+<section id="keys-xtk-keyed-and-xtk-keyed-u64">
+<h3>键（ <code class="docutils literal notranslate"><span class="pre">xtk_keyed</span></code> 与 <code class="docutils literal notranslate"><span class="pre">xtk_keyed_u64</span></code> ）<a class="headerlink" href="#keys-xtk-keyed-and-xtk-keyed-u64" title="链接到此标题。">¶</a></h3>
+<p>默认情况下，同级元素跨帧对比时按位置和控件类型匹配。当列表项可能插入、删除或重排时，请附加稳定的键，使控件保留焦点、选中态和过渡动画：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">by_str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_keyed</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_fmt</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"bar-%d"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">),</span><span class="w"> </span><span class="n">el</span><span class="p">);</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">by_id</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_keyed_u64</span><span class="p">(</span><span class="n">el</span><span class="p">,</span><span class="w"> </span><span class="n">item</span><span class="o">-&gt;</span><span class="n">id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>同一父节点下的所有同级元素必须要么全部带键，要么全部不带键，且同级之间的键必须唯一。</p>
+</section>
+<section id="keyboard-filters-xtk-on-keydown-and-xtk-on-keyup">
+<h3>键盘过滤器（ <code class="docutils literal notranslate"><span class="pre">xtk_on_keydown</span></code> 与 <code class="docutils literal notranslate"><span class="pre">xtk_on_keyup</span></code> ）<a class="headerlink" href="#keyboard-filters-xtk-on-keydown-and-xtk-on-keyup" title="链接到此标题。">¶</a></h3>
+<p>附加按键过滤器可拦截焦点控件或容器子树内的按键事件（事件从目标控件向祖先节点冒泡）：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">editor_keys</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">XtkKeyEvent</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">ev</span><span class="p">,</span><span class="w"> </span><span class="n">XtkMsg</span><span class="w"> </span><span class="o">*</span><span class="n">out_msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">ctx</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ev</span><span class="o">-&gt;</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XTK_KEY_CODE_S</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">ev</span><span class="o">-&gt;</span><span class="n">mods</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">XTK_KEY_MOD_CTRL</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">out_msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_SAVE</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ev</span><span class="o">-&gt;</span><span class="n">code</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XTK_KEY_CODE_ESCAPE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">out_msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_CANCEL</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_on_keydown</span><span class="p">(</span>
+<span class="w">    </span><span class="n">xtk_textbox</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Write here..."</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextBoxDesc</span><span class="p">){.</span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">draft</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">change</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_EDIT</span><span class="p">)}),</span>
+<span class="w">    </span><span class="n">editor_keys</span><span class="p">,</span>
+<span class="w">    </span><span class="nb">NULL</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ev-&gt;code</span></code> 为 <code class="docutils literal notranslate"><span class="pre">XtkKeyCode</span></code> （如 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_CODE_ENTER</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_CODE_ESCAPE</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_CODE_A</span></code> – <code class="docutils literal notranslate"><span class="pre">Z</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_CODE_F1</span></code> – <code class="docutils literal notranslate"><span class="pre">F12</span></code> 、方向键等）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ev-&gt;mods</span></code> 为 <code class="docutils literal notranslate"><span class="pre">XtkKeyMod</span></code> 位掩码（ <code class="docutils literal notranslate"><span class="pre">XTK_KEY_MOD_SHIFT</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_MOD_CTRL</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_MOD_ALT</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_MOD_META</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_KEY_MOD_REPEAT</span></code> ）。</p></li>
+<li><p>向 <code class="docutils literal notranslate"><span class="pre">out_msg-&gt;tag</span></code> 写入非零值会将该消息投递给 <code class="docutils literal notranslate"><span class="pre">update()</span></code> 。</p></li>
+<li><p>返回 <code class="docutils literal notranslate"><span class="pre">true</span></code> 表示消费该按键，停止继续冒泡，并阻止控件默认的按键处理。</p></li>
+</ul>
+</section>
+<section id="tab-focus-order-xtk-tabstop-xtk-tabindex-xtk-tabnav">
+<h3>Tab 焦点顺序（ <code class="docutils literal notranslate"><span class="pre">xtk_tabstop</span></code> 、 <code class="docutils literal notranslate"><span class="pre">xtk_tabindex</span></code> 、 <code class="docutils literal notranslate"><span class="pre">xtk_tabnav</span></code> ）<a class="headerlink" href="#tab-focus-order-xtk-tabstop-xtk-tabindex-xtk-tabnav" title="链接到此标题。">¶</a></h3>
+<p>控制元素与焦点组之间的键盘 Tab 停靠与遍历顺序：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">skip_me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_tabstop</span><span class="p">(</span><span class="n">xtk_button</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Auxiliary"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkButtonDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">}),</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">first</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_tabindex</span><span class="p">(</span><span class="n">xtk_textbox</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Username"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextBoxDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">}),</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">toolbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_tabnav</span><span class="p">(</span>
+<span class="w">    </span><span class="n">xtk_row</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span><span class="n">btn_a</span><span class="p">,</span><span class="w"> </span><span class="n">btn_b</span><span class="p">,</span><span class="w"> </span><span class="n">btn_c</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">XTK_TAB_NAV_ONCE</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>容器上的 <code class="docutils literal notranslate"><span class="pre">XtkTabNav</span></code> 支持三种模式：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">XTK_TAB_NAV_LOCAL</span></code> （默认）—— Tab 按顺序访问容器内每个可聚焦子节点，随后离开容器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XTK_TAB_NAV_CYCLE</span></code> —— Tab 在容器内部循环跳转，不离开容器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XTK_TAB_NAV_ONCE</span></code> —— Tab 只进入容器一次，再按 Tab 直接跳过整个容器。</p></li>
+</ul>
+</section>
+<section id="language-tag-xtk-lang">
+<h3>语言标签（ <code class="docutils literal notranslate"><span class="pre">xtk_lang</span></code> ）<a class="headerlink" href="#language-tag-xtk-lang" title="链接到此标题。">¶</a></h3>
+<p>用 <code class="docutils literal notranslate"><span class="pre">xtk_lang(ui,</span> <span class="pre">el,</span> <span class="pre">&quot;ja&quot;)</span></code> 为元素设置 BCP-47 语言标签。该标签会沿整棵子树向下继承，使 DirectWrite 选用对应语种的 CJK 字形，并让 UI Automation 上报匹配的语言区域：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">ja_card</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_lang</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="n">xtk_card</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"日本語のテキスト描画"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">})</span>
+<span class="w">    </span><span class="p">)),</span>
+<span class="w">    </span><span class="s">"ja"</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="drag-and-drop-xtk-dragdrop">
+<h3>拖放（ <code class="docutils literal notranslate"><span class="pre">xtk_dragdrop</span></code> ）<a class="headerlink" href="#drag-and-drop-xtk-dragdrop" title="链接到此标题。">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">xtk_dragdrop</span></code> 将单个子元素包装在一个容器中（需注册 <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_container)</span></code> ），可作为 OLE 放置目标、拖动源，或同时兼具两者：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">drop_zone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_dragdrop</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkDragDropDesc</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">drop</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_DROP_COPY</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">hover</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_DD_HOVER</span><span class="p">),</span>
+<span class="w">        </span><span class="p">.</span><span class="n">drop_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_DD_FILES</span><span class="p">),</span>
+<span class="w">        </span><span class="p">.</span><span class="n">drop_text</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_DD_TEXT</span><span class="p">),</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">xtk_card</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">padding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">}},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">hovering</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Release to drop"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"Drop files or text here"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">})</span>
+<span class="w">    </span><span class="p">))</span>
+<span class="p">);</span>
+
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">drag_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_dragdrop</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkDragDropDesc</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">drag_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Snippet from Xent"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">dragged</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_DD_DONE</span><span class="p">),</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">xtk_card</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Drag me into another app"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">})</span>
+<span class="w">    </span><span class="p">))</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.drop</span></code> 设置接受的 <code class="docutils literal notranslate"><span class="pre">XtkDropOperation</span></code> （ <code class="docutils literal notranslate"><span class="pre">XTK_DROP_NONE</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_DROP_COPY</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_DROP_MOVE</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_DROP_LINK</span></code> ）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.hover</span></code> 在拖入时投递 <code class="docutils literal notranslate"><span class="pre">msg.b</span> <span class="pre">=</span> <span class="pre">true</span></code> ，拖离时投递 <code class="docutils literal notranslate"><span class="pre">false</span></code> 。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.drop_files</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">msg.ptr</span></code> 投递以换行分隔的 UTF-8 文件路径； <code class="docutils literal notranslate"><span class="pre">.drop_text</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">msg.ptr</span></code> 投递 UTF-8 文本。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.drag_text</span></code> / <code class="docutils literal notranslate"><span class="pre">.drag_files</span></code> 将元素设为拖动源；拖动结束时， <code class="docutils literal notranslate"><span class="pre">.dragged</span></code> 会把最终执行的 <code class="docutils literal notranslate"><span class="pre">XtkDropOperation</span></code> 写入 <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> 投递。</p></li>
+</ul>
+</section>
+<section id="accessibility-metadata-xtk-automation">
+<h3>无障碍元数据（ <code class="docutils literal notranslate"><span class="pre">xtk_automation</span></code> ）<a class="headerlink" href="#accessibility-metadata-xtk-automation" title="链接到此标题。">¶</a></h3>
+<p>标准控件会自动向 Windows UI Automation 暴露名称、角色和状态。当元素没有可见文本（例如纯图标按钮），或需要设置地标、实时区域播报及校验状态供屏幕阅读器朗读时，可使用 <code class="docutils literal notranslate"><span class="pre">xtk_automation</span></code> ：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">mail_btn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_automation</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="n">xtk_button</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkButtonDesc</span><span class="p">){.</span><span class="n">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mail"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">click</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_MAIL</span><span class="p">)}),</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkAutomation</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">name</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">"Compose mail"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">id</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="s">"ComposeMailButton"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">accelerator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ctrl+N"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>常用的 <code class="docutils literal notranslate"><span class="pre">XtkAutomation</span></code> 字段包括 <code class="docutils literal notranslate"><span class="pre">.name</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.id</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.help</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.description</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.accelerator</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.access_key</span></code> 、 <code class="docutils literal notranslate"><span class="pre">.landmark</span></code> （ <code class="docutils literal notranslate"><span class="pre">XTK_LANDMARK_MAIN</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_LANDMARK_NAVIGATION</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_LANDMARK_SEARCH</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_LANDMARK_FORM</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">.live</span></code> （ <code class="docutils literal notranslate"><span class="pre">XTK_LIVE_POLITE</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_LIVE_ASSERTIVE</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">.heading</span></code> （ <code class="docutils literal notranslate"><span class="pre">XTK_HEADING_LEVEL1</span></code> – <code class="docutils literal notranslate"><span class="pre">9</span></code> ）、 <code class="docutils literal notranslate"><span class="pre">.required</span></code> 和 <code class="docutils literal notranslate"><span class="pre">.invalid</span></code> 。</p>
+</section>
+</section>
+<section id="skipping-unchanged-subtrees">
+<h2>跳过未变化的子树<a class="headerlink" href="#skipping-unchanged-subtrees" title="链接到此标题。">¶</a></h2>
+<p>在包含数百个控件的复杂页面中，可以跳过输入未发生变化的子树重建。每个区域都接收一个非零的 <code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">id</span></code> ，且在当前窗口的活动区域内必须唯一：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_static_region(ui,</span> <span class="pre">id,</span> <span class="pre">build_fn,</span> <span class="pre">ctx)</span></code> —— 仅在首帧调用 <code class="docutils literal notranslate"><span class="pre">build_fn(ui,</span> <span class="pre">ctx)</span></code> ，之后始终复用已挂载的子树。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_memo_region(ui,</span> <span class="pre">id,</span> <span class="pre">revision,</span> <span class="pre">build_fn,</span> <span class="pre">ctx)</span></code> —— 只要 <code class="docutils literal notranslate"><span class="pre">revision</span></code> 与上一帧相同就跳过 <code class="docutils literal notranslate"><span class="pre">build_fn</span></code> 。对应那部分状态变化时，将 <code class="docutils literal notranslate"><span class="pre">Model</span></code> 中的版本号加一即可。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_sub_region(ui,</span> <span class="pre">id,</span> <span class="pre">build_fn,</span> <span class="pre">ctx)</span></code> —— 一直跳过 <code class="docutils literal notranslate"><span class="pre">build_fn</span></code> ，直到显式调用 <code class="docutils literal notranslate"><span class="pre">xtk_region_invalidate(rt,</span> <span class="pre">id)</span></code> 标记为失效。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="nf">build_sidebar</span><span class="p">(</span><span class="n">XtkUi</span><span class="w"> </span><span class="o">*</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Model</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">xtk_column</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">workspace_name</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_FONT_SEMI_BOLD</span><span class="p">})</span>
+<span class="w">    </span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">sidebar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_memo_region</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sidebar_rev</span><span class="p">,</span><span class="w"> </span><span class="n">build_sidebar</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">m</span><span class="p">);</span>
+</pre></div>
+</div>
+<section id="custom-reusable-components-xtkcomptype">
+<h3>自定义可复用组件（ <code class="docutils literal notranslate"><span class="pre">XtkCompType</span></code> ）<a class="headerlink" href="#custom-reusable-components-xtkcomptype" title="链接到此标题。">¶</a></h3>
+<p>需要用强类型属性封装带状态的自定义控件时（定义在 <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_component.h&gt;</span></code> ），可定义一个 <code class="docutils literal notranslate"><span class="pre">XtkCompType</span></code> ，令其 <code class="docutils literal notranslate"><span class="pre">control-&gt;id</span></code> 不小于 <code class="docutils literal notranslate"><span class="pre">XTK_CTRL_ID_COMPONENT_BASE</span></code> （ <code class="docutils literal notranslate"><span class="pre">0x80000000u</span></code> ），在 <code class="docutils literal notranslate"><span class="pre">FluxAppCfg.on_start</span></code> 中注册到宿主，并在 <code class="docutils literal notranslate"><span class="pre">view()</span></code> 里通过 <code class="docutils literal notranslate"><span class="pre">xtk_component</span></code> 实例化：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_host.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtk/xtk_component.h&gt;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">on_start</span><span class="p">(</span><span class="n">FluxApp</span><span class="w"> </span><span class="o">*</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">user</span><span class="p">;</span>
+<span class="w">    </span><span class="n">flux_host_registercomp</span><span class="p">(</span><span class="n">flux_app_host</span><span class="p">(</span><span class="n">app</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">kSparklineComp</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Inside view():</span>
+<span class="n">SparklineProps</span><span class="w"> </span><span class="n">props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{.</span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">cpu_history</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">};</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">chart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_component</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">kSparklineComp</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">props</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">XtkCompOps</span></code> 提供事务式生命周期钩子（ <code class="docutils literal notranslate"><span class="pre">prepare_mount</span></code> 、 <code class="docutils literal notranslate"><span class="pre">commit_mount</span></code> 、 <code class="docutils literal notranslate"><span class="pre">prepare_update</span></code> 、 <code class="docutils literal notranslate"><span class="pre">commit_update</span></code> 、 <code class="docutils literal notranslate"><span class="pre">abort</span></code> 、 <code class="docutils literal notranslate"><span class="pre">event</span></code> 和 <code class="docutils literal notranslate"><span class="pre">unmount</span></code> ），让组件状态与内置控件在同一事务中原子更新。</p>
+</section>
+</section>
+<section id="declarative-hot-reload">
+<h2>声明式热重载<a class="headerlink" href="#declarative-hot-reload" title="链接到此标题。">¶</a></h2>
+<p>开发阶段可以把 <code class="docutils literal notranslate"><span class="pre">update</span></code> 和 <code class="docutils literal notranslate"><span class="pre">view</span></code> 编译成可重载的 DLL，由轻量宿主可执行文件在代码修改期间保持 <code class="docutils literal notranslate"><span class="pre">Model</span></code> 和窗口存活。</p>
+<p>在视图模块（编译为 <code class="docutils literal notranslate"><span class="pre">my_app_view.dll</span></code> ）中，使用 <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_hot.h&gt;</span></code> 里的 <code class="docutils literal notranslate"><span class="pre">XTK_HOT_MODULE</span></code> 导出模块描述符：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/fluxent.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtk/xtk_hot.h&gt;</span>
+
+<span class="cp">#define MODEL_VERSION 1u</span>
+
+<span class="n">XTK_HOT_MODULE</span><span class="p">(</span><span class="n">Model</span><span class="p">,</span><span class="w"> </span><span class="n">MODEL_VERSION</span><span class="p">,</span><span class="w"> </span><span class="n">XTK_HOT_UNLOADABLE</span><span class="p">,</span><span class="w"> </span><span class="n">update</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>每次修改 <code class="docutils literal notranslate"><span class="pre">Model</span></code> 字段时请递增 <code class="docutils literal notranslate"><span class="pre">MODEL_VERSION</span></code> ；一旦 <code class="docutils literal notranslate"><span class="pre">sizeof(Model)</span></code> 、 <code class="docutils literal notranslate"><span class="pre">alignof(Model)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">MODEL_VERSION</span></code> 与运行中的宿主不一致，加载器会在控制台输出提示并继续运行旧 DLL，避免破坏内存。</p></li>
+<li><p>如果 <code class="docutils literal notranslate"><span class="pre">Model</span></code> 未持有指向 DLL 映像内部的函数指针或静态字符串指针，可传入 <code class="docutils literal notranslate"><span class="pre">XTK_HOT_UNLOADABLE</span></code> 卸载旧模块（传 <code class="docutils literal notranslate"><span class="pre">0u</span></code> 则保留旧 DLL 映射）。</p></li>
+<li><p>如果模块定义了自定义 <code class="docutils literal notranslate"><span class="pre">XtkCompType</span></code> ，请改用 <code class="docutils literal notranslate"><span class="pre">XTK_HOT_MODULE_COMPS(Model,</span> <span class="pre">MODEL_VERSION,</span> <span class="pre">flags,</span> <span class="pre">update,</span> <span class="pre">view,</span> <span class="pre">comps,</span> <span class="pre">comp_count)</span></code> 导出，以便重载时自动重新挂载存活的组件实例。</p></li>
+<li><p>若还需要 <code class="docutils literal notranslate"><span class="pre">.on_load</span></code> （通过 <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">*host</span></code> 接收 <code class="docutils literal notranslate"><span class="pre">FluxApp</span> <span class="pre">*</span></code> ）或 <code class="docutils literal notranslate"><span class="pre">.on_unload</span></code> 钩子来重建模块级全局变量，请使用 <code class="docutils literal notranslate"><span class="pre">XTK_HOT_EXPORT_MODULE</span></code> 。</p></li>
+</ul>
+<p>在宿主可执行文件中包含 <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/flux_hot.h&gt;</span></code> （链接 <code class="docutils literal notranslate"><span class="pre">xent_dev</span></code> 时可用）并调用 <code class="docutils literal notranslate"><span class="pre">flux_run_hot</span></code> ：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_hot.h&gt;</span>
+
+<span class="n">FluxAppCfg</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{.</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"My App"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">960</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">backdrop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FLUX_BACKDROP_MICA</span><span class="p">};</span>
+<span class="n">FluxHotCfg</span><span class="w"> </span><span class="n">hot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">module</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"my_app_view.dll"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">watch</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"C:/path/to/my_app/src"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"C:/path/to/my_app"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"xmake build -y my_app_view"</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="k">return</span><span class="w"> </span><span class="n">flux_run_hot</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hot</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">model</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>也可以在任意线程中通过代码调用 <code class="docutils literal notranslate"><span class="pre">flux_hot_reload()</span></code> 手动触发重载（例如绑定到快捷键）。完整的 <code class="docutils literal notranslate"><span class="pre">--hot=y</span></code> Xmake 目标配置见 <a class="reference internal" href="../guides/hot_reload.html"><span class="doc">热重载</span></a> 。</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../sdk.html" title="Previous document">预编译 SDK</a>
+        </li>
+        <li>
+          <a href="layout_and_motion.html" title="Next document">布局、样式与动效</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../_sources/declarative/basics.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

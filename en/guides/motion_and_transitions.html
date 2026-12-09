@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Motion &amp; Transitions &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../_static/xent.css?v=670118c6" />
+    <script src="../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Keyboard, Focus &amp; Accessibility" href="keyboard_and_focus.html" />
+    <link rel="prev" title="Window &amp; Themes" href="window_and_themes.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/basics.html">Declarative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/layout_and_motion.html">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/components/index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/basics.html">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/components/index.html">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background_threads.html">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">Motion &amp; Transitions</a><ul>
+<li><a class="reference internal" href="#implicit-property-transitions">1. Implicit Property Transitions</a></li>
+<li><a class="reference internal" href="#enter-exit-theme-transitions">2. Enter &amp; Exit Theme Transitions</a></li>
+<li><a class="reference internal" href="#page-transitions-frame">3. Page Transitions (<code class="docutils literal notranslate"><span class="pre">Frame</span></code>)</a></li>
+<li><a class="reference internal" href="#connected-animations">4. Connected Animations</a></li>
+<li><a class="reference internal" href="#respecting-system-reduced-motion">Respecting System Reduced Motion</a></li>
+<li><a class="reference internal" href="#where-to-write-it">Where to Write It</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="window_and_themes.html" title="Previous document">Window &amp; Themes</a>
+        </li>
+        <li>
+          <a href="keyboard_and_focus.html" title="Next document">Keyboard, Focus &amp; Accessibility</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="motion-transitions">
+<h1>Motion &amp; Transitions<a class="headerlink" href="#motion-transitions" title="Link to this heading">¶</a></h1>
+<p>Xent provides four kinds of native animations so UI state changes and page
+switches feel smooth without manual frame timers.</p>
+<section id="implicit-property-transitions">
+<h2>1. Implicit Property Transitions<a class="headerlink" href="#implicit-property-transitions" title="Link to this heading">¶</a></h2>
+<p>When you animate a visual property—opacity, translation, scale, rotation,
+background color, border color, or corner radius—changing that property from one
+value to another tweens smoothly over the duration you choose instead of jumping
+in a single frame.</p>
+<p>Good fits: expanding cards, hover/selection highlights, sliding drawers, and
+toggling visual states.</p>
+</section>
+<section id="enter-exit-theme-transitions">
+<h2>2. Enter &amp; Exit Theme Transitions<a class="headerlink" href="#enter-exit-theme-transitions" title="Link to this heading">¶</a></h2>
+<p>Theme transitions play automatically when an element mounts into or unmounts
+from the UI tree:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ENTRANCE</span></code> — Subtle slide-and-fade when a section appears.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ADD_DELETE</span></code> / <code class="docutils literal notranslate"><span class="pre">REORDER</span></code> — List or grid items entering, leaving, or
+shifting position.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CONTENT</span></code> — Swapping content inside an existing container.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POPUP</span></code> — Floating surfaces and overlays.</p></li>
+</ul>
+</section>
+<section id="page-transitions-frame">
+<h2>3. Page Transitions (<code class="docutils literal notranslate"><span class="pre">Frame</span></code>)<a class="headerlink" href="#page-transitions-frame" title="Link to this heading">¶</a></h2>
+<p>Wrap your active route or <code class="docutils literal notranslate"><span class="pre">NavigationView</span></code> page inside a <code class="docutils literal notranslate"><span class="pre">Frame</span></code> control and
+give each route an integer <code class="docutils literal notranslate"><span class="pre">page_key</span></code>. Whenever <code class="docutils literal notranslate"><span class="pre">page_key</span></code> changes,
+<code class="docutils literal notranslate"><span class="pre">Frame</span></code> animates between the outgoing and incoming pages:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ENTRANCE</span></code> — Default fade-and-rise for top-level navigation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SLIDE_RIGHT</span></code> / <code class="docutils literal notranslate"><span class="pre">SLIDE_LEFT</span></code> — Lateral slide for sibling tabs or top nav
+items (reverses automatically when <code class="docutils literal notranslate"><span class="pre">is_back</span></code> is true).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DRILL_IN</span></code> — Zoom-in for master-to-detail navigation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SUPPRESS</span></code> — Instant switch with no animation.</p></li>
+</ul>
+</section>
+<section id="connected-animations">
+<h2>4. Connected Animations<a class="headerlink" href="#connected-animations" title="Link to this heading">¶</a></h2>
+<p>Tag an element on Page A (for example, an album thumbnail) and an element on
+Page B (the full header banner) with the same string key, such as
+<code class="docutils literal notranslate"><span class="pre">&quot;album-cover&quot;</span></code>. When navigating from Page A to Page B, the visual flies
+smoothly from the source bounds to the destination bounds:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GRAVITY</span></code> — Natural arc with slight dip (recommended for cards and media).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DIRECT</span></code> — Straight line between source and destination.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BASIC</span></code> — Cross-fade and scale.</p></li>
+</ul>
+</section>
+<section id="respecting-system-reduced-motion">
+<h2>Respecting System Reduced Motion<a class="headerlink" href="#respecting-system-reduced-motion" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fluxent</span></code> checks the Windows <em>“Animation effects”</em> accessibility setting
+automatically. When the user turns OS animations off, transitions skip
+interpolation and snap directly to their target state. You can check or override
+this setting in code via <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/flux_theme.h&gt;</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_theme.h&gt;</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_animations_enabled</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="where-to-write-it">
+<h2>Where to Write It<a class="headerlink" href="#where-to-write-it" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Declarative</strong>: Attach <code class="docutils literal notranslate"><span class="pre">xtk_style</span></code>, <code class="docutils literal notranslate"><span class="pre">xtk_motion</span></code>, and <code class="docutils literal notranslate"><span class="pre">xtk_connected</span></code> in
+<a class="reference internal" href="../declarative/layout_and_motion.html"><span class="doc">Layout, Styling &amp; Motion</span></a>, and wrap pages with
+<a class="reference internal" href="../declarative/components/frame.html"><span class="doc">Frame</span></a>.</p></li>
+<li><p><strong>Imperative</strong>: Configure <code class="docutils literal notranslate"><span class="pre">flux_motion_*</span></code> in
+<a class="reference internal" href="../imperative/transactions_and_events.html"><span class="doc">Transactions, Props &amp; Events</span></a>, and use
+<a class="reference internal" href="../imperative/components/frame.html"><span class="doc">Frame</span></a> for page transitions.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="window_and_themes.html" title="Previous document">Window &amp; Themes</a>
+        </li>
+        <li>
+          <a href="keyboard_and_focus.html" title="Next document">Keyboard, Focus &amp; Accessibility</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../_sources/guides/motion_and_transitions.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

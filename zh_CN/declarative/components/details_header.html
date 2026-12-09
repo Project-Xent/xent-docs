@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>明细表头 &#8212; Xent 0.4.3 文档</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/xent.css?v=670118c6" />
+    <script src="../../_static/documentation_options.js?v=6f173343"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="TreeView" href="tree_view.html" />
+    <link rel="prev" title="GridView 与 ItemsView" href="grid_and_items_view.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">用 C23 编写的原生跨平台 UI。</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">快速搜索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="提交" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>目录</h3>
+<p class="caption" role="heading"><span class="caption-text">开始上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sdk.html">预编译 SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">声明式</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../basics.html">声明式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../layout_and_motion.html">布局、样式与动效</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">声明式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">命令式</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../imperative/basics.html">命令式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../imperative/transactions_and_events.html">事务、属性与事件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../imperative/components/index.html">命令式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/window_and_themes.html">窗口与主题材质</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/motion_and_transitions.html">动画与页面转场</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/keyboard_and_focus.html">键盘、焦点与无障碍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/localization_and_rtl.html">多语言与从右到左（RTL）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/files_clipboard_dnd.html">文件对话框、剪贴板与拖放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/tray_taskbar_notifications.html">系统托盘、任务栏与通知</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/background_threads.html">后台线程与异步回传</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/hot_reload.html">热重载</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">打包发布</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/release_build.html">编译发布版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/icon_and_dpi.html">应用图标与高分屏设置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考资料</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">C API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../bindings.html">其他语言绑定</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>本页内容</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">明细表头</a><ul>
+<li><a class="reference internal" href="#basic-usage">基本用法</a></li>
+<li><a class="reference internal" href="#common-patterns">常见写法</a><ul>
+<li><a class="reference internal" href="#attaching-to-xtk-list-and-handling-resize-reorder">挂载到 <code class="docutils literal notranslate"><span class="pre">xtk_list</span></code> 并处理调宽与重排</a></li>
+<li><a class="reference internal" href="#horizontal-scroll-synchronization-with-virtualized-lists">与虚拟化列表的横向同步滚动</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#descriptor-fields">描述符字段</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>主题外观</h3>
+  <div class="mode-switch" role="group" aria-label="主题外观">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">自动</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">浅色</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">深色</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="grid_and_items_view.html" title="Previous document">GridView 与 ItemsView</a>
+        </li>
+        <li>
+          <a href="tree_view.html" title="Next document">TreeView</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="details-header">
+<h1>明细表头<a class="headerlink" href="#details-header" title="链接到此标题。">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">xtk_colheader</span></code> 与 <code class="docutils literal notranslate"><span class="pre">xtk_colitem</span></code> 用于构建文件资源管理器风格的表格列头栏，支持点击排序、拖动分隔线调宽、双击自适应列宽以及拖拽调整列顺序——使用前请注册 <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_colheader)</span></code> （挂载到 <code class="docutils literal notranslate"><span class="pre">xtk_list</span></code> 时还需注册 <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_list)</span></code> ）。</p>
+<section id="basic-usage">
+<h2>基本用法<a class="headerlink" href="#basic-usage" title="链接到此标题。">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="nf">table_header</span><span class="p">(</span><span class="n">XtkUi</span><span class="w"> </span><span class="o">*</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">Model</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">XtkEl</span><span class="w"> </span><span class="o">**</span><span class="n">cols</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_children_alloc</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">COL_COUNT</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">COL_COUNT</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">col_order</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">XtkSortDirection</span><span class="w"> </span><span class="n">sort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sort_col</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">col</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">XTK_SORT_NONE</span>
+<span class="w">            </span><span class="o">:</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sort_desc</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">XTK_SORT_DESCENDING</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">XTK_SORT_ASCENDING</span><span class="p">;</span>
+<span class="w">        </span><span class="n">cols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_colitem</span><span class="p">(</span>
+<span class="w">            </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">            </span><span class="n">kHeaders</span><span class="p">[</span><span class="n">col</span><span class="p">],</span>
+<span class="w">            </span><span class="p">(</span><span class="n">XtkColItemDesc</span><span class="p">){</span>
+<span class="w">                </span><span class="p">.</span><span class="n">width</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">col_width</span><span class="p">[</span><span class="n">col</span><span class="p">],</span>
+<span class="w">                </span><span class="p">.</span><span class="n">sort</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">sort</span><span class="p">,</span>
+<span class="w">                </span><span class="p">.</span><span class="n">click</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg_i</span><span class="p">(</span><span class="n">MSG_COL_SORT</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">),</span>
+<span class="w">                </span><span class="p">.</span><span class="n">resize</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg_i</span><span class="p">(</span><span class="n">MSG_COL_RESIZE</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">),</span>
+<span class="w">                </span><span class="p">.</span><span class="n">fit</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg_i</span><span class="p">(</span><span class="n">MSG_COL_FIT</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">),</span>
+<span class="w">                </span><span class="p">.</span><span class="n">reorder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">XtkMsg</span><span class="p">){.</span><span class="n">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MSG_COL_REORDER</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">col</span><span class="p">},</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">xtk_colheader</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="common-patterns">
+<h2>常见写法<a class="headerlink" href="#common-patterns" title="链接到此标题。">¶</a></h2>
+<section id="attaching-to-xtk-list-and-handling-resize-reorder">
+<h3>挂载到 <code class="docutils literal notranslate"><span class="pre">xtk_list</span></code> 并处理调宽与重排<a class="headerlink" href="#attaching-to-xtk-list-and-handling-resize-reorder" title="链接到此标题。">¶</a></h3>
+<p>把表头栏传给 <code class="docutils literal notranslate"><span class="pre">XtkListDesc.header</span></code> 即可将其固定在虚拟化列表行上方，并在行渲染回调里按 <code class="docutils literal notranslate"><span class="pre">m-&gt;col_width[col]</span></code> 设置每个单元格的宽度：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Inside view():</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_sized</span><span class="p">(</span>
+<span class="w">    </span><span class="n">xtk_list</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">        </span><span class="p">(</span><span class="n">XtkListDesc</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">nitem</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">row_count</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">itemh</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mf">36.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">item</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">render_table_row</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">env</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">m</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_row</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">padding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span><span class="n">table_header</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">))),</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="n">NAN</span><span class="p">,</span>
+<span class="w">    </span><span class="mf">420.0f</span>
+<span class="p">);</span>
+
+<span class="c1">// Inside update():</span>
+<span class="k">case</span><span class="w"> </span><span class="no">MSG_COL_SORT</span><span class="p">:</span>
+<span class="w">    </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sort_desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sort_col</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">!</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sort_desc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">sort_col</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="k">case</span><span class="w"> </span><span class="no">MSG_COL_RESIZE</span><span class="p">:</span>
+<span class="w">    </span><span class="c1">// msg.i keeps the pre-filled col ID; msg.f receives the new width</span>
+<span class="w">    </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">col_width</span><span class="p">[</span><span class="n">msg</span><span class="p">.</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">f</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="k">case</span><span class="w"> </span><span class="no">MSG_COL_REORDER</span><span class="p">:</span>
+<span class="w">    </span><span class="c1">// msg.d keeps the pre-filled col ID; msg.i receives the destination visual index</span>
+<span class="w">    </span><span class="n">move_column</span><span class="p">(</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">col_order</span><span class="p">,</span><span class="w"> </span><span class="n">COL_COUNT</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">msg</span><span class="p">.</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>注意 <code class="docutils literal notranslate"><span class="pre">.reorder</span></code> 之所以预先填入 <code class="docutils literal notranslate"><span class="pre">.d</span> <span class="pre">=</span> <span class="pre">col</span></code> 而不是 <code class="docutils literal notranslate"><span class="pre">.i</span></code> ，是因为 <code class="docutils literal notranslate"><span class="pre">resize</span></code> 会写入 <code class="docutils literal notranslate"><span class="pre">msg.f</span></code> （保留 <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> 不变），而 <code class="docutils literal notranslate"><span class="pre">reorder</span></code> 会把目标位置索引写入 <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> （保留 <code class="docutils literal notranslate"><span class="pre">msg.d</span></code> 不变）。</p>
+</section>
+<section id="horizontal-scroll-synchronization-with-virtualized-lists">
+<h3>与虚拟化列表的横向同步滚动<a class="headerlink" href="#horizontal-scroll-synchronization-with-virtualized-lists" title="链接到此标题。">¶</a></h3>
+<p>当总列宽超出视口宽度时，可在垂直 <code class="docutils literal notranslate"><span class="pre">xtk_column</span></code> 中将 <code class="docutils literal notranslate"><span class="pre">xtk_colheader_scroll(xtk_colheader(ui,</span> <span class="pre">cols),</span> <span class="pre">m-&gt;scroll_x,</span> <span class="pre">xtk_msg(MSG_SCROLL))</span></code> 放在虚拟化 <code class="docutils literal notranslate"><span class="pre">xtk_list</span></code> 上方；为匹配 <code class="docutils literal notranslate"><span class="pre">listitem</span></code> 默认的左 <code class="docutils literal notranslate"><span class="pre">16px</span></code>、右 <code class="docutils literal notranslate"><span class="pre">12px</span></code> 内边距，需给表头设置 <code class="docutils literal notranslate"><span class="pre">ml</span> <span class="pre">=</span> <span class="pre">16,</span> <span class="pre">mr</span> <span class="pre">=</span> <span class="pre">12</span></code> ，并在 <code class="docutils literal notranslate"><span class="pre">XtkListDesc</span></code> 中设置 <code class="docutils literal notranslate"><span class="pre">contentw</span> <span class="pre">=</span> <span class="pre">total_col_width</span> <span class="pre">+</span> <span class="pre">28.0f</span></code> 、 <code class="docutils literal notranslate"><span class="pre">scroll_x</span> <span class="pre">=</span> <span class="pre">m-&gt;scroll_x</span></code> 与 <code class="docutils literal notranslate"><span class="pre">scroll_y</span> <span class="pre">=</span> <span class="pre">NAN</span></code> （使纵向滚动保持非受控）：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">hdr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_colheader_scroll</span><span class="p">(</span><span class="n">xtk_colheader</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">),</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">scroll_x</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_SCROLL</span><span class="p">));</span>
+<span class="n">hdr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_margin</span><span class="p">(</span><span class="n">hdr</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XentInsets</span><span class="p">){</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">});</span>
+
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_list</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkListDesc</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">nitem</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">row_count</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">itemh</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">36.0f</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">item</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">render_table_row</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">env</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">m</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">contentw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total_w</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">28.0f</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">scroll_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">scroll_x</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">scroll_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NAN</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">scroll</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_SCROLL</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="c1">// Inside update():</span>
+<span class="k">case</span><span class="w"> </span><span class="no">MSG_SCROLL</span><span class="p">:</span>
+<span class="w">    </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">scroll_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg_scrollpos</span><span class="p">(</span><span class="n">msg</span><span class="p">).</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>拖动表头区域、将分隔线或列头拖拽到边缘触发自动滚动，以及按住 <code class="docutils literal notranslate"><span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">Wheel</span></code> 横向滚轮时， <code class="docutils literal notranslate"><span class="pre">colheader</span></code> 与 <code class="docutils literal notranslate"><span class="pre">list</span></code> 会保持双向同步。</p>
+</section>
+</section>
+<section id="descriptor-fields">
+<h2>描述符字段<a class="headerlink" href="#descriptor-fields" title="链接到此标题。">¶</a></h2>
+<p>传给 <code class="docutils literal notranslate"><span class="pre">xtk_colitem(ui,</span> <span class="pre">label,</span> <span class="pre">desc)</span></code> 的 <code class="docutils literal notranslate"><span class="pre">label</span></code> 参数用于设置列标题。如需与列表横向同步滚动，请用 <code class="docutils literal notranslate"><span class="pre">xtk_colheader_scroll(colheader,</span> <span class="pre">x,</span> <span class="pre">scroll)</span></code> 包装 <code class="docutils literal notranslate"><span class="pre">xtk_colheader(ui,</span> <span class="pre">cols)</span></code> ，并用 <code class="docutils literal notranslate"><span class="pre">xtk_msg_scrollpos(msg)</span></code> 解包滚动事件载荷（ <code class="docutils literal notranslate"><span class="pre">XtkScrollPos</span> <span class="pre">{</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">max_x,</span> <span class="pre">max_y</span> <span class="pre">}</span></code> ）。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 24.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>列宽，单位 DIP（ <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0.0f</span></code> 时默认为 <code class="docutils literal notranslate"><span class="pre">200.0f</span></code> ）。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">min_width</span></code>, <code class="docutils literal notranslate"><span class="pre">max_width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>拖拽调宽的上下限，单位 DIP（ <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0.0f</span></code> 时默认分别为 <code class="docutils literal notranslate"><span class="pre">50.0f</span></code> 与 <code class="docutils literal notranslate"><span class="pre">800.0f</span></code> ）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">align</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkTextAlign</span></code></p></td>
+<td><p>列标题对齐方式： <code class="docutils literal notranslate"><span class="pre">XTK_TEXT_LEFT</span></code> （默认）、 <code class="docutils literal notranslate"><span class="pre">XTK_TEXT_CENTER</span></code> 、 <code class="docutils literal notranslate"><span class="pre">XTK_TEXT_RIGHT</span></code> 。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkSortDirection</span></code></p></td>
+<td><p>排序箭头指示： <code class="docutils literal notranslate"><span class="pre">XTK_SORT_NONE</span></code> （默认）、 <code class="docutils literal notranslate"><span class="pre">XTK_SORT_ASCENDING</span></code> 或 <code class="docutils literal notranslate"><span class="pre">XTK_SORT_DESCENDING</span></code> 。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unsortable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>为 <code class="docutils literal notranslate"><span class="pre">true</span></code> 时禁用点击表头排序。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>为 <code class="docutils literal notranslate"><span class="pre">true</span></code> 时禁用拖动分隔线调整列宽。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">click</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code></p></td>
+<td><p>点击列标题触发排序时投递。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code></p></td>
+<td><p>拖动该列右侧分隔线时投递； <code class="docutils literal notranslate"><span class="pre">msg.f</span></code> 为新的列宽（单位 DIP）。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code></p></td>
+<td><p>双击该列右侧分隔线触发自适应列宽时投递。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reorder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code></p></td>
+<td><p>拖拽列放下完成调序时投递； <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> 为从 0 开始的新视觉槽位索引。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="grid_and_items_view.html" title="Previous document">GridView 与 ItemsView</a>
+        </li>
+        <li>
+          <a href="tree_view.html" title="Next document">TreeView</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../../_sources/declarative/components/details_header.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

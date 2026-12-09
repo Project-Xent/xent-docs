@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Imperative Components &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/xent.css?v=670118c6" />
+    <script src="../../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Stack and Card" href="stack_and_card.html" />
+    <link rel="prev" title="Transactions, Props &amp; Events" href="../transactions_and_events.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/basics.html">Declarative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/layout_and_motion.html">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../declarative/components/index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../basics.html">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/motion_and_transitions.html">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/background_threads.html">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">Imperative Components</a><ul>
+<li><a class="reference internal" href="#layout">Layout</a></li>
+<li><a class="reference internal" href="#buttons-menus">Buttons &amp; Menus</a></li>
+<li><a class="reference internal" href="#inputs">Inputs</a></li>
+<li><a class="reference internal" href="#date-time-color">Date, Time &amp; Color</a></li>
+<li><a class="reference internal" href="#lists-collections">Lists &amp; Collections</a></li>
+<li><a class="reference internal" href="#navigation-chrome">Navigation &amp; Chrome</a></li>
+<li><a class="reference internal" href="#dialogs-media-status">Dialogs, Media &amp; Status</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../transactions_and_events.html" title="Previous document">Transactions, Props &amp; Events</a>
+        </li>
+        <li>
+          <a href="stack_and_card.html" title="Next document">Stack and Card</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="imperative-components">
+<h1>Imperative Components<a class="headerlink" href="#imperative-components" title="Link to this heading">¶</a></h1>
+<p>Every control in <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_controls.h&gt;</span></code> follows the same pattern: register its <code class="docutils literal notranslate"><span class="pre">FluxControlModule</span></code> at startup with <code class="docutils literal notranslate"><span class="pre">flux_controls_use</span></code>, create it inside an <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code> with <code class="docutils literal notranslate"><span class="pre">xtk_*_create</span></code> and <code class="docutils literal notranslate"><span class="pre">.set</span></code> bitmasks, subscribe to events with <code class="docutils literal notranslate"><span class="pre">xtk_*_on*</span></code>, and mutate live handles with <code class="docutils literal notranslate"><span class="pre">xtk_*_set*</span></code>.</p>
+<section id="layout">
+<h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="stack_and_card.html"><span class="doc">Stack and Card</span></a> — Flex row/column stacks, themed cards, and horizontal dividers.</p></li>
+<li><p><a class="reference internal" href="scroll.html"><span class="doc">Scroll</span></a> — Scrollable viewports and standalone range scroll bars.</p></li>
+<li><p><a class="reference internal" href="expander.html"><span class="doc">Expander</span></a> — Collapsible header-and-body disclosure container.</p></li>
+<li><p><a class="reference internal" href="split_view.html"><span class="doc">SplitView</span></a> — Collapsible side pane paired with a main content area in inline or overlay modes.</p></li>
+<li><p><a class="reference internal" href="pager.html"><span class="doc">Pager</span></a> — Numeric button/combo/number-box pagers and dot-based <code class="docutils literal notranslate"><span class="pre">PipsPager</span></code>.</p></li>
+</ul>
+</section>
+<section id="buttons-menus">
+<h2>Buttons &amp; Menus<a class="headerlink" href="#buttons-menus" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="button.html"><span class="doc">Button</span></a> — Standard, accent, subtle, and text push buttons, <code class="docutils literal notranslate"><span class="pre">ToggleButton</span></code>, and <code class="docutils literal notranslate"><span class="pre">RepeatButton</span></code>.</p></li>
+<li><p><a class="reference internal" href="split_button.html"><span class="doc">Split Button</span></a> — <code class="docutils literal notranslate"><span class="pre">DropDownButton</span></code>, <code class="docutils literal notranslate"><span class="pre">SplitButton</span></code>, and <code class="docutils literal notranslate"><span class="pre">ToggleSplitButton</span></code> with attached flyout menus.</p></li>
+<li><p><a class="reference internal" href="command_bar.html"><span class="doc">Command Bar</span></a> — Primary action toolbar with secondary overflow menu, toggle commands, and separators.</p></li>
+<li><p><a class="reference internal" href="menus_and_flyout.html"><span class="doc">Menus and Flyout</span></a> — <code class="docutils literal notranslate"><span class="pre">MenuBar</span></code>, <code class="docutils literal notranslate"><span class="pre">MenuFlyout</span></code> dropdown/context menus, <code class="docutils literal notranslate"><span class="pre">MenuItem</span></code> rows and separators, and popup <code class="docutils literal notranslate"><span class="pre">Flyout</span></code> surfaces.</p></li>
+<li><p><a class="reference internal" href="hyperlink.html"><span class="doc">Hyperlink</span></a> — Styled link button that opens a URI or triggers an invoke callback.</p></li>
+</ul>
+</section>
+<section id="inputs">
+<h2>Inputs<a class="headerlink" href="#inputs" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="textbox.html"><span class="doc">TextBox</span></a> — Single-line and multiline UTF-8 text inputs and masked <code class="docutils literal notranslate"><span class="pre">PasswordBox</span></code>.</p></li>
+<li><p><a class="reference internal" href="number_box.html"><span class="doc">NumberBox</span></a> — Numeric editor with spin buttons, step increments, and min/max clamping.</p></li>
+<li><p><a class="reference internal" href="auto_suggest.html"><span class="doc">AutoSuggestBox</span></a> — Search input with live suggestion popup and query submission.</p></li>
+<li><p><a class="reference internal" href="checkbox.html"><span class="doc">CheckBox</span></a> — Two-state and three-state checkboxes.</p></li>
+<li><p><a class="reference internal" href="radio.html"><span class="doc">Radio</span></a> — Individual <code class="docutils literal notranslate"><span class="pre">RadioButton</span></code> controls and single-index <code class="docutils literal notranslate"><span class="pre">RadioButtons</span></code> groups.</p></li>
+<li><p><a class="reference internal" href="toggle_switch.html"><span class="doc">ToggleSwitch</span></a> — Binary on/off switch control.</p></li>
+<li><p><a class="reference internal" href="combo_box.html"><span class="doc">ComboBox</span></a> — Drop-down single-item picker with optional free-text editing and submission.</p></li>
+<li><p><a class="reference internal" href="slider.html"><span class="doc">Slider</span></a> — Horizontal, vertical, tick-snapping, and dual-thumb range sliders.</p></li>
+<li><p><a class="reference internal" href="rating.html"><span class="doc">Rating</span></a> — Interactive and read-only fractional star rating strip.</p></li>
+</ul>
+</section>
+<section id="date-time-color">
+<h2>Date, Time &amp; Color<a class="headerlink" href="#date-time-color" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="date_picker.html"><span class="doc">DatePicker</span></a> — Locale-aware date button backed by a looping-wheel picker flyout.</p></li>
+<li><p><a class="reference internal" href="time_picker.html"><span class="doc">TimePicker</span></a> — 12-hour and 24-hour time picker flyout with configurable minute increments.</p></li>
+<li><p><a class="reference internal" href="calendar_view.html"><span class="doc">CalendarView</span></a> — Month, year, and decade calendar grid supporting single or multiple date selection.</p></li>
+<li><p><a class="reference internal" href="looping_selector.html"><span class="doc">LoopingSelector</span></a> — Snap-to-item spinning wheel selector with optional wrap-around looping.</p></li>
+<li><p><a class="reference internal" href="color_picker.html"><span class="doc">ColorPicker</span></a> — HSV/RGB color spectrum, hue/alpha sliders, and channel text inputs.</p></li>
+</ul>
+</section>
+<section id="lists-collections">
+<h2>Lists &amp; Collections<a class="headerlink" href="#lists-collections" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="list_view.html"><span class="doc">ListView</span></a> — Virtualized <code class="docutils literal notranslate"><span class="pre">ListView</span></code> and bordered <code class="docutils literal notranslate"><span class="pre">ListBox</span></code> with <code class="docutils literal notranslate"><span class="pre">XTK_EVENT_REALIZE</span></code> slot recycling and sticky group headers.</p></li>
+<li><p><a class="reference internal" href="grid_and_items_view.html"><span class="doc">Grid and Items View</span></a> — Virtualized 2D <code class="docutils literal notranslate"><span class="pre">GridView</span></code>, <code class="docutils literal notranslate"><span class="pre">ItemsView</span></code>, and chrome-free <code class="docutils literal notranslate"><span class="pre">ItemsRepeater</span></code>.</p></li>
+<li><p><a class="reference internal" href="details_header.html"><span class="doc">Details Header</span></a> — Resizable, sortable, reorderable, and horizontally scroll-synchronized table column headers above list rows.</p></li>
+<li><p><a class="reference internal" href="tree_view.html"><span class="doc">TreeView</span></a> — Virtualized hierarchical tree with expand/collapse chevrons and flat-row selection.</p></li>
+<li><p><a class="reference internal" href="flip_view.html"><span class="doc">FlipView</span></a> — Single-page swipe/arrow gallery carousel often paired with <code class="docutils literal notranslate"><span class="pre">PipsPager</span></code>.</p></li>
+<li><p><a class="reference internal" href="pull_to_refresh.html"><span class="doc">Pull to Refresh</span></a> — <code class="docutils literal notranslate"><span class="pre">RefreshContainer</span></code> wrapper that triggers a refresh callback when pulled past a threshold.</p></li>
+</ul>
+</section>
+<section id="navigation-chrome">
+<h2>Navigation &amp; Chrome<a class="headerlink" href="#navigation-chrome" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="navigation_view.html"><span class="doc">NavigationView</span></a> — App navigation shell with left/top/minimal panes, search and header slots, Back button, and Settings item.</p></li>
+<li><p><a class="reference internal" href="tab_view.html"><span class="doc">TabView</span></a> — Closable, reorderable document tab strip with an optional add-tab button.</p></li>
+<li><p><a class="reference internal" href="breadcrumb_bar.html"><span class="doc">BreadcrumbBar</span></a> — Hierarchical path trail that collapses leading segments on narrow widths.</p></li>
+<li><p><a class="reference internal" href="selector_bar.html"><span class="doc">SelectorBar</span></a> — Horizontal pill-toggle filter bar with icons and labels.</p></li>
+<li><p><a class="reference internal" href="frame.html"><span class="doc">Frame</span></a> — Single-page host that plays WinUI navigation transitions when its <code class="docutils literal notranslate"><span class="pre">page_key</span></code> changes.</p></li>
+<li><p><a class="reference internal" href="title_bar.html"><span class="doc">TitleBar</span></a> — Custom window caption bar with icon, title, subtitle, back/pane buttons, drag integration, and header slots.</p></li>
+</ul>
+</section>
+<section id="dialogs-media-status">
+<h2>Dialogs, Media &amp; Status<a class="headerlink" href="#dialogs-media-status" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="content_dialog.html"><span class="doc">ContentDialog</span></a> — Modal overlay dialog with primary, secondary, and close action buttons.</p></li>
+<li><p><a class="reference internal" href="teaching_tip.html"><span class="doc">TeachingTip</span></a> — Targeted or untargeted callout surface with icon, subtitle, and action button.</p></li>
+<li><p><a class="reference internal" href="tooltip.html"><span class="doc">Tooltip</span></a> — Hover and keyboard-focus tooltips via <code class="docutils literal notranslate"><span class="pre">.tip</span></code> or standalone <code class="docutils literal notranslate"><span class="pre">Tooltip</span></code> nodes.</p></li>
+<li><p><a class="reference internal" href="info_bar.html"><span class="doc">Info Bar</span></a> — Inline severity status banners (<code class="docutils literal notranslate"><span class="pre">InfoBar</span></code>) and compact count/dot/icon indicators (<code class="docutils literal notranslate"><span class="pre">InfoBadge</span></code>).</p></li>
+<li><p><a class="reference internal" href="progress.html"><span class="doc">Progress</span></a> — Determinate and indeterminate <code class="docutils literal notranslate"><span class="pre">ProgressBar</span></code> and <code class="docutils literal notranslate"><span class="pre">ProgressRing</span></code>.</p></li>
+<li><p><a class="reference internal" href="text_and_icon.html"><span class="doc">Text and Icon</span></a> — DirectWrite <code class="docutils literal notranslate"><span class="pre">Text</span></code> paragraphs and Segoe Fluent <code class="docutils literal notranslate"><span class="pre">FontIcon</span></code> glyphs.</p></li>
+<li><p><a class="reference internal" href="image.html"><span class="doc">Image</span></a> — Async WIC/SVG/GIF/APNG <code class="docutils literal notranslate"><span class="pre">Image</span></code> decoding with stretch modes and 9-slice <code class="docutils literal notranslate"><span class="pre">NineGrid</span></code> borders.</p></li>
+<li><p><a class="reference internal" href="person_picture.html"><span class="doc">PersonPicture</span></a> — Circular avatar displaying a photo, initials, group glyph, and status badge.</p></li>
+<li><p><a class="reference internal" href="shapes_and_canvas.html"><span class="doc">Shapes and Canvas</span></a> — Vector <code class="docutils literal notranslate"><span class="pre">Rectangle</span></code>, <code class="docutils literal notranslate"><span class="pre">Ellipse</span></code>, <code class="docutils literal notranslate"><span class="pre">Line</span></code>, <code class="docutils literal notranslate"><span class="pre">Polyline</span></code>, <code class="docutils literal notranslate"><span class="pre">Polygon</span></code>, and SVG <code class="docutils literal notranslate"><span class="pre">Path</span></code> shapes plus <code class="docutils literal notranslate"><span class="pre">XentDl</span></code> command-list <code class="docutils literal notranslate"><span class="pre">Canvas</span></code> surfaces.</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../transactions_and_events.html" title="Previous document">Transactions, Props &amp; Events</a>
+        </li>
+        <li>
+          <a href="stack_and_card.html" title="Next document">Stack and Card</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../../_sources/imperative/components/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

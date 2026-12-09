@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DatePicker &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/xent.css?v=670118c6" />
+    <script src="../../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="TimePicker" href="time_picker.html" />
+    <link rel="prev" title="RatingControl" href="rating.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../basics.html">Declarative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../layout_and_motion.html">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../imperative/basics.html">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../imperative/transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../imperative/components/index.html">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/motion_and_transitions.html">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/background_threads.html">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guides/hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">DatePicker</a><ul>
+<li><a class="reference internal" href="#basic-usage">Basic Usage</a></li>
+<li><a class="reference internal" href="#common-patterns">Common Patterns</a><ul>
+<li><a class="reference internal" href="#unset-placeholder-state-and-decoding-yyyymmdd">Unset Placeholder State and Decoding <code class="docutils literal notranslate"><span class="pre">YYYYMMDD</span></code></a></li>
+<li><a class="reference internal" href="#restricting-the-year-range">Restricting the Year Range</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#descriptor-fields">Descriptor Fields</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="rating.html" title="Previous document">RatingControl</a>
+        </li>
+        <li>
+          <a href="time_picker.html" title="Next document">TimePicker</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="datepicker">
+<h1>DatePicker<a class="headerlink" href="#datepicker" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">xtk_date_picker</span></code> displays a date button in the system locale’s column order and opens a flyout of looping wheels when activated — register <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_datepicker)</span></code>.</p>
+<section id="basic-usage">
+<h2>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Pack year, month (1..12), and day (1..31) with xtk_date():</span>
+<span class="c1">// m-&gt;birth_date = xtk_date(2026, 10, 12);</span>
+
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">picker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_date_picker</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkDatePickerDesc</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Start date"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">date</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">start_date</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">change</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_START_DATE</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="common-patterns">
+<h2>Common Patterns<a class="headerlink" href="#common-patterns" title="Link to this heading">¶</a></h2>
+<section id="unset-placeholder-state-and-decoding-yyyymmdd">
+<h3>Unset Placeholder State and Decoding <code class="docutils literal notranslate"><span class="pre">YYYYMMDD</span></code><a class="headerlink" href="#unset-placeholder-state-and-decoding-yyyymmdd" title="Link to this heading">¶</a></h3>
+<p>Dates are represented as packed <code class="docutils literal notranslate"><span class="pre">YYYYMMDD</span></code> integers (<code class="docutils literal notranslate"><span class="pre">year</span> <span class="pre">*</span> <span class="pre">10000</span> <span class="pre">+</span> <span class="pre">month</span> <span class="pre">*</span> <span class="pre">100</span> <span class="pre">+</span> <span class="pre">day</span></code>). Leave <code class="docutils literal notranslate"><span class="pre">.date</span> <span class="pre">=</span> <span class="pre">0</span></code> to show placeholder column names (month/day/year) until the user accepts a date in the flyout:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Inside update():</span>
+<span class="k">case</span><span class="w"> </span><span class="no">MSG_START_DATE</span><span class="p">:</span>
+<span class="w">    </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">start_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+
+<span class="c1">// Formatting a non-zero date in view():</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">start_date</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span>
+<span class="w">    </span><span class="o">?</span><span class="w"> </span><span class="n">xtk_fmt</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"%04d-%02d-%02d"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="s">"No date selected"</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="restricting-the-year-range">
+<h3>Restricting the Year Range<a class="headerlink" href="#restricting-the-year-range" title="Link to this heading">¶</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">.minyear</span></code> and <code class="docutils literal notranslate"><span class="pre">.maxyear</span></code> to clamp the year wheel:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">expiry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_date_picker</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkDatePickerDesc</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">header</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">"Expiration"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">date</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_date</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">),</span>
+<span class="w">        </span><span class="p">.</span><span class="n">minyear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2025</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">maxyear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2035</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">change</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_EXPIRY_DATE</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="descriptor-fields">
+<h2>Descriptor Fields<a class="headerlink" href="#descriptor-fields" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">header</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">const</span> <span class="pre">*</span></code></p></td>
+<td><p>Optional label rendered above the picker button.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">date</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span></code></p></td>
+<td><p>Packed <code class="docutils literal notranslate"><span class="pre">YYYYMMDD</span></code> date (via <code class="docutils literal notranslate"><span class="pre">xtk_date(y,</span> <span class="pre">m,</span> <span class="pre">d)</span></code>), or <code class="docutils literal notranslate"><span class="pre">0</span></code> for unset placeholders.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minyear</span></code>, <code class="docutils literal notranslate"><span class="pre">maxyear</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<td><p>Minimum and maximum selectable years (<code class="docutils literal notranslate"><span class="pre">0</span></code> uses the default <code class="docutils literal notranslate"><span class="pre">±100</span></code> year span).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">disabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Disables opening the flyout when <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">change</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code></p></td>
+<td><p>Posted when the user accepts the flyout; <code class="docutils literal notranslate"><span class="pre">msg.i</span></code> holds the packed <code class="docutils literal notranslate"><span class="pre">YYYYMMDD</span></code> <code class="docutils literal notranslate"><span class="pre">int32_t</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="calendar_view.html"><span class="doc">CalendarView</span></a> for an inline month grid and <a class="reference internal" href="../basics.html"><span class="doc">Declarative Basics</span></a> for shared wrappers.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="rating.html" title="Previous document">RatingControl</a>
+        </li>
+        <li>
+          <a href="time_picker.html" title="Next document">TimePicker</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../../_sources/declarative/components/date_picker.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

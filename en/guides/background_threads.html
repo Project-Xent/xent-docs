@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Background Threads &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../_static/xent.css?v=670118c6" />
+    <script src="../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Hot Reload" href="hot_reload.html" />
+    <link rel="prev" title="Tray, Taskbar &amp; Notifications" href="tray_taskbar_notifications.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/basics.html">Declarative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/layout_and_motion.html">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/components/index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/basics.html">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/components/index.html">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="motion_and_transitions.html">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">Background Threads</a><ul>
+<li><a class="reference internal" href="#posting-messages-declarative-apps">Posting Messages (Declarative Apps)</a></li>
+<li><a class="reference internal" href="#running-a-callback-on-the-ui-thread-imperative-apps">Running a Callback on the UI Thread (Imperative Apps)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="tray_taskbar_notifications.html" title="Previous document">Tray, Taskbar &amp; Notifications</a>
+        </li>
+        <li>
+          <a href="hot_reload.html" title="Next document">Hot Reload</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="background-threads">
+<h1>Background Threads<a class="headerlink" href="#background-threads" title="Link to this heading">¶</a></h1>
+<p>UI controls, <code class="docutils literal notranslate"><span class="pre">XtkScene</span></code>, and <code class="docutils literal notranslate"><span class="pre">FluxWindow</span></code> run on the main window thread—never
+mutate UI controls directly from a worker thread. When running network calls,
+file I/O, or heavy calculations in the background, send results back to the UI
+thread with <code class="docutils literal notranslate"><span class="pre">FluxApp</span></code>’s thread-safe posting functions.</p>
+<section id="posting-messages-declarative-apps">
+<h2>Posting Messages (Declarative Apps)<a class="headerlink" href="#posting-messages-declarative-apps" title="Link to this heading">¶</a></h2>
+<p>From any worker thread, <code class="docutils literal notranslate"><span class="pre">flux_app_post</span></code> enqueues an <code class="docutils literal notranslate"><span class="pre">XtkMsg</span></code> and wakes the
+event loop so <code class="docutils literal notranslate"><span class="pre">update()</span></code> runs on the main thread:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_app.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cm">/* Send an integer, float, or bool payload */</span>
+<span class="n">flux_app_post</span><span class="p">(</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_msg_i</span><span class="p">(</span><span class="n">MSG_PROGRESS</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">));</span>
+
+<span class="cm">/* Copy and send a UTF-8 string (safe to free buffer immediately) */</span>
+<span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Download finished"</span><span class="p">;</span>
+<span class="n">flux_app_poststring</span><span class="p">(</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_DONE</span><span class="p">),</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">line</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Inside <code class="docutils literal notranslate"><span class="pre">update(void</span> <span class="pre">*model,</span> <span class="pre">XtkMsg</span> <span class="pre">msg)</span></code>, read the copied string from
+<code class="docutils literal notranslate"><span class="pre">(char</span> <span class="pre">const</span> <span class="pre">*)</span> <span class="pre">msg.ptr</span></code>.</p>
+</section>
+<section id="running-a-callback-on-the-ui-thread-imperative-apps">
+<h2>Running a Callback on the UI Thread (Imperative Apps)<a class="headerlink" href="#running-a-callback-on-the-ui-thread-imperative-apps" title="Link to this heading">¶</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">flux_app_invoke</span></code> to schedule a function <code class="docutils literal notranslate"><span class="pre">fn(ctx)</span></code> to execute on the
+window thread:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">JobResult</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MyApp</span><span class="w"> </span><span class="o">*</span><span class="n">ui</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="n">rows_loaded</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">JobResult</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">apply_on_ui</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">JobResult</span><span class="w"> </span><span class="o">*</span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arg</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/* Safe to open an XtkTxn or call xtk_*_set* here */</span>
+<span class="w">    </span><span class="n">update_status_label</span><span class="p">(</span><span class="n">res</span><span class="o">-&gt;</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="o">-&gt;</span><span class="n">rows_loaded</span><span class="p">);</span>
+<span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">res</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cm">/* Called from a background thread: */</span>
+<span class="n">JobResult</span><span class="w"> </span><span class="o">*</span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">res</span><span class="p">));</span>
+<span class="o">*</span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">JobResult</span><span class="p">)</span><span class="w"> </span><span class="p">{.</span><span class="n">ui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">rows_loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1200</span><span class="p">};</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">flux_app_invoke</span><span class="p">(</span><span class="n">ui</span><span class="o">-&gt;</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="n">apply_on_ui</span><span class="p">,</span><span class="w"> </span><span class="n">res</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">res</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">flux_app_invoke</span></code> borrows <code class="docutils literal notranslate"><span class="pre">ctx</span></code> until <code class="docutils literal notranslate"><span class="pre">fn</span></code> runs on the window thread, so
+allocate <code class="docutils literal notranslate"><span class="pre">ctx</span></code> on the heap (or keep it alive in shared state) rather than
+passing a worker-thread stack variable.</p>
+</div>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="tray_taskbar_notifications.html" title="Previous document">Tray, Taskbar &amp; Notifications</a>
+        </li>
+        <li>
+          <a href="hot_reload.html" title="Next document">Hot Reload</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../_sources/guides/background_threads.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

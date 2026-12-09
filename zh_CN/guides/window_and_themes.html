@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>窗口与主题材质 &#8212; Xent 0.4.3 文档</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../_static/xent.css?v=670118c6" />
+    <script src="../_static/documentation_options.js?v=6f173343"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script src="../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="动画与页面转场" href="motion_and_transitions.html" />
+    <link rel="prev" title="Shapes 与 Canvas" href="../imperative/components/shapes_and_canvas.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">用 C23 编写的原生跨平台 UI。</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">快速搜索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="提交" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>目录</h3>
+<p class="caption" role="heading"><span class="caption-text">开始上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">概览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk.html">预编译 SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">声明式</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/basics.html">声明式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/layout_and_motion.html">布局、样式与动效</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/components/index.html">声明式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">命令式</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/basics.html">命令式基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/transactions_and_events.html">事务、属性与事件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/components/index.html">命令式控件</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发指南</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">窗口与主题材质</a></li>
+<li class="toctree-l1"><a class="reference internal" href="motion_and_transitions.html">动画与页面转场</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keyboard_and_focus.html">键盘、焦点与无障碍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="localization_and_rtl.html">多语言与从右到左（RTL）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files_clipboard_dnd.html">文件对话框、剪贴板与拖放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tray_taskbar_notifications.html">系统托盘、任务栏与通知</a></li>
+<li class="toctree-l1"><a class="reference internal" href="background_threads.html">后台线程与异步回传</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hot_reload.html">热重载</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">打包发布</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/release_build.html">编译发布版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/icon_and_dpi.html">应用图标与高分屏设置</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考资料</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">C API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bindings.html">其他语言绑定</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>本页内容</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">窗口与主题材质</a><ul>
+<li><a class="reference internal" href="#startup-configuration">启动配置</a></li>
+<li><a class="reference internal" href="#accessing-fluxapp-and-fluxwindow">获取 <code class="docutils literal notranslate"><span class="pre">FluxApp</span></code> 与 <code class="docutils literal notranslate"><span class="pre">FluxWindow</span></code></a></li>
+<li><a class="reference internal" href="#switching-theme-and-backdrop-at-runtime">运行时切换主题与材质</a></li>
+<li><a class="reference internal" href="#testing-high-contrast-mode">本地测试高对比度模式</a></li>
+<li><a class="reference internal" href="#custom-titlebar">自定义标题栏</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>主题外观</h3>
+  <div class="mode-switch" role="group" aria-label="主题外观">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">自动</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">浅色</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">深色</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../imperative/components/shapes_and_canvas.html" title="Previous document">Shapes 与 Canvas</a>
+        </li>
+        <li>
+          <a href="motion_and_transitions.html" title="Next document">动画与页面转场</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="window-themes">
+<h1>窗口与主题材质<a class="headerlink" href="#window-themes" title="链接到此标题。">¶</a></h1>
+<p>启动时可以通过 <code class="docutils literal notranslate"><span class="pre">FluxAppCfg</span></code> 设置窗口标题、初始尺寸、亮暗主题和背景材质；运行过程中也能随时通过 <code class="docutils literal notranslate"><span class="pre">FluxWindow</span></code> 与 <code class="docutils literal notranslate"><span class="pre">FluxTheme</span></code> 动态修改。</p>
+<section id="startup-configuration">
+<h2>启动配置<a class="headerlink" href="#startup-configuration" title="链接到此标题。">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_app.h&gt;</span>
+
+<span class="n">FluxAppCfg</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">title</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"Notes"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">width</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">height</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">700</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">theme</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">FLUX_THEME_SYSTEM</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">backdrop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FLUX_BACKDROP_MICA</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>主题模式</strong> （ <code class="docutils literal notranslate"><span class="pre">FluxThemeMode</span></code> ）： <code class="docutils literal notranslate"><span class="pre">FLUX_THEME_SYSTEM</span></code> （跟随系统）、 <code class="docutils literal notranslate"><span class="pre">FLUX_THEME_LIGHT</span></code> 或 <code class="docutils literal notranslate"><span class="pre">FLUX_THEME_DARK</span></code> 。</p></li>
+<li><p><strong>背景材质</strong> （ <code class="docutils literal notranslate"><span class="pre">FluxBackdropType</span></code> ）： <code class="docutils literal notranslate"><span class="pre">FLUX_BACKDROP_NONE</span></code> （纯色主题背景）、 <code class="docutils literal notranslate"><span class="pre">FLUX_BACKDROP_MICA</span></code> 、 <code class="docutils literal notranslate"><span class="pre">FLUX_BACKDROP_MICA_ALT</span></code> 或 <code class="docutils literal notranslate"><span class="pre">FLUX_BACKDROP_ACRYLIC</span></code> 。</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>Mica 和 Acrylic 需要 Windows 11 Build 22621 及以上系统。在 Windows 10 或开启系统高对比度主题时，<code class="docutils literal notranslate"><span class="pre">fluxent</span></code> 会自动退回纯色背景。</p>
+</div>
+</section>
+<section id="accessing-fluxapp-and-fluxwindow">
+<h2>获取 <code class="docutils literal notranslate"><span class="pre">FluxApp</span></code> 与 <code class="docutils literal notranslate"><span class="pre">FluxWindow</span></code><a class="headerlink" href="#accessing-fluxapp-and-fluxwindow" title="链接到此标题。">¶</a></h2>
+<p>命令式应用在 <code class="docutils literal notranslate"><span class="pre">flux_app_create</span></code> 时就已经拿到了 <code class="docutils literal notranslate"><span class="pre">FluxApp</span> <span class="pre">*</span></code> 。声明式应用可以在 <code class="docutils literal notranslate"><span class="pre">cfg.on_start</span></code> 回调里把它存进模型：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">on_start</span><span class="p">(</span><span class="n">FluxApp</span><span class="w"> </span><span class="o">*</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Model</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">user</span><span class="p">;</span>
+<span class="w">    </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">app</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>拿到 <code class="docutils literal notranslate"><span class="pre">FluxApp</span> <span class="pre">*</span></code> 后即可读取窗口句柄、尺寸、DPI，改窗口标题或关闭窗口：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_window.h&gt;</span>
+
+<span class="n">FluxWindow</span><span class="w"> </span><span class="o">*</span><span class="n">win</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">flux_app_window</span><span class="p">(</span><span class="n">app</span><span class="p">);</span>
+<span class="n">HWND</span><span class="w">        </span><span class="n">hwnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_app_hwnd</span><span class="p">(</span><span class="n">app</span><span class="p">);</span>
+<span class="n">FluxSize</span><span class="w">    </span><span class="n">sz</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">flux_window_size</span><span class="p">(</span><span class="n">win</span><span class="p">);</span>
+
+<span class="n">flux_window_settitle</span><span class="p">(</span><span class="n">win</span><span class="p">,</span><span class="w"> </span><span class="sa">L</span><span class="s">"Notes — Unsaved"</span><span class="p">);</span>
+<span class="n">flux_window_close</span><span class="p">(</span><span class="n">win</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="switching-theme-and-backdrop-at-runtime">
+<h2>运行时切换主题与材质<a class="headerlink" href="#switching-theme-and-backdrop-at-runtime" title="链接到此标题。">¶</a></h2>
+<p>随时切换浅色、深色或跟随系统主题：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_theme.h&gt;</span>
+
+<span class="n">FluxTheme</span><span class="w"> </span><span class="o">*</span><span class="n">theme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_app_theme</span><span class="p">(</span><span class="n">app</span><span class="p">);</span>
+<span class="n">flux_theme_setmode</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span><span class="w"> </span><span class="n">FLUX_THEME_DARK</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>无需重建窗口即可切换背景材质：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">flux_window_setbackdrop</span><span class="p">(</span><span class="n">flux_app_window</span><span class="p">(</span><span class="n">app</span><span class="p">),</span><span class="w"> </span><span class="n">FLUX_BACKDROP_MICA_ALT</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="testing-high-contrast-mode">
+<h2>本地测试高对比度模式<a class="headerlink" href="#testing-high-contrast-mode" title="链接到此标题。">¶</a></h2>
+<p>用户在系统设置里开启对比度主题时，控件会自动切到系统高对比度配色并关掉半透明材质。想在不改动系统主题的情况下本地验证高对比度效果，启动前设置环境变量 <code class="docutils literal notranslate"><span class="pre">FLUX_HIGH_CONTRAST=1</span></code> 即可：</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$env:FLUX_HIGH_CONTRAST</span> <span class="p">=</span> <span class="s2">"1"</span>
+<span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">mingw</span><span class="p">\</span><span class="n">x86_64</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">my_app</span><span class="p">.</span><span class="n">exe</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-titlebar">
+<h2>自定义标题栏<a class="headerlink" href="#custom-titlebar" title="链接到此标题。">¶</a></h2>
+<p>想把传统 Win32 标题栏换成一体化 Fluent 标题栏（带返回键、图标、中间搜索框插槽以及原生最小化/最大化/关闭按钮），在界面里放一个 <code class="docutils literal notranslate"><span class="pre">TitleBar</span></code> 控件即可：</p>
+<ul class="simple">
+<li><p><strong>声明式</strong> ： <a class="reference internal" href="../declarative/components/title_bar.html"><span class="doc">TitleBar</span></a></p></li>
+<li><p><strong>命令式</strong> ： <a class="reference internal" href="../imperative/components/title_bar.html"><span class="doc">TitleBar</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../imperative/components/shapes_and_canvas.html" title="Previous document">Shapes 与 Canvas</a>
+        </li>
+        <li>
+          <a href="motion_and_transitions.html" title="Next document">动画与页面转场</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../_sources/guides/window_and_themes.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

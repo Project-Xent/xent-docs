@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Layout, Styling &amp; Motion &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../_static/xent.css?v=670118c6" />
+    <script src="../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Declarative Components" href="components/index.html" />
+    <link rel="prev" title="Declarative Basics" href="basics.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="basics.html">Declarative Basics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components/index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/basics.html">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../imperative/components/index.html">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/motion_and_transitions.html">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/background_threads.html">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">Layout, Styling &amp; Motion</a><ul>
+<li><a class="reference internal" href="#stack-containers">Stack Containers</a><ul>
+<li><a class="reference internal" href="#xtkstackdesc-fields"><code class="docutils literal notranslate"><span class="pre">XtkStackDesc</span></code> Fields</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sizing-and-alignment-modifiers">Sizing and Alignment Modifiers</a></li>
+<li><a class="reference internal" href="#inherited-typography-and-visual-overrides">Inherited Typography and Visual Overrides</a><ul>
+<li><a class="reference internal" href="#typography-inheritance">Typography Inheritance</a></li>
+<li><a class="reference internal" href="#per-element-visual-style-xtk-style">Per-Element Visual Style (<code class="docutils literal notranslate"><span class="pre">xtk_style</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#motion-and-connected-animations">Motion and Connected Animations</a><ul>
+<li><a class="reference internal" href="#implicit-and-enter-exit-transitions-xtk-motion">Implicit and Enter/Exit Transitions (<code class="docutils literal notranslate"><span class="pre">xtk_motion</span></code>)</a></li>
+<li><a class="reference internal" href="#shared-element-transitions-xtk-connected">Shared-Element Transitions (<code class="docutils literal notranslate"><span class="pre">xtk_connected</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="basics.html" title="Previous document">Declarative Basics</a>
+        </li>
+        <li>
+          <a href="components/index.html" title="Next document">Declarative Components</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="layout-styling-motion">
+<h1>Layout, Styling &amp; Motion<a class="headerlink" href="#layout-styling-motion" title="Link to this heading">¶</a></h1>
+<p>Declarative layouts in Xent combine flex containers (<code class="docutils literal notranslate"><span class="pre">xtk_column</span></code>, <code class="docutils literal notranslate"><span class="pre">xtk_row</span></code>, <code class="docutils literal notranslate"><span class="pre">xtk_card</span></code>) with composable element wrappers for sizing, visual styling, and DirectComposition animations.</p>
+<section id="stack-containers">
+<h2>Stack Containers<a class="headerlink" href="#stack-containers" title="Link to this heading">¶</a></h2>
+<p>Register <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_container)</span></code> for <code class="docutils literal notranslate"><span class="pre">xtk_column</span></code>, <code class="docutils literal notranslate"><span class="pre">xtk_row</span></code>, and <code class="docutils literal notranslate"><span class="pre">xtk_spacer</span></code>; <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_card)</span></code> for <code class="docutils literal notranslate"><span class="pre">xtk_card</span></code>; and <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_divider)</span></code> for <code class="docutils literal notranslate"><span class="pre">xtk_divider</span></code>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">toolbar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_card</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">gap</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">padding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">},</span>
+<span class="w">        </span><span class="p">.</span><span class="n">align</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XENT_FLEX_ALIGN_STRETCH</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_row</span><span class="p">(</span>
+<span class="w">            </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">            </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">align</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XENT_FLEX_ALIGN_CENTER</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">},</span>
+<span class="w">            </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">                </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Project Files"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_FONT_SEMI_BOLD</span><span class="p">}),</span>
+<span class="w">                </span><span class="n">xtk_spacer</span><span class="p">(</span><span class="n">ui</span><span class="p">),</span>
+<span class="w">                </span><span class="n">xtk_button</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Refresh"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkButtonDesc</span><span class="p">){.</span><span class="n">icon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Refresh"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">click</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_msg</span><span class="p">(</span><span class="n">MSG_REFRESH</span><span class="p">)})</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">        </span><span class="n">xtk_divider</span><span class="p">(</span><span class="n">ui</span><span class="p">),</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"3 items synced"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">})</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_column(ui,</span> <span class="pre">desc,</span> <span class="pre">children)</span></code> arranges children top-to-bottom.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_row(ui,</span> <span class="pre">desc,</span> <span class="pre">children)</span></code> arranges children along the reading direction (left-to-right in LTR, mirrored in RTL).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_card(ui,</span> <span class="pre">desc,</span> <span class="pre">children)</span></code> renders a themed card surface with rounded corners and border stroke, defaulting to <code class="docutils literal notranslate"><span class="pre">16</span></code> px padding on all sides and <code class="docutils literal notranslate"><span class="pre">8</span></code> px <code class="docutils literal notranslate"><span class="pre">gap</span></code> when both are left zero.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_spacer(ui)</span></code> inserts an empty flex child with <code class="docutils literal notranslate"><span class="pre">grow</span> <span class="pre">=</span> <span class="pre">1.0f</span></code> that pushes following siblings to the far end of a row or column (<cite>fill = true</cite> on the parent row lets it span the available width).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_divider(ui)</span></code> draws a <code class="docutils literal notranslate"><span class="pre">1</span></code> px horizontal separator line.</p></li>
+</ul>
+<section id="xtkstackdesc-fields">
+<h3><code class="docutils literal notranslate"><span class="pre">XtkStackDesc</span></code> Fields<a class="headerlink" href="#xtkstackdesc-fields" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 24.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Space in DIPs between adjacent children.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">padding</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XentInsets</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{left,</span> <span class="pre">top,</span> <span class="pre">right,</span> <span class="pre">bottom}</span></code> inner padding in DIPs. Mirrors horizontally under RTL.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">align</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XentFlexAlign</span></code></p></td>
+<td><p>Cross-axis child alignment: <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_ALIGN_START</span></code> (default), <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_ALIGN_CENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_ALIGN_END</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_ALIGN_STRETCH</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_ALIGN_BASELINE</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">justify</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XentFlexJustify</span></code></p></td>
+<td><p>Main-axis distribution: <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_JUSTIFY_START</span></code> (default), <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_JUSTIFY_END</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_JUSTIFY_CENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_JUSTIFY_SPACE_BETWEEN</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_JUSTIFY_SPACE_AROUND</span></code>, <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_JUSTIFY_SPACE_EVENLY</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Expands the container along its main axis instead of shrink-wrapping its children.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wrap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XentFlexWrap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XENT_FLEX_NO_WRAP</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_WRAP</span></code> to wrap overflowing items onto additional lines.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XentDirection</span></code></p></td>
+<td><p>Reading direction inherited by the subtree: <code class="docutils literal notranslate"><span class="pre">XENT_DIRECTION_INHERIT</span></code> (default), <code class="docutils literal notranslate"><span class="pre">XENT_DIRECTION_LTR</span></code>, or <code class="docutils literal notranslate"><span class="pre">XENT_DIRECTION_RTL</span></code>. Setting <code class="docutils literal notranslate"><span class="pre">XENT_DIRECTION_RTL</span></code> on your root container mirrors rows, margins, padding, and RTL-aware icons across the entire window, including popups.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sizing-and-alignment-modifiers">
+<h2>Sizing and Alignment Modifiers<a class="headerlink" href="#sizing-and-alignment-modifiers" title="Link to this heading">¶</a></h2>
+<p>Wrap any <code class="docutils literal notranslate"><span class="pre">XtkEl</span> <span class="pre">*</span></code> to control its box dimensions or flex behavior inside its parent container:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
+
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">search</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_sized</span><span class="p">(</span><span class="n">xtk_textbox</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Filter..."</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextBoxDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">}),</span><span class="w"> </span><span class="mf">280.0f</span><span class="p">,</span><span class="w"> </span><span class="n">NAN</span><span class="p">);</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">main_pane</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_grow</span><span class="p">(</span><span class="n">xtk_scroll</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkScrollDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span><span class="n">body</span><span class="p">)),</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">);</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_align</span><span class="p">(</span><span class="n">xtk_badge</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkBadgeDesc</span><span class="p">){.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BADGE_NUMBER</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">}),</span><span class="w"> </span><span class="n">XENT_FLEX_ALIGN_END</span><span class="p">);</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">indented</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_margin</span><span class="p">(</span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Note"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){</span><span class="mi">0</span><span class="p">}),</span><span class="w"> </span><span class="p">(</span><span class="n">XentInsets</span><span class="p">){</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">});</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_sized(el,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> — sets explicit width and/or height in DIPs. Pass <code class="docutils literal notranslate"><span class="pre">NAN</span></code> for either axis to keep automatic content or stretch sizing on that axis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_grow(el,</span> <span class="pre">grow)</span></code> — sets the flex-grow factor (with <code class="docutils literal notranslate"><span class="pre">0</span></code> flex-basis when <code class="docutils literal notranslate"><span class="pre">grow</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>) so the element claims remaining space along its parent’s main axis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_align(el,</span> <span class="pre">align_self)</span></code> — overrides the parent’s <code class="docutils literal notranslate"><span class="pre">align</span></code> on the cross axis for this single child (for example <code class="docutils literal notranslate"><span class="pre">XENT_FLEX_ALIGN_START</span></code> inside a stretched column).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtk_margin(el,</span> <span class="pre">(XentInsets){left,</span> <span class="pre">top,</span> <span class="pre">right,</span> <span class="pre">bottom})</span></code> — adds outer margin around the element.</p></li>
+</ul>
+</section>
+<section id="inherited-typography-and-visual-overrides">
+<h2>Inherited Typography and Visual Overrides<a class="headerlink" href="#inherited-typography-and-visual-overrides" title="Link to this heading">¶</a></h2>
+<section id="typography-inheritance">
+<h3>Typography Inheritance<a class="headerlink" href="#typography-inheritance" title="Link to this heading">¶</a></h3>
+<p>When <code class="docutils literal notranslate"><span class="pre">XtkTextDesc.size</span></code> is left at <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">XtkTextDesc.weight</span></code> is left at <code class="docutils literal notranslate"><span class="pre">XTK_FONT_INHERIT</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>), text elements inherit font size and font weight from their enclosing control or container (falling back to the <code class="docutils literal notranslate"><span class="pre">14</span></code> DIP regular body font). Likewise, <code class="docutils literal notranslate"><span class="pre">XtkStackDesc.flow</span></code> and <code class="docutils literal notranslate"><span class="pre">xtk_lang(ui,</span> <span class="pre">el,</span> <span class="pre">&quot;...&quot;)</span></code> propagate reading direction and locale down the entire subtree without repeating them on every leaf control.</p>
+</section>
+<section id="per-element-visual-style-xtk-style">
+<h3>Per-Element Visual Style (<code class="docutils literal notranslate"><span class="pre">xtk_style</span></code>)<a class="headerlink" href="#per-element-visual-style-xtk-style" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">xtk_style</span></code> applies background/border brushes, corner rounding, opacity, and 2D transforms (around the element’s visual geometry) to any <code class="docutils literal notranslate"><span class="pre">XtkEl</span> <span class="pre">*</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkStyle</span><span class="w"> </span><span class="n">pill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">mask</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_STYLE_BACKGROUND</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_BORDER_COLOR</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_BORDER_WIDTH</span>
+<span class="w">                   </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_CORNER_RADIUS</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_OPACITY</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">background</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_color_rgba</span><span class="p">(</span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x78</span><span class="p">,</span><span class="w"> </span><span class="mh">0xd4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xe0</span><span class="p">),</span>
+<span class="w">    </span><span class="p">.</span><span class="n">border_color</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_color_hex</span><span class="p">(</span><span class="mh">0x60cdff</span><span class="p">),</span>
+<span class="w">    </span><span class="p">.</span><span class="n">border_width</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">corner_radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.0f</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">opacity</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mf">0.95f</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">chip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_style</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ui</span><span class="p">,</span>
+<span class="w">    </span><span class="n">xtk_row</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">padding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">}},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">        </span><span class="n">xtk_text</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="s">"Active"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkTextDesc</span><span class="p">){.</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_color_rgb</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">)})</span>
+<span class="w">    </span><span class="p">)),</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">pill</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>Construct <code class="docutils literal notranslate"><span class="pre">XtkColor</span></code> values with <code class="docutils literal notranslate"><span class="pre">xtk_color_rgb(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code>, <code class="docutils literal notranslate"><span class="pre">xtk_color_rgba(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code>, or <code class="docutils literal notranslate"><span class="pre">xtk_color_hex(0xRRGGBB)</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">style.mask</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">xtk_style</span></code> enables bits automatically for every non-zero field. Set <code class="docutils literal notranslate"><span class="pre">style.mask</span></code> explicitly whenever you need to apply an explicit zero value (such as <code class="docutils literal notranslate"><span class="pre">opacity</span> <span class="pre">=</span> <span class="pre">0.0f</span></code> or returning <code class="docutils literal notranslate"><span class="pre">translate_x</span></code> to <code class="docutils literal notranslate"><span class="pre">0.0f</span></code>):</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 32.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Mask Bit</p></th>
+<th class="head"><p>Default When Unset</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkColor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_BACKGROUND</span></code></p></td>
+<td><p>Transparent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">border_color</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XtkColor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_BORDER_COLOR</span></code></p></td>
+<td><p>Transparent</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corner_radius</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_CORNER_RADIUS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0f</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">border_width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_BORDER_WIDTH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0f</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">opacity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_OPACITY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0f</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">translate_x</span></code>, <code class="docutils literal notranslate"><span class="pre">translate_y</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_TRANSLATE_X</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_STYLE_TRANSLATE_Y</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0f</span></code> (DIPs)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scale_x</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_y</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_SCALE_X</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_STYLE_SCALE_Y</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0f</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XTK_STYLE_ROTATION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0f</span></code> (degrees)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="motion-and-connected-animations">
+<h2>Motion and Connected Animations<a class="headerlink" href="#motion-and-connected-animations" title="Link to this heading">¶</a></h2>
+<section id="implicit-and-enter-exit-transitions-xtk-motion">
+<h3>Implicit and Enter/Exit Transitions (<code class="docutils literal notranslate"><span class="pre">xtk_motion</span></code>)<a class="headerlink" href="#implicit-and-enter-exit-transitions-xtk-motion" title="Link to this heading">¶</a></h3>
+<p>Wrap an element in <code class="docutils literal notranslate"><span class="pre">xtk_motion</span></code> to animate <code class="docutils literal notranslate"><span class="pre">XtkStyle</span></code> property changes smoothly or play WinUI theme transitions when keyed items enter, leave, or reorder:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkStyle</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">mask</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_STYLE_OPACITY</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_TRANSLATE_X</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_SCALE_X</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_STYLE_SCALE_Y</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">opacity</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">active</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.0f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0.6f</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">translate_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">active</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">48.0f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">scale_x</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">active</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.05f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">scale_y</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">active</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.05f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">XtkMotion</span><span class="w"> </span><span class="n">mo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">implicit_mask</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_MOTION_OPACITY</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_MOTION_TRANSLATE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_MOTION_SCALE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">transform_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">enter_exit</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_THEME_TRANSITION_ADD_DELETE</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">animated_card</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_keyed_u64</span><span class="p">(</span>
+<span class="w">    </span><span class="n">xtk_motion</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_style</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">card</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">st</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mo</span><span class="p">),</span>
+<span class="w">    </span><span class="n">item</span><span class="o">-&gt;</span><span class="n">id</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">implicit_mask</span></code> combines <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_OPACITY</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_TRANSLATE_X</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_TRANSLATE_Y</span></code> (or <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_TRANSLATE</span></code>), <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_SCALE_X</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_SCALE_Y</span></code> (or <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_SCALE</span></code>), <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_ROTATION</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_BACKGROUND</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_BORDER_COLOR</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_CORNER_RADIUS</span></code>, or <code class="docutils literal notranslate"><span class="pre">XTK_MOTION_ALL</span></code>. Rapid state changes retarget mid-flight without snapping.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opacity_duration</span></code>, <code class="docutils literal notranslate"><span class="pre">transform_duration</span></code>, and <code class="docutils literal notranslate"><span class="pre">brush_duration</span></code> specify optional durations in seconds (leave <code class="docutils literal notranslate"><span class="pre">0.0</span></code> to use theme defaults).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enter_exit</span></code> selects an <code class="docutils literal notranslate"><span class="pre">XtkThemeTransitionKind</span></code>: <code class="docutils literal notranslate"><span class="pre">XTK_THEME_TRANSITION_NONE</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_THEME_TRANSITION_ENTRANCE</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_THEME_TRANSITION_ADD_DELETE</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_THEME_TRANSITION_CONTENT</span></code>, <code class="docutils literal notranslate"><span class="pre">XTK_THEME_TRANSITION_REORDER</span></code>, or <code class="docutils literal notranslate"><span class="pre">XTK_THEME_TRANSITION_POPUP</span></code>. Always pair <code class="docutils literal notranslate"><span class="pre">enter_exit</span></code> transitions on dynamic lists with <code class="docutils literal notranslate"><span class="pre">xtk_keyed</span></code> or <code class="docutils literal notranslate"><span class="pre">xtk_keyed_u64</span></code>.</p></li>
+</ul>
+</section>
+<section id="shared-element-transitions-xtk-connected">
+<h3>Shared-Element Transitions (<code class="docutils literal notranslate"><span class="pre">xtk_connected</span></code>)<a class="headerlink" href="#shared-element-transitions-xtk-connected" title="Link to this heading">¶</a></h3>
+<p>When transitioning between a summary view and a detail view (or across pages inside <a class="reference internal" href="components/frame.html"><span class="doc">Frame</span></a>), tag the shared hero element in both views with the same key using <code class="docutils literal notranslate"><span class="pre">xtk_connected</span></code>. Tag any companion detail text that should fly in alongside the hero with <code class="docutils literal notranslate"><span class="pre">xtk_connected_coord</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkConnectedDesc</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{.</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_CONNECTED_GRAVITY</span><span class="p">};</span>
+
+<span class="c1">// Summary state:</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">thumb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_connected</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_sized</span><span class="p">(</span><span class="n">hero_card</span><span class="p">,</span><span class="w"> </span><span class="mi">96</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">),</span><span class="w"> </span><span class="s">"album-art"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">);</span>
+
+<span class="c1">// Detail state:</span>
+<span class="n">XtkEl</span><span class="w"> </span><span class="o">*</span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_row</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkStackDesc</span><span class="p">){.</span><span class="n">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">},</span><span class="w"> </span><span class="n">xtk_kids</span><span class="p">(</span>
+<span class="w">    </span><span class="n">xtk_connected</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_sized</span><span class="p">(</span><span class="n">hero_card</span><span class="p">,</span><span class="w"> </span><span class="mi">220</span><span class="p">,</span><span class="w"> </span><span class="mi">140</span><span class="p">),</span><span class="w"> </span><span class="s">"album-art"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">),</span>
+<span class="w">    </span><span class="n">xtk_connected_coord</span><span class="p">(</span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">detail_column</span><span class="p">,</span><span class="w"> </span><span class="s">"album-art"</span><span class="p">)</span>
+<span class="p">));</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">XtkConnectedDesc.kind</span></code> supports <code class="docutils literal notranslate"><span class="pre">XTK_CONNECTED_GRAVITY</span></code> (arc with elevation shadow), <code class="docutils literal notranslate"><span class="pre">XTK_CONNECTED_DIRECT</span></code> (point-to-point), and <code class="docutils literal notranslate"><span class="pre">XTK_CONNECTED_BASIC</span></code> (cross-fade). All animations respect Windows <code class="docutils literal notranslate"><span class="pre">UISettings.AnimationsEnabled</span></code> (queryable via <code class="docutils literal notranslate"><span class="pre">flux_animations_enabled()</span></code>). For full timing curves and page choreography, see <a class="reference internal" href="../guides/motion_and_transitions.html"><span class="doc">Motion &amp; Transitions</span></a> and <a class="reference internal" href="components/frame.html"><span class="doc">Frame</span></a>.</p>
+</section>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="basics.html" title="Previous document">Declarative Basics</a>
+        </li>
+        <li>
+          <a href="components/index.html" title="Next document">Declarative Components</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../_sources/declarative/layout_and_motion.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Imperative Basics &#8212; Xent 0.4.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=4338fde6" />
+    <link rel="stylesheet" type="text/css" href="../_static/xent.css?v=670118c6" />
+    <script src="../_static/documentation_options.js?v=5bfaad31"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/codecopy.js?v=ec1d90c3"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Transactions, Props &amp; Events" href="transactions_and_events.html" />
+    <link rel="prev" title="Shapes &amp; Canvas" href="../declarative/components/shapes_and_canvas.html" />
+<script>
+  (function () {
+    var key = "xent-docs-theme";
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function stored() {
+      try {
+        var v = localStorage.getItem(key);
+        return (v === "light" || v === "dark") ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function apply() {
+      var pref = stored();
+      var resolved = pref || (media.matches ? "dark" : "light");
+      document.documentElement.className = resolved;
+      document.documentElement.setAttribute("data-mode", pref || "auto");
+      if (document.body) {
+        document.body.className = resolved;
+      }
+      var btns = document.querySelectorAll(".mode-switch button[data-set-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        var active = btns[i].getAttribute("data-set-mode") === (pref || "auto");
+        btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    }
+    window.setReadingMode = function (mode) {
+      try {
+        if (mode === "light" || mode === "dark") localStorage.setItem(key, mode);
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      apply();
+    };
+    if (media.addEventListener) media.addEventListener("change", apply);
+    document.addEventListener("DOMContentLoaded", apply);
+    apply();
+  })();
+</script>
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="sidebar-brand">
+  <h1 class="logo">
+    <a href="../index.html">Xent</a>
+    <span class="version-pill">v0.4.3</span>
+  </h1>
+  <p class="blurb">Native cross-platform UI in C23.</p>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Contents</h3>
+<p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk.html">Precompiled SDK</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Declarative</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/basics.html">Declarative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/layout_and_motion.html">Layout, Styling &amp; Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarative/components/index.html">Declarative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Imperative</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Imperative Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transactions_and_events.html">Transactions, Props &amp; Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components/index.html">Imperative Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/window_and_themes.html">Window &amp; Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/motion_and_transitions.html">Motion &amp; Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/keyboard_and_focus.html">Keyboard, Focus &amp; Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/localization_and_rtl.html">Localization &amp; RTL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/files_clipboard_dnd.html">Files, Clipboard &amp; Drag-and-Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/tray_taskbar_notifications.html">Tray, Taskbar &amp; Notifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/background_threads.html">Background Threads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/hot_reload.html">Hot Reload</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Distribute</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/release_build.html">Building for Release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../distribute/icon_and_dpi.html">App Icon &amp; High-DPI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">C API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bindings.html">Other Languages</a></li>
+</ul>
+
+<div class="localtoc-box">
+  <h3>On This Page</h3>
+  <div class="localtoc"><ul>
+<li><a class="reference internal" href="#">Imperative Basics</a><ul>
+<li><a class="reference internal" href="#app-host-scene-lifecycle">App, Host &amp; Scene Lifecycle</a></li>
+<li><a class="reference internal" href="#complete-counter-example">Complete Counter Example</a></li>
+<li><a class="reference internal" href="#resolving-xtklocalid-into-xtkctrl-handles">Resolving <code class="docutils literal notranslate"><span class="pre">XtkLocalId</span></code> into <code class="docutils literal notranslate"><span class="pre">XtkCtrl</span></code> Handles</a></li>
+<li><a class="reference internal" href="#coalescing-updates-per-frame">Coalescing Updates per Frame</a></li>
+<li><a class="reference internal" href="#imperative-page-hot-reload">Imperative Page Hot Reload</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div><div class="reading-modes">
+  <h3>Theme</h3>
+  <div class="mode-switch" role="group" aria-label="Theme">
+    <button type="button" data-set-mode="auto" onclick="setReadingMode('auto');">Auto</button>
+    <button type="button" data-set-mode="light" onclick="setReadingMode('light');">Light</button>
+    <button type="button" data-set-mode="dark" onclick="setReadingMode('dark');">Dark</button>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+              <div class="related top">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../declarative/components/shapes_and_canvas.html" title="Previous document">Shapes &amp; Canvas</a>
+        </li>
+        <li>
+          <a href="transactions_and_events.html" title="Next document">Transactions, Props &amp; Events</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+
+          <div class="body" role="main">
+            
+  <section id="imperative-basics">
+<h1>Imperative Basics<a class="headerlink" href="#imperative-basics" title="Link to this heading">¶</a></h1>
+<p>The imperative C API builds and mutates retained native controls directly through <code class="docutils literal notranslate"><span class="pre">XtkScene</span></code> and <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code>. Include <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/fluxent.h&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/flux_app.h&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/flux_host.h&gt;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_controls.h&gt;</span></code>.</p>
+<section id="app-host-scene-lifecycle">
+<h2>App, Host &amp; Scene Lifecycle<a class="headerlink" href="#app-host-scene-lifecycle" title="Link to this heading">¶</a></h2>
+<p>An imperative <code class="docutils literal notranslate"><span class="pre">fluxent</span></code> application connects three objects:</p>
+<ol class="arabic simple">
+<li><p><strong>Control modules</strong> — Register only the controls your binary uses with <code class="docutils literal notranslate"><span class="pre">flux_controls_use(&amp;flux_ctrl_*)</span></code> (or call <code class="docutils literal notranslate"><span class="pre">flux_controls_all()</span></code> while prototyping). Composite modules pull in their required sub-controls automatically. Exclude unused modules to keep your executable small.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FluxApp</span></code> — Owns the native Win32 window, Direct2D/DirectWrite/DirectComposition swap chain, input router, and message loop. Create it with <code class="docutils literal notranslate"><span class="pre">flux_app_create</span></code> and start the event loop with <code class="docutils literal notranslate"><span class="pre">flux_app_run</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">XtkHost</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">XtkScene</span></code> — <code class="docutils literal notranslate"><span class="pre">flux_app_attachhost(app)</span></code> creates and binds a retained host to the window. <code class="docutils literal notranslate"><span class="pre">xtk_scene_fromhost(host)</span></code> returns the <code class="docutils literal notranslate"><span class="pre">XtkScene</span></code> value used by every transaction and property setter.</p></li>
+</ol>
+<p>On shutdown, clear any <code class="docutils literal notranslate"><span class="pre">flux_app_onframe</span></code> callback, destroy the host with <code class="docutils literal notranslate"><span class="pre">flux_host_destroy</span></code>, and destroy the app with <code class="docutils literal notranslate"><span class="pre">flux_app_destroy</span></code>.</p>
+</section>
+<section id="complete-counter-example">
+<h2>Complete Counter Example<a class="headerlink" href="#complete-counter-example" title="Link to this heading">¶</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/fluxent.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_app.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_host.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtk/xtk_controls.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Counter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FluxApp</span><span class="w"> </span><span class="o">*</span><span class="n">app</span><span class="p">;</span>
+<span class="w">    </span><span class="n">XtkScene</span><span class="w"> </span><span class="n">scene</span><span class="p">;</span>
+<span class="w">    </span><span class="n">XtkCtrl</span><span class="w">  </span><span class="n">label</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">      </span><span class="n">count</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w">     </span><span class="n">dirty</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">Counter</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">XtkCtrl</span><span class="w"> </span><span class="nf">resolve_ctrl</span><span class="p">(</span><span class="n">XtkBatchResult</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">local</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">res</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">local</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XTK_LOCAL_INVALID</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">XTK_CTRL_INVALID</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">res</span><span class="o">-&gt;</span><span class="n">control_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">res</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">local</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">local</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">control</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">XTK_CTRL_INVALID</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">set_count</span><span class="p">(</span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">next</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">dirty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">flux_app_redraw</span><span class="p">(</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">app</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">XTK_EVENT_HANDLED</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">on_dec</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="n">XtkEvent</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">e</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">set_count</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">on_inc</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="n">XtkEvent</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">e</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">set_count</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">on_reset</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="n">XtkEvent</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">e</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">set_count</span><span class="p">((</span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">on_frame</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">dirty</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">dirty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">  </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">snprintf</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">buf</span><span class="p">),</span><span class="w"> </span><span class="s">"Value: %d"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">);</span>
+<span class="w">    </span><span class="n">xtk_text_settext</span><span class="p">(</span><span class="o">&amp;</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">scene</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">XtkChangeStamp</span><span class="p">){</span><span class="mi">0</span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">build_ui</span><span class="p">(</span><span class="n">Counter</span><span class="w"> </span><span class="o">*</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">XtkTxn</span><span class="w"> </span><span class="n">txn</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">xtk_txn_begin</span><span class="p">(</span><span class="o">&amp;</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">scene</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">XtkNodeRef</span><span class="w"> </span><span class="n">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_ref_existing</span><span class="p">(</span><span class="n">xtk_scene_root</span><span class="p">(</span><span class="o">&amp;</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">scene</span><span class="p">));</span>
+<span class="w">    </span><span class="n">XtkNodeRef</span><span class="w"> </span><span class="n">col</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_ref_local</span><span class="p">(</span><span class="n">xtk_container_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">root</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkContainerProps</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">set</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_CONTAINER_DIR_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_GROW_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_ITEMS_MASK</span>
+<span class="w">                   </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_GAP_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_PL_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_PT_MASK</span>
+<span class="w">                   </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_PR_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_PB_MASK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">dir</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_STACK_COLUMN</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">grow</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XENT_FLEX_ALIGN_START</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">gap</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">pl</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">32.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">pt</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">32.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">pr</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">32.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">pb</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">32.0f</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}));</span>
+
+<span class="w">    </span><span class="n">xtk_text_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkTextProps</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">set</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_TEXT_TEXT_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_TEXT_FONTSIZE_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_TEXT_FONTWEIGHT_MASK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">text</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s">"Counter"</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">fontsize</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mf">28.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">fontweight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_FONT_SEMI_BOLD</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_text_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkTextProps</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">set</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_TEXT_TEXT_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_TEXT_FONTSIZE_MASK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">text</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s">"Value: 0"</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">fontsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20.0f</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">XtkNodeRef</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_ref_local</span><span class="p">(</span><span class="n">xtk_container_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkContainerProps</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">set</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_CONTAINER_DIR_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_ITEMS_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_CONTAINER_GAP_MASK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">dir</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_STACK_ROW</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XENT_FLEX_ALIGN_CENTER</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">gap</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mf">8.0f</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}));</span>
+
+<span class="w">    </span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">dec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_button_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkButtonProps</span><span class="p">){.</span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_TEXT_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_BUTTON_W_MASK</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"-"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">48.0f</span><span class="p">});</span>
+<span class="w">    </span><span class="n">xtk_button_oninvoke</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_local</span><span class="p">(</span><span class="n">dec</span><span class="p">),</span><span class="w"> </span><span class="n">on_dec</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">inc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_button_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkButtonProps</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">set</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_TEXT_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_BUTTON_W_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_BUTTON_STYLE_MASK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">text</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">"+"</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">w</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mf">48.0f</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_ACCENT</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="n">xtk_button_oninvoke</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_local</span><span class="p">(</span><span class="n">inc</span><span class="p">),</span><span class="w"> </span><span class="n">on_inc</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_button_create</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkButtonProps</span><span class="p">){</span>
+<span class="w">            </span><span class="p">.</span><span class="n">set</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_TEXT_MASK</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">XTK_BUTTON_STYLE_MASK</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">text</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">"Reset"</span><span class="p">,</span>
+<span class="w">            </span><span class="p">.</span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_BUTTON_SUBTLE</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="n">xtk_button_oninvoke</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">xtk_ref_local</span><span class="p">(</span><span class="n">rst</span><span class="p">),</span><span class="w"> </span><span class="n">on_reset</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">XtkBatchResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_txn_commit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolve_ctrl</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
+<span class="w">    </span><span class="n">xtk_batchresult_destroy</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">label</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">XTK_CTRL_INVALID</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">WINAPI</span><span class="w"> </span><span class="nf">WinMain</span><span class="p">(</span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hInst</span><span class="p">,</span><span class="w"> </span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hPrev</span><span class="p">,</span><span class="w"> </span><span class="n">LPSTR</span><span class="w"> </span><span class="n">cmdLine</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">showCmd</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hInst</span><span class="p">;</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hPrev</span><span class="p">;</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">cmdLine</span><span class="p">;</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">showCmd</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">flux_controls_use</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flux_ctrl_container</span><span class="p">);</span>
+<span class="w">    </span><span class="n">flux_controls_use</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flux_ctrl_text</span><span class="p">);</span>
+<span class="w">    </span><span class="n">flux_controls_use</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flux_ctrl_button</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">Counter</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{.</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_CTRL_INVALID</span><span class="p">};</span>
+<span class="w">    </span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_app_create</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">FluxAppCfg</span><span class="p">){</span>
+<span class="w">        </span><span class="p">.</span><span class="n">title</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"Counter"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">width</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">height</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">320</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">backdrop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FLUX_BACKDROP_MICA</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">XtkHost</span><span class="w"> </span><span class="o">*</span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_app_attachhost</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">      </span><span class="n">rc</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">host</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_scene_fromhost</span><span class="p">(</span><span class="n">host</span><span class="p">);</span>
+<span class="w">        </span><span class="n">flux_app_onframe</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="n">on_frame</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">build_ui</span><span class="p">(</span><span class="o">&amp;</span><span class="n">c</span><span class="p">))</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_app_run</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="p">);</span>
+<span class="w">        </span><span class="n">flux_app_onframe</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">        </span><span class="n">flux_host_destroy</span><span class="p">(</span><span class="n">host</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">flux_app_destroy</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">app</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rc</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="resolving-xtklocalid-into-xtkctrl-handles">
+<h2>Resolving <code class="docutils literal notranslate"><span class="pre">XtkLocalId</span></code> into <code class="docutils literal notranslate"><span class="pre">XtkCtrl</span></code> Handles<a class="headerlink" href="#resolving-xtklocalid-into-xtkctrl-handles" title="Link to this heading">¶</a></h2>
+<p>Inside a transaction, <code class="docutils literal notranslate"><span class="pre">xtk_*_create</span></code> does not touch the live control tree yet. Instead, it appends a create operation and returns a temporary <code class="docutils literal notranslate"><span class="pre">XtkLocalId</span></code> token valid only inside that <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code>:</p>
+<ul class="simple">
+<li><p>While the transaction is still open, wrap the token with <code class="docutils literal notranslate"><span class="pre">xtk_ref_local(id)</span></code> to attach child controls or subscribe to events on the pending control.</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">xtk_txn_commit</span></code> succeeds, it returns an <code class="docutils literal notranslate"><span class="pre">XtkBatchResult</span> <span class="pre">*</span></code> mapping every <code class="docutils literal notranslate"><span class="pre">XtkLocalId</span></code> to its permanent <code class="docutils literal notranslate"><span class="pre">XtkCtrl</span></code> handle (<code class="docutils literal notranslate"><span class="pre">result-&gt;controls</span></code>) and every <code class="docutils literal notranslate"><span class="pre">XtkSubRef</span></code> subscription token to its <code class="docutils literal notranslate"><span class="pre">XtkSubId</span></code> (<code class="docutils literal notranslate"><span class="pre">result-&gt;subscriptions</span></code>).</p></li>
+<li><p>Extract the <code class="docutils literal notranslate"><span class="pre">XtkCtrl</span></code> handles you need to mutate later, then free the result immediately with <code class="docutils literal notranslate"><span class="pre">xtk_batchresult_destroy(result)</span></code>. Controls you never update again (such as static labels or layout wrappers) do not need to be saved.</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">XtkBatchResult</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_txn_commit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">control_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">local</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">label_local</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">state</span><span class="o">-&gt;</span><span class="n">label_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">control</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">subscription_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="o">-&gt;</span><span class="n">subscriptions</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">token</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">sub_ref</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">state</span><span class="o">-&gt;</span><span class="n">sub_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">subscriptions</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">xtk_batchresult_destroy</span><span class="p">(</span><span class="n">result</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Once you have a live <code class="docutils literal notranslate"><span class="pre">XtkCtrl</span></code>, update individual properties with typed setters like <code class="docutils literal notranslate"><span class="pre">xtk_text_settext</span></code> or <code class="docutils literal notranslate"><span class="pre">xtk_button_setenabled</span></code>, or pass <code class="docutils literal notranslate"><span class="pre">xtk_ref_existing(ctrl)</span></code> inside a later <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code> to group multiple edits into one commit.</p>
+</section>
+<section id="coalescing-updates-per-frame">
+<h2>Coalescing Updates per Frame<a class="headerlink" href="#coalescing-updates-per-frame" title="Link to this heading">¶</a></h2>
+<p>Input callbacks (mouse drags, text edits, scroll wheel ticks, or queued worker-thread messages) can fire multiple times before the next display vsync. Updating controls immediately inside every callback can repeat formatting and layout work unnecessarily.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">flux_app_onframe</span></code> and <code class="docutils literal notranslate"><span class="pre">flux_app_redraw</span></code> to coalesce updates once per frame:</p>
+<ol class="arabic simple">
+<li><p>Register a frame callback once during startup with <code class="docutils literal notranslate"><span class="pre">flux_app_onframe(app,</span> <span class="pre">on_frame,</span> <span class="pre">&amp;state)</span></code>. <code class="docutils literal notranslate"><span class="pre">FluxApp</span></code> borrows <code class="docutils literal notranslate"><span class="pre">&amp;state</span></code> until you clear the callback or destroy the app.</p></li>
+<li><p>In your <code class="docutils literal notranslate"><span class="pre">XtkEventFn</span></code> callbacks, update your C structs, set a dirty flag (or push a pending message), and call <code class="docutils literal notranslate"><span class="pre">flux_app_redraw(app)</span></code>.</p></li>
+<li><p>Before rendering the next frame, <code class="docutils literal notranslate"><span class="pre">FluxApp</span></code> invokes <code class="docutils literal notranslate"><span class="pre">on_frame(&amp;state)</span></code> on the window thread. Flush all pending property writes there in one pass (either with typed <code class="docutils literal notranslate"><span class="pre">xtk_*_set*</span></code> setters or a single <code class="docutils literal notranslate"><span class="pre">XtkTxn</span></code>).</p></li>
+</ol>
+</section>
+<section id="imperative-page-hot-reload">
+<h2>Imperative Page Hot Reload<a class="headerlink" href="#imperative-page-hot-reload" title="Link to this heading">¶</a></h2>
+<p>During development, you can split imperative pages into a reloadable DLL so editing page layout or callbacks updates the running window without losing application state.</p>
+<p>In the page DLL, implement three lifecycle callbacks and export the module descriptor with <code class="docutils literal notranslate"><span class="pre">XTK_HOT_PAGE</span></code> from <code class="docutils literal notranslate"><span class="pre">&lt;xtk/xtk_hot.h&gt;</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">page_build(scene,</span> <span class="pre">txn,</span> <span class="pre">slot,</span> <span class="pre">model,</span> <span class="pre">out_page)</span></code> — Allocates per-page state (such as callback context structs and <code class="docutils literal notranslate"><span class="pre">XtkLocalId</span></code> slots), builds controls under <code class="docutils literal notranslate"><span class="pre">slot</span></code> inside <code class="docutils literal notranslate"><span class="pre">txn</span></code>, and stores the page pointer in <code class="docutils literal notranslate"><span class="pre">*out_page</span></code>. Do not subscribe to events on controls outside the subtree created under <code class="docutils literal notranslate"><span class="pre">slot</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page_adopt(page,</span> <span class="pre">result)</span></code> — Runs after <code class="docutils literal notranslate"><span class="pre">txn</span></code> commits; resolves <code class="docutils literal notranslate"><span class="pre">XtkLocalId</span></code> tokens from <code class="docutils literal notranslate"><span class="pre">result</span></code> into live <code class="docutils literal notranslate"><span class="pre">XtkCtrl</span></code> handles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">page_release(page)</span></code> — Frees the per-page allocations created in <code class="docutils literal notranslate"><span class="pre">page_build</span></code> after the old page’s controls are dropped or if a build fails.</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// page_module.c (compiled into app_page.dll)</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"app_state.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtk/xtk_controls.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtk/xtk_hot.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">PageCtx</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AppState</span><span class="w">  </span><span class="o">*</span><span class="n">app</span><span class="p">;</span>
+<span class="w">    </span><span class="n">XtkLocalId</span><span class="w"> </span><span class="n">label_local</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">PageCtx</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">page_build</span><span class="p">(</span><span class="n">XtkScene</span><span class="w"> </span><span class="o">*</span><span class="n">scene</span><span class="p">,</span><span class="w"> </span><span class="n">XtkTxn</span><span class="w"> </span><span class="o">*</span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">XtkNodeRef</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">**</span><span class="n">out_page</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">scene</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PageCtx</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">PageCtx</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">calloc</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">));</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">app</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">AppState</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">out_page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">label_local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xtk_text_create</span><span class="p">(</span>
+<span class="w">        </span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="p">(</span><span class="n">XtkTextProps</span><span class="p">){.</span><span class="n">set</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XTK_TEXT_TEXT_MASK</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hot-reloaded imperative page"</span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">label_local</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">XTK_LOCAL_INVALID</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">page_adopt</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="n">XtkBatchResult</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PageCtx</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">PageCtx</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">page</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">control_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">local</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">label_local</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">app</span><span class="o">-&gt;</span><span class="n">live_label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="o">-&gt;</span><span class="n">controls</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">control</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">page_release</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">page</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">page</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">XTK_HOT_PAGE</span><span class="p">(</span><span class="n">AppState</span><span class="p">,</span><span class="w"> </span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="mi">0u</span><span class="p">,</span><span class="w"> </span><span class="n">page_build</span><span class="p">,</span><span class="w"> </span><span class="n">page_adopt</span><span class="p">,</span><span class="w"> </span><span class="n">page_release</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In the host executable, include <code class="docutils literal notranslate"><span class="pre">&lt;fluxent/flux_hot.h&gt;</span></code> (available when linking <code class="docutils literal notranslate"><span class="pre">xent_dev</span></code>) and manage the hot session around a persistent container or <code class="docutils literal notranslate"><span class="pre">Frame</span></code> slot:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// host.c (compiled with --hot=y)</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fluxent/flux_hot.h&gt;</span>
+
+<span class="n">FluxHotCfg</span><span class="w"> </span><span class="n">hot_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">module</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"app_page.dll"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">watch</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"C:/path/to/project/src"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"C:/path/to/project"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="sa">L</span><span class="s">"xmake build -y app_page"</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">FluxHot</span><span class="w"> </span><span class="o">*</span><span class="n">hot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flux_hot_page_open</span><span class="p">(</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">scene</span><span class="p">,</span><span class="w"> </span><span class="n">page_slot_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hot_cfg</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">state</span><span class="p">);</span>
+
+<span class="c1">// Force a page rebuild when navigating between pages in the host:</span>
+<span class="n">flux_hot_page_rebuild</span><span class="p">(</span><span class="n">hot</span><span class="p">);</span>
+
+<span class="c1">// Clean up before flux_host_destroy:</span>
+<span class="n">flux_hot_page_close</span><span class="p">(</span><span class="n">hot</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>When a source file under <code class="docutils literal notranslate"><span class="pre">watch</span></code> changes, the loader rebuilds <code class="docutils literal notranslate"><span class="pre">module</span></code>, drops only the root controls previously created directly under <code class="docutils literal notranslate"><span class="pre">slot</span></code>, runs the new <code class="docutils literal notranslate"><span class="pre">page_build</span></code> + <code class="docutils literal notranslate"><span class="pre">page_adopt</span></code>, and calls <code class="docutils literal notranslate"><span class="pre">page_release</span></code> on the previous page instance. See <a class="reference internal" href="../guides/hot_reload.html"><span class="doc">Hot Reload</span></a> for configuring <code class="docutils literal notranslate"><span class="pre">--hot=y</span></code> targets in <code class="docutils literal notranslate"><span class="pre">xmake.lua</span></code> and linking <code class="docutils literal notranslate"><span class="pre">xent_dev</span></code>.</p>
+</section>
+</section>
+
+
+          </div>
+              <div class="related bottom">
+                &nbsp;
+  <nav id="rellinks">
+    <ul>
+        <li>
+          &larr;
+          <a href="../declarative/components/shapes_and_canvas.html" title="Previous document">Shapes &amp; Canvas</a>
+        </li>
+        <li>
+          <a href="transactions_and_events.html" title="Next document">Transactions, Props &amp; Events</a>
+          &rarr;
+        </li>
+    </ul>
+  </nav>
+              </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div>
+    <div class="footer">
+      &#169;2026, Project Xent.
+      
+      |
+      <a href="../_sources/imperative/basics.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
